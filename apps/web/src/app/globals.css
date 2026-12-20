@@ -246,7 +246,8 @@ body *::-webkit-scrollbar-corner {
   font-size: 13px;
   line-height: 1.7;
   overflow-x: auto;
-  counter-reset: line;
+  /* An excerpt starts at its line in the file: CodeBlock's `start` sets --line-start. */
+  counter-reset: line var(--line-start, 0);
 }
 
 .code-block code {

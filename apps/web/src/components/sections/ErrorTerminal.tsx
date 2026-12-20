@@ -7,7 +7,7 @@ import { useState } from "react";
 export type CapturedError = { id: string; label: string; file: string; output: string };
 
 /** Colour a rustc-style report: the headline, the location, the gutter, the caret and the help line. */
-function Report({ text }: { text: string }) {
+export function Report({ text }: { text: string }) {
   return (
     <>
       {text.split("\n").map((line, i) => {

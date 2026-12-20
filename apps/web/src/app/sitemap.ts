@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { readChangelog, releaseHref } from "@/lib/changelog";
 import { componentsPagedToc } from "@/lib/components";
+import { readyRecipes, recipeHref } from "@/lib/cookbook";
 import { docsPagedToc } from "@/lib/docs";
 import { examplesPagedToc } from "@/lib/examples";
 import { chapterHref, chapters } from "@/lib/learn";
@@ -18,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...toc(docsPagedToc),
     ...toc(componentsPagedToc),
     ...toc(examplesPagedToc),
+    "/cookbook",
+    ...readyRecipes.map((r) => recipeHref(r.id)),
     "/changelog",
     ...releases.map(releaseHref),
   ];

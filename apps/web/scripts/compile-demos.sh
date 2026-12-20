@@ -346,3 +346,96 @@ for src in "$practice"/*.py; do
   rm -rf "$scratch"
 done
 printf '\n}\n' >>"$sizes"
+
+# The cookbook: one folder per recipe in spidder/cookbook/, each an app.py with its tests beside it, and
+# mistakes/ holding versions of it that are meant to fail. Each recipe is built the way an app is shipped,
+# with `spidder build`, into public/live/cookbook/<recipe>/app/: the page shows it in a frame, so it runs
+# with its own styles and at a phone's width as well as a desktop's. Beside it go its tests' output, the
+# errors its mistakes give, a picture of it for the cookbook's front page, and the size of what it sends.
+cookbook="$out/cookbook"
+rm -rf "$cookbook"
+mkdir -p "$cookbook"
+sizes="$cookbook/sizes.json"
+echo "{" >"$sizes"
+first=1
+for dir in "$here"/spidder/cookbook/*/; do
+  id="$(basename "$dir")"
+  dest="$cookbook/$id"
+  mkdir -p "$dest"
+  scratch="$(mktemp -d)"
+  cp "$dir"/*.py "$scratch/"
+  (cd "$scratch" && "$repo/target/debug/spidder" build app.py --out-dir "$dest/app") >/dev/null
+  cp "$dir/app.py" "$dest/app.py"              # the page's Download button
+  # The page's title is the first line of the recipe's docstring. The recipe sits in the middle of a
+  # plain page, as the cookbook shows it; an app of your own lays out its own page.
+  python3 - "$dir/app.py" "$dest/app/index.html" <<'PY'
+import ast, sys
+doc = ast.get_docstring(ast.parse(open(sys.argv[1]).read()))
+if not doc:
+    sys.exit(f"error: {sys.argv[1]} needs a docstring; its first line is the recipe's title")
+title = doc.splitlines()[0].rstrip(".")
+page = open(sys.argv[2]).read()
+style = ("<style>body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;"
+         "box-sizing:border-box;background:#fafafa}</style>")
+start, end = page.index("<title>"), page.index("</title>") + len("</title>")
+page = page[:start] + f"<title>{title} · spidder cookbook</title>\n    {style}" + page[end:]
+open(sys.argv[2], "w").write(page)
+PY
+  [[ $first -eq 1 ]] || echo "," >>"$sizes"
+  first=0
+  printf '  "%s": { "js": %s, "css": %s }' "$id" "$(gz "$dest/app/app.js")" "$(gz "$dest/app/styles.css")" >>"$sizes"
+  # Its tests, as `spidder test` prints them. They must pass.
+  if ! (cd "$scratch" && "$repo/target/debug/spidder" test) >"$dest/test.txt" 2>&1; then
+    echo "error: the tests of spidder/cookbook/$id failed:" >&2
+    cat "$dest/test.txt" >&2
+    exit 1
+  fi
+  rm -rf "$scratch"
+  # Its mistakes, and the error each one gives.
+  if [[ -d "$dir/mistakes" ]]; then
+    mkdir -p "$dest/mistakes"
+    for src in "$dir"/mistakes/*.py; do
+      name="$(basename "$src" .py)"
+      scratch="$(mktemp -d)"
+      if (cd "$dir/mistakes" && "$repo/target/debug/spidderc" "$name.py" --out-dir "$scratch") \
+          >/dev/null 2>"$dest/mistakes/$name.txt"; then
+        echo "error: spidder/cookbook/$id/mistakes/$name.py compiled, but it is meant to fail" >&2
+        exit 1
+      fi
+      rm -rf "$scratch"
+    done
+  fi
+done
+printf '\n}\n' >>"$sizes"
+
+# A picture of each recipe for the cookbook's front page, taken in a browser from a server on this machine: the
+# page loads its code as a module, which a browser won't do from a file. SPIDDER_BROWSER names the browser, as for
+# `spidder test`; it must be Chrome, Chromium or Edge, which can take a picture from the command line.
+browser="${SPIDDER_BROWSER:-$(command -v google-chrome || command -v chromium || command -v chromium-browser || command -v microsoft-edge || true)}"
+if [[ -z "$browser" ]]; then
+  echo "error: no Chrome, Chromium or Edge for the cookbook's pictures; set SPIDDER_BROWSER" >&2
+  exit 1
+fi
+port_file="$(mktemp)"
+python3 - "$cookbook" "$port_file" <<'PY' &
+import functools, http.server, sys
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=sys.argv[1]))
+open(sys.argv[2], "w").write(str(server.server_address[1]))
+server.serve_forever()
+PY
+server=$!
+for _ in $(seq 50); do [[ -s "$port_file" ]] && break; python3 -c "import time; time.sleep(0.1)"; done
+port="$(cat "$port_file")"
+profile="$(mktemp -d)"
+for dir in "$here"/spidder/cookbook/*/; do
+  id="$(basename "$dir")"
+  "$browser" --headless=new --disable-gpu --no-first-run --user-data-dir="$profile" --hide-scrollbars \
+    --window-size=960,720 --force-device-scale-factor=1.5 --virtual-time-budget=3000 \
+    --screenshot="$cookbook/$id/thumbnail.png" "http://127.0.0.1:$port/$id/app/index.html" >/dev/null 2>&1
+  [[ -s "$cookbook/$id/thumbnail.png" ]] || { echo "error: no picture of spidder/cookbook/$id" >&2; kill "$server"; exit 1; }
+done
+kill "$server"
+rm -rf "$profile" "$port_file"

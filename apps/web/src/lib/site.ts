@@ -56,5 +56,6 @@ export const nav = [
   { href: "/docs", label: "Docs" },
   { href: "/components", label: "Components" },
   { href: "/examples", label: "Examples" },
+  { href: "/cookbook", label: "Cookbook" },
   { href: "/changelog", label: "Changelog" },
 ];
