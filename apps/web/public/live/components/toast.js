@@ -23,7 +23,7 @@ export function ToastDemo() {
   }, gap: () => "sm", horizontal: () => true });
   __el1.appendChild(__c2);
   const __show7 = __rt.when(() => message.get(), () => {
-    const __c8 = Toast({ message: () => message.get(), on_close: () => set_message(""), seconds: () => 3, tone: () => tone.get(), title: () => title.get() });
+    const __c8 = Toast({ message: () => message.get(), on_close: () => set_message(""), tone: () => tone.get(), title: () => title.get() });
     return __c8;
   }, null);
   __el1.appendChild(__show7);
