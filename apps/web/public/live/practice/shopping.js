@@ -45,8 +45,8 @@ export function ShoppingList() {
   const __el9 = document.createElement("input");
   __el9.className = "w-16 rounded-lg border border-zinc-300 px-2 py-2 text-sm";
   __el9.setAttribute("type", "number");
-  __rt.effect(() => __rt.attr(__el9, "value", qty.get()));
   __el9.setAttribute("min", "1");
+  __rt.effect(() => __rt.attr(__el9, "value", qty.get()));
   __el9.addEventListener("input", (__e) => { if (set_qty) set_qty(__rt.value(__e)); });
   __el7.appendChild(__el9);
   const __el10 = document.createElement("button");

@@ -152,7 +152,7 @@ const milestones: { phase: string; title: string; body: string; status: Status }
   {
     phase: "0.18",
     title: "Ids and keyboard focus",
-    body: "unique_id() gives each copy of a component ids of its own, so a field can point at its error and a tab at its panel, and focus() moves the keyboard focus from a handler, as arrow keys between tabs need. An app that uses neither ships the same bytes as before. Released as 0.18.0. 0.18.1 brings spidder-ui 0.5.1: the accessibility fixes they made possible, and ten new components from Textarea to DatePicker, each in two looks. 0.18.2 makes apps with a file picker about 2 KB smaller.",
+    body: "unique_id() gives each copy of a component ids of its own, so a field can point at its error and a tab at its panel, and focus() moves the keyboard focus from a handler, as arrow keys between tabs need. An app that uses neither ships the same bytes as before. Released as 0.18.0. 0.18.1 brings spidder-ui 0.5.1: the accessibility fixes they made possible, and ten new components from Textarea to DatePicker, each in two looks. 0.18.2 makes apps with a file picker about 2 KB smaller, and 0.18.3 apps that use dates up to about 4 KB smaller.",
     status: "done",
   },
   {

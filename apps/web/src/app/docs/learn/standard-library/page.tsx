@@ -66,7 +66,7 @@ def next_week():
         />
         <Definition term="CPython's answers">
           Each function gives what the same call gives in CPython, the Python you run in a terminal, and raises the same
-          error with the same message. spidder&apos;s tests run 957 calls in both and compare them, one by one.
+          error with the same message. spidder&apos;s tests run 972 calls in both and compare them, one by one.
         </Definition>
         <P>
           An import costs nothing until you call something. An app that calls <C>randint</C> ships <C>randint</C> and

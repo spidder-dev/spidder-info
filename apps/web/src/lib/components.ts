@@ -697,7 +697,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     notes: [
       "The arrow keys move a day or a week, Home and End to the ends of the week, and Page Up and Page Down a month. Enter or Space picks, and Escape closes.",
       "Screen readers hear the whole date of each day, which one is picked, and the month as it changes.",
-      "It uses Python's `datetime`, which adds about 10 KB to an app's release build, gzipped. Only an app that uses it pays.",
+      "With the parts of Python's `datetime` it uses, it adds about 11.5 KB to an app's release build, gzipped. Only an app that uses it pays.",
     ],
   },
   drawer: {
