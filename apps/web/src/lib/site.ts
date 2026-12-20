@@ -18,7 +18,7 @@ export const site = {
   latest: {
     short: "Ten new components",
     long: "Ten new components, each in two looks",
-    href: "/changelog/0.18.1",
+    href: "/components",
   },
   install: "pip install spidder",
   pypi: "https://pypi.org/project/spidder/",

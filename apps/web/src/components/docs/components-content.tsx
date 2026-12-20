@@ -25,7 +25,7 @@ function Inline({ text }: { text: string }) {
 export function SinceTag({ since }: { since: string }) {
   return (
     <span
-      title={since === site.nextVersion ? `New in ${since}, not on PyPI yet` : `New in ${since}`}
+      title={since === site.nextVersion && site.nextVersion !== site.version ? `New in ${since}, not on PyPI yet` : `New in ${since}`}
       className="ml-2 inline-block rounded-full border border-venom/40 bg-venom/10 px-2 py-0.5 align-middle font-mono text-[11px] font-normal tracking-normal text-venom-bright"
     >
       {since}
@@ -393,8 +393,9 @@ Pill("Live", className="bg-emerald-100 px-4")   # green, wider: bg-zinc-100 and 
                     rings, shadows, gradients and the rest. A class of yours that sets nothing of ours is simply added.
                   </li>
                   <li>
-                    It ships only in an app that passes <C>className=</C> to a library component, and costs about 2 KB of
-                    its bundle, gzipped. An app that restyles nothing leaves it out.
+                    It ships in an app that passes <C>className=</C> to a library component, and costs about 2 KB of
+                    its bundle, gzipped. The file pickers use it for their own parts, so an app with one has it too.
+                    Any other app that restyles nothing leaves it out.
                   </li>
                 </List>
         </>

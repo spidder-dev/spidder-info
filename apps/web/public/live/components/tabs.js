@@ -2,40 +2,32 @@
 import * as __rt from "./runtime.js";
 import { Tabs } from "./spidder/ui.js";
 
+export const TEXT = ({"Overview": "A summary of the project.", "Activity": "Three commits today.", "Settings": "Name, visibility and members."});
+
 export function TabsDemo() {
   const tab = __rt.devState("TabsDemo.tab", "Overview");
   const set_tab = (v) => tab.set(v);
 
   const __el1 = document.createElement("div");
-  __el1.className = "flex w-[24rem] max-w-full flex-col gap-5";
-  const __c2 = Tabs({ tabs: () => ["Overview", "Activity", "Settings"], selected: () => tab.get(), on_select: set_tab });
+  __el1.className = "flex w-[24rem] max-w-full flex-col gap-6";
+  const __c2 = Tabs({ tabs: () => ["Overview", "Activity", "Settings"], selected: () => tab.get(), on_select: set_tab, children: () => {
+    const __el3 = document.createElement("p");
+    __el3.className = "text-sm text-zinc-700";
+    const __txt4 = document.createTextNode("");
+    __rt.effect(() => { __txt4.data = __rt.str(__rt.pyAt(TEXT, tab.get())); });
+    __el3.appendChild(__txt4);
+    return __el3;
+  } });
   __el1.appendChild(__c2);
-  const __c3 = Tabs({ tabs: () => ["Overview", "Activity", "Settings"], selected: () => tab.get(), on_select: set_tab, variant: () => "underline" });
-  __el1.appendChild(__c3);
-  const __show4 = __rt.when(() => (tab.get() === "Overview"), () => {
-    const __el5 = document.createElement("p");
-    __el5.className = "text-sm text-zinc-700";
-    const __txt6 = document.createTextNode("A summary of the project.");
-    __el5.appendChild(__txt6);
-    return __el5;
-  }, null);
-  __el1.appendChild(__show4);
-  const __show7 = __rt.when(() => (tab.get() === "Activity"), () => {
-    const __el8 = document.createElement("p");
-    __el8.className = "text-sm text-zinc-700";
-    const __txt9 = document.createTextNode("Three commits today.");
-    __el8.appendChild(__txt9);
-    return __el8;
-  }, null);
-  __el1.appendChild(__show7);
-  const __show10 = __rt.when(() => (tab.get() === "Settings"), () => {
-    const __el11 = document.createElement("p");
-    __el11.className = "text-sm text-zinc-700";
-    const __txt12 = document.createTextNode("Name, visibility and members.");
-    __el11.appendChild(__txt12);
-    return __el11;
-  }, null);
-  __el1.appendChild(__show10);
+  const __c5 = Tabs({ tabs: () => ["Overview", "Activity", "Settings"], selected: () => tab.get(), on_select: set_tab, variant: () => "underline", children: () => {
+    const __el6 = document.createElement("p");
+    __el6.className = "text-sm text-zinc-700";
+    const __txt7 = document.createTextNode("");
+    __rt.effect(() => { __txt7.data = __rt.str(__rt.pyAt(TEXT, tab.get())); });
+    __el6.appendChild(__txt7);
+    return __el6;
+  } });
+  __el1.appendChild(__c5);
   return __el1;
 }
 //# sourceMappingURL=tabs.js.map

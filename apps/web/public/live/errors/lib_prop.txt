@@ -1,4 +1,4 @@
-error: `Button()` has no parameter `colour` (it takes: label, on_click, variant, size, disabled, type, icon, loading, end_icon, className)
+error: `Button()` has no parameter `colour` (it takes: label, on_click, variant, size, disabled, type, icon, loading, end_icon, className, expanded, popup)
   --> lib_prop.py:8:69
   |
 8 |     return div(Button("Add", on_click=lambda: set_count(count + 1), colour="red"))
