@@ -8,9 +8,9 @@ export const site = {
   /** Where the site is served. Links shared elsewhere, the sitemap and robots.txt are made from it. */
   url: "https://spidder.in",
   /** The version on PyPI. */
-  version: "0.18.2",
+  version: "0.18.3",
   /** The next release: what is on the compiler's main line but not on PyPI yet. */
-  nextVersion: "0.18.2",
+  nextVersion: "0.18.3",
   /**
    * The chip above the landing page's headline: what the version above
    * shipped. Change it with the version, or it goes on naming an old one.

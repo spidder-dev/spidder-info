@@ -3588,10 +3588,10 @@ def Diary():
                 <Table
                   head={["Module", "What compiles", "Cases checked"]}
                   rows={[
-                    [<A key="a" href="#math"><C>math</C></A>, "45 functions and pi, e, tau, inf, nan", "250"],
+                    [<A key="a" href="#math"><C>math</C></A>, "45 functions and pi, e, tau, inf, nan", "262"],
                     [<A key="a" href="#random"><C>random</C></A>, <>CPython&apos;s own generator, so a seed gives the same numbers</>, "88"],
                     [<A key="a" href="#json"><C>json</C></A>, <><C key="a">dumps</C> and <C key="b">loads</C>, CPython&apos;s output and errors</>, "95"],
-                    [<A key="a" href="#datetime"><C>datetime</C></A>, <><C key="a">date</C>, <C key="b">datetime</C>, <C key="c">time</C>, <C key="d">timedelta</C>, <C key="e">timezone</C></>, "151"],
+                    [<A key="a" href="#datetime"><C>datetime</C></A>, <><C key="a">date</C>, <C key="b">datetime</C>, <C key="c">time</C>, <C key="d">timedelta</C>, <C key="e">timezone</C></>, "154"],
                     [<A key="a" href="#collections"><C>collections</C></A>, <><C key="a">Counter</C> and <C key="b">defaultdict</C></>, "37"],
                     [<A key="a" href="#itertools"><C>itertools</C>, <C>functools</C></A>, <>17 tools and <C key="a">reduce</C></>, "64"],
                     [<A key="a" href="#statistics"><C>statistics</C>, <C>string</C></A>, "averages, spread, correlation; the character sets", "85"],
@@ -3600,14 +3600,16 @@ def Diary():
                 />
                 <P>
                   Each case is run in CPython 3.14 and in the browser, and must give the same value, or raise the same
-                  error with the same message. That is 957 cases, run on both the development and the release runtime.
+                  error with the same message. That is 972 cases, run on both the development and the release runtime.
                   Since 0.7.0, <C>quote</C>, <C>quote_plus</C> and <C>urlencode</C> from <C>urllib.parse</C> compile too:
                   see <A href="/docs/pages#url">Text in a URL</A>.
                 </P>
                 <Callout kind="note" title="Only what you call">
                   An app that imports none of these ships none of them, and one that does ships only the functions it
                   calls. Their checks inside <C>+</C>, <C>==</C> and <C>str()</C> are left out of an app that doesn&apos;t
-                  use dates, counters, JSON, statistics or patterns, so those apps are no bigger for them.
+                  use dates, counters, JSON, statistics or patterns, so those apps are no bigger for them. Of a{" "}
+                  <C>date</C>, <C>Counter</C> or pattern, an app ships only the methods it calls, and an app that uses
+                  only dates ships no <C>datetime</C>, <C>time</C> or <C>timezone</C>.
                 </Callout>
                 <P>
                   Two rules hold everywhere in spidder, and so here too: a whole-valued float shows as an int{" "}
