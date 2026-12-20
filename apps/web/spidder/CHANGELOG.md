@@ -4,6 +4,23 @@ What changed in each release of spidder on
 [PyPI](https://pypi.org/project/spidder/). Install or upgrade with
 `pip install -U spidder`.
 
+## 0.18.2
+
+The built-in `spidder.ui` from spidder-ui 0.5.2, which makes an app with a
+file picker 1.8 to 2.0 KB smaller, gzipped. No change to the compiler
+itself. Other apps compile to the same code.
+
+### Changed
+
+- The built-in `spidder.ui` is taken from components v0.5.2 (d92118b),
+  spidder-ui 0.5.2: an app with a `FilePicker`, `MultiFilePicker` or
+  `FileThumbnail` is 1.8 to 2.0 KB smaller, gzipped, as they no longer
+  make it ship class merging. Its
+  [changelog](https://github.com/spidder-dev/components/blob/main/CHANGELOG.md#052)
+  has the details.
+- `pip install spidder` now needs spidder-ui 0.5.2 or newer, so upgrading
+  spidder brings the fix too.
+
 ## 0.18.1
 
 Ten new components in the built-in `spidder.ui`, from spidder-ui 0.5.1, and
