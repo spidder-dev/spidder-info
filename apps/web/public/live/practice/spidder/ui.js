@@ -2078,7 +2078,7 @@ export function FileThumbnail(__props = {}) {
     __el3.setAttribute("alt", "");
     return __el3;
   }, () => {
-    const __c4 = Icon({ name: () => "file", size: () => "lg", className: () => ((size() === "fill") ? "size-7 stroke-[1.5]" : "stroke-[1.5]") });
+    const __c4 = _FileIcon({ name: () => "file", classes: () => ((size() === "fill") ? "size-7 stroke-[1.5]" : "size-5 stroke-[1.5]") });
     return __c4;
   });
   __el1.appendChild(__show2);
@@ -2155,6 +2155,25 @@ export function _FileDropArea(__props = {}) {
   return __el1;
 }
 
+export function _FileIcon(__props = {}) {
+  const name = __props.name;
+  const classes = __props.classes;
+
+  const __el1 = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  __rt.effect(() => __rt.attr(__el1, "class", ("shrink-0 " + __rt.str(classes()))));
+  __el1.setAttribute("viewBox", "0 0 24 24");
+  __el1.setAttribute("fill", "none");
+  __el1.setAttribute("stroke", "currentColor");
+  __el1.setAttribute("stroke-width", "2");
+  __el1.setAttribute("stroke-linecap", "round");
+  __el1.setAttribute("stroke-linejoin", "round");
+  __el1.setAttribute("aria-hidden", "true");
+  const __el2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  __rt.effect(() => __rt.attr(__el2, "d", __rt.pyGet(ICONS, name(), "")));
+  __el1.appendChild(__el2);
+  return __el1;
+}
+
 export function _FileMessage(__props = {}) {
   const text = __props.text;
   const className = __props.className ?? (() => "");
@@ -2162,7 +2181,7 @@ export function _FileMessage(__props = {}) {
   const __el1 = document.createElement("span");
   __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("flex items-start gap-1.5 text-xs font-medium text-red-600", className())));
   __el1.setAttribute("role", "alert");
-  const __c2 = Icon({ name: () => "error", size: () => "sm", className: () => "mt-px" });
+  const __c2 = _FileIcon({ name: () => "error", classes: () => "size-3.5 mt-px" });
   __el1.appendChild(__c2);
   const __el3 = document.createElement("span");
   const __txt4 = document.createTextNode("");
@@ -2255,68 +2274,71 @@ export function FilePicker(__props = {}) {
       __rt.effect(() => { __txt18.data = ("Uploading… " + __rt.str(__rt.pyRound(__rt.pyMin(__rt.pyMax(progress(), 0), 100))) + "%"); });
       __el17.appendChild(__txt18);
       __el16.appendChild(__el17);
-      const __c19 = Progress({ value: () => progress(), className: () => "[&_[role=progressbar]]:h-1" });
-      __el16.appendChild(__c19);
+      const __el19 = document.createElement("span");
+      __el19.className = "block [&_[role=progressbar]]:h-1";
+      const __c20 = Progress({ value: () => progress() });
+      __el19.appendChild(__c20);
+      __el16.appendChild(__el19);
       return __el16;
     }, () => {
-      const __el20 = document.createElement("span");
-      __el20.className = "flex items-center gap-1.5 text-xs text-zinc-500";
       const __el21 = document.createElement("span");
-      __el21.className = "tabular-nums";
-      const __txt22 = document.createTextNode("");
-      __rt.effect(() => { __txt22.data = __rt.str(file_size_label(file()["size"])); });
-      __el21.appendChild(__txt22);
-      __el20.appendChild(__el21);
-      const __el23 = document.createElement("span");
-      __el23.setAttribute("aria-hidden", "true");
-      const __txt24 = document.createTextNode("·");
-      __el23.appendChild(__txt24);
-      __el20.appendChild(__el23);
-      const __el25 = document.createElement("span");
-      const __show26 = __rt.when(() => (file_extension(file()) !== "FILE"), () => {
-        const __txt27 = document.createTextNode("");
-        __rt.effect(() => { __txt27.data = __rt.str(file_extension(file())); });
-        return __txt27;
-      }, () => {
-        const __txt28 = document.createTextNode("File");
+      __el21.className = "flex items-center gap-1.5 text-xs text-zinc-500";
+      const __el22 = document.createElement("span");
+      __el22.className = "tabular-nums";
+      const __txt23 = document.createTextNode("");
+      __rt.effect(() => { __txt23.data = __rt.str(file_size_label(file()["size"])); });
+      __el22.appendChild(__txt23);
+      __el21.appendChild(__el22);
+      const __el24 = document.createElement("span");
+      __el24.setAttribute("aria-hidden", "true");
+      const __txt25 = document.createTextNode("·");
+      __el24.appendChild(__txt25);
+      __el21.appendChild(__el24);
+      const __el26 = document.createElement("span");
+      const __show27 = __rt.when(() => (file_extension(file()) !== "FILE"), () => {
+        const __txt28 = document.createTextNode("");
+        __rt.effect(() => { __txt28.data = __rt.str(file_extension(file())); });
         return __txt28;
+      }, () => {
+        const __txt29 = document.createTextNode("File");
+        return __txt29;
       });
-      __el25.appendChild(__show26);
-      __el20.appendChild(__el25);
-      return __el20;
+      __el26.appendChild(__show27);
+      __el21.appendChild(__el26);
+      return __el21;
     });
     __el12.appendChild(__show15);
     __el10.appendChild(__el12);
-    const __el29 = document.createElement("label");
-    __rt.effect(() => __rt.attr(__el29, "class", ("relative inline-flex h-8 shrink-0 items-center rounded-lg px-2.5 text-xs font-medium text-zinc-700 ring-1 ring-zinc-950/10 transition duration-150 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent/50 " + __rt.str((locked.get() ? "pointer-events-none opacity-40" : "cursor-pointer hover:bg-zinc-50 hover:text-zinc-950")))));
-    const __txt30 = document.createTextNode("Replace");
-    __el29.appendChild(__txt30);
-    const __el31 = document.createElement("input");
-    __el31.className = "sr-only";
-    __el31.setAttribute("type", "file");
-    __rt.effect(() => __rt.attr(__el31, "accept", accept()));
-    __rt.effect(() => __rt.attr(__el31, "disabled", locked.get()));
-    __rt.effect(() => __rt.attr(__el31, "aria-label", ("Replace " + __rt.str(file()["name"]))));
-    __el31.addEventListener("change", (__e) => { const chosen = __rt.files(__e); (set_turned_away(file_turned_away(chosen, accept(), max_size())), (__rt.truthy(__rt.and(chosen, () => (!__rt.truthy(file_problem(chosen.at(0), accept(), max_size()))))) ? on_change(chosen.at(0)) : undefined)); });
-    __el29.appendChild(__el31);
-    __el10.appendChild(__el29);
-    const __el32 = document.createElement("button");
-    __rt.attr(__el32, "class", ("flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-500 transition duration-150 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40 " + __rt.str(ACCENT_RING)));
-    __el32.setAttribute("type", "button");
-    __rt.effect(() => __rt.attr(__el32, "aria-label", ("Remove " + __rt.str(file()["name"]))));
+    const __el30 = document.createElement("label");
+    __rt.effect(() => __rt.attr(__el30, "class", ("relative inline-flex h-8 shrink-0 items-center rounded-lg px-2.5 text-xs font-medium text-zinc-700 ring-1 ring-zinc-950/10 transition duration-150 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent/50 " + __rt.str((locked.get() ? "pointer-events-none opacity-40" : "cursor-pointer hover:bg-zinc-50 hover:text-zinc-950")))));
+    const __txt31 = document.createTextNode("Replace");
+    __el30.appendChild(__txt31);
+    const __el32 = document.createElement("input");
+    __el32.className = "sr-only";
+    __el32.setAttribute("type", "file");
+    __rt.effect(() => __rt.attr(__el32, "accept", accept()));
     __rt.effect(() => __rt.attr(__el32, "disabled", locked.get()));
-    __el32.addEventListener("click", () => (set_turned_away(""), on_change(null)));
-    const __c33 = Icon({ name: () => "x" });
-    __el32.appendChild(__c33);
-    __el10.appendChild(__el32);
+    __rt.effect(() => __rt.attr(__el32, "aria-label", ("Replace " + __rt.str(file()["name"]))));
+    __el32.addEventListener("change", (__e) => { const chosen = __rt.files(__e); (set_turned_away(file_turned_away(chosen, accept(), max_size())), (__rt.truthy(__rt.and(chosen, () => (!__rt.truthy(file_problem(chosen.at(0), accept(), max_size()))))) ? on_change(chosen.at(0)) : undefined)); });
+    __el30.appendChild(__el32);
+    __el10.appendChild(__el30);
+    const __el33 = document.createElement("button");
+    __rt.attr(__el33, "class", ("flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-500 transition duration-150 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40 " + __rt.str(ACCENT_RING)));
+    __el33.setAttribute("type", "button");
+    __rt.effect(() => __rt.attr(__el33, "aria-label", ("Remove " + __rt.str(file()["name"]))));
+    __rt.effect(() => __rt.attr(__el33, "disabled", locked.get()));
+    __el33.addEventListener("click", () => (set_turned_away(""), on_change(null)));
+    const __c34 = Icon({ name: () => "x" });
+    __el33.appendChild(__c34);
+    __el10.appendChild(__el33);
     return __el10;
   });
   __el1.appendChild(__show5);
-  const __show34 = __rt.when(() => message.get(), () => {
-    const __c35 = _FileMessage({ text: () => message.get() });
-    return __c35;
+  const __show35 = __rt.when(() => message.get(), () => {
+    const __c36 = _FileMessage({ text: () => message.get() });
+    return __c36;
   }, null);
-  __el1.appendChild(__show34);
+  __el1.appendChild(__show35);
   return __el1;
 }
 

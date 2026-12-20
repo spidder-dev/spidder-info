@@ -3,7 +3,7 @@
   "list": { "development": 69620, "release": 4639, "releaseRaw": 14630 },
   "tasks": { "development": 69385, "release": 4366, "releaseRaw": 12788 },
   "tracker": { "development": 70338, "release": 5353, "releaseRaw": 17161 },
-  "one_button": { "development": 96625, "release": 6675, "releaseRaw": 20824 },
-  "settings": { "development": 97398, "release": 12414, "releaseRaw": 50658 },
+  "one_button": { "development": 96834, "release": 6675, "releaseRaw": 20824 },
+  "settings": { "development": 97606, "release": 12414, "releaseRaw": 50658 },
   "runtime": { "development": 68598, "release": 44759 }
 }

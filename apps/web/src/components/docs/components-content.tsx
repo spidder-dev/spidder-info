@@ -394,8 +394,8 @@ Pill("Live", className="bg-emerald-100 px-4")   # green, wider: bg-zinc-100 and 
                   </li>
                   <li>
                     It ships in an app that passes <C>className=</C> to a library component, and costs about 2 KB of
-                    its bundle, gzipped. The file pickers use it for their own parts, so an app with one has it too.
-                    Any other app that restyles nothing leaves it out.
+                    its bundle, gzipped. An app that restyles nothing leaves it out. (Before 0.18.2, an app with a
+                    file picker had it anyway: the pickers restyled their own parts with it.)
                   </li>
                 </List>
         </>
