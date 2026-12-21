@@ -1,8 +1,0 @@
-{
-  "api-list": { "js": 16430, "css": 7235 },
-  "crud": { "js": 16340, "css": 7111 },
-  "login-form": { "js": 16762, "css": 7886 },
-  "pages-with-menu": { "js": 25108, "css": 7829 },
-  "search-as-you-type": { "js": 12425, "css": 4689 },
-  "signup-form": { "js": 16890, "css": 7920 }
-}

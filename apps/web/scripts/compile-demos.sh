@@ -414,13 +414,11 @@ printf '\n}\n' >>"$sizes"
 # mistakes/ holding versions of it that are meant to fail. Each recipe is built the way an app is shipped,
 # with `spidder build`, into public/live/cookbook/<recipe>/app/: the page shows it in a frame, so it runs
 # with its own styles and at a phone's width as well as a desktop's. Beside it go its tests' output, the
-# errors its mistakes give, a picture of it for the cookbook's front page, and the size of what it sends.
+# errors its mistakes give, a picture of it for the cookbook's front page, and the size of what it sends, in
+# size.json: a file of its own, so recipes added side by side don't change the same file.
 cookbook="$out/cookbook"
 rm -rf "$cookbook"
 mkdir -p "$cookbook"
-sizes="$cookbook/sizes.json"
-echo "{" >"$sizes"
-first=1
 for dir in "$here"/spidder/cookbook/*/; do
   id="$(basename "$dir")"
   dest="$cookbook/$id"
@@ -491,9 +489,7 @@ if sys.argv[3]:
     assert page.count("<head>") == 1
     open(os.path.join(os.path.dirname(sys.argv[2]), "frame.html"), "w").write(page.replace("<head>", glue))
 PY
-  [[ $first -eq 1 ]] || echo "," >>"$sizes"
-  first=0
-  printf '  "%s": { "js": %s, "css": %s }' "$id" "$(gz "$dest/app/app.js")" "$(gz "$dest/app/styles.css")" >>"$sizes"
+  printf '{ "js": %s, "css": %s }\n' "$(gz "$dest/app/app.js")" "$(gz "$dest/app/styles.css")" >"$dest/size.json"
   # Its tests, as `spidder test` prints them. They must pass.
   if ! (cd "$scratch" && "$repo/target/debug/spidder" test) >"$dest/test.txt" 2>&1; then
     echo "error: the tests of spidder/cookbook/$id failed:" >&2
@@ -516,7 +512,6 @@ PY
     done
   fi
 done
-printf '\n}\n' >>"$sizes"
 
 # A picture of each recipe for the cookbook's front page, taken in a browser from a server on this machine: the
 # page loads its code as a module, which a browser won't do from a file. SPIDDER_BROWSER names the browser, as for

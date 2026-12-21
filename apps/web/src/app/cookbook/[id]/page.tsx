@@ -70,15 +70,15 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
   const folder = `spidder/cookbook/${recipe.id}`;
   const live = `public/live/cookbook/${recipe.id}`;
 
-  const [source, testSource, testRun, sizesJson, serverSource, ...mistakes] = await Promise.all([
+  const [source, testSource, testRun, sizeJson, serverSource, ...mistakes] = await Promise.all([
     readDemo(`${folder}/app.py`),
     readDemo(`${folder}/test_app.py`),
     readDemo(`${live}/test.txt`),
-    readDemo("public/live/cookbook/sizes.json"),
+    readDemo(`${live}/size.json`),
     ready.server ? readDemo(`${folder}/server.py`) : Promise.resolve(""),
     ...ready.pitfalls.map((p) => (p.mistake ? readDemo(`${live}/mistakes/${p.mistake}.txt`) : Promise.resolve(""))),
   ]);
-  const size: { js: number; css: number } = JSON.parse(sizesJson)[recipe.id];
+  const size: { js: number; css: number } = JSON.parse(sizeJson);
   const lines = source.trimEnd().split("\n").length;
   const tests = [...testSource.matchAll(/^def (test_\w+)/gm)].map((m) => m[1]);
   const category = categoryOf(recipe.category);
