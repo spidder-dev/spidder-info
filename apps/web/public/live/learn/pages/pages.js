@@ -495,8 +495,10 @@ marks[k]=1;
 }
 return marks;
 }
+const NOT_DICT=Symbol("not a dict");
 const isDict=(value)=>
-value!==null&&typeof value==="object"&&!Array.isArray(value)&&!(value instanceof PySet)&&!isRecord(value);
+value!==null&&typeof value==="object"&&!Array.isArray(value)&&value[NOT_DICT]===undefined;
+const isIterator=(value)=>value!=null&&value[NOT_DICT]==="iterator";
 const RECORD=Symbol("record");
 const isRecord=(value)=>value!==null&&typeof value==="object"&&value[RECORD]!==undefined;
 class PySet{
@@ -521,12 +523,20 @@ values(){
 return[...this.items.values()];
 }
 }
+PySet.prototype[NOT_DICT]="set";
 function hashKey(value){
 if(value===null||value===undefined)return"N";
 if(typeof value==="boolean"||typeof value==="number")return"n:"+Number(value);
 if(typeof value==="string")return"s:"+value;
 if(isTuple(value))return"t:"+JSON.stringify(value.map(hashKey));
 throw pyError("TypeError",`unhashable type: '${typeOf(value)}'`);
+}
+function keyName(key){
+if(typeof key==="string")return key;
+return"\0";
+}
+function dictEntries(dict){
+return Object.entries(dict);
 }
 const isSet=(value)=>value instanceof PySet;
 function set(items){
@@ -543,6 +553,8 @@ value===null||value===undefined
 ?"set"
 :isRecord(value)
 ?Object.getPrototypeOf(value).constructor.name
+:isIterator(value)
+?"generator"
 :isDict(value)
 ?"dict"
 :{string:"str",number:"int",boolean:"bool"}[typeof value]??typeof value;
@@ -581,14 +593,22 @@ function contains(container,item){
 if(typeof container==="string")return container.includes(item);
 if(Array.isArray(container))return container.some((x)=>eq(x,item));
 if(isSet(container))return container.has(item);
-if(isDict(container))return Object.hasOwn(container,item);
+if(isDict(container))return Object.hasOwn(container,keyName(item));
+if(isIterator(container))return seek(container,(x)=>eq(x,item));
 throw new TypeError(`argument of type '${typeName(container)}' is not iterable`);
+}
+function seek(iterator,test){
+for(let step=iterator.next();!step.done;step=iterator.next()){
+if(test(step.value))return true;
+}
+return false;
 }
 function toList(value){
 if(Array.isArray(value))return value;
 if(isSet(value))return value.values();
 if(typeof value==="string")return[...value];
 if(isDict(value))return Object.keys(value);
+if(isIterator(value))return[...value];
 throw new TypeError(`'${typeName(value)}' object is not iterable`);
 }
 function str(value){
@@ -658,7 +678,8 @@ return affixes(prefix,"startswith").some((item)=>text.startsWith(item));
 }
 function pyGet(dict,key,fallback=null){
 receiver(dict,"dict","get");
-return Object.hasOwn(dict,key)?dict[key]:fallback;
+const name=keyName(key);
+return Object.hasOwn(dict,name)?dict[name]:fallback;
 }
 const URL_SAFE="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.-~";
 function pyQuote(text,safe="/"){
@@ -690,7 +711,7 @@ return pyQuote(text,safe+" ").replaceAll(" ","+");
 function pyUrlencode(query,doseq=false,safe=""){
 let pairs;
 if(isDict(query)){
-pairs=Object.entries(query);
+pairs=dictEntries(query);
 }else{
 let valid;
 try{
@@ -745,19 +766,34 @@ throw pyError("TypeError",`'${typeOf(value)}' object is not ${what}`);
 }
 function pyAt(base,index){
 if(isDict(base)){
-if(Object.hasOwn(base,index))return base[index];
+const name=keyName(index);
+if(Object.hasOwn(base,name))return base[name];
 throw pyError("KeyError",repr(index));
 }
 sequence(base,"subscriptable");
-const kind=typeof base==="string"?"string":"list";
+const kind=typeof base==="string"?"string":isTuple(base)?"tuple":base[NOT_DICT]==="deque"?"deque":"list";
 if(!isInt(index)){
-throw pyError("TypeError",`${kind} indices must be integers, not '${typeOf(index)}'`);
+const type=typeOf(index);
+throw pyError(
+"TypeError",
+kind==="string"?`string indices must be integers, not '${type}'`
+:kind==="deque"?`sequence index must be integer, not '${type}'`
+:`${kind} indices must be integers or slices, not ${type}`,
+);
 }
 const position=Number(index)<0?base.length+Number(index):Number(index);
 if(position<0||position>=base.length){
 throw pyError("IndexError",`${kind} index out of range`);
 }
 return base[position];
+}
+function pyKey(base,key){
+const value=base[key];
+return value!==undefined&&typeof value!=="function"&&base.constructor===Object?value:pyAt(base,key);
+}
+function pyPosition(base,index){
+const value=base.at(index);
+return value!==undefined?value:pyAt(base,index);
 }
 function scope(fn){
 const cleanups=[];
@@ -836,14 +872,14 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{eq,truthy,appUrl,each,effect,attr,str,signal,computed,navigate,value,urlPath,urlQuery,pyGet,contains,pyUrlencode,len,pyStartswith,router,mount};
+return{eq,pyKey,truthy,pyPosition,appUrl,each,effect,attr,str,signal,computed,navigate,value,urlPath,urlQuery,pyGet,contains,pyUrlencode,len,pyStartswith,router,mount};
 })();
 const __m_pages=(()=>{
 const PEOPLE=[({"id":"ada","name":"Ada Lovelace","role":"Mathematician","next":"grace"}),({"id":"grace","name":"Grace Hopper","role":"Rear admiral","next":"alan"}),({"id":"alan","name":"Alan Turing","role":"Logician","next":"katherine"}),({"id":"katherine","name":"Katherine Johnson","role":"Mathematician","next":"edsger"}),({"id":"edsger","name":"Edsger Dijkstra","role":"Computer scientist","next":"barbara"}),({"id":"barbara","name":"Barbara Liskov","role":"Computer scientist","next":"donald"}),({"id":"donald","name":"Donald Knuth","role":"Author","next":"margaret"}),({"id":"margaret","name":"Margaret Hamilton","role":"Engineer","next":"dennis"}),({"id":"dennis","name":"Dennis Ritchie","role":"Systems programmer","next":"frances"}),({"id":"frances","name":"Frances Allen","role":"Compiler pioneer","next":"john"}),({"id":"john","name":"John Backus","role":"Language designer","next":"radia"}),({"id":"radia","name":"Radia Perlman","role":"Network engineer","next":"ada"})];
 function find(id){
 let found;
-found=PEOPLE.filter((person)=>__rt.eq(person["id"],id));
-return(__rt.truthy(found)?found.at(0):null);
+found=PEOPLE.filter((person)=>__rt.eq(__rt.pyKey(person,"id"),id));
+return(__rt.truthy(found)?__rt.pyPosition(found,0):null);
 }
 function Home(){
 const __el1=document.createElement("div");
@@ -880,20 +916,20 @@ __el4.appendChild(__txt5);
 __el1.appendChild(__el4);
 const __el6=document.createElement("ul");
 __el6.className="mt-4 flex flex-col gap-1";
-const __list7=__rt.each(()=>PEOPLE,(person)=>person["id"],(person)=>{
+const __list7=__rt.each(()=>PEOPLE,(person)=>__rt.pyKey(person,"id"),(person)=>{
 const __el8=document.createElement("li");
 const __el9=document.createElement("a");
 __el9.className="flex justify-between rounded-lg border border-white/10 px-3 py-3 hover:bg-white/5";
-__rt.effect(()=>__rt.attr(__el9,"href",__rt.appUrl(("/people/"+__rt.str(person.get()["id"])))));
+__rt.effect(()=>__rt.attr(__el9,"href",__rt.appUrl(("/people/"+__rt.str(__rt.pyKey(person.get(),"id"))))));
 const __el10=document.createElement("span");
 const __txt11=document.createTextNode("");
-__rt.effect(()=>{__txt11.data=__rt.str(person.get()["name"]);});
+__rt.effect(()=>{__txt11.data=__rt.str(__rt.pyKey(person.get(),"name"));});
 __el10.appendChild(__txt11);
 __el9.appendChild(__el10);
 const __el12=document.createElement("span");
 __el12.className="text-xs text-zinc-500";
 const __txt13=document.createTextNode("");
-__rt.effect(()=>{__txt13.data=__rt.str(person.get()["role"]);});
+__rt.effect(()=>{__txt13.data=__rt.str(__rt.pyKey(person.get(),"role"));});
 __el12.appendChild(__txt13);
 __el9.appendChild(__el12);
 __el8.appendChild(__el9);
@@ -912,13 +948,13 @@ const __el1=document.createElement("div");
 const __el2=document.createElement("h1");
 __el2.className="text-2xl font-semibold";
 const __txt3=document.createTextNode("");
-__rt.effect(()=>{__txt3.data=__rt.str((__rt.truthy(person.get())?person.get()["name"]:("No one called "+__rt.str(id()))));});
+__rt.effect(()=>{__txt3.data=__rt.str((__rt.truthy(person.get())?__rt.pyKey(person.get(),"name"):("No one called "+__rt.str(id()))));});
 __el2.appendChild(__txt3);
 __el1.appendChild(__el2);
 const __el4=document.createElement("p");
 __el4.className="mt-1 text-zinc-400";
 const __txt5=document.createTextNode("");
-__rt.effect(()=>{__txt5.data=__rt.str((__rt.truthy(person.get())?person.get()["role"]:"Check the address."));});
+__rt.effect(()=>{__txt5.data=__rt.str((__rt.truthy(person.get())?__rt.pyKey(person.get(),"role"):"Check the address."));});
 __el4.appendChild(__txt5);
 __el1.appendChild(__el4);
 const __el6=document.createElement("button");
@@ -932,7 +968,7 @@ const __el8=document.createElement("div");
 __el8.className="mt-6 flex gap-4 text-sm";
 const __el9=document.createElement("a");
 __el9.className="text-red-400 underline";
-__rt.effect(()=>__rt.attr(__el9,"href",__rt.appUrl((__rt.truthy(person.get())?("/people/"+__rt.str(person.get()["next"])):"/people"))));
+__rt.effect(()=>__rt.attr(__el9,"href",__rt.appUrl((__rt.truthy(person.get())?("/people/"+__rt.str(__rt.pyKey(person.get(),"next"))):"/people"))));
 const __txt10=document.createTextNode("Next person");
 __el9.appendChild(__txt10);
 __el8.appendChild(__el9);
@@ -972,7 +1008,7 @@ function Search(){
 const _=__rt.urlPath();
 const query=__rt.urlQuery();
 const q=__rt.computed(()=>__rt.pyGet(query.get(),"q",""));
-const found=__rt.computed(()=>PEOPLE.filter((person)=>__rt.contains(person["name"],q.get())));
+const found=__rt.computed(()=>PEOPLE.filter((person)=>__rt.contains(__rt.pyKey(person,"name"),q.get())));
 const __el1=document.createElement("div");
 const __el2=document.createElement("h1");
 __el2.className="text-2xl font-semibold";
@@ -987,13 +1023,13 @@ __el4.addEventListener("input",(__e)=>{const text=__rt.value(__e);__rt.navigate(
 __el1.appendChild(__el4);
 const __el5=document.createElement("ul");
 __el5.className="mt-3 flex flex-col gap-1 text-sm";
-const __list6=__rt.each(()=>found.get(),(person)=>person["id"],(person)=>{
+const __list6=__rt.each(()=>found.get(),(person)=>__rt.pyKey(person,"id"),(person)=>{
 const __el7=document.createElement("li");
 const __el8=document.createElement("a");
 __el8.className="underline";
-__rt.effect(()=>__rt.attr(__el8,"href",__rt.appUrl(("/people/"+__rt.str(person.get()["id"])))));
+__rt.effect(()=>__rt.attr(__el8,"href",__rt.appUrl(("/people/"+__rt.str(__rt.pyKey(person.get(),"id"))))));
 const __txt9=document.createTextNode("");
-__rt.effect(()=>{__txt9.data=__rt.str(person.get()["name"]);});
+__rt.effect(()=>{__txt9.data=__rt.str(__rt.pyKey(person.get(),"name"));});
 __el8.appendChild(__txt9);
 __el7.appendChild(__el8);
 return __el7;

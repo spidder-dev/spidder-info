@@ -1,0 +1,5 @@
+error: `read_text()` takes one picked file, and `encoding=` as a string: `read_text(files[0])`, `read_text(file, encoding="utf-8-sig")`
+  --> read_text_encoding.py:8:28
+  |
+8 |     text, reading, error = read_text(files[0] if files else None, encoding=encoding)
+  |                            ^

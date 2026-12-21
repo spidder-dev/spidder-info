@@ -5,11 +5,11 @@ import { Button, FileThumbnail, Icon } from "./spidder/ui.js";
 export const EARLIER = [({"id": 0, "text": "Here are the Q3 report and the budget.", "files": [({"name": "Q3 report.pdf", "size": 1240000, "type": "application/pdf"}), ({"name": "budget.xlsx", "size": 86000, "type": "application/vnd.ms-excel"})]})];
 
 export function size_text(size) {
-  return ((size < 1000) ? (__rt.str(size) + " B") : ((size < 1000000) ? (__rt.pyFormat(__rt.pyDiv(size, 1000), ".0f", false) + " KB") : (__rt.pyFormat(__rt.pyDiv(size, 1000000), ".1f", false) + " MB")));
+  return ((size < 1000) ? (__rt.str(size) + " B") : ((size < 1000000) ? (__rt.pyFormat(__rt.pyDiv(size, 1000), ".0f", false, true) + " KB") : (__rt.pyFormat(__rt.pyDiv(size, 1000000), ".1f", false, true) + " MB")));
 }
 
 export function file_key(file) {
-  return (__rt.str(file["name"]) + "/" + __rt.str(file["size"]));
+  return (__rt.str(__rt.pyKey(file, "name")) + "/" + __rt.str(__rt.pyKey(file, "size")));
 }
 
 export function Attachment(__props = {}) {
@@ -25,13 +25,13 @@ export function Attachment(__props = {}) {
   const __el4 = document.createElement("p");
   __el4.className = "max-w-[10rem] truncate text-[13px] font-medium text-zinc-900";
   const __txt5 = document.createTextNode("");
-  __rt.effect(() => { __txt5.data = __rt.str(file()["name"]); });
+  __rt.effect(() => { __txt5.data = __rt.str(__rt.pyKey(file(), "name")); });
   __el4.appendChild(__txt5);
   __el3.appendChild(__el4);
   const __el6 = document.createElement("p");
   __el6.className = "text-xs text-zinc-500";
   const __txt7 = document.createTextNode("");
-  __rt.effect(() => { __txt7.data = __rt.str(size_text(file()["size"])); });
+  __rt.effect(() => { __txt7.data = __rt.str(size_text(__rt.pyKey(file(), "size"))); });
   __el6.appendChild(__txt7);
   __el3.appendChild(__el6);
   __el1.appendChild(__el3);
@@ -39,7 +39,7 @@ export function Attachment(__props = {}) {
     const __el9 = document.createElement("button");
     __el9.className = "grid size-6 place-items-center rounded-md text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700";
     __el9.setAttribute("type", "button");
-    __rt.effect(() => __rt.attr(__el9, "aria-label", ("Remove " + __rt.str(file()["name"]))));
+    __rt.effect(() => __rt.attr(__el9, "aria-label", ("Remove " + __rt.str(__rt.pyKey(file(), "name")))));
     __el9.addEventListener("click", () => on_remove());
     const __c10 = Icon({ name: () => "x", size: () => "sm" });
     __el9.appendChild(__c10);
@@ -62,12 +62,12 @@ export function FileThumbnailDemo() {
   __el1.className = "flex w-[34rem] max-w-full flex-col gap-4 text-zinc-900";
   const __el2 = document.createElement("div");
   __el2.className = "flex flex-col items-end gap-3";
-  const __list3 = __rt.each(() => messages.get(), (message) => __rt.str(message["id"]), (message) => {
+  const __list3 = __rt.each(() => messages.get(), (message) => __rt.str(__rt.pyKey(message, "id")), (message) => {
     const __el4 = document.createElement("div");
     __el4.className = "flex max-w-[85%] flex-col items-end gap-1.5";
     const __el5 = document.createElement("div");
     __el5.className = "flex flex-wrap justify-end gap-1.5";
-    const __list6 = __rt.each(() => __rt.list(message.get()["files"]).filter((f) => __rt.pyStartswith(f["type"], "image/")), (f) => file_key(f), (f) => {
+    const __list6 = __rt.each(() => __rt.list(__rt.pyKey(message.get(), "files")).filter((f) => __rt.pyStartswith(__rt.pyKey(f, "type"), "image/")), (f) => file_key(f), (f) => {
       const __el7 = document.createElement("div");
       __el7.className = "size-28 overflow-hidden rounded-xl";
       const __c8 = FileThumbnail({ file: () => f.get(), size: () => "fill" });
@@ -78,17 +78,17 @@ export function FileThumbnailDemo() {
     __el4.appendChild(__el5);
     const __el9 = document.createElement("div");
     __el9.className = "flex flex-wrap justify-end gap-1.5";
-    const __list10 = __rt.each(() => __rt.list(message.get()["files"]).filter((f) => (!__rt.pyStartswith(f["type"], "image/"))), (f) => file_key(f), (f) => {
+    const __list10 = __rt.each(() => __rt.list(__rt.pyKey(message.get(), "files")).filter((f) => (!__rt.pyStartswith(__rt.pyKey(f, "type"), "image/"))), (f) => file_key(f), (f) => {
       const __c11 = Attachment({ file: () => f.get() });
       return __c11;
     });
     __el9.appendChild(__list10);
     __el4.appendChild(__el9);
-    const __show12 = __rt.when(() => __rt.truthy(message.get()["text"]), () => {
+    const __show12 = __rt.when(() => __rt.truthy(__rt.pyKey(message.get(), "text")), () => {
       const __el13 = document.createElement("p");
       __el13.className = "rounded-2xl rounded-br-md bg-zinc-900 px-3.5 py-2 text-sm text-white";
       const __txt14 = document.createTextNode("");
-      __rt.effect(() => { __txt14.data = __rt.str(message.get()["text"]); });
+      __rt.effect(() => { __txt14.data = __rt.str(__rt.pyKey(message.get(), "text")); });
       __el13.appendChild(__txt14);
       return __el13;
     }, null);

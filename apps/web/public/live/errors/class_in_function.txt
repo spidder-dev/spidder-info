@@ -1,0 +1,5 @@
+error: a helper function cannot contain a class
+  --> class_in_function.py:5:5
+  |
+5 |     class Point:
+  |     ^

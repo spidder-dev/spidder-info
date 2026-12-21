@@ -32,7 +32,7 @@ export function PhotoPicker() {
     const __el9 = document.createElement("p");
     __el9.className = "text-sm text-emerald-700";
     const __txt10 = document.createTextNode("");
-    __rt.effect(() => { __txt10.data = ("Saved " + __rt.str(__rt.len(answer.get()["saved"])) + " to " + __rt.str(answer.get()["album"]) + "."); });
+    __rt.effect(() => { __txt10.data = ("Saved " + __rt.str(__rt.len(__rt.pyKey(answer.get(), "saved"))) + " to " + __rt.str(__rt.pyKey(answer.get(), "album")) + "."); });
     __el9.appendChild(__txt10);
     return __el9;
   }, null);

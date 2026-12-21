@@ -8,10 +8,10 @@ export function Cart() {
   const set_items = (v) => items.set(v);
   const query = __rt.devState("Cart.query", "");
   const set_query = (v) => query.set(v);
-  const count = __rt.computed(() => __rt.pySum(items.get().map((i) => i["qty"])));
-  const total = __rt.computed(() => __rt.pySum(items.get().map((i) => __rt.pyMul(i["price"], i["qty"]))));
+  const count = __rt.computed(() => __rt.pySum(items.get().map((i) => __rt.pyKey(i, "qty"))));
+  const total = __rt.computed(() => __rt.pySum(items.get().map((i) => __rt.pyMul(__rt.pyKey(i, "price"), __rt.pyKey(i, "qty")))));
   const tax = __rt.computed(() => __rt.pyMul(total.get(), TAX));
-  const visible = __rt.computed(() => items.get().filter((i) => __rt.contains(__rt.pyLower(i["name"]), __rt.pyLower(query.get()))));
+  const visible = __rt.computed(() => items.get().filter((i) => __rt.contains(__rt.pyLower(__rt.pyKey(i, "name")), __rt.pyLower(query.get()))));
 
   const __el1 = document.createElement("div");
   __el1.className = "flex w-[26rem] max-w-full flex-col gap-4 text-sm";
@@ -24,30 +24,30 @@ export function Cart() {
   const __show3 = __rt.when(() => __rt.truthy(visible.get()), () => {
     const __el4 = document.createElement("ul");
     __el4.className = "divide-y divide-white/10";
-    const __list5 = __rt.each(() => visible.get(), (item) => item["id"], (item) => {
+    const __list5 = __rt.each(() => visible.get(), (item) => __rt.pyKey(item, "id"), (item) => {
       const __el6 = document.createElement("li");
       __el6.className = "flex items-center gap-2 py-2";
       const __el7 = document.createElement("span");
       __el7.className = "flex-1";
       const __txt8 = document.createTextNode("");
-      __rt.effect(() => { __txt8.data = __rt.str(item.get()["name"]); });
+      __rt.effect(() => { __txt8.data = __rt.str(__rt.pyKey(item.get(), "name")); });
       __el7.appendChild(__txt8);
       __el6.appendChild(__el7);
       const __el9 = document.createElement("button");
       __el9.className = "size-7 rounded-md border border-white/15 text-white hover:bg-white/10";
-      __el9.addEventListener("click", () => set_items(items.get().map((i) => (__rt.eq(i["id"], item.get()["id"]) ? ({...i, "qty": __rt.pyMax(__rt.pySub(i["qty"], 1), 0)}) : i))));
+      __el9.addEventListener("click", () => set_items(items.get().map((i) => (__rt.eq(__rt.pyKey(i, "id"), __rt.pyKey(item.get(), "id")) ? ({...i, "qty": __rt.pyMax(__rt.pySub(__rt.pyKey(i, "qty"), 1), 0)}) : i))));
       const __txt10 = document.createTextNode("−");
       __el9.appendChild(__txt10);
       __el6.appendChild(__el9);
       const __el11 = document.createElement("span");
       __el11.className = "w-24 text-center font-mono";
       const __txt12 = document.createTextNode("");
-      __rt.effect(() => { __txt12.data = (__rt.str(item.get()["qty"]) + " × " + __rt.pyFormat(item.get()["price"], ".2f", false)); });
+      __rt.effect(() => { __txt12.data = (__rt.str(__rt.pyKey(item.get(), "qty")) + " × " + __rt.pyFormat(__rt.pyKey(item.get(), "price"), ".2f", false)); });
       __el11.appendChild(__txt12);
       __el6.appendChild(__el11);
       const __el13 = document.createElement("button");
       __el13.className = "size-7 rounded-md border border-white/15 text-white hover:bg-white/10";
-      __el13.addEventListener("click", () => set_items(items.get().map((i) => (__rt.eq(i["id"], item.get()["id"]) ? ({...i, "qty": __rt.pyAdd(i["qty"], 1)}) : i))));
+      __el13.addEventListener("click", () => set_items(items.get().map((i) => (__rt.eq(__rt.pyKey(i, "id"), __rt.pyKey(item.get(), "id")) ? ({...i, "qty": __rt.pyAdd(__rt.pyKey(i, "qty"), 1)}) : i))));
       const __txt14 = document.createTextNode("+");
       __el13.appendChild(__txt14);
       __el6.appendChild(__el13);
@@ -67,12 +67,12 @@ export function Cart() {
   const __el17 = document.createElement("p");
   __el17.className = "font-mono text-zinc-200";
   const __txt18 = document.createTextNode("");
-  __rt.effect(() => { __txt18.data = (__rt.str(count.get()) + " items: " + __rt.pyFormat(total.get(), ".2f", false) + " + " + __rt.pyFormat(tax.get(), ".2f", false) + " tax = " + __rt.pyFormat((total.get() + tax.get()), ".2f", false)); });
+  __rt.effect(() => { __txt18.data = (__rt.str(count.get()) + " items: " + __rt.pyFormat(total.get(), ".2f", false) + " + " + __rt.pyFormat(tax.get(), ".2f", false, true) + " tax = " + __rt.pyFormat((total.get() + tax.get()), ".2f", false, true)); });
   __el17.appendChild(__txt18);
   __el1.appendChild(__el17);
   const __el19 = document.createElement("button");
   __el19.className = "self-start rounded-lg border border-white/15 px-3 py-1.5 text-xs text-zinc-300";
-  __el19.addEventListener("click", () => set_items([({...items.get().at(0), "name": (__rt.str(items.get().at(0)["name"]) + "!")}), ...__rt.pySlice(items.get(), 1, null, null)]));
+  __el19.addEventListener("click", () => set_items([({...__rt.pyPosition(items.get(), 0), "name": (__rt.str(__rt.pyKey(__rt.pyPosition(items.get(), 0), "name")) + "!")}), ...__rt.pySlice(items.get(), 1, null, null)]));
   const __txt20 = document.createTextNode("Rename the first item");
   __el19.appendChild(__txt20);
   __el1.appendChild(__el19);

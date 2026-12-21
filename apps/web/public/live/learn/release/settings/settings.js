@@ -274,8 +274,10 @@ marks[k]=1;
 }
 return marks;
 }
+const NOT_DICT=Symbol("not a dict");
 const isDict=(value)=>
-value!==null&&typeof value==="object"&&!Array.isArray(value)&&!(value instanceof PySet)&&!isRecord(value);
+value!==null&&typeof value==="object"&&!Array.isArray(value)&&value[NOT_DICT]===undefined;
+const isIterator=(value)=>value!=null&&value[NOT_DICT]==="iterator";
 const RECORD=Symbol("record");
 const isRecord=(value)=>value!==null&&typeof value==="object"&&value[RECORD]!==undefined;
 class PySet{
@@ -300,12 +302,17 @@ values(){
 return[...this.items.values()];
 }
 }
+PySet.prototype[NOT_DICT]="set";
 function hashKey(value){
 if(value===null||value===undefined)return"N";
 if(typeof value==="boolean"||typeof value==="number")return"n:"+Number(value);
 if(typeof value==="string")return"s:"+value;
 if(isTuple(value))return"t:"+JSON.stringify(value.map(hashKey));
 throw pyError("TypeError",`unhashable type: '${typeOf(value)}'`);
+}
+function keyName(key){
+if(typeof key==="string")return key;
+return"\0";
 }
 const isSet=(value)=>value instanceof PySet;
 function set(items){
@@ -326,6 +333,8 @@ value===null||value===undefined
 ?"set"
 :isRecord(value)
 ?Object.getPrototypeOf(value).constructor.name
+:isIterator(value)
+?"generator"
 :isDict(value)
 ?"dict"
 :{string:"str",number:"int",boolean:"bool"}[typeof value]??typeof value;
@@ -365,6 +374,7 @@ if(Array.isArray(value))return value;
 if(isSet(value))return value.values();
 if(typeof value==="string")return[...value];
 if(isDict(value))return Object.keys(value);
+if(isIterator(value))return[...value];
 throw new TypeError(`'${typeName(value)}' object is not iterable`);
 }
 function str(value){
@@ -468,7 +478,8 @@ return value;
 }
 function pyGet(dict,key,fallback=null){
 receiver(dict,"dict","get");
-return Object.hasOwn(dict,key)?dict[key]:fallback;
+const name=keyName(key);
+return Object.hasOwn(dict,name)?dict[name]:fallback;
 }
 function position(items,index,problem){
 if(!isInt(index)){
@@ -484,19 +495,30 @@ throw pyError("TypeError",`'${typeOf(value)}' object is not ${what}`);
 }
 function pyAt(base,index){
 if(isDict(base)){
-if(Object.hasOwn(base,index))return base[index];
+const name=keyName(index);
+if(Object.hasOwn(base,name))return base[name];
 throw pyError("KeyError",repr(index));
 }
 sequence(base,"subscriptable");
-const kind=typeof base==="string"?"string":"list";
+const kind=typeof base==="string"?"string":isTuple(base)?"tuple":base[NOT_DICT]==="deque"?"deque":"list";
 if(!isInt(index)){
-throw pyError("TypeError",`${kind} indices must be integers, not '${typeOf(index)}'`);
+const type=typeOf(index);
+throw pyError(
+"TypeError",
+kind==="string"?`string indices must be integers, not '${type}'`
+:kind==="deque"?`sequence index must be integer, not '${type}'`
+:`${kind} indices must be integers or slices, not ${type}`,
+);
 }
 const position=Number(index)<0?base.length+Number(index):Number(index);
 if(position<0||position>=base.length){
 throw pyError("IndexError",`${kind} index out of range`);
 }
 return base[position];
+}
+function pyPosition(base,index){
+const value=base.at(index);
+return value!==undefined?value:pyAt(base,index);
 }
 function scope(fn){
 const cleanups=[];
@@ -575,7 +597,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{effect,attr,str,pyGet,when,each,uniqueId,value,computed,pySub,len,pyEnumerate,eq,truthy,widgetKeys,pyAt,pyMod,pyAdd,focus,signal,mount};
+return{effect,attr,str,pyGet,when,each,uniqueId,computed,value,pySub,len,pyEnumerate,eq,truthy,widgetKeys,pyAt,pyMod,pyAdd,focus,pyPosition,signal,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -794,8 +816,12 @@ const type=__props.type??(()=>"text");
 const hint=__props.hint??(()=>"");
 const error=__props.error??(()=>"");
 const icon=__props.icon??(()=>"");
+const id=__props.id??(()=>"");
+const autocomplete=__props.autocomplete??(()=>"");
+const on_blur=__props.on_blur??null;
 const className=__props.className??(()=>"");
-const field=__rt.uniqueId("field");
+const generated=__rt.uniqueId("field");
+const field=__rt.computed(()=>(id()?id():generated));
 const __el1=document.createElement("label");
 __el1.className="group/field flex flex-col gap-1.5";
 const __show2=__rt.when(()=>label(),()=>{
@@ -819,19 +845,22 @@ return __el7;
 __el5.appendChild(__show6);
 const __el9=document.createElement("input");
 __rt.effect(()=>__rt.attr(__el9,"class",("h-10 w-full rounded-lg bg-white px-3 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset transition duration-150 forced-colors:border placeholder:text-zinc-500 focus:outline-4 focus:outline-offset-0 "+__rt.str((icon()?"pl-9.5 ":""))+__rt.str((error()?"ring-red-300 focus:ring-red-500 focus:outline-red-500/15":"ring-zinc-950/12 hover:ring-zinc-950/20 focus:ring-accent focus:outline-accent/10")))));
+__rt.effect(()=>__rt.attr(__el9,"id",(id()?id():null)));
 __rt.effect(()=>__rt.attr(__el9,"type",type()));
 __rt.effect(()=>__rt.attr(__el9,"value",value()));
+__rt.effect(()=>__rt.attr(__el9,"autocomplete",(autocomplete()?autocomplete():null)));
 __rt.effect(()=>__rt.attr(__el9,"placeholder",placeholder()));
 __rt.effect(()=>__rt.attr(__el9,"aria-label",(label()?label():(placeholder()?placeholder():null))));
 __rt.effect(()=>__rt.attr(__el9,"aria-invalid",(error()?"true":null)));
-__rt.effect(()=>__rt.attr(__el9,"aria-describedby",(error()?(__rt.str(field)+"-error"):(hint()?(__rt.str(field)+"-hint"):null))));
+__rt.effect(()=>__rt.attr(__el9,"aria-describedby",(error()?(__rt.str(field.get())+"-error"):(hint()?(__rt.str(field.get())+"-hint"):null))));
 __el9.addEventListener("input",(__e)=>{if(on_input)on_input(__rt.value(__e));});
+__el9.addEventListener("blur",()=>{if(on_blur)on_blur();});
 __el5.appendChild(__el9);
 __el1.appendChild(__el5);
 const __show10=__rt.when(()=>error(),()=>{
 const __el11=document.createElement("span");
 __el11.className="flex items-center gap-1.5 text-xs font-medium text-red-600";
-__rt.attr(__el11,"id",(__rt.str(field)+"-error"));
+__rt.effect(()=>__rt.attr(__el11,"id",(__rt.str(field.get())+"-error")));
 const __c12=Icon({name:()=>"error",size:()=>"sm"});
 __el11.appendChild(__c12);
 const __el13=document.createElement("span");
@@ -844,7 +873,7 @@ return __el11;
 const __show15=__rt.when(()=>hint(),()=>{
 const __el16=document.createElement("span");
 __el16.className="text-xs text-zinc-500";
-__rt.attr(__el16,"id",(__rt.str(field)+"-hint"));
+__rt.effect(()=>__rt.attr(__el16,"id",(__rt.str(field.get())+"-hint")));
 const __txt17=document.createTextNode("");
 __rt.effect(()=>{__txt17.data=__rt.str(hint());});
 __el16.appendChild(__txt17);
@@ -1018,7 +1047,7 @@ __rt.effect(()=>__rt.attr(__el4,"aria-selected",(__rt.eq(__item1.get().at(1),sel
 __rt.effect(()=>__rt.attr(__el4,"aria-controls",(__rt.eq(__item1.get().at(1),selected())?(__rt.str(row)+"-panel"):null)));
 __rt.effect(()=>__rt.attr(__el4,"tabindex",((__rt.eq(__item1.get().at(1),selected())||((__item1.get().at(0)===0)&&(!__rt.truthy(at.get()))))?"0":"-1")));
 __el4.addEventListener("click",()=>on_select(__item1.get().at(1)));
-__el4.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const key=__rt.value(__e);((key==="ArrowRight")?(on_select(__rt.pyAt(tabs(),__rt.pyMod(__rt.pyAdd(__item1.get().at(0),1),__rt.len(tabs())))),__rt.focus((__rt.str(row)+"-"+__rt.str(__rt.pyMod(__rt.pyAdd(__item1.get().at(0),1),__rt.len(tabs())))))):((key==="ArrowLeft")?(on_select(__rt.pyAt(tabs(),__rt.pyMod(__rt.pySub(__item1.get().at(0),1),__rt.len(tabs())))),__rt.focus((__rt.str(row)+"-"+__rt.str(__rt.pyMod(__rt.pySub(__item1.get().at(0),1),__rt.len(tabs())))))):((key==="Home")?(on_select(tabs().at(0)),__rt.focus((__rt.str(row)+"-0"))):((key==="End")?(on_select(__rt.pyAt(tabs(),last.get())),__rt.focus((__rt.str(row)+"-"+__rt.str(last.get())))):undefined))));});
+__el4.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const key=__rt.value(__e);((key==="ArrowRight")?(on_select(__rt.pyAt(tabs(),__rt.pyMod(__rt.pyAdd(__item1.get().at(0),1),__rt.len(tabs())))),__rt.focus((__rt.str(row)+"-"+__rt.str(__rt.pyMod(__rt.pyAdd(__item1.get().at(0),1),__rt.len(tabs())))))):((key==="ArrowLeft")?(on_select(__rt.pyAt(tabs(),__rt.pyMod(__rt.pySub(__item1.get().at(0),1),__rt.len(tabs())))),__rt.focus((__rt.str(row)+"-"+__rt.str(__rt.pyMod(__rt.pySub(__item1.get().at(0),1),__rt.len(tabs())))))):((key==="Home")?(on_select(__rt.pyPosition(tabs(),0)),__rt.focus((__rt.str(row)+"-0"))):((key==="End")?(on_select(__rt.pyAt(tabs(),last.get())),__rt.focus((__rt.str(row)+"-"+__rt.str(last.get())))):undefined))));});
 const __txt5=document.createTextNode("");
 __rt.effect(()=>{__txt5.data=__rt.str(__item1.get().at(1));});
 __el4.appendChild(__txt5);
@@ -1030,7 +1059,7 @@ const __el6=document.createElement("div");
 __rt.attr(__el6,"class",("rounded-lg empty:hidden "+__rt.str(ACCENT_RING)));
 __rt.attr(__el6,"id",(__rt.str(row)+"-panel"));
 __el6.setAttribute("role","tabpanel");
-__rt.effect(()=>__rt.attr(__el6,"aria-labelledby",(__rt.truthy(at.get())?(__rt.str(row)+"-"+__rt.str(at.get().at(0))):null)));
+__rt.effect(()=>__rt.attr(__el6,"aria-labelledby",(__rt.truthy(at.get())?(__rt.str(row)+"-"+__rt.str(__rt.pyPosition(at.get(),0))):null)));
 __el6.setAttribute("tabindex","0");
 const __slot7=children?children():document.createDocumentFragment();
 __el6.appendChild(__slot7);

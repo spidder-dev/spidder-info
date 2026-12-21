@@ -13,7 +13,7 @@ export function Projects() {
   const set_confirming = (v) => confirming.set(v);
   const notice = __rt.devState("Projects.notice", "");
   const set_notice = (v) => notice.set(v);
-  const open_tasks = __rt.computed(() => __rt.pySum(projects.get().map((project) => project["tasks"])));
+  const open_tasks = __rt.computed(() => __rt.pySum(projects.get().map((project) => __rt.pyKey(project, "tasks"))));
 
   const __el1 = document.createElement("div");
   __el1.className = "mx-auto mt-12 flex max-w-2xl flex-col gap-6 px-4";

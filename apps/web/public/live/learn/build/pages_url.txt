@@ -1,5 +1,5 @@
 Built dist/ from pages_url.py:
-  pages_url.js (31.3 KB, 9.7 KB gzipped)
+  pages_url.js (32.4 KB, 10.0 KB gzipped)
   styles.css (7.2 KB)
   index.html
   no 404.html, so Cloudflare Pages shows the app at every path

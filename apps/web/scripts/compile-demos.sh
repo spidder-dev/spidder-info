@@ -200,6 +200,8 @@ for app in pages_first pages_hello pages pages_errors pages_url; do
   (cd "$scratch" && "$repo/target/debug/spidder" build "$app.py" --base "/live/learn/$app/" --host cloudflare) \
     >"$build/$app.txt"
   cp -r "$scratch/dist" "$dir"
+  # The list of the files the build wrote, for the next build to remove: this folder is made anew each time.
+  rm -f "$dir/.spidder-files"
   rm -rf "$scratch"
   cp "$dir/index.html" "$build/$app-index.html.txt"
   python3 - "$dir/index.html" "$dir/frame.html" "/live/learn/$app" <<'PY'
@@ -282,6 +284,67 @@ run_app_tests app row 0 test_habit_row.py
 run_app_tests app streak 0 -k streak
 run_app_tests app all 0
 rm -rf "$scratch"
+
+# What `spidder deploy` prints, for the deploy chapter. A bare repository in a folder stands in for GitHub: git's
+# url.<folder>.insteadOf sends the push there, while spidder reads the remote's address as written,
+# https://github.com/you/notes.git. git's "To" line names the folder it really pushed to, so the transcript names the
+# address it stands in for. Fixed names and dates make the same commits, and the same transcripts, on every run.
+deploy="$out/learn/deploy"
+rm -rf "$deploy"
+mkdir -p "$deploy"
+scratch="$(mktemp -d)"
+git init --quiet --bare "$scratch/github/notes.git"
+mkdir "$scratch/notes"
+cp "$here/spidder/learn/counter.py" "$scratch/notes/app.py"
+printf 'dist/\n' >"$scratch/notes/.gitignore"
+(
+  cd "$scratch/notes"
+  export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+  export GIT_AUTHOR_NAME=You GIT_AUTHOR_EMAIL=you@example.com GIT_COMMITTER_NAME=You GIT_COMMITTER_EMAIL=you@example.com
+  export GIT_AUTHOR_DATE="2026-01-05T10:00:00Z" GIT_COMMITTER_DATE="2026-01-05T10:00:00Z"
+  git init --quiet -b main
+  git remote add origin https://github.com/you/notes.git
+  git config "url.$scratch/github/.insteadOf" https://github.com/you/
+  git add app.py .gitignore
+  git commit --quiet -m "A counter"
+  run() { "$repo/target/debug/spidder" deploy "$@" 2>&1 | sed "s|$scratch/github/notes.git|https://github.com/you/notes.git|"; }
+  run --dry-run >"$deploy/dry-run.txt"
+  run >"$deploy/first.txt"
+  run >"$deploy/unchanged.txt"
+  sed 's/"Click me"/"Press me"/' app.py >app.py.new && mv app.py.new app.py
+  git commit --quiet -am "Say press"
+  export GIT_COMMITTER_DATE="2026-01-05T11:00:00Z"
+  run >"$deploy/changed.txt"
+  git ls-tree -r --name-only gh-pages >"$deploy/branch.txt"
+  git log --format='%h %s' gh-pages >"$deploy/log.txt"
+  # Each other host's command, without the build's lines before it.
+  for host in netlify vercel cloudflare surge; do
+    printf '$ spidder deploy --host %s --dry-run\n' "$host"
+    run --host "$host" --dry-run | tail -n 1
+  done >"$deploy/hosts.txt"
+  # The errors of the deploy chapter's mistakes, as deploy prints them: a remote that isn't GitHub, and a host's
+  # tool that isn't installed (found on no PATH).
+  git remote set-url origin https://gitlab.com/you/notes.git
+  { "$repo/target/debug/spidder" deploy --dry-run 2>&1 >/dev/null || true; } >"$deploy/not-github.txt"
+  { PATH="$scratch/nowhere" "$repo/target/debug/spidder" deploy --host netlify 2>&1 >/dev/null || true; } \
+    >"$deploy/not-installed.txt"
+)
+# A folder that isn't in a git repository, shown as the reader's own.
+mkdir -p "$scratch/loose/notes"
+cp "$here/spidder/learn/counter.py" "$scratch/loose/notes/app.py"
+{ (cd "$scratch/loose/notes" && "$repo/target/debug/spidder" deploy --dry-run 2>&1 >/dev/null) || true; } \
+  | sed "s|$scratch/loose|/home/you|" >"$deploy/not-git.txt"
+rm -rf "$scratch"
+for name in not-github not-installed not-git; do
+  if ! grep -q "^error:" "$deploy/$name.txt"; then
+    echo "error: spidder deploy gave no error for $name; see $deploy/$name.txt" >&2
+    exit 1
+  fi
+done
+if ! grep -q "^Pushed dist/" "$deploy/changed.txt" || ! grep -q "^Nothing changed" "$deploy/unchanged.txt"; then
+  echo "error: spidder deploy did not push as expected; see $deploy" >&2
+  exit 1
+fi
 
 # The warning `spidder build` gives for a class name put together from pieces.
 scratch="$(mktemp -d)"

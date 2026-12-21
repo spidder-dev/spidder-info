@@ -12,7 +12,7 @@ export function KeyedRows() {
   const __show3 = __rt.when(() => (__rt.len(rows.get()) >= 4), () => {
     const __el4 = document.createElement("button");
     __el4.className = "sp-live-btn";
-    __el4.addEventListener("click", () => set_rows([rows.get().at(0), rows.get().at(3), rows.get().at(2), rows.get().at(1), ...rows.get().filter((n) => (!__rt.contains([rows.get().at(0), rows.get().at(1), rows.get().at(2), rows.get().at(3)], n)))]));
+    __el4.addEventListener("click", () => set_rows([__rt.pyPosition(rows.get(), 0), __rt.pyPosition(rows.get(), 3), __rt.pyPosition(rows.get(), 2), __rt.pyPosition(rows.get(), 1), ...rows.get().filter((n) => (!__rt.contains([__rt.pyPosition(rows.get(), 0), __rt.pyPosition(rows.get(), 1), __rt.pyPosition(rows.get(), 2), __rt.pyPosition(rows.get(), 3)], n)))]));
     const __txt5 = document.createTextNode("Swap 2 and 4");
     __el4.appendChild(__txt5);
     return __el4;
@@ -20,7 +20,7 @@ export function KeyedRows() {
   __el2.appendChild(__show3);
   const __el6 = document.createElement("button");
   __el6.className = "sp-live-btn";
-  __el6.addEventListener("click", () => set_rows([rows.get().at(-1), ...rows.get().filter((n) => (!__rt.eq(n, rows.get().at(-1))))]));
+  __el6.addEventListener("click", () => set_rows([__rt.pyPosition(rows.get(), -1), ...rows.get().filter((n) => (!__rt.eq(n, __rt.pyPosition(rows.get(), -1))))]));
   const __txt7 = document.createTextNode("Last to front");
   __el6.appendChild(__txt7);
   __el2.appendChild(__el6);
@@ -32,7 +32,7 @@ export function KeyedRows() {
   __el2.appendChild(__el8);
   const __el10 = document.createElement("button");
   __el10.className = "sp-live-btn";
-  __el10.addEventListener("click", () => set_rows(rows.get().filter((n) => (!__rt.eq(n, rows.get().at(0))))));
+  __el10.addEventListener("click", () => set_rows(rows.get().filter((n) => (!__rt.eq(n, __rt.pyPosition(rows.get(), 0))))));
   const __txt11 = document.createTextNode("Remove first");
   __el10.appendChild(__txt11);
   __el2.appendChild(__el10);

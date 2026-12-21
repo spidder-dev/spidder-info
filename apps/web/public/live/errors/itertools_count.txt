@@ -1,0 +1,5 @@
+error: `count()` never ends, and spidder gives itertools' results as lists: use `range()`, or `repeat(x, times)`
+  --> itertools_count.py:6:14
+  |
+6 |     for n in itertools.count(1):
+  |              ^

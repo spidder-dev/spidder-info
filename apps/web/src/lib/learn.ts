@@ -85,6 +85,27 @@ export const chapters = [
     minutes: 15,
   },
   {
+    slug: "step-by-step",
+    title: "Working a value out step by step",
+    summary: "Use if, for, match and try in a component's body: each block becomes one computed value, and a def that changes state is a handler.",
+    concepts: ["block", "a name set again", "functions in the body"],
+    minutes: 15,
+  },
+  {
+    slug: "match-and-generators",
+    title: "match, generators and unpacking",
+    summary: "Python's newer tools, compiled: match with every kind of case, generators that yield, *args, unpacking and comprehensions.",
+    concepts: ["match", "generator", "unpacking", "*args"],
+    minutes: 18,
+  },
+  {
+    slug: "classes",
+    title: "Classes of your own",
+    summary: "Write classes with methods, properties and dunder methods, use enums and error classes, and keep objects in state by replacing them.",
+    concepts: ["class", "dunder method", "enum", "a method that returns a new object"],
+    minutes: 18,
+  },
+  {
     slug: "standard-library",
     title: "Python's standard library",
     summary: "Import datetime, collections, itertools, statistics, re, json and random, with CPython's answers and errors, and build a journal with them.",
@@ -92,11 +113,25 @@ export const chapters = [
     minutes: 20,
   },
   {
+    slug: "time-and-ids",
+    title: "Time zones, ids and queues",
+    summary: "Show one moment in many time zones, give things ids with uuid, and use deque, named tuples, partial and NormalDist.",
+    concepts: ["time zone", "UUID", "deque", "named tuple", "partial"],
+    minutes: 16,
+  },
+  {
     slug: "attributes",
     title: "Attributes and classes",
     summary: "Make classes and attributes follow state, from strikethroughs to disabled buttons.",
     concepts: ["attribute wire", "boolean attributes"],
     minutes: 10,
+  },
+  {
+    slug: "charts",
+    title: "Drawing charts with SVG",
+    summary: "Draw a bar chart in Python with SVG's shapes, turn data into positions with a scale, and make it readable for everyone.",
+    concepts: ["SVG", "viewBox", "scale", "path"],
+    minutes: 18,
   },
   {
     slug: "forms",
@@ -183,6 +218,13 @@ export const chapters = [
     minutes: 15,
   },
   {
+    slug: "network-failures",
+    title: "When the network fails",
+    summary: "Retry a dropped connection or a busy server with retries=, and show a change at once with optimistic=, put back if it fails.",
+    concepts: ["retries=", "backoff", "Retry-After", "idempotent", "optimistic="],
+    minutes: 16,
+  },
+  {
     slug: "uploads",
     title: "Files and uploads",
     summary: "Pick files or take them dropped on the page, show them before they go, and upload them with progress and a Cancel button.",
@@ -190,11 +232,25 @@ export const chapters = [
     minutes: 20,
   },
   {
+    slug: "reading-files",
+    title: "Reading a picked file",
+    summary: "Read a CSV the person picks, in the browser, with the right encoding, and turn it into rows with problems listed by line.",
+    concepts: ["read_text", "encodings", "byte-order mark", "utf-8-sig", "parsing"],
+    minutes: 15,
+  },
+  {
     slug: "pages",
     title: "Pages",
     summary: "Give an app several pages with a Router, pass part of the address as a prop, and put it online on any static host.",
     concepts: ["Router", "param", "navigate", "location()", "encoding", "error page", "rewrite"],
     minutes: 30,
+  },
+  {
+    slug: "deploy",
+    title: "Putting it online",
+    summary: "Deploy an app to GitHub Pages with one command and update it, or to Netlify, Vercel, Cloudflare Pages or Surge.",
+    concepts: ["spidder deploy", "gh-pages", "--dry-run", "project site", "CNAME", "host tools"],
+    minutes: 14,
   },
   {
     slug: "shared-state",

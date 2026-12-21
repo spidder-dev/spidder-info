@@ -1,0 +1,8 @@
+$ spidder deploy --host netlify --dry-run
+Would run: netlify deploy --dir dist --prod
+$ spidder deploy --host vercel --dry-run
+Would run: vercel deploy dist --prod
+$ spidder deploy --host cloudflare --dry-run
+Would run: wrangler pages deploy dist --project-name notes
+$ spidder deploy --host surge --dry-run
+Would run: surge dist

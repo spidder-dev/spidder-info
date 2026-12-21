@@ -1,0 +1,25 @@
+commands.py
+
+Commands (line 59)
+  items  state, line 60
+    → `by_qty`, computed                       line 67
+    → which rows the list in <ul> has          line 97
+  log  state, line 61
+    → whether <ul> or <p> shows                line 108
+    → which rows the list in <ul> has          line 110  (while <ul> shows)
+  text  state, line 62
+    → `value` of <input>                       line 82
+  by_qty  computed, line 65
+    · set again on line 67 before anything reads it
+  by_qty  computed, line 67
+    → which rows the list in <ul> has          line 101
+  i, line  row item of the list in <ul>, line 97
+    → text in <li>                             line 97  (in each row)
+  qty, names  row item of the list in <ul>, line 101
+    → text in <li>                             line 102  (in each row)
+  i, event  row item of the list in <ul>, line 110
+    → text in <li>                             line 110  (while <ul> shows, in each row)
+
+1 component · 8 live values · 9 wires
+11 elements and 2 text nodes are built once and never written again.
+When a value changes, only its wires are written. No component re-runs.

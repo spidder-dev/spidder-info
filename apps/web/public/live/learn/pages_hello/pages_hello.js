@@ -313,8 +313,10 @@ if(el.type==="number"||el.type==="range")return el.value===""?null:Number(el.val
 return el.value;
 }
 const FILE=Symbol("file");
+const NOT_DICT=Symbol("not a dict");
 const isDict=(value)=>
-value!==null&&typeof value==="object"&&!Array.isArray(value)&&!(value instanceof PySet)&&!isRecord(value);
+value!==null&&typeof value==="object"&&!Array.isArray(value)&&value[NOT_DICT]===undefined;
+const isIterator=(value)=>value!=null&&value[NOT_DICT]==="iterator";
 const RECORD=Symbol("record");
 const isRecord=(value)=>value!==null&&typeof value==="object"&&value[RECORD]!==undefined;
 class PySet{
@@ -339,6 +341,7 @@ values(){
 return[...this.items.values()];
 }
 }
+PySet.prototype[NOT_DICT]="set";
 function hashKey(value){
 if(value===null||value===undefined)return"N";
 if(typeof value==="boolean"||typeof value==="number")return"n:"+Number(value);
@@ -361,6 +364,8 @@ value===null||value===undefined
 ?"set"
 :isRecord(value)
 ?Object.getPrototypeOf(value).constructor.name
+:isIterator(value)
+?"generator"
 :isDict(value)
 ?"dict"
 :{string:"str",number:"int",boolean:"bool"}[typeof value]??typeof value;
@@ -392,6 +397,11 @@ if(!Number.isFinite(value))return value>0?"inf":value<0?"-inf":"nan";
 if(value%1&&Math.abs(value)<1e-4)return value.toExponential().replace(/e-(\d)$/,"e-0$1");
 }
 return String(value);
+}
+function floatStr(value){
+if(typeof value!=="number"||!Number.isInteger(value))return str(value);
+if(Math.abs(value)>=1e16)return value.toExponential();
+return Object.is(value,-0)?"-0.0":value+".0";
 }
 function repr(value){
 if(typeof value==="string"){
@@ -464,9 +474,10 @@ const text=power>=-4&&power<p?fixed(value,p-1-power):exponent(value,p-1);
 return text.replace(/(\.\d*?)0+(?=$|e)/,"$1").replace(/\.(?=$|e)/,"");
 }
 const SPEC=/^(?:(.)?([<>^=]))?([+\- ])?(0)?(\d+)?(,)?(?:\.(\d+))?([dfes%])?$/;
-function pyFormat(value,spec,useRepr){
-if(useRepr)value=repr(value);
-if(spec==="")return str(value);
+function pyFormat(value,spec,useRepr,float=false){
+float&&=typeof value==="number";
+if(useRepr&&!float)value=repr(value);
+if(spec==="")return float?floatStr(value):str(value);
 const match=SPEC.exec(spec);
 if(!match)throw pyError("ValueError",`Invalid format specifier '${spec}'`);
 let[,fill,align,sign,zero,width,comma,precision,type]=match;
@@ -493,8 +504,8 @@ if(type==="s"){
 throw pyError("ValueError",`Unknown format code 's' for object of type '${typeOf(value)}'`);
 }
 if(type==="d"){
-if(!isInt(value)){
-throw pyError("ValueError",`Unknown format code 'd' for object of type '${typeOf(value)}'`);
+if(float||!isInt(value)){
+throw pyError("ValueError",`Unknown format code 'd' for object of type '${float ? "float" : typeOf(value)}'`);
 }
 if(precision!==undefined){
 throw pyError("ValueError","Precision not allowed in integer format specifier");
@@ -506,10 +517,10 @@ let digits;
 if(type==="f")digits=fixed(magnitude,precision??6);
 else if(type==="%")digits=fixed(magnitude*100,precision??6)+"%";
 else if(type==="e")digits=exponent(magnitude,precision??6);
-else if(type==="d"||(precision===undefined&&isInt(value))){
+else if(type==="d"||(precision===undefined&&isInt(value)&&!float)){
 digits=String(magnitude);
 }else if(precision!==undefined)digits=general(magnitude,precision);
-else digits=str(magnitude);
+else digits=float?floatStr(magnitude):str(magnitude);
 if(!Number.isFinite(magnitude))digits=Number.isNaN(magnitude)?"nan":"inf";
 if(comma){
 const[whole,...rest]=digits.split(/(?=[.e%])/);

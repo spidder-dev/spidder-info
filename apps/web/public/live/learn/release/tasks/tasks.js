@@ -182,8 +182,10 @@ marks[k]=1;
 }
 return marks;
 }
+const NOT_DICT=Symbol("not a dict");
 const isDict=(value)=>
-value!==null&&typeof value==="object"&&!Array.isArray(value)&&!(value instanceof PySet)&&!isRecord(value);
+value!==null&&typeof value==="object"&&!Array.isArray(value)&&value[NOT_DICT]===undefined;
+const isIterator=(value)=>value!=null&&value[NOT_DICT]==="iterator";
 const RECORD=Symbol("record");
 const isRecord=(value)=>value!==null&&typeof value==="object"&&value[RECORD]!==undefined;
 class PySet{
@@ -208,12 +210,17 @@ values(){
 return[...this.items.values()];
 }
 }
+PySet.prototype[NOT_DICT]="set";
 function hashKey(value){
 if(value===null||value===undefined)return"N";
 if(typeof value==="boolean"||typeof value==="number")return"n:"+Number(value);
 if(typeof value==="string")return"s:"+value;
 if(isTuple(value))return"t:"+JSON.stringify(value.map(hashKey));
 throw pyError("TypeError",`unhashable type: '${typeOf(value)}'`);
+}
+function keyName(key){
+if(typeof key==="string")return key;
+return"\0";
 }
 const isSet=(value)=>value instanceof PySet;
 function set(items){
@@ -230,6 +237,8 @@ value===null||value===undefined
 ?"set"
 :isRecord(value)
 ?Object.getPrototypeOf(value).constructor.name
+:isIterator(value)
+?"generator"
 :isDict(value)
 ?"dict"
 :{string:"str",number:"int",boolean:"bool"}[typeof value]??typeof value;
@@ -263,6 +272,7 @@ if(Array.isArray(value))return value;
 if(isSet(value))return value.values();
 if(typeof value==="string")return[...value];
 if(isDict(value))return Object.keys(value);
+if(isIterator(value))return[...value];
 throw new TypeError(`'${typeName(value)}' object is not iterable`);
 }
 function str(value){
@@ -314,6 +324,37 @@ throw pyError("TypeError",`list indices must be integers or slices, not ${typeOf
 const at=Number(index)<0?items.length+Number(index):Number(index);
 if(at<0||at>=items.length)throw pyError("IndexError",problem);
 return at;
+}
+function sequence(value,what){
+if(typeof value==="string"||Array.isArray(value))return value;
+throw pyError("TypeError",`'${typeOf(value)}' object is not ${what}`);
+}
+function pyAt(base,index){
+if(isDict(base)){
+const name=keyName(index);
+if(Object.hasOwn(base,name))return base[name];
+throw pyError("KeyError",repr(index));
+}
+sequence(base,"subscriptable");
+const kind=typeof base==="string"?"string":isTuple(base)?"tuple":base[NOT_DICT]==="deque"?"deque":"list";
+if(!isInt(index)){
+const type=typeOf(index);
+throw pyError(
+"TypeError",
+kind==="string"?`string indices must be integers, not '${type}'`
+:kind==="deque"?`sequence index must be integer, not '${type}'`
+:`${kind} indices must be integers or slices, not ${type}`,
+);
+}
+const position=Number(index)<0?base.length+Number(index):Number(index);
+if(position<0||position>=base.length){
+throw pyError("IndexError",`${kind} index out of range`);
+}
+return base[position];
+}
+function pyKey(base,key){
+const value=base[key];
+return value!==undefined&&typeof value!=="function"&&base.constructor===Object?value:pyAt(base,key);
 }
 function scope(fn){
 const cleanups=[];
@@ -392,7 +433,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{effect,attr,str,truthy,signal,each,eq,mount};
+return{effect,attr,str,truthy,pyKey,signal,each,eq,mount};
 })();
 const __m_tasks=(()=>{
 function Badge(__props={}){
@@ -411,18 +452,18 @@ const on_toggle=__props.on_toggle;
 const __el1=document.createElement("li");
 __el1.className="flex items-center justify-between gap-4 rounded-lg border border-white/10 px-3 py-2 text-sm";
 const __el2=document.createElement("span");
-__rt.effect(()=>__rt.attr(__el2,"class",(__rt.truthy(task()["done"])?"text-zinc-500 line-through":"text-zinc-200")));
+__rt.effect(()=>__rt.attr(__el2,"class",(__rt.truthy(__rt.pyKey(task(),"done"))?"text-zinc-500 line-through":"text-zinc-200")));
 const __txt3=document.createTextNode("");
-__rt.effect(()=>{__txt3.data=__rt.str(task()["text"]);});
+__rt.effect(()=>{__txt3.data=__rt.str(__rt.pyKey(task(),"text"));});
 __el2.appendChild(__txt3);
 __el1.appendChild(__el2);
 const __el4=document.createElement("div");
 __el4.className="flex items-center gap-3";
-const __c5=Badge({label:()=>(__rt.truthy(task()["done"])?"done":"open"),done:()=>task()["done"]});
+const __c5=Badge({label:()=>(__rt.truthy(__rt.pyKey(task(),"done"))?"done":"open"),done:()=>__rt.pyKey(task(),"done")});
 __el4.appendChild(__c5);
 const __el6=document.createElement("button");
 __el6.className="text-xs text-zinc-400 underline hover:text-white";
-__el6.addEventListener("click",()=>on_toggle(task()["id"]));
+__el6.addEventListener("click",()=>on_toggle(__rt.pyKey(task(),"id")));
 const __txt7=document.createTextNode("Toggle");
 __el6.appendChild(__txt7);
 __el4.appendChild(__el6);
@@ -434,8 +475,8 @@ const tasks=__rt.signal([({"id":1,"text":"Write the compiler","done":true}),({"i
 const set_tasks=(v)=>tasks.set(v);
 const __el1=document.createElement("ul");
 __el1.className="flex w-80 max-w-full flex-col gap-2";
-const __list2=__rt.each(()=>tasks.get(),(task)=>task["id"],(task)=>{
-const __c3=TaskRow({task:()=>task.get(),on_toggle:(id)=>set_tasks(tasks.get().map((t)=>(__rt.eq(t["id"],id)?({...t,"done":(!__rt.truthy(t["done"]))}):t)))});
+const __list2=__rt.each(()=>tasks.get(),(task)=>__rt.pyKey(task,"id"),(task)=>{
+const __c3=TaskRow({task:()=>task.get(),on_toggle:(id)=>set_tasks(tasks.get().map((t)=>(__rt.eq(__rt.pyKey(t,"id"),id)?({...t,"done":(!__rt.truthy(__rt.pyKey(t,"done")))}):t)))});
 return __c3;
 });
 __el1.appendChild(__list2);

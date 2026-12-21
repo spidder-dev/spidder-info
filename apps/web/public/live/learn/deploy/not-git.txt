@@ -1,0 +1,1 @@
+error: /home/you/notes is not in a git repository, and GitHub Pages serves a branch of one: create the repository on GitHub, push the app to it, and deploy again. Or name another host: --host netlify, vercel, cloudflare or surge

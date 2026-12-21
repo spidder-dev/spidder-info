@@ -313,8 +313,10 @@ if(el.type==="number"||el.type==="range")return el.value===""?null:Number(el.val
 return el.value;
 }
 const FILE=Symbol("file");
+const NOT_DICT=Symbol("not a dict");
 const isDict=(value)=>
-value!==null&&typeof value==="object"&&!Array.isArray(value)&&!(value instanceof PySet)&&!isRecord(value);
+value!==null&&typeof value==="object"&&!Array.isArray(value)&&value[NOT_DICT]===undefined;
+const isIterator=(value)=>value!=null&&value[NOT_DICT]==="iterator";
 const RECORD=Symbol("record");
 const isRecord=(value)=>value!==null&&typeof value==="object"&&value[RECORD]!==undefined;
 class PySet{
@@ -339,6 +341,7 @@ values(){
 return[...this.items.values()];
 }
 }
+PySet.prototype[NOT_DICT]="set";
 function hashKey(value){
 if(value===null||value===undefined)return"N";
 if(typeof value==="boolean"||typeof value==="number")return"n:"+Number(value);
@@ -361,6 +364,8 @@ value===null||value===undefined
 ?"set"
 :isRecord(value)
 ?Object.getPrototypeOf(value).constructor.name
+:isIterator(value)
+?"generator"
 :isDict(value)
 ?"dict"
 :{string:"str",number:"int",boolean:"bool"}[typeof value]??typeof value;

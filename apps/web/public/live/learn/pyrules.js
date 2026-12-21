@@ -40,12 +40,12 @@ export function PyRules() {
   __el1.appendChild(__el11);
   const __el13 = document.createElement("p");
   const __txt14 = document.createTextNode("");
-  __rt.effect(() => { __txt14.data = ("round(n / 8, 2) → " + __rt.str(__rt.pyRound(__rt.pyDiv(n.get(), 8), 2))); });
+  __rt.effect(() => { __txt14.data = ("round(n / 8, 2) → " + __rt.floatStr(__rt.pyRound(__rt.pyDiv(n.get(), 8), 2))); });
   __el13.appendChild(__txt14);
   __el1.appendChild(__el13);
   const __el15 = document.createElement("p");
   const __txt16 = document.createTextNode("");
-  __rt.effect(() => { __txt16.data = ("f\"{n / 8:.2f}\" → " + __rt.pyFormat(__rt.pyDiv(n.get(), 8), ".2f", false)); });
+  __rt.effect(() => { __txt16.data = ("f\"{n / 8:.2f}\" → " + __rt.pyFormat(__rt.pyDiv(n.get(), 8), ".2f", false, true)); });
   __el15.appendChild(__txt16);
   __el1.appendChild(__el15);
   const __el17 = document.createElement("p");

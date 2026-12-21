@@ -52,19 +52,34 @@ export default async function Page() {
           nothing&quot;. Python requires the <C>else</C>, so you always say what happens in both cases.
         </P>
         <H3>
-          Why not an <C>if</C> statement?
+          Why not return from an <C>if</C>?
         </H3>
         <P>
-          You might reach for the statement form first. The compiler refuses it:
+          You might reach for an <C>if</C> statement that returns one view or the other. The compiler refuses it:
         </P>
         <div className="my-6">
-          <ErrorTerminal errors={[{ id: "statement_if", label: "An if statement", file: "statement_if.py", output: statementIf }]} />
+          <ErrorTerminal errors={[{ id: "statement_if", label: "Returning from an if", file: "statement_if.py", output: statementIf }]} />
         </div>
         <P>
-          The reason is the idea from <A href={chapterHref("built-once")}>chapter {chapterIndex("built-once") + 1}</A>: the component body runs once. An{" "}
-          <C>if</C> statement would be decided that one time, with whatever <C>is_open</C> was at the start, and never
-          looked at again. A conditional <em>expression</em> is part of the view, so the compiler can turn it into
-          something that keeps watching the condition.
+          The reason is the idea from <A href={chapterHref("built-once")}>chapter {chapterIndex("built-once") + 1}</A>: the component body runs once, and returns its
+          view once. A <C>return</C> inside an <C>if</C> would choose the view that one time, with whatever{" "}
+          <C>is_open</C> was at the start, and never look again. A conditional <em>expression</em> is part of the view,
+          so the compiler can turn it into something that keeps watching the condition.
+        </P>
+        <P>
+          An <C>if</C> that only works out a <Strong>value</Strong> is fine, because the compiler can run it again:
+        </P>
+        <CodeBlock
+          lang="python"
+          code={`label = "Closed"
+if is_open:
+    label = "Open"
+return div(p(label))`}
+        />
+        <P>
+          <C>label</C> becomes a <A href={chapterHref("computed")}>computed value</A>, worked out again whenever{" "}
+          <C>is_open</C> changes. For a choice between two pieces of the page, the expression in the view is still the way
+          to write it.
         </P>
       </Part>
 
@@ -235,8 +250,8 @@ export default async function Page() {
       <Part id="mistakes" kind="build" title="Mistakes you will make">
         <List>
           <li>
-            <Strong>Using an <C>if</C> statement.</Strong> Rejected, as shown above. Move the choice into the view as{" "}
-            <C>a if condition else b</C>.
+            <Strong>Returning from an <C>if</C>.</Strong> Rejected, as shown above. Return one view, with the choice
+            inside it: <C>a if condition else b</C>.
           </li>
           <li>
             <Strong>Leaving out <C>else</C>.</Strong> That is a Python syntax error, not a spidder rule. Write{" "}

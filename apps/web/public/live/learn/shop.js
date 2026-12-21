@@ -2,10 +2,10 @@
 import * as __rt from "./runtime.js";
 import { cart, set_cart } from "./lib/store.js";
 
-export const PRODUCTS = [({"id": 1, "name": "Tea", "price": 4.5}), ({"id": 2, "name": "Cake", "price": 3.25}), ({"id": 3, "name": "Jam", "price": 6})];
+export const PRODUCTS = [({"id": 1, "name": "Tea", "price": 4.5}), ({"id": 2, "name": "Cake", "price": 3.25}), ({"id": 3, "name": "Jam", "price": 6.0})];
 
 export function total(items) {
-  return __rt.pySum(__rt.list(items).map((item) => item["price"]));
+  return __rt.pySum(__rt.list(items).map((item) => __rt.pyKey(item, "price")));
 }
 
 export function Badge() {
@@ -34,7 +34,7 @@ export function AddButton(__props = {}) {
   const product = __props.product;
 
   const __el1 = document.createElement("button");
-  __rt.effect(() => __rt.attr(__el1, "class", ("add-" + __rt.str(product()["id"]) + " rounded bg-white/10 px-2 text-sm")));
+  __rt.effect(() => __rt.attr(__el1, "class", ("add-" + __rt.str(__rt.pyKey(product(), "id")) + " rounded bg-white/10 px-2 text-sm")));
   __el1.addEventListener("click", () => set_cart([...cart.get(), product()]));
   const __txt2 = document.createTextNode("Add");
   __el1.appendChild(__txt2);
@@ -44,11 +44,11 @@ export function AddButton(__props = {}) {
 export function Products() {
   const __el1 = document.createElement("ul");
   __el1.className = "space-y-1";
-  const __list2 = __rt.each(() => PRODUCTS, (product) => product["id"], (product) => {
+  const __list2 = __rt.each(() => PRODUCTS, (product) => __rt.pyKey(product, "id"), (product) => {
     const __el3 = document.createElement("li");
     __el3.className = "flex justify-between";
     const __txt4 = document.createTextNode("");
-    __rt.effect(() => { __txt4.data = (__rt.str(product.get()["name"]) + " " + __rt.pyFormat(product.get()["price"], ".2f", false) + " "); });
+    __rt.effect(() => { __txt4.data = (__rt.str(__rt.pyKey(product.get(), "name")) + " " + __rt.pyFormat(__rt.pyKey(product.get(), "price"), ".2f", false) + " "); });
     __el3.appendChild(__txt4);
     const __c5 = AddButton({ product: () => product.get() });
     __el3.appendChild(__c5);
@@ -68,7 +68,7 @@ export function CartPanel() {
     return __txt4;
   }, () => {
     const __txt5 = document.createTextNode("");
-    __rt.effect(() => { __txt5.data = __rt.str(__rt.pyJoin(", ", cart.get().map((item) => item["name"]))); });
+    __rt.effect(() => { __txt5.data = __rt.str(__rt.pyJoin(", ", cart.get().map((item) => __rt.pyKey(item, "name")))); });
     return __txt5;
   });
   __el2.appendChild(__show3);

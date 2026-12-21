@@ -1,0 +1,5 @@
+error: `stack.push()` changes `stack`, an object this function did not make: Python would change the caller's object too, and spidder never changes a live value in place. Call it on an object made here (`x = Stack(...)`), or give the class a method that returns a new object
+  --> class_change_method.py:17:9
+   |
+17 |         stack.push("plate")
+   |         ^

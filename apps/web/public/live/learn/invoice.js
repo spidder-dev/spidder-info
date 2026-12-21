@@ -7,15 +7,15 @@ export const TAX = 0.2;
 export function initials(name) {
   let words;
   words = __rt.pySplit(name);
-  return __rt.pyJoin("", __rt.list(words).map((word) => __rt.pyUpper(word.at(0))));
+  return __rt.pyJoin("", __rt.list(words).map((word) => __rt.pyUpper(__rt.pyItem(word, 0))));
 }
 
 export function subtotal(items) {
-  return __rt.pySum(__rt.list(items).map((item) => __rt.pyMul(item["price"], item["qty"])));
+  return __rt.pySum(__rt.list(items).map((item) => __rt.pyMul(__rt.pyKey(item, "price"), __rt.pyKey(item, "qty"))));
 }
 
 export function change_qty(items, name, by) {
-  return __rt.list(items).map((item) => (__rt.eq(item["name"], name) ? ({...item, "qty": __rt.pyMax(__rt.pyAdd(item["qty"], by), 0)}) : item));
+  return __rt.list(items).map((item) => (__rt.eq(__rt.pyKey(item, "name"), name) ? ({...item, "qty": __rt.pyMax(__rt.pyAdd(__rt.pyKey(item, "qty"), by), 0)}) : item));
 }
 
 export function Invoice() {
@@ -34,30 +34,30 @@ export function Invoice() {
   __el1.appendChild(__el2);
   const __el4 = document.createElement("ul");
   __el4.className = "divide-y divide-white/10";
-  const __list5 = __rt.each(() => __rt.pyEnumerate(items.get(), 1), ([i, item]) => item["name"], (__item0) => {
+  const __list5 = __rt.each(() => __rt.pyEnumerate(items.get(), 1), ([i, item]) => __rt.pyKey(item, "name"), (__item0) => {
     const __el6 = document.createElement("li");
     __el6.className = "flex items-center gap-2 py-2";
     const __el7 = document.createElement("span");
     __el7.className = "flex-1 whitespace-pre";
     const __txt8 = document.createTextNode("");
-    __rt.effect(() => { __txt8.data = (__rt.str(__item0.get().at(0)) + ". " + __rt.pyFormat(__item0.get().at(1)["name"], "\u003c8", false)); });
+    __rt.effect(() => { __txt8.data = (__rt.str(__item0.get().at(0)) + ". " + __rt.pyFormat(__rt.pyKey(__item0.get().at(1), "name"), "\u003c8", false)); });
     __el7.appendChild(__txt8);
     __el6.appendChild(__el7);
     const __el9 = document.createElement("button");
     __el9.className = "size-7 rounded-md border border-white/15 text-white hover:bg-white/10";
-    __el9.addEventListener("click", () => set_items(change_qty(items.get(), __item0.get().at(1)["name"], -1)));
+    __el9.addEventListener("click", () => set_items(change_qty(items.get(), __rt.pyKey(__item0.get().at(1), "name"), -1)));
     const __txt10 = document.createTextNode("−");
     __el9.appendChild(__txt10);
     __el6.appendChild(__el9);
     const __el11 = document.createElement("span");
     __el11.className = "whitespace-pre";
     const __txt12 = document.createTextNode("");
-    __rt.effect(() => { __txt12.data = (__rt.pyFormat(__item0.get().at(1)["qty"], ">2", false) + " × " + __rt.str(money(__item0.get().at(1)["price"]))); });
+    __rt.effect(() => { __txt12.data = (__rt.pyFormat(__rt.pyKey(__item0.get().at(1), "qty"), ">2", false) + " × " + __rt.str(money(__rt.pyKey(__item0.get().at(1), "price")))); });
     __el11.appendChild(__txt12);
     __el6.appendChild(__el11);
     const __el13 = document.createElement("button");
     __el13.className = "size-7 rounded-md border border-white/15 text-white hover:bg-white/10";
-    __el13.addEventListener("click", () => set_items(change_qty(items.get(), __item0.get().at(1)["name"], 1)));
+    __el13.addEventListener("click", () => set_items(change_qty(items.get(), __rt.pyKey(__item0.get().at(1), "name"), 1)));
     const __txt14 = document.createTextNode("+");
     __el13.appendChild(__txt14);
     __el6.appendChild(__el13);
@@ -74,7 +74,7 @@ export function Invoice() {
   const __el17 = document.createElement("p");
   __el17.className = "whitespace-pre text-zinc-300";
   const __txt18 = document.createTextNode("");
-  __rt.effect(() => { __txt18.data = ("Tax " + __rt.pyFormat(TAX, ".0%", false) + "   " + __rt.pyFormat(money(__rt.pyMul(subtotal(items.get()), TAX)), ">10", false)); });
+  __rt.effect(() => { __txt18.data = ("Tax " + __rt.pyFormat(TAX, ".0%", false, true) + "   " + __rt.pyFormat(money(__rt.pyMul(subtotal(items.get()), TAX)), ">10", false)); });
   __el17.appendChild(__txt18);
   __el1.appendChild(__el17);
   const __el19 = document.createElement("p");

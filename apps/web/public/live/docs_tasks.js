@@ -20,18 +20,18 @@ export function TaskRow(__props = {}) {
   const __el1 = document.createElement("li");
   __el1.className = "flex items-center justify-between gap-4 rounded-lg border border-white/10 px-3 py-2 text-sm";
   const __el2 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el2, "class", (__rt.truthy(task()["done"]) ? "text-zinc-500 line-through" : "text-zinc-200")));
+  __rt.effect(() => __rt.attr(__el2, "class", (__rt.truthy(__rt.pyKey(task(), "done")) ? "text-zinc-500 line-through" : "text-zinc-200")));
   const __txt3 = document.createTextNode("");
-  __rt.effect(() => { __txt3.data = __rt.str(task()["text"]); });
+  __rt.effect(() => { __txt3.data = __rt.str(__rt.pyKey(task(), "text")); });
   __el2.appendChild(__txt3);
   __el1.appendChild(__el2);
   const __el4 = document.createElement("div");
   __el4.className = "flex items-center gap-3";
-  const __c5 = Badge({ label: () => (__rt.truthy(task()["done"]) ? "done" : "open"), done: () => task()["done"] });
+  const __c5 = Badge({ label: () => (__rt.truthy(__rt.pyKey(task(), "done")) ? "done" : "open"), done: () => __rt.pyKey(task(), "done") });
   __el4.appendChild(__c5);
   const __el6 = document.createElement("button");
   __el6.className = "text-xs text-zinc-400 underline hover:text-white";
-  __el6.addEventListener("click", () => on_toggle(task()["id"]));
+  __el6.addEventListener("click", () => on_toggle(__rt.pyKey(task(), "id")));
   const __txt7 = document.createTextNode("Toggle");
   __el6.appendChild(__txt7);
   __el4.appendChild(__el6);
@@ -45,8 +45,8 @@ export function Tasks() {
 
   const __el1 = document.createElement("ul");
   __el1.className = "flex w-80 max-w-full flex-col gap-2";
-  const __list2 = __rt.each(() => tasks.get(), (task) => task["id"], (task) => {
-    const __c3 = TaskRow({ task: () => task.get(), on_toggle: (id) => set_tasks(tasks.get().map((t) => (__rt.eq(t["id"], id) ? ({...t, "done": (!__rt.truthy(t["done"]))}) : t))) });
+  const __list2 = __rt.each(() => tasks.get(), (task) => __rt.pyKey(task, "id"), (task) => {
+    const __c3 = TaskRow({ task: () => task.get(), on_toggle: (id) => set_tasks(tasks.get().map((t) => (__rt.eq(__rt.pyKey(t, "id"), id) ? ({...t, "done": (!__rt.truthy(__rt.pyKey(t, "done")))}) : t))) });
     return __c3;
   });
   __el1.appendChild(__list2);

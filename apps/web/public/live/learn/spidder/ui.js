@@ -110,36 +110,36 @@ export function file_size_label(size) {
   let kb, mb;
   kb = __rt.pyDiv(size, 1000);
   mb = __rt.pyDiv(kb, 1000);
-  return ((size < 1000) ? (__rt.str(size) + " B") : ((kb < 999.5) ? (__rt.pyFormat(kb, ".0f", false) + " KB") : ((mb < 999.5) ? (((mb >= 10) || __rt.eq(mb, __rt.pyInt(mb))) ? (__rt.pyFormat(mb, ".0f", false) + " MB") : (__rt.pyFormat(mb, ".1f", false) + " MB")) : (__rt.pyFormat(__rt.pyDiv(mb, 1000), ".1f", false) + " GB"))));
+  return ((size < 1000) ? (__rt.str(size) + " B") : ((kb < 999.5) ? (__rt.pyFormat(kb, ".0f", false, true) + " KB") : ((mb < 999.5) ? (((mb >= 10) || __rt.eq(mb, __rt.pyInt(mb))) ? (__rt.pyFormat(mb, ".0f", false, true) + " MB") : (__rt.pyFormat(mb, ".1f", false, true) + " MB")) : (__rt.pyFormat(__rt.pyDiv(mb, 1000), ".1f", false, true) + " GB"))));
 }
 
 export function file_extension(file) {
   let parts;
-  parts = __rt.pySplit(file["name"], ".");
-  return (__rt.truthy(__rt.and((__rt.len(parts) > 1), () => parts.at(-1))) ? __rt.pySlice(__rt.pyUpper(parts.at(-1)), null, 4, null) : "FILE");
+  parts = __rt.pySplit(__rt.pyKey(file, "name"), ".");
+  return (__rt.truthy(__rt.and((__rt.len(parts) > 1), () => __rt.pyPosition(parts, -1))) ? __rt.pySlice(__rt.pyUpper(__rt.pyPosition(parts, -1)), null, 4, null) : "FILE");
 }
 
 export function file_is_image(file) {
-  return __rt.pyStartswith(file["type"], "image/");
+  return __rt.pyStartswith(__rt.pyKey(file, "type"), "image/");
 }
 
 export function file_problem(file, accept, max_size) {
   let name, kind, wanted, matches;
-  name = __rt.pyLower(file["name"]);
-  kind = __rt.pyLower(file["type"]);
+  name = __rt.pyLower(__rt.pyKey(file, "name"));
+  kind = __rt.pyLower(__rt.pyKey(file, "type"));
   wanted = __rt.pySplit(accept, ",").filter((entry) => __rt.pyStrip(entry)).map((entry) => __rt.pyLower(__rt.pyStrip(entry)));
   matches = __rt.list(wanted).filter((entry) => (__rt.pyStartswith(entry, ".") ? __rt.pyEndswith(name, entry) : (__rt.pyEndswith(entry, "/*") ? __rt.pyStartswith(kind, __rt.pySlice(entry, null, -1, null)) : __rt.eq(kind, entry))));
-  return (__rt.truthy(__rt.and(wanted, () => (!__rt.truthy(matches)))) ? "it isn't an accepted type" : (__rt.truthy(__rt.and(max_size, () => __rt.pyGt(file["size"], max_size))) ? ("it's larger than " + __rt.str(file_size_label(max_size))) : ""));
+  return (__rt.truthy(__rt.and(wanted, () => (!__rt.truthy(matches)))) ? "it isn't an accepted type" : (__rt.truthy(__rt.and(max_size, () => __rt.pyGt(__rt.pyKey(file, "size"), max_size))) ? ("it's larger than " + __rt.str(file_size_label(max_size))) : ""));
 }
 
 export function file_turned_away(chosen, accept, max_size) {
   let problem;
-  problem = (__rt.truthy(chosen) ? file_problem(chosen.at(0), accept, max_size) : "");
-  return (__rt.truthy(problem) ? (__rt.str(chosen.at(0)["name"]) + " can't be used: " + __rt.str(problem) + ".") : "");
+  problem = (__rt.truthy(chosen) ? file_problem(__rt.pyItem(chosen, 0), accept, max_size) : "");
+  return (__rt.truthy(problem) ? (__rt.str(__rt.pyKey(__rt.pyItem(chosen, 0), "name")) + " can't be used: " + __rt.str(problem) + ".") : "");
 }
 
 export function files_fresh(files, chosen, accept, max_size) {
-  return __rt.list(chosen).filter((f) => ((!__rt.truthy(file_problem(f, accept, max_size))) && (!__rt.truthy(__rt.list(files).filter((g) => (__rt.eq(g["name"], f["name"]) && __rt.eq(g["size"], f["size"])))))));
+  return __rt.list(chosen).filter((f) => ((!__rt.truthy(file_problem(f, accept, max_size))) && (!__rt.truthy(__rt.list(files).filter((g) => (__rt.eq(__rt.pyKey(g, "name"), __rt.pyKey(f, "name")) && __rt.eq(__rt.pyKey(g, "size"), __rt.pyKey(f, "size"))))))));
 }
 
 export function files_added(files, chosen, accept, max_size, max_files) {
@@ -154,8 +154,8 @@ export function files_skipped(files, chosen, accept, max_size, max_files) {
   wrong = __rt.list(chosen).filter((f) => __rt.truthy(file_problem(f, accept, max_size)));
   taken = __rt.pySub(__rt.len(files_added(files, chosen, accept, max_size, max_files)), __rt.len(files));
   fresh = files_fresh(files, chosen, accept, max_size);
-  first = (__rt.truthy(wrong) ? (__rt.str(wrong.at(0)["name"]) + " wasn't added: " + __rt.str(file_problem(wrong.at(0), accept, max_size)) + ".") : "");
-  many = (__rt.truthy(wrong) ? (__rt.str(__rt.len(wrong)) + " files weren't added. " + __rt.str(wrong.at(0)["name"]) + ": " + __rt.str(file_problem(wrong.at(0), accept, max_size)) + ".") : "");
+  first = (__rt.truthy(wrong) ? (__rt.str(__rt.pyKey(__rt.pyPosition(wrong, 0), "name")) + " wasn't added: " + __rt.str(file_problem(__rt.pyPosition(wrong, 0), accept, max_size)) + ".") : "");
+  many = (__rt.truthy(wrong) ? (__rt.str(__rt.len(wrong)) + " files weren't added. " + __rt.str(__rt.pyKey(__rt.pyPosition(wrong, 0), "name")) + ": " + __rt.str(file_problem(__rt.pyPosition(wrong, 0), accept, max_size)) + ".") : "");
   full = ((taken < __rt.len(fresh)) ? ("You can add up to " + __rt.str(max_files) + " files.") : "");
   return __rt.pyAdd(__rt.pyAdd(((__rt.len(wrong) > 1) ? many : first), (__rt.truthy(__rt.and(wrong, () => full)) ? " " : "")), full);
 }
@@ -163,7 +163,7 @@ export function files_skipped(files, chosen, accept, max_size, max_files) {
 export function files_total_label(files) {
   let count, total;
   count = __rt.len(files);
-  total = __rt.pySum(__rt.list(files).map((f) => f["size"]));
+  total = __rt.pySum(__rt.list(files).map((f) => __rt.pyKey(f, "size")));
   return (__rt.str(count) + " file" + __rt.str(((count === 1) ? "" : "s")) + " · " + __rt.str(file_size_label(total)));
 }
 
@@ -386,7 +386,7 @@ export function Avatar(__props = {}) {
   const size = __props.size ?? (() => "md");
   const className = __props.className ?? (() => "");
 
-  const initials = __rt.computed(() => __rt.pyUpper(__rt.pyJoin("", __rt.pySlice(__rt.pySplit(name()).map((part) => part.at(0)), null, 2, null))));
+  const initials = __rt.computed(() => __rt.pyUpper(__rt.pyJoin("", __rt.pySlice(__rt.pySplit(name()).map((part) => __rt.pyItem(part, 0)), null, 2, null))));
   const letters = __rt.computed(() => "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
   const tone = __rt.computed(() => __rt.pyMod((__rt.pyFind(letters.get(), __rt.pySlice(initials.get(), null, 1, null)) + __rt.pyFind(letters.get(), __rt.pySlice(initials.get(), -1, null, null)) + __rt.len(name())), 6));
 
@@ -471,9 +471,14 @@ export function TextField(__props = {}) {
   const hint = __props.hint ?? (() => "");
   const error = __props.error ?? (() => "");
   const icon = __props.icon ?? (() => "");
+  const id = __props.id ?? (() => "");
+  const autocomplete = __props.autocomplete ?? (() => "");
+  const on_blur = __props.on_blur ?? null;
   const className = __props.className ?? (() => "");
 
-  const field = __rt.uniqueId("field");
+  const generated = __rt.uniqueId("field");
+  const field = __rt.computed(() => (id() ? id() : generated));
+
   const __el1 = document.createElement("label");
   __el1.className = "group/field flex flex-col gap-1.5";
   const __show2 = __rt.when(() => label(), () => {
@@ -497,19 +502,22 @@ export function TextField(__props = {}) {
   __el5.appendChild(__show6);
   const __el9 = document.createElement("input");
   __rt.effect(() => __rt.attr(__el9, "class", __rt.mergeClasses(("h-10 w-full rounded-lg bg-white px-3 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset transition duration-150 forced-colors:border placeholder:text-zinc-500 focus:outline-4 focus:outline-offset-0 " + __rt.str((icon() ? "pl-9.5 " : "")) + __rt.str((error() ? "ring-red-300 focus:ring-red-500 focus:outline-red-500/15" : "ring-zinc-950/12 hover:ring-zinc-950/20 focus:ring-accent focus:outline-accent/10"))), className())));
+  __rt.effect(() => __rt.attr(__el9, "id", (id() ? id() : null)));
   __rt.effect(() => __rt.attr(__el9, "type", type()));
   __rt.effect(() => __rt.attr(__el9, "value", value()));
+  __rt.effect(() => __rt.attr(__el9, "autocomplete", (autocomplete() ? autocomplete() : null)));
   __rt.effect(() => __rt.attr(__el9, "placeholder", placeholder()));
   __rt.effect(() => __rt.attr(__el9, "aria-label", (label() ? label() : (placeholder() ? placeholder() : null))));
   __rt.effect(() => __rt.attr(__el9, "aria-invalid", (error() ? "true" : null)));
-  __rt.effect(() => __rt.attr(__el9, "aria-describedby", (error() ? (__rt.str(field) + "-error") : (hint() ? (__rt.str(field) + "-hint") : null))));
+  __rt.effect(() => __rt.attr(__el9, "aria-describedby", (error() ? (__rt.str(field.get()) + "-error") : (hint() ? (__rt.str(field.get()) + "-hint") : null))));
   __el9.addEventListener("input", (__e) => { if (on_input) on_input(__rt.value(__e)); });
+  __el9.addEventListener("blur", () => { if (on_blur) on_blur(); });
   __el5.appendChild(__el9);
   __el1.appendChild(__el5);
   const __show10 = __rt.when(() => error(), () => {
     const __el11 = document.createElement("span");
     __el11.className = "flex items-center gap-1.5 text-xs font-medium text-red-600";
-    __rt.attr(__el11, "id", (__rt.str(field) + "-error"));
+    __rt.effect(() => __rt.attr(__el11, "id", (__rt.str(field.get()) + "-error")));
     const __c12 = Icon({ name: () => "error", size: () => "sm" });
     __el11.appendChild(__c12);
     const __el13 = document.createElement("span");
@@ -522,7 +530,7 @@ export function TextField(__props = {}) {
     const __show15 = __rt.when(() => hint(), () => {
       const __el16 = document.createElement("span");
       __el16.className = "text-xs text-zinc-500";
-      __rt.attr(__el16, "id", (__rt.str(field) + "-hint"));
+      __rt.effect(() => __rt.attr(__el16, "id", (__rt.str(field.get()) + "-hint")));
       const __txt17 = document.createTextNode("");
       __rt.effect(() => { __txt17.data = __rt.str(hint()); });
       __el16.appendChild(__txt17);
@@ -701,7 +709,7 @@ export function RadioGroup(__props = {}) {
   const __el5 = document.createElement("span");
   __rt.effect(() => __rt.attr(__el5, "class", ("grid gap-3 " + __rt.str(((cards.get() && (columns() === 2)) ? "sm:grid-cols-2" : ((cards.get() && (columns() >= 3)) ? "sm:grid-cols-3" : ""))))));
   const __list6 = __rt.each(() => __rt.pyEnumerate(items.get()), null, (__item1) => {
-    const __c7 = _RadioChoice({ group: () => group, i: () => __item1.get().at(0), item: () => __item1.get().at(1), picked: () => __rt.eq(__item1.get().at(1)["value"], value()), cards: () => cards.get(), off: () => __rt.or(disabled(), () => __rt.pyGet(__item1.get().at(1), "disabled", false)), on_change: on_change });
+    const __c7 = _RadioChoice({ group: () => group, i: () => __item1.get().at(0), item: () => __item1.get().at(1), picked: () => __rt.eq(__rt.pyKey(__item1.get().at(1), "value"), value()), cards: () => cards.get(), off: () => __rt.or(disabled(), () => __rt.pyGet(__item1.get().at(1), "disabled", false)), on_change: on_change });
     return __c7;
   });
   __el5.appendChild(__list6);
@@ -726,12 +734,12 @@ export function _RadioChoice(__props = {}) {
   __el2.className = "peer sr-only";
   __el2.setAttribute("type", "radio");
   __rt.effect(() => __rt.attr(__el2, "name", group()));
-  __rt.effect(() => __rt.attr(__el2, "value", item()["value"]));
+  __rt.effect(() => __rt.attr(__el2, "value", __rt.pyKey(item(), "value")));
   __rt.effect(() => __rt.attr(__el2, "checked", picked()));
   __rt.effect(() => __rt.attr(__el2, "disabled", off()));
-  __rt.effect(() => __rt.attr(__el2, "aria-label", item()["label"]));
+  __rt.effect(() => __rt.attr(__el2, "aria-label", __rt.pyKey(item(), "label")));
   __rt.effect(() => __rt.attr(__el2, "aria-describedby", (__rt.truthy(description.get()) ? (__rt.str(group()) + "-" + __rt.str(i()) + "-description") : null)));
-  __el2.addEventListener("change", (__e) => { const _ = __rt.value(__e); on_change(item()["value"]); });
+  __el2.addEventListener("change", (__e) => { const _ = __rt.value(__e); on_change(__rt.pyKey(item(), "value")); });
   __el1.appendChild(__el2);
   const __el3 = document.createElement("span");
   __rt.effect(() => __rt.attr(__el3, "class", ("mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full transition duration-150 motion-reduce:transition-none forced-colors:border forced-colors:border-[color:CanvasText] " + __rt.str((cards() ? "order-last ml-auto " : "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent/50 ")) + __rt.str((off() ? "" : "group-active:scale-90 ")) + __rt.str((picked() ? "bg-accent bg-linear-to-b from-white/15 to-transparent ring-1 ring-accent-strong shadow-sm shadow-accent/30 forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText]" : ("bg-white ring-1 ring-zinc-950/15 shadow-[0_1px_2px_rgb(24_24_27/0.05)] " + __rt.str((off() ? "" : "group-hover:ring-accent/40"))))))));
@@ -744,7 +752,7 @@ export function _RadioChoice(__props = {}) {
   const __el6 = document.createElement("span");
   __rt.effect(() => __rt.attr(__el6, "class", ("text-sm font-medium " + __rt.str(((cards() && picked()) ? "text-accent-ink" : "text-zinc-900")))));
   const __txt7 = document.createTextNode("");
-  __rt.effect(() => { __txt7.data = __rt.str(item()["label"]); });
+  __rt.effect(() => { __txt7.data = __rt.str(__rt.pyKey(item(), "label")); });
   __el6.appendChild(__txt7);
   __el5.appendChild(__el6);
   const __show8 = __rt.when(() => __rt.truthy(description.get()), () => {
@@ -858,7 +866,7 @@ export function Slider(__props = {}) {
   __rt.effect(() => __rt.attr(__el9, "class", ("absolute inset-x-0 overflow-hidden rounded-full forced-colors:border forced-colors:border-[color:CanvasText] " + __rt.str((thick.get() ? "h-6 bg-zinc-950/[0.06] inset-shadow-[0_1px_2px_rgb(24_24_27/0.1)]" : "h-1.5 bg-zinc-950/[0.08] inset-shadow-[0_1px_1px_rgb(24_24_27/0.08)]")))));
   const __el10 = document.createElement("div");
   __el10.className = "h-full rounded-full bg-accent bg-linear-to-b from-white/15 to-transparent forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:bg-none";
-  __rt.effect(() => __rt.attr(__el10, "style", ("width: calc(" + __rt.str(part.get()) + "% + " + __rt.str(reach.get()) + "px)")));
+  __rt.effect(() => __rt.attr(__el10, "style", ("width: calc(" + __rt.str(part.get()) + "% + " + __rt.floatStr(reach.get()) + "px)")));
   __el9.appendChild(__el10);
   __el8.appendChild(__el9);
   const __el11 = document.createElement("input");
@@ -1112,7 +1120,7 @@ export function Tabs(__props = {}) {
     __rt.effect(() => __rt.attr(__el4, "aria-controls", (__rt.eq(__item1.get().at(1), selected()) ? (__rt.str(row) + "-panel") : null)));
     __rt.effect(() => __rt.attr(__el4, "tabindex", ((__rt.eq(__item1.get().at(1), selected()) || ((__item1.get().at(0) === 0) && (!__rt.truthy(at.get())))) ? "0" : "-1")));
     __el4.addEventListener("click", () => on_select(__item1.get().at(1)));
-    __el4.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); ((key === "ArrowRight") ? (on_select(__rt.pyAt(tabs(), __rt.pyMod(__rt.pyAdd(__item1.get().at(0), 1), __rt.len(tabs())))), __rt.focus((__rt.str(row) + "-" + __rt.str(__rt.pyMod(__rt.pyAdd(__item1.get().at(0), 1), __rt.len(tabs())))))) : ((key === "ArrowLeft") ? (on_select(__rt.pyAt(tabs(), __rt.pyMod(__rt.pySub(__item1.get().at(0), 1), __rt.len(tabs())))), __rt.focus((__rt.str(row) + "-" + __rt.str(__rt.pyMod(__rt.pySub(__item1.get().at(0), 1), __rt.len(tabs())))))) : ((key === "Home") ? (on_select(tabs().at(0)), __rt.focus((__rt.str(row) + "-0"))) : ((key === "End") ? (on_select(__rt.pyAt(tabs(), last.get())), __rt.focus((__rt.str(row) + "-" + __rt.str(last.get())))) : undefined)))); });
+    __el4.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); ((key === "ArrowRight") ? (on_select(__rt.pyAt(tabs(), __rt.pyMod(__rt.pyAdd(__item1.get().at(0), 1), __rt.len(tabs())))), __rt.focus((__rt.str(row) + "-" + __rt.str(__rt.pyMod(__rt.pyAdd(__item1.get().at(0), 1), __rt.len(tabs())))))) : ((key === "ArrowLeft") ? (on_select(__rt.pyAt(tabs(), __rt.pyMod(__rt.pySub(__item1.get().at(0), 1), __rt.len(tabs())))), __rt.focus((__rt.str(row) + "-" + __rt.str(__rt.pyMod(__rt.pySub(__item1.get().at(0), 1), __rt.len(tabs())))))) : ((key === "Home") ? (on_select(__rt.pyPosition(tabs(), 0)), __rt.focus((__rt.str(row) + "-0"))) : ((key === "End") ? (on_select(__rt.pyAt(tabs(), last.get())), __rt.focus((__rt.str(row) + "-" + __rt.str(last.get())))) : undefined)))); });
     const __txt5 = document.createTextNode("");
     __rt.effect(() => { __txt5.data = __rt.str(__item1.get().at(1)); });
     __el4.appendChild(__txt5);
@@ -1124,7 +1132,7 @@ export function Tabs(__props = {}) {
   __rt.attr(__el6, "class", ("rounded-lg empty:hidden " + __rt.str(ACCENT_RING)));
   __rt.attr(__el6, "id", (__rt.str(row) + "-panel"));
   __el6.setAttribute("role", "tabpanel");
-  __rt.effect(() => __rt.attr(__el6, "aria-labelledby", (__rt.truthy(at.get()) ? (__rt.str(row) + "-" + __rt.str(at.get().at(0))) : null)));
+  __rt.effect(() => __rt.attr(__el6, "aria-labelledby", (__rt.truthy(at.get()) ? (__rt.str(row) + "-" + __rt.str(__rt.pyPosition(at.get(), 0))) : null)));
   __el6.setAttribute("tabindex", "0");
   const __slot7 = children ? children() : document.createDocumentFragment();
   __el6.appendChild(__slot7);
@@ -1223,7 +1231,7 @@ export function Toast(__props = {}) {
   __el1.appendChild(__el10);
   const __el12 = document.createElement("div");
   __rt.effect(() => __rt.attr(__el12, "class", ("absolute inset-x-0 bottom-0 h-0.5 origin-left transition-transform duration-100 ease-linear " + __rt.str(((tone() === "success") ? "bg-linear-to-r from-emerald-400 to-teal-300" : ((tone() === "error") ? "bg-linear-to-r from-red-400 to-rose-300" : "bg-linear-to-r from-white/70 to-white/30"))))));
-  __rt.effect(() => __rt.attr(__el12, "style", ("transform: scaleX(" + __rt.str(__rt.pyDiv(left.get(), __rt.pyRound(__rt.pyMul(seconds(), 10)))) + ")")));
+  __rt.effect(() => __rt.attr(__el12, "style", ("transform: scaleX(" + __rt.floatStr(__rt.pyDiv(left.get(), __rt.pyRound(__rt.pyMul(seconds(), 10)))) + ")")));
   __el1.appendChild(__el12);
   return __el1;
 }
@@ -1678,23 +1686,23 @@ export function Accordion(__props = {}) {
     const __el5 = document.createElement("button");
     __rt.effect(() => __rt.attr(__el5, "class", ("group flex w-full items-center justify-between gap-4 text-left text-sm font-medium text-zinc-900 transition-colors " + __rt.str(ACCENT_RING) + __rt.str((cards.get() ? " rounded-2xl px-5 py-4 hover:bg-zinc-950/[0.02]" : " rounded-md py-4 hover:text-zinc-600")))));
     __rt.effect(() => __rt.attr(__el5, "id", (__rt.str(accordion) + "-" + __rt.str(__item1.get().at(0)))));
-    __rt.effect(() => __rt.attr(__el5, "aria-expanded", (__rt.contains(opened.get(), __item1.get().at(1)["title"]) ? "true" : "false")));
+    __rt.effect(() => __rt.attr(__el5, "aria-expanded", (__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "true" : "false")));
     __rt.effect(() => __rt.attr(__el5, "aria-controls", (__rt.str(accordion) + "-" + __rt.str(__item1.get().at(0)) + "-panel")));
-    __el5.addEventListener("click", () => set_opened((__rt.contains(opened.get(), __item1.get().at(1)["title"]) ? opened.get().filter((title) => (!__rt.eq(title, __item1.get().at(1)["title"]))) : (multiple() ? [...opened.get(), __item1.get().at(1)["title"]] : [__item1.get().at(1)["title"]]))));
+    __el5.addEventListener("click", () => set_opened((__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? opened.get().filter((title) => (!__rt.eq(title, __rt.pyKey(__item1.get().at(1), "title")))) : (multiple() ? [...opened.get(), __rt.pyKey(__item1.get().at(1), "title")] : [__rt.pyKey(__item1.get().at(1), "title")]))));
     const __el6 = document.createElement("span");
     const __txt7 = document.createTextNode("");
-    __rt.effect(() => { __txt7.data = __rt.str(__item1.get().at(1)["title"]); });
+    __rt.effect(() => { __txt7.data = __rt.str(__rt.pyKey(__item1.get().at(1), "title")); });
     __el6.appendChild(__txt7);
     __el5.appendChild(__el6);
     const __el8 = document.createElement("span");
-    __rt.effect(() => __rt.attr(__el8, "class", ("grid size-6 shrink-0 place-items-center rounded-full text-zinc-500 transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none " + __rt.str((cards.get() ? ("bg-zinc-950/[0.04] group-hover:bg-zinc-950/[0.07] " + __rt.str((__rt.contains(opened.get(), __item1.get().at(1)["title"]) ? "rotate-45 bg-accent-soft text-accent-ink" : ""))) : (__rt.contains(opened.get(), __item1.get().at(1)["title"]) ? "rotate-180" : ""))))));
+    __rt.effect(() => __rt.attr(__el8, "class", ("grid size-6 shrink-0 place-items-center rounded-full text-zinc-500 transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none " + __rt.str((cards.get() ? ("bg-zinc-950/[0.04] group-hover:bg-zinc-950/[0.07] " + __rt.str((__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "rotate-45 bg-accent-soft text-accent-ink" : ""))) : (__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "rotate-180" : ""))))));
     const __c9 = Icon({ name: () => (cards.get() ? "plus" : "chevron-down"), size: () => "sm" });
     __el8.appendChild(__c9);
     __el5.appendChild(__el8);
     __el4.appendChild(__el5);
     __el3.appendChild(__el4);
     const __el10 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el10, "class", ("grid transition-[grid-template-rows,visibility] duration-300 ease-out motion-reduce:transition-none " + __rt.str((__rt.contains(opened.get(), __item1.get().at(1)["title"]) ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]")))));
+    __rt.effect(() => __rt.attr(__el10, "class", ("grid transition-[grid-template-rows,visibility] duration-300 ease-out motion-reduce:transition-none " + __rt.str((__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]")))));
     __rt.effect(() => __rt.attr(__el10, "id", (__rt.str(accordion) + "-" + __rt.str(__item1.get().at(0)) + "-panel")));
     __el10.setAttribute("role", "region");
     __rt.effect(() => __rt.attr(__el10, "aria-labelledby", (__rt.str(accordion) + "-" + __rt.str(__item1.get().at(0)))));
@@ -1703,7 +1711,7 @@ export function Accordion(__props = {}) {
     const __el12 = document.createElement("p");
     __rt.effect(() => __rt.attr(__el12, "class", ("pb-4 text-sm/6 whitespace-pre-line text-zinc-600 " + __rt.str((cards.get() ? "px-5 pb-5" : "pr-10")))));
     const __txt13 = document.createTextNode("");
-    __rt.effect(() => { __txt13.data = __rt.str(__item1.get().at(1)["content"]); });
+    __rt.effect(() => { __txt13.data = __rt.str(__rt.pyKey(__item1.get().at(1), "content")); });
     __el12.appendChild(__txt13);
     __el11.appendChild(__el12);
     __el10.appendChild(__el11);
@@ -1749,8 +1757,8 @@ export function Menu(__props = {}) {
     __rt.focusSoon(__el6);
     __rt.effect(() => __rt.attr(__el6, "aria-label", label()));
     __rt.effect(() => __rt.attr(__el6, "aria-activedescendant", (__rt.str(menu) + "-" + __rt.str(active.get()))));
-    __el6.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); ((key === "ArrowDown") ? set_active(__rt.pyMod((active.get() + 1), __rt.len(items()))) : ((key === "ArrowUp") ? set_active(__rt.pyMod(__rt.pySub(active.get(), 1), __rt.len(items()))) : ((key === "Home") ? set_active(0) : ((key === "End") ? set_active(__rt.pySub(__rt.len(items()), 1)) : (((key === "Enter") || (key === " ")) ? (set_open(false), on_select(__rt.pyAt(items(), active.get())["label"])) : (((key === "Escape") || (key === "Tab")) ? set_open(false) : undefined)))))); });
-    const __list7 = __rt.each(() => __rt.pyEnumerate(items()), ([i, item]) => item["label"], (__item1) => {
+    __el6.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); ((key === "ArrowDown") ? set_active(__rt.pyMod((active.get() + 1), __rt.len(items()))) : ((key === "ArrowUp") ? set_active(__rt.pyMod(__rt.pySub(active.get(), 1), __rt.len(items()))) : ((key === "Home") ? set_active(0) : ((key === "End") ? set_active(__rt.pySub(__rt.len(items()), 1)) : (((key === "Enter") || (key === " ")) ? (set_open(false), on_select(__rt.pyKey(__rt.pyAt(items(), active.get()), "label"))) : (((key === "Escape") || (key === "Tab")) ? set_open(false) : undefined)))))); });
+    const __list7 = __rt.each(() => __rt.pyEnumerate(items()), ([i, item]) => __rt.pyKey(item, "label"), (__item1) => {
       const __el8 = document.createElement("button");
       __rt.effect(() => __rt.attr(__el8, "class", ("flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-left text-sm transition-colors duration-75 focus:outline-none " + __rt.str((__rt.truthy(__rt.pyGet(__item1.get().at(1), "danger", false)) ? (__rt.eq(__item1.get().at(0), active.get()) ? "bg-red-50 text-red-700" : "text-red-600") : (__rt.eq(__item1.get().at(0), active.get()) ? "bg-zinc-100 text-zinc-950" : "text-zinc-700"))))));
       __rt.effect(() => __rt.attr(__el8, "id", (__rt.str(menu) + "-" + __rt.str(__item1.get().at(0)))));
@@ -1758,7 +1766,7 @@ export function Menu(__props = {}) {
       __el8.setAttribute("role", "menuitem");
       __rt.effect(() => __rt.attr(__el8, "aria-keyshortcuts", (__rt.truthy(__rt.pyGet(__item1.get().at(1), "shortcut", "")) ? __rt.pyGet(__item1.get().at(1), "shortcut", "") : null)));
       __el8.setAttribute("tabindex", "-1");
-      __el8.addEventListener("click", () => (set_open(false), on_select(__item1.get().at(1)["label"])));
+      __el8.addEventListener("click", () => (set_open(false), on_select(__rt.pyKey(__item1.get().at(1), "label"))));
       __el8.addEventListener("mouseenter", () => set_active(__item1.get().at(0)));
       const __show9 = __rt.when(() => __rt.truthy(__rt.pyGet(__item1.get().at(1), "icon", "")), () => {
         const __el10 = document.createElement("span");
@@ -1771,7 +1779,7 @@ export function Menu(__props = {}) {
       const __el12 = document.createElement("span");
       __el12.className = "flex-1";
       const __txt13 = document.createTextNode("");
-      __rt.effect(() => { __txt13.data = __rt.str(__item1.get().at(1)["label"]); });
+      __rt.effect(() => { __txt13.data = __rt.str(__rt.pyKey(__item1.get().at(1), "label")); });
       __el12.appendChild(__txt13);
       __el8.appendChild(__el12);
       const __show14 = __rt.when(() => __rt.truthy(__rt.pyGet(__item1.get().at(1), "shortcut", "")), () => {
@@ -1923,39 +1931,39 @@ export function Table(__props = {}) {
   const __el3 = document.createElement("thead");
   __el3.className = "border-b border-zinc-950/[0.06] bg-zinc-50/80";
   const __el4 = document.createElement("tr");
-  const __list5 = __rt.each(() => columns(), (column) => column["key"], (column) => {
+  const __list5 = __rt.each(() => columns(), (column) => __rt.pyKey(column, "key"), (column) => {
     const __el6 = document.createElement("th");
     __rt.effect(() => __rt.attr(__el6, "class", ("px-5 py-3 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase " + __rt.str(((__rt.pyGet(column.get(), "align", "left") === "right") ? "text-right" : "text-left")))));
     __el6.setAttribute("scope", "col");
-    __rt.effect(() => __rt.attr(__el6, "aria-sort", (__rt.eq(column.get()["key"], sort_by.get()) ? (descending.get() ? "descending" : "ascending") : null)));
+    __rt.effect(() => __rt.attr(__el6, "aria-sort", (__rt.eq(__rt.pyKey(column.get(), "key"), sort_by.get()) ? (descending.get() ? "descending" : "ascending") : null)));
     const __show7 = __rt.when(() => __rt.truthy(__rt.pyGet(column.get(), "sortable", true)), () => {
       const __el8 = document.createElement("button");
-      __rt.effect(() => __rt.attr(__el8, "class", ("group -mx-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 uppercase transition hover:text-zinc-950 " + __rt.str(ACCENT_RING) + " " + __rt.str((__rt.eq(column.get()["key"], sort_by.get()) ? "text-zinc-950" : "")))));
+      __rt.effect(() => __rt.attr(__el8, "class", ("group -mx-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 uppercase transition hover:text-zinc-950 " + __rt.str(ACCENT_RING) + " " + __rt.str((__rt.eq(__rt.pyKey(column.get(), "key"), sort_by.get()) ? "text-zinc-950" : "")))));
       __el8.setAttribute("type", "button");
-      __el8.addEventListener("click", () => ((!__rt.eq(sort_by.get(), column.get()["key"])) ? (set_sort_by(column.get()["key"]), set_descending(false), set_page(1)) : ((!descending.get()) ? (set_descending(true), set_page(1)) : (set_sort_by(""), set_descending(false), set_page(1)))));
+      __el8.addEventListener("click", () => ((!__rt.eq(sort_by.get(), __rt.pyKey(column.get(), "key"))) ? (set_sort_by(__rt.pyKey(column.get(), "key")), set_descending(false), set_page(1)) : ((!descending.get()) ? (set_descending(true), set_page(1)) : (set_sort_by(""), set_descending(false), set_page(1)))));
       const __el9 = document.createElement("span");
       const __txt10 = document.createTextNode("");
-      __rt.effect(() => { __txt10.data = __rt.str(column.get()["label"]); });
+      __rt.effect(() => { __txt10.data = __rt.str(__rt.pyKey(column.get(), "label")); });
       __el9.appendChild(__txt10);
       __el8.appendChild(__el9);
       const __el11 = document.createElement("span");
-      __rt.effect(() => __rt.attr(__el11, "class", ("transition " + __rt.str((__rt.eq(column.get()["key"], sort_by.get()) ? "opacity-100" : "opacity-0 group-hover:opacity-50")))));
-      const __c12 = Icon({ name: () => ((__rt.eq(column.get()["key"], sort_by.get()) && (!descending.get())) ? "chevron-up" : "chevron-down"), size: () => "sm" });
+      __rt.effect(() => __rt.attr(__el11, "class", ("transition " + __rt.str((__rt.eq(__rt.pyKey(column.get(), "key"), sort_by.get()) ? "opacity-100" : "opacity-0 group-hover:opacity-50")))));
+      const __c12 = Icon({ name: () => ((__rt.eq(__rt.pyKey(column.get(), "key"), sort_by.get()) && (!descending.get())) ? "chevron-up" : "chevron-down"), size: () => "sm" });
       __el11.appendChild(__c12);
       __el8.appendChild(__el11);
       return __el8;
     }, () => {
-      const __show13 = __rt.when(() => __rt.truthy(column.get()["label"]), () => {
+      const __show13 = __rt.when(() => __rt.truthy(__rt.pyKey(column.get(), "label")), () => {
         const __el14 = document.createElement("span");
         const __txt15 = document.createTextNode("");
-        __rt.effect(() => { __txt15.data = __rt.str(column.get()["label"]); });
+        __rt.effect(() => { __txt15.data = __rt.str(__rt.pyKey(column.get(), "label")); });
         __el14.appendChild(__txt15);
         return __el14;
       }, () => {
         const __el16 = document.createElement("span");
         __el16.className = "sr-only";
         const __txt17 = document.createTextNode("");
-        __rt.effect(() => { __txt17.data = __rt.str(column.get()["key"]); });
+        __rt.effect(() => { __txt17.data = __rt.str(__rt.pyKey(column.get(), "key")); });
         __el16.appendChild(__txt17);
         return __el16;
       });
@@ -1972,11 +1980,11 @@ export function Table(__props = {}) {
   const __list19 = __rt.each(() => (page_size() ? __rt.pySlice(shown.get(), start.get(), end.get(), null) : shown.get()), null, (row) => {
     const __el20 = document.createElement("tr");
     __rt.effect(() => __rt.attr(__el20, "class", ("transition-colors hover:bg-zinc-50/80 hover:shadow-[inset_3px_0_0_var(--color-accent)] " + __rt.str((striped() ? "even:bg-zinc-50/60" : "")))));
-    const __list21 = __rt.each(() => columns(), (column) => column["key"], (column) => {
+    const __list21 = __rt.each(() => columns(), (column) => __rt.pyKey(column, "key"), (column) => {
       const __el22 = document.createElement("td");
-      __rt.effect(() => __rt.attr(__el22, "class", ("px-5 py-3.5 whitespace-nowrap " + __rt.str(((__rt.pyGet(column.get(), "align", "left") === "right") ? "text-right text-zinc-700 tabular-nums" : (__rt.eq(column.get()["key"], columns().at(0)["key"]) ? "font-medium text-zinc-950" : "text-zinc-600"))))));
+      __rt.effect(() => __rt.attr(__el22, "class", ("px-5 py-3.5 whitespace-nowrap " + __rt.str(((__rt.pyGet(column.get(), "align", "left") === "right") ? "text-right text-zinc-700 tabular-nums" : (__rt.eq(__rt.pyKey(column.get(), "key"), __rt.pyKey(__rt.pyPosition(columns(), 0), "key")) ? "font-medium text-zinc-950" : "text-zinc-600"))))));
       const __show23 = __rt.when(() => __rt.truthy(cell), () => {
-        const __pick24 = __rt.pick(cell, [{ get: () => row.get() }, { get: () => column.get()["key"] }], () => {
+        const __pick24 = __rt.pick(cell, [{ get: () => row.get() }, { get: () => __rt.pyKey(column.get(), "key") }], () => {
           const __c25 = TableCell({ column: () => column.get(), row: () => row.get() });
           return __c25;
         });
@@ -2039,23 +2047,23 @@ export function TableCell(__props = {}) {
   const __show1 = __rt.when(() => __rt.truthy(__rt.pyGet(column(), "avatar", false)), () => {
     const __el2 = document.createElement("div");
     __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses("flex items-center gap-3", className())));
-    const __c3 = Avatar({ name: () => __rt.str(__rt.pyAt(row(), column()["key"])), size: () => "sm" });
+    const __c3 = Avatar({ name: () => __rt.str(__rt.pyAt(row(), __rt.pyKey(column(), "key"))), size: () => "sm" });
     __el2.appendChild(__c3);
     const __el4 = document.createElement("span");
     const __txt5 = document.createTextNode("");
-    __rt.effect(() => { __txt5.data = __rt.str(__rt.pyAt(row(), column()["key"])); });
+    __rt.effect(() => { __txt5.data = __rt.str(__rt.pyAt(row(), __rt.pyKey(column(), "key"))); });
     __el4.appendChild(__txt5);
     __el2.appendChild(__el4);
     return __el2;
   }, () => {
     const __show6 = __rt.when(() => __rt.truthy(__rt.pyGet(column(), "badge", null)), () => {
-      const __c7 = Badge({ label: () => __rt.str(__rt.pyAt(row(), column()["key"])), tone: () => __rt.pyGet(column()["badge"], __rt.str(__rt.pyAt(row(), column()["key"])), "slate"), dot: () => true, className: () => className() });
+      const __c7 = Badge({ label: () => __rt.str(__rt.pyAt(row(), __rt.pyKey(column(), "key"))), tone: () => __rt.pyGet(__rt.pyKey(column(), "badge"), __rt.str(__rt.pyAt(row(), __rt.pyKey(column(), "key"))), "slate"), dot: () => true, className: () => className() });
       return __c7;
     }, () => {
       const __el8 = document.createElement("span");
       __rt.effect(() => __rt.attr(__el8, "class", className()));
       const __txt9 = document.createTextNode("");
-      __rt.effect(() => { __txt9.data = __rt.str(__rt.pyAt(row(), column()["key"])); });
+      __rt.effect(() => { __txt9.data = __rt.str(__rt.pyAt(row(), __rt.pyKey(column(), "key"))); });
       __el8.appendChild(__txt9);
       return __el8;
     });
@@ -2230,7 +2238,7 @@ export function FilePicker(__props = {}) {
     __rt.dropZone(__el6);
     __el6.addEventListener("dragenter", (__e) => { if (!__rt.dragEdge(__e)) return; set_over((!locked.get())); });
     __el6.addEventListener("dragleave", (__e) => { if (!__rt.dragEdge(__e)) return; set_over(false); });
-    __el6.addEventListener("drop", (__e) => { __e.preventDefault(); const dropped = __rt.dropped(__e); (set_over(false), set_turned_away(file_turned_away(dropped, accept(), max_size())), (__rt.truthy(__rt.and(dropped, () => __rt.and((!locked.get()), () => (!__rt.truthy(file_problem(dropped.at(0), accept(), max_size())))))) ? on_change(dropped.at(0)) : undefined)); });
+    __el6.addEventListener("drop", (__e) => { __e.preventDefault(); const dropped = __rt.dropped(__e); (set_over(false), set_turned_away(file_turned_away(dropped, accept(), max_size())), (__rt.truthy(__rt.and(dropped, () => __rt.and((!locked.get()), () => (!__rt.truthy(file_problem(__rt.pyPosition(dropped, 0), accept(), max_size())))))) ? on_change(__rt.pyPosition(dropped, 0)) : undefined)); });
     const __c7 = _FileDropArea({ action: () => "Choose a file", rest: () => "or drag it here", hint: () => hint(), over: () => over.get(), compact: () => false, invalid: () => __rt.truthy(message.get()), disabled: () => locked.get(), children: () => {
       const __list8 = __rt.each(() => [picks.get()], (n) => __rt.str(n), (n) => {
         const __el9 = document.createElement("input");
@@ -2240,7 +2248,7 @@ export function FilePicker(__props = {}) {
         __rt.effect(() => __rt.attr(__el9, "disabled", locked.get()));
         __rt.effect(() => __rt.attr(__el9, "aria-label", (label() ? label() : "Choose a file")));
         __rt.effect(() => __rt.attr(__el9, "aria-invalid", (message.get() ? "true" : null)));
-        __el9.addEventListener("change", (__e) => { const chosen = __rt.files(__e); (set_picks((picks.get() + 1)), set_turned_away(file_turned_away(chosen, accept(), max_size())), (__rt.truthy(__rt.and(chosen, () => (!__rt.truthy(file_problem(chosen.at(0), accept(), max_size()))))) ? on_change(chosen.at(0)) : undefined)); });
+        __el9.addEventListener("change", (__e) => { const chosen = __rt.files(__e); (set_picks((picks.get() + 1)), set_turned_away(file_turned_away(chosen, accept(), max_size())), (__rt.truthy(__rt.and(chosen, () => (!__rt.truthy(file_problem(__rt.pyPosition(chosen, 0), accept(), max_size()))))) ? on_change(__rt.pyPosition(chosen, 0)) : undefined)); });
         return __el9;
       });
       return __list8;
@@ -2253,16 +2261,16 @@ export function FilePicker(__props = {}) {
     __rt.dropZone(__el10);
     __el10.addEventListener("dragenter", (__e) => { if (!__rt.dragEdge(__e)) return; set_over((!locked.get())); });
     __el10.addEventListener("dragleave", (__e) => { if (!__rt.dragEdge(__e)) return; set_over(false); });
-    __el10.addEventListener("drop", (__e) => { __e.preventDefault(); const dropped = __rt.dropped(__e); (set_over(false), set_turned_away(file_turned_away(dropped, accept(), max_size())), (__rt.truthy(__rt.and(dropped, () => __rt.and((!locked.get()), () => (!__rt.truthy(file_problem(dropped.at(0), accept(), max_size())))))) ? on_change(dropped.at(0)) : undefined)); });
+    __el10.addEventListener("drop", (__e) => { __e.preventDefault(); const dropped = __rt.dropped(__e); (set_over(false), set_turned_away(file_turned_away(dropped, accept(), max_size())), (__rt.truthy(__rt.and(dropped, () => __rt.and((!locked.get()), () => (!__rt.truthy(file_problem(__rt.pyPosition(dropped, 0), accept(), max_size())))))) ? on_change(__rt.pyPosition(dropped, 0)) : undefined)); });
     const __c11 = FileThumbnail({ file: () => file() });
     __el10.appendChild(__c11);
     const __el12 = document.createElement("div");
     __el12.className = "flex min-w-0 flex-1 flex-col gap-0.5 contain-inline-size";
     const __el13 = document.createElement("span");
     __el13.className = "truncate text-sm font-medium text-zinc-900";
-    __rt.effect(() => __rt.attr(__el13, "title", file()["name"]));
+    __rt.effect(() => __rt.attr(__el13, "title", __rt.pyKey(file(), "name")));
     const __txt14 = document.createTextNode("");
-    __rt.effect(() => { __txt14.data = __rt.str(file()["name"]); });
+    __rt.effect(() => { __txt14.data = __rt.str(__rt.pyKey(file(), "name")); });
     __el13.appendChild(__txt14);
     __el12.appendChild(__el13);
     const __show15 = __rt.when(() => uploading(), () => {
@@ -2286,7 +2294,7 @@ export function FilePicker(__props = {}) {
       const __el22 = document.createElement("span");
       __el22.className = "tabular-nums";
       const __txt23 = document.createTextNode("");
-      __rt.effect(() => { __txt23.data = __rt.str(file_size_label(file()["size"])); });
+      __rt.effect(() => { __txt23.data = __rt.str(file_size_label(__rt.pyKey(file(), "size"))); });
       __el22.appendChild(__txt23);
       __el21.appendChild(__el22);
       const __el24 = document.createElement("span");
@@ -2318,14 +2326,14 @@ export function FilePicker(__props = {}) {
     __el32.setAttribute("type", "file");
     __rt.effect(() => __rt.attr(__el32, "accept", accept()));
     __rt.effect(() => __rt.attr(__el32, "disabled", locked.get()));
-    __rt.effect(() => __rt.attr(__el32, "aria-label", ("Replace " + __rt.str(file()["name"]))));
-    __el32.addEventListener("change", (__e) => { const chosen = __rt.files(__e); (set_turned_away(file_turned_away(chosen, accept(), max_size())), (__rt.truthy(__rt.and(chosen, () => (!__rt.truthy(file_problem(chosen.at(0), accept(), max_size()))))) ? on_change(chosen.at(0)) : undefined)); });
+    __rt.effect(() => __rt.attr(__el32, "aria-label", ("Replace " + __rt.str(__rt.pyKey(file(), "name")))));
+    __el32.addEventListener("change", (__e) => { const chosen = __rt.files(__e); (set_turned_away(file_turned_away(chosen, accept(), max_size())), (__rt.truthy(__rt.and(chosen, () => (!__rt.truthy(file_problem(__rt.pyPosition(chosen, 0), accept(), max_size()))))) ? on_change(__rt.pyPosition(chosen, 0)) : undefined)); });
     __el30.appendChild(__el32);
     __el10.appendChild(__el30);
     const __el33 = document.createElement("button");
     __rt.attr(__el33, "class", ("flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-500 transition duration-150 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40 " + __rt.str(ACCENT_RING)));
     __el33.setAttribute("type", "button");
-    __rt.effect(() => __rt.attr(__el33, "aria-label", ("Remove " + __rt.str(file()["name"]))));
+    __rt.effect(() => __rt.attr(__el33, "aria-label", ("Remove " + __rt.str(__rt.pyKey(file(), "name")))));
     __rt.effect(() => __rt.attr(__el33, "disabled", locked.get()));
     __el33.addEventListener("click", () => (set_turned_away(""), on_change(null)));
     const __c34 = Icon({ name: () => "x" });
@@ -2433,7 +2441,7 @@ export function MultiFilePicker(__props = {}) {
     const __el19 = document.createElement("ul");
     __rt.effect(() => __rt.attr(__el19, "class", ((view() === "grid") ? "grid grid-cols-3 gap-2 sm:grid-cols-4" : "flex flex-col gap-2")));
     __el19.setAttribute("aria-label", "Files picked");
-    const __list20 = __rt.each(() => files(), (f) => (__rt.str(f["name"]) + ":" + __rt.str(f["size"])), (f) => {
+    const __list20 = __rt.each(() => files(), (f) => (__rt.str(__rt.pyKey(f, "name")) + ":" + __rt.str(__rt.pyKey(f, "size"))), (f) => {
       const __el21 = document.createElement("li");
       __rt.effect(() => __rt.attr(__el21, "class", ((view() === "grid") ? "group/tile relative aspect-square overflow-hidden rounded-xl ring-1 ring-zinc-950/[0.07] transition duration-300 ease-out starting:scale-95 starting:opacity-0 motion-reduce:transition-none" : (__rt.str(SURFACE) + " flex items-center gap-3 rounded-xl p-2 pr-2.5 transition duration-300 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"))));
       const __show22 = __rt.when(() => (view() === "grid"), () => {
@@ -2450,13 +2458,13 @@ export function MultiFilePicker(__props = {}) {
         const __el27 = document.createElement("span");
         __el27.className = "block truncate text-[11px] font-medium text-white";
         const __txt28 = document.createTextNode("");
-        __rt.effect(() => { __txt28.data = __rt.str(f.get()["name"]); });
+        __rt.effect(() => { __txt28.data = __rt.str(__rt.pyKey(f.get(), "name")); });
         __el27.appendChild(__txt28);
         __el26.appendChild(__el27);
         const __el29 = document.createElement("span");
         __el29.className = "block text-[10px] tabular-nums text-white/70";
         const __txt30 = document.createTextNode("");
-        __rt.effect(() => { __txt30.data = __rt.str(file_size_label(f.get()["size"])); });
+        __rt.effect(() => { __txt30.data = __rt.str(file_size_label(__rt.pyKey(f.get(), "size"))); });
         __el29.appendChild(__txt30);
         __el26.appendChild(__el29);
         return __el26;
@@ -2465,15 +2473,15 @@ export function MultiFilePicker(__props = {}) {
         __el31.className = "flex min-w-0 flex-1 flex-col gap-0.5 contain-inline-size";
         const __el32 = document.createElement("span");
         __el32.className = "truncate text-sm font-medium text-zinc-900";
-        __rt.effect(() => __rt.attr(__el32, "title", f.get()["name"]));
+        __rt.effect(() => __rt.attr(__el32, "title", __rt.pyKey(f.get(), "name")));
         const __txt33 = document.createTextNode("");
-        __rt.effect(() => { __txt33.data = __rt.str(f.get()["name"]); });
+        __rt.effect(() => { __txt33.data = __rt.str(__rt.pyKey(f.get(), "name")); });
         __el32.appendChild(__txt33);
         __el31.appendChild(__el32);
         const __el34 = document.createElement("span");
         __el34.className = "text-xs tabular-nums text-zinc-500";
         const __txt35 = document.createTextNode("");
-        __rt.effect(() => { __txt35.data = (__rt.str(file_size_label(f.get()["size"])) + " · " + __rt.str(((file_extension(f.get()) !== "FILE") ? file_extension(f.get()) : "File"))); });
+        __rt.effect(() => { __txt35.data = (__rt.str(file_size_label(__rt.pyKey(f.get(), "size"))) + " · " + __rt.str(((file_extension(f.get()) !== "FILE") ? file_extension(f.get()) : "File"))); });
         __el34.appendChild(__txt35);
         __el31.appendChild(__el34);
         return __el31;
@@ -2482,9 +2490,9 @@ export function MultiFilePicker(__props = {}) {
       const __el36 = document.createElement("button");
       __rt.effect(() => __rt.attr(__el36, "class", (((view() === "grid") ? "absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-full bg-zinc-950/55 text-white backdrop-blur-sm transition duration-150 hover:bg-red-600 sm:opacity-0 sm:group-hover/tile:opacity-100 focus-visible:opacity-100 disabled:invisible " : "flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-500 transition duration-150 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40 ") + ACCENT_RING)));
       __el36.setAttribute("type", "button");
-      __rt.effect(() => __rt.attr(__el36, "aria-label", ("Remove " + __rt.str(f.get()["name"]))));
+      __rt.effect(() => __rt.attr(__el36, "aria-label", ("Remove " + __rt.str(__rt.pyKey(f.get(), "name")))));
       __rt.effect(() => __rt.attr(__el36, "disabled", locked.get()));
-      __el36.addEventListener("click", () => (set_turned_away(""), on_change(files().filter((g) => (!(__rt.eq(g["name"], f.get()["name"]) && __rt.eq(g["size"], f.get()["size"])))))));
+      __el36.addEventListener("click", () => (set_turned_away(""), on_change(files().filter((g) => (!(__rt.eq(__rt.pyKey(g, "name"), __rt.pyKey(f.get(), "name")) && __rt.eq(__rt.pyKey(g, "size"), __rt.pyKey(f.get(), "size"))))))));
       const __c37 = Icon({ name: () => "x", size: () => "sm" });
       __el36.appendChild(__c37);
       __el21.appendChild(__el36);

@@ -1,0 +1,5 @@
+error: `read_text()` gives three values: write `text, reading, error = read_text(file)`, in a component's body
+  --> read_text_one_name.py:7:5
+  |
+7 |     text = read_text(files[0] if files else None)
+  |     ^

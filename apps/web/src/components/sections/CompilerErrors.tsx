@@ -6,7 +6,7 @@ import { ErrorTerminal, type CapturedError } from "./ErrorTerminal";
 const cases = [
   { id: "typo", label: "A typo", file: "typo.py" },
   { id: "mutation", label: "Mutating state", file: "mutation.py" },
-  { id: "statement_if", label: "An if statement", file: "statement_if.py" },
+  { id: "statement_if", label: "Returning from an if", file: "statement_if.py" },
 ];
 
 export async function CompilerErrors() {

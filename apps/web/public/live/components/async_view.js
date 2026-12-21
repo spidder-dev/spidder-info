@@ -26,11 +26,11 @@ export function AsyncViewDemo() {
   const __c7 = AsyncView({ loading: () => loading.get(), error: () => error.get(), children: () => {
     const __el8 = document.createElement("ul");
     __el8.className = "divide-y divide-zinc-200 text-sm";
-    const __list9 = __rt.each(() => people.get(), (person) => person["id"], (person) => {
+    const __list9 = __rt.each(() => people.get(), (person) => __rt.pyKey(person, "id"), (person) => {
       const __el10 = document.createElement("li");
       __el10.className = "py-1.5";
       const __txt11 = document.createTextNode("");
-      __rt.effect(() => { __txt11.data = __rt.str(person.get()["name"]); });
+      __rt.effect(() => { __txt11.data = __rt.str(__rt.pyKey(person.get(), "name")); });
       __el10.appendChild(__txt11);
       return __el10;
     });

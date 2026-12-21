@@ -1,0 +1,5 @@
+error: unsupported component parameter: `*args`
+  --> component_star_args.py:5:10
+  |
+5 | def Tags(*names):
+  |          ^

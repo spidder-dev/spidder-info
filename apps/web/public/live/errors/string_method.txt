@@ -1,5 +1,5 @@
-error: `.casefold()` is not supported. Supported methods: upper, lower, strip, lstrip, rstrip, capitalize, title, split, join, replace, startswith, endswith, find, zfill, isdigit, get, keys, values, items, union, intersection, difference, symmetric_difference, issubset, issuperset, isdisjoint
+error: `.expandtabs()` is not supported. Supported methods: upper, lower, strip, lstrip, rstrip, capitalize, title, split, join, replace, startswith, endswith, find, rfind, index, rindex, count, partition, rpartition, rsplit, splitlines, removeprefix, removesuffix, isalpha, isalnum, isdecimal, isnumeric, isspace, isupper, islower, istitle, swapcase, casefold, center, ljust, rjust, copy, zfill, isdigit, get, keys, values, items, union, intersection, difference, symmetric_difference, issubset, issuperset, isdisjoint
   --> string_method.py:7:58
   |
-7 |     return input(value=text, on_input=lambda t: set_text(t.casefold()))
+7 |     return input(value=text, on_input=lambda t: set_text(t.expandtabs(4)))
   |                                                          ^

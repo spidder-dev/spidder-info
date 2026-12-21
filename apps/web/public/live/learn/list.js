@@ -37,7 +37,7 @@ export function Groceries() {
   __el4.appendChild(__el9);
   const __el11 = document.createElement("button");
   __el11.className = "rounded-lg border border-white/15 px-3 py-1.5 text-xs text-zinc-300";
-  __el11.addEventListener("click", () => set_items(items.get().filter((i) => (!__rt.truthy(i["got"])))));
+  __el11.addEventListener("click", () => set_items(items.get().filter((i) => (!__rt.truthy(__rt.pyKey(i, "got"))))));
   const __txt12 = document.createTextNode("Clear got");
   __el11.appendChild(__txt12);
   __el4.appendChild(__el11);
@@ -51,20 +51,20 @@ export function Groceries() {
   }, () => {
     const __el16 = document.createElement("ul");
     __el16.className = "flex flex-col gap-1.5";
-    const __list17 = __rt.each(() => items.get(), (item) => item["id"], (item) => {
+    const __list17 = __rt.each(() => items.get(), (item) => __rt.pyKey(item, "id"), (item) => {
       const __el18 = document.createElement("li");
       __el18.className = "flex items-center justify-between rounded-lg border border-white/10 px-3 py-2 text-sm";
       const __el19 = document.createElement("span");
       __el19.className = "text-zinc-200";
       const __txt20 = document.createTextNode("");
-      __rt.effect(() => { __txt20.data = __rt.str(item.get()["name"]); });
+      __rt.effect(() => { __txt20.data = __rt.str(__rt.pyKey(item.get(), "name")); });
       __el19.appendChild(__txt20);
       __el18.appendChild(__el19);
       const __el21 = document.createElement("button");
       __el21.className = "text-xs text-zinc-400 underline";
-      __el21.addEventListener("click", () => set_items(items.get().map((i) => (__rt.eq(i["id"], item.get()["id"]) ? ({...i, "got": (!__rt.truthy(i["got"]))}) : i))));
+      __el21.addEventListener("click", () => set_items(items.get().map((i) => (__rt.eq(__rt.pyKey(i, "id"), __rt.pyKey(item.get(), "id")) ? ({...i, "got": (!__rt.truthy(__rt.pyKey(i, "got")))}) : i))));
       const __txt22 = document.createTextNode("");
-      __rt.effect(() => { __txt22.data = __rt.str(((!__rt.truthy(item.get()["got"])) ? "got it" : "undo")); });
+      __rt.effect(() => { __txt22.data = __rt.str(((!__rt.truthy(__rt.pyKey(item.get(), "got"))) ? "got it" : "undo")); });
       __el21.appendChild(__txt22);
       __el18.appendChild(__el21);
       return __el18;

@@ -1,5 +1,0 @@
-error: `Badge` is imported from `widgets`, but no `widgets` file was compiled with this one. Compile the file that imports it with `spidderc`, which reads the files it imports
-  --> app.py:6:16
-  |
-6 |     return div(Badge("x"))
-  |                ^

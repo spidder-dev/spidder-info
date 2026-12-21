@@ -8,7 +8,7 @@ export function money(amount) {
 }
 
 export function TipCalculator() {
-  const bill = __rt.devState("TipCalculator.bill", 84);
+  const bill = __rt.devState("TipCalculator.bill", 84.0);
   const set_bill = (v) => bill.set(v);
   const tip = __rt.devState("TipCalculator.tip", 15);
   const set_tip = (v) => tip.set(v);

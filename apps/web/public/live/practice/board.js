@@ -13,26 +13,26 @@ export function TaskCard(__props = {}) {
   const __el2 = document.createElement("span");
   __el2.className = "text-sm text-zinc-900";
   const __txt3 = document.createTextNode("");
-  __rt.effect(() => { __txt3.data = __rt.str(task()["title"]); });
+  __rt.effect(() => { __txt3.data = __rt.str(__rt.pyKey(task(), "title")); });
   __el2.appendChild(__txt3);
   __el1.appendChild(__el2);
   const __el4 = document.createElement("div");
   __el4.className = "flex flex-wrap items-center justify-between gap-1";
-  const __c5 = Badge({ label: () => task()["tag"], tone: () => ((task()["tag"] === "Feature") ? "blue" : "amber") });
+  const __c5 = Badge({ label: () => __rt.pyKey(task(), "tag"), tone: () => ((__rt.pyKey(task(), "tag") === "Feature") ? "blue" : "amber") });
   __el4.appendChild(__c5);
   const __el6 = document.createElement("div");
   __el6.className = "flex gap-1";
   const __el7 = document.createElement("button");
   __el7.className = "size-7 rounded-md text-zinc-500 hover:bg-zinc-100 disabled:opacity-25";
-  __rt.effect(() => __rt.attr(__el7, "disabled", (task()["stage"] === 0)));
-  __el7.addEventListener("click", () => on_move(task()["id"], -1));
+  __rt.effect(() => __rt.attr(__el7, "disabled", (__rt.pyKey(task(), "stage") === 0)));
+  __el7.addEventListener("click", () => on_move(__rt.pyKey(task(), "id"), -1));
   const __txt8 = document.createTextNode("←");
   __el7.appendChild(__txt8);
   __el6.appendChild(__el7);
   const __el9 = document.createElement("button");
   __el9.className = "size-7 rounded-md text-zinc-500 hover:bg-zinc-100 disabled:opacity-25";
-  __rt.effect(() => __rt.attr(__el9, "disabled", (task()["stage"] === 2)));
-  __el9.addEventListener("click", () => on_move(task()["id"], 1));
+  __rt.effect(() => __rt.attr(__el9, "disabled", (__rt.pyKey(task(), "stage") === 2)));
+  __el9.addEventListener("click", () => on_move(__rt.pyKey(task(), "id"), 1));
   const __txt10 = document.createTextNode("→");
   __el9.appendChild(__txt10);
   __el6.appendChild(__el9);
@@ -72,7 +72,7 @@ export function Column(__props = {}) {
   }, () => {
     const __el10 = document.createElement("div");
     __el10.className = "flex flex-col gap-2";
-    const __list11 = __rt.each(() => tasks(), (task) => task["id"], (task) => {
+    const __list11 = __rt.each(() => tasks(), (task) => __rt.pyKey(task, "id"), (task) => {
       const __c12 = TaskCard({ task: () => task.get(), on_move: on_move });
       return __c12;
     });
@@ -111,8 +111,8 @@ export function Board() {
   __el1.appendChild(__el2);
   const __el6 = document.createElement("div");
   __el6.className = "grid grid-cols-3 gap-3";
-  const __list7 = __rt.each(() => STAGES, (s) => s["stage"], (s) => {
-    const __c8 = Column({ title: () => s.get()["title"], tasks: () => tasks.get().filter((t) => __rt.eq(t["stage"], s.get()["stage"])), on_move: (task_id, step) => set_tasks(tasks.get().map((t) => (__rt.eq(t["id"], task_id) ? ({...t, "stage": __rt.pyAdd(t["stage"], step)}) : t))) });
+  const __list7 = __rt.each(() => STAGES, (s) => __rt.pyKey(s, "stage"), (s) => {
+    const __c8 = Column({ title: () => __rt.pyKey(s.get(), "title"), tasks: () => tasks.get().filter((t) => __rt.eq(__rt.pyKey(t, "stage"), __rt.pyKey(s.get(), "stage"))), on_move: (task_id, step) => set_tasks(tasks.get().map((t) => (__rt.eq(__rt.pyKey(t, "id"), task_id) ? ({...t, "stage": __rt.pyAdd(__rt.pyKey(t, "stage"), step)}) : t))) });
     return __c8;
   });
   __el6.appendChild(__list7);
