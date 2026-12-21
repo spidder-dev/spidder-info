@@ -34,6 +34,11 @@ export type Example = {
   server?: string;
   /** Tutorial chapters that teach what it uses. */
   chapters: ChapterSlug[];
+  /**
+   * The cookbook recipe that builds the same kind of screen for a real app, by id. Both pages link to the other:
+   * the example teaches the ideas, the recipe is the pattern to copy.
+   */
+  recipe?: string;
 };
 
 export const exampleGroups: { group: string; intro: string; examples: Example[] }[] = [
@@ -165,6 +170,7 @@ export const exampleGroups: { group: string; intro: string; examples: Example[] 
           },
         ],
         chapters: ["forms", "lists", "python"],
+        recipe: "search-as-you-type",
       },
     ],
   },
@@ -324,6 +330,7 @@ export const exampleGroups: { group: string; intro: string; examples: Example[] 
         ],
         data: ["team.json", "team/1.json"],
         chapters: ["fetching", "lifetime", "library"],
+        recipe: "api-list",
       },
       {
         id: "uploads",

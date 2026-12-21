@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CookbookBrowser } from "@/components/cookbook/CookbookBrowser";
 import { Footer } from "@/components/site/Footer";
 import { categories, readyRecipes, recipes } from "@/lib/cookbook";
@@ -28,6 +29,13 @@ export default function CookbookPage() {
             <p className="mt-5 text-[17px] leading-relaxed text-pretty text-silk-2">
               Each recipe is a small, complete app in one Python file. It runs here as <code className="font-mono text-[0.9em] text-silk">spidder build</code>{" "}
               made it, comes with tests that pass, and explains the lines that matter and the mistakes to avoid.
+            </p>
+            <p className="mt-3 text-[15px] leading-relaxed text-pretty text-silk-3">
+              Recipes are patterns to copy into your app. To learn spidder first, start with the{" "}
+              <Link href="/examples" className="text-silk-2 underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-venom-bright">
+                Examples
+              </Link>
+              : smaller apps that teach a few ideas at a time, with tasks to practise.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-2.5 text-[12.5px]">
               <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-silk-2">spidder {site.version}</span>
