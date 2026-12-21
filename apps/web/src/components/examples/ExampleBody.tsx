@@ -89,7 +89,7 @@ export async function ExampleBody({ example, size }: { example: Example; size: n
       <h3 className="mt-10 mb-1 text-[18px] font-semibold tracking-tight text-silk">Practise</h3>
       <P>
         Copy the code into <C>{file}</C>, run <C>spidder dev {file}</C>, and change it. Each task needs only what this
-        example already uses. Open a hint when you are stuck.
+        project already uses. Open a hint when you are stuck.
       </P>
       <ol className="my-5 flex flex-col gap-3">
         {example.practise.map((p, i) => (

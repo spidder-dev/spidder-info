@@ -12,7 +12,7 @@ import { Report } from "@/components/sections/ErrorTerminal";
 import { Footer } from "@/components/site/Footer";
 import { categoryOf, linesOf, readyRecipes, recipeHref, recipes, type ReadyRecipe } from "@/lib/cookbook";
 import { readDemo } from "@/lib/demos";
-import { allExamples } from "@/lib/examples";
+import { allExamples, practiceHref } from "@/lib/examples";
 import { pageMetadata, plainText, shorten } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
@@ -129,10 +129,10 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
             {example && (
               <p className="mt-5 text-[14px] leading-relaxed text-silk-2">
                 New to these ideas? The{" "}
-                <Link href={`/examples/${example.id}`} className="text-silk underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-venom-bright">
+                <Link href={practiceHref(example.id)} className="text-silk underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-venom-bright">
                   {example.title}
                 </Link>{" "}
-                example teaches them step by step, with tasks to practise.
+                practice project teaches them step by step, with tasks to do yourself.
               </p>
             )}
           </header>

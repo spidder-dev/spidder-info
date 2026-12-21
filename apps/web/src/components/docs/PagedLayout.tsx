@@ -6,7 +6,7 @@ import { Footer } from "@/components/site/Footer";
 import { PagedMobileNav, PagedSidebar, type PagedToc } from "./PagedNav";
 
 /**
- * One page of a set read in order (the docs, the examples, the changelog): the list of pages
+ * One page of a set read in order (the docs, the practice projects, the changelog): the list of pages
  * beside it, its title, and Previous and Next at the bottom, as the tutorial's chapters have.
  */
 export function PagedLayout({

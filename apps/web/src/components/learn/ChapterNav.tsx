@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Dumbbell } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { chapterHref, chapters, type ChapterSlug } from "@/lib/learn";
@@ -72,6 +72,13 @@ export function ChapterSidebar({ current }: { current?: ChapterSlug }) {
       <div className="mt-5">
         <ChapterLinks current={current} />
       </div>
+      <Link
+        href="/docs/learn/practice"
+        className="mt-4 flex items-center gap-3 rounded-lg border-t border-white/[0.06] px-2.5 pt-4 pb-2 text-[13.5px] text-silk-3 transition-colors hover:text-silk-2"
+      >
+        <Dumbbell aria-hidden className="size-4 shrink-0" />
+        Practice projects
+      </Link>
     </aside>
   );
 }
@@ -100,6 +107,14 @@ export function ChapterMobileNav({ current }: { current?: ChapterSlug }) {
             <ProgressBar />
           </div>
           <ChapterLinks current={current} onPick={() => setOpen(false)} />
+          <Link
+            href="/docs/learn/practice"
+            onClick={() => setOpen(false)}
+            className="mt-3 flex items-center gap-3 border-t border-white/[0.06] px-2.5 pt-3 text-[13.5px] text-silk-3 hover:text-silk-2"
+          >
+            <Dumbbell aria-hidden className="size-4 shrink-0" />
+            Practice projects
+          </Link>
         </div>
       )}
     </div>

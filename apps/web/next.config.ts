@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
     return [
       // How it works moved into the docs; keep old links and search results working.
       { source: "/how-it-works", destination: "/docs/how-it-works", permanent: true },
+      // The examples became Learn's practice projects. The browser keeps a #team on the way.
+      { source: "/examples", destination: "/docs/learn/practice", permanent: true },
+      { source: "/examples/:id", destination: "/docs/learn/practice/:id", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www\\.(?<host>.+)" }],

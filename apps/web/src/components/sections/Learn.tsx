@@ -1,7 +1,10 @@
-import { ArrowUpRight, BookOpen, Code2, GraduationCap } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChefHat, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { readyRecipes } from "@/lib/cookbook";
+import { allExamples } from "@/lib/examples";
+import { chapters } from "@/lib/learn";
 
 const paths = [
   {
@@ -12,17 +15,17 @@ const paths = [
     ready: true,
   },
   {
-    icon: Code2,
-    title: "Examples",
-    body: "Twelve apps in five topics, from a tip calculator to a task board. Each one runs live beside its Python, with tasks to practise on.",
-    href: "/examples",
+    icon: GraduationCap,
+    title: "Course",
+    body: `${chapters.length} chapters, from how the DOM updates to forms, timers, loading and sending data, and a shipped app. Each concept explained, then built, live, with ${allExamples.length} practice projects to build on the way.`,
+    href: "/docs/learn",
     ready: true,
   },
   {
-    icon: GraduationCap,
-    title: "Tutorials",
-    body: "Twenty-three chapters, from how the DOM updates and what the runtime does, to everyday Python, computed values, forms, timers, loading and sending data, and a shipped app. Each concept explained, then built, live.",
-    href: "/docs/learn",
+    icon: ChefHat,
+    title: "Cookbook",
+    body: `The screens every app needs, ready to copy: signup, login, search, data from a server and more. ${readyRecipes.length} recipes ready, each with its tests.`,
+    href: "/cookbook",
     ready: true,
   },
 ];
@@ -33,7 +36,7 @@ export function Learn() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading eyebrow="Learn" title="If you know Python, you're most of the way there." align="center">
           spidder is made for students and Python developers who want to build for the web without learning a second
-          language first. The tutorial, the docs and the examples cover everything spidder does today.
+          language first. The course, the docs and the cookbook cover everything spidder does today.
         </SectionHeading>
         <div className="mt-14 grid gap-4 md:grid-cols-3">
           {paths.map((p, i) => (
