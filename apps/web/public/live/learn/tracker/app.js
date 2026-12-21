@@ -9,7 +9,7 @@ export function Habits() {
   const show_all = __rt.devState("Habits.show_all", true);
   const set_show_all = (v) => show_all.set(v);
 
-  const __c1 = Panel({ title: () => "Today", subtitle: () => (__rt.str(__rt.len(habits.get().filter((h) => __rt.truthy(h["done"])))) + " of " + __rt.str(__rt.len(habits.get())) + " habits done"), children: () => {
+  const __c1 = Panel({ title: () => "Today", subtitle: () => (__rt.str(__rt.len(habits.get().filter((h) => __rt.truthy(__rt.pyKey(h, "done"))))) + " of " + __rt.str(__rt.len(habits.get())) + " habits done"), children: () => {
     const __frag2 = document.createDocumentFragment();
     const __el3 = document.createElement("div");
     __el3.className = "flex gap-2 text-xs";
@@ -29,13 +29,13 @@ export function Habits() {
     __frag2.appendChild(__el3);
     const __el8 = document.createElement("ul");
     __el8.className = "flex flex-col gap-1.5";
-    const __list9 = __rt.each(() => habits.get().filter((h) => (show_all.get() || (!__rt.truthy(h["done"])))), (h) => h["id"], (h) => {
-      const __c10 = HabitRow({ habit: () => h.get(), on_check: (id) => set_habits(habits.get().map((x) => (__rt.eq(x["id"], id) ? ({...x, "done": true, "streak": __rt.pyAdd(x["streak"], 1)}) : x))) });
+    const __list9 = __rt.each(() => habits.get().filter((h) => (show_all.get() || (!__rt.truthy(__rt.pyKey(h, "done"))))), (h) => __rt.pyKey(h, "id"), (h) => {
+      const __c10 = HabitRow({ habit: () => h.get(), on_check: (id) => set_habits(habits.get().map((x) => (__rt.eq(__rt.pyKey(x, "id"), id) ? ({...x, "done": true, "streak": __rt.pyAdd(__rt.pyKey(x, "streak"), 1)}) : x))) });
       return __c10;
     });
     __el8.appendChild(__list9);
     __frag2.appendChild(__el8);
-    const __show11 = __rt.when(() => (!__rt.truthy(habits.get().filter((h) => (!__rt.truthy(h["done"]))))), () => {
+    const __show11 = __rt.when(() => (!__rt.truthy(habits.get().filter((h) => (!__rt.truthy(__rt.pyKey(h, "done")))))), () => {
       const __el12 = document.createElement("p");
       __el12.className = "text-sm text-emerald-300";
       const __txt13 = document.createTextNode("Everything is done. See you tomorrow.");

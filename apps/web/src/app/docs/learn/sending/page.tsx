@@ -181,8 +181,9 @@ export default async function Page() {
           ]}
         />
         <Definition term="Optimistic update">
-          Showing a change before the server confirms it, and undoing it if the request fails. spidder doesn&apos;t do this
-          for you: the list changes once the server has answered.
+          Showing a change before the server confirms it, and undoing it if the request fails. This chapter&apos;s list
+          changes once the server has answered. From spidder 0.19.0, <C>optimistic=</C> on <C>post</C>, <C>put</C>,{" "}
+          <C>patch</C> and <C>delete</C> does it for you (see <A href="/docs/sending">Sending data</A>).
         </Definition>
       </Part>
 

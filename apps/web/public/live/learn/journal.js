@@ -14,15 +14,15 @@ export function words(text) {
 export function top_words(entries) {
   let counts, entry;
   counts = __rt.pyColCounter(null);
-  for (entry of __rt.list(entries)) {
-    __rt.pyUpdate(counts, __rt.list(words(entry["text"])).filter((w) => (__rt.len(w) > 4)));
+  for (entry of __rt.iterate(entries)) {
+    __rt.pyUpdate(counts, __rt.list(words(__rt.pyKey(entry, "text"))).filter((w) => (__rt.len(w) > 4)));
   }
   return __rt.pyJoin(", ", __rt.list(__rt.pyMethod(counts, "most_common", [3], ({}))).map(([w, n]) => (__rt.str(w) + " ×" + __rt.str(n))));
 }
 
 export function lengths(entries) {
   let sizes;
-  sizes = __rt.list(entries).map((entry) => __rt.len(words(entry["text"])));
+  sizes = __rt.list(entries).map((entry) => __rt.len(words(__rt.pyKey(entry, "text"))));
   return (__rt.pyFormat(__rt.pyStatMean(sizes), ".1f", false) + " words on average, " + __rt.pyFormat(__rt.pyStatMedian(sizes), ".1f", false) + " in the middle");
 }
 
@@ -33,7 +33,7 @@ export function week_of(day) {
 export function by_week(entries) {
   let weeks, monday, group, n;
   weeks = [];
-  for ([monday, group] of __rt.pyItGroupby(__rt.sorted(entries, ((e) => e["day"]), false), ((e) => week_of(e["day"])))) {
+  for ([monday, group] of __rt.pyItGroupby(__rt.sorted(entries, ((e) => __rt.pyKey(e, "day")), false), ((e) => week_of(__rt.pyKey(e, "day"))))) {
     n = __rt.len(__rt.list(group));
     weeks.push(("Week of " + __rt.pyFormat(monday, "%d %b", false) + ": " + __rt.str(n) + " " + __rt.str(((n === 1) ? "entry" : "entries"))));
   }
@@ -42,9 +42,9 @@ export function by_week(entries) {
 
 export function entry_for(entries, day) {
   let entry;
-  for (entry of __rt.list(entries)) {
-    if (__rt.eq(entry["day"], day)) {
-      return entry["text"];
+  for (entry of __rt.iterate(entries)) {
+    if (__rt.eq(__rt.pyKey(entry, "day"), day)) {
+      return __rt.pyKey(entry, "text");
     }
   }
   return "";
@@ -52,16 +52,16 @@ export function entry_for(entries, day) {
 
 export function save(entries, day, text) {
   let kept;
-  kept = __rt.list(entries).filter((entry) => (!__rt.eq(entry["day"], day)));
+  kept = __rt.list(entries).filter((entry) => (!__rt.eq(__rt.pyKey(entry, "day"), day)));
   if (__rt.pyStrip(text)) {
     kept.push(({"day": day, "text": __rt.pyStrip(text)}));
   }
-  return __rt.sorted(kept, ((e) => e["day"]), false);
+  return __rt.sorted(kept, ((e) => __rt.pyKey(e, "day")), false);
 }
 
 export function export$(entries) {
   let rows;
-  rows = __rt.list(entries).map((entry) => ({"day": __rt.pyMethod(entry["day"], "isoformat", [], ({})), "text": entry["text"]}));
+  rows = __rt.list(entries).map((entry) => ({"day": __rt.pyMethod(__rt.pyKey(entry, "day"), "isoformat", [], ({})), "text": __rt.pyKey(entry, "text")}));
   return __rt.pyJsonDumps(rows, false, false, true, 1, null, false);
 }
 
@@ -78,7 +78,7 @@ export function import_entries(text) {
     }
   }
   try {
-    entries = __rt.list(rows).map((row) => ({"day": __rt.pyDtDateFromisoformat(row["day"]), "text": row["text"]}));
+    entries = __rt.list(rows).map((row) => ({"day": __rt.pyDtDateFromisoformat(__rt.pyKey(row, "day")), "text": __rt.pyKey(row, "text")}));
   } catch (__e1) {
     if (__rt.pyCatches(__e1, ["KeyError", "TypeError", "ValueError"])) {
       return __rt.tuple([null, "Each entry needs a \"day\" like 2026-12-18 and a \"text\"."]);
@@ -96,13 +96,13 @@ export function Journal() {
   const set_day = (v) => day.set(v);
   const draft = __rt.devState("Journal.draft", entry_for(FIRST_ENTRIES, __rt.pyDtDate(2026, 12, 18)));
   const set_draft = (v) => draft.set(v);
-  const prompt = __rt.devState("Journal.prompt", PROMPTS.at(0));
+  const prompt = __rt.devState("Journal.prompt", __rt.pyPosition(PROMPTS, 0));
   const set_prompt = (v) => prompt.set(v);
   const pasted = __rt.devState("Journal.pasted", "");
   const set_pasted = (v) => pasted.set(v);
   const message = __rt.devState("Journal.message", "");
   const set_message = (v) => message.set(v);
-  const since = __rt.computed(() => (__rt.truthy(entries.get()) ? __rt.pyAttr(__rt.pySub(day.get(), entries.get().at(0)["day"]), "days") : 0));
+  const since = __rt.computed(() => (__rt.truthy(entries.get()) ? __rt.pyAttr(__rt.pySub(day.get(), __rt.pyKey(__rt.pyPosition(entries.get(), 0), "day")), "days") : 0));
 
   const __el1 = document.createElement("div");
   __el1.className = "space-y-2";
@@ -208,7 +208,7 @@ export function Journal() {
   __el1.appendChild(__el33);
   const __el34 = document.createElement("button");
   __el34.className = "import rounded bg-white/10 px-3 py-1";
-  __el34.addEventListener("click", () => (set_entries(__rt.or(import_entries(pasted.get()).at(0), () => entries.get())), set_message(import_entries(pasted.get()).at(1))));
+  __el34.addEventListener("click", () => (set_entries(__rt.or(__rt.pyItem(import_entries(pasted.get()), 0), () => entries.get())), set_message(__rt.pyItem(import_entries(pasted.get()), 1))));
   const __txt35 = document.createTextNode("Import");
   __el34.appendChild(__txt35);
   __el1.appendChild(__el34);

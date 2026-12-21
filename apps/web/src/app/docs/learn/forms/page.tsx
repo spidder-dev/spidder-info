@@ -236,8 +236,9 @@ export default async function Page() {
           </li>
         </List>
         <Callout kind="note" title="What isn't covered">
-          Event values cover forms. There is no mouse position, no drag and drop, no files from a file input, and no way
-          to stop an event from reaching the elements around it.
+          Event values cover forms, and files picked or dropped on the page (see{" "}
+          <A href={chapterHref("uploads")}>Files and uploads</A>). There is no mouse position, no dragging elements to
+          reorder them, and no way to stop an event from reaching the elements around it.
         </Callout>
       </Part>
 

@@ -47,19 +47,19 @@ export function HabitRow(__props = {}) {
   const __el1 = document.createElement("li");
   __el1.className = "flex items-center justify-between gap-3 rounded-lg border border-white/10 px-3 py-2 text-sm";
   const __el2 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el2, "class", (__rt.truthy(habit()["done"]) ? "text-zinc-500 line-through" : "text-zinc-200")));
+  __rt.effect(() => __rt.attr(__el2, "class", (__rt.truthy(__rt.pyKey(habit(), "done")) ? "text-zinc-500 line-through" : "text-zinc-200")));
   const __txt3 = document.createTextNode("");
-  __rt.effect(() => { __txt3.data = __rt.str(habit()["name"]); });
+  __rt.effect(() => { __txt3.data = __rt.str(__rt.pyKey(habit(), "name")); });
   __el2.appendChild(__txt3);
   __el1.appendChild(__el2);
   const __el4 = document.createElement("div");
   __el4.className = "flex items-center gap-2";
-  const __c5 = Streak({ days: () => habit()["streak"], done: () => habit()["done"] });
+  const __c5 = Streak({ days: () => __rt.pyKey(habit(), "streak"), done: () => __rt.pyKey(habit(), "done") });
   __el4.appendChild(__c5);
   const __el6 = document.createElement("button");
   __el6.className = "rounded-md bg-red-600 px-2 py-0.5 text-xs text-white disabled:opacity-30";
-  __rt.effect(() => __rt.attr(__el6, "disabled", habit()["done"]));
-  __el6.addEventListener("click", () => on_check(habit()["id"]));
+  __rt.effect(() => __rt.attr(__el6, "disabled", __rt.pyKey(habit(), "done")));
+  __el6.addEventListener("click", () => on_check(__rt.pyKey(habit(), "id")));
   const __txt7 = document.createTextNode("Done");
   __el6.appendChild(__txt7);
   __el4.appendChild(__el6);
@@ -73,7 +73,7 @@ export function Habits() {
   const show_all = __rt.devState("Habits.show_all", true);
   const set_show_all = (v) => show_all.set(v);
 
-  const __c1 = Panel({ title: () => "Today", subtitle: () => (__rt.str(__rt.len(habits.get().filter((h) => __rt.truthy(h["done"])))) + " of " + __rt.str(__rt.len(habits.get())) + " habits done"), children: () => {
+  const __c1 = Panel({ title: () => "Today", subtitle: () => (__rt.str(__rt.len(habits.get().filter((h) => __rt.truthy(__rt.pyKey(h, "done"))))) + " of " + __rt.str(__rt.len(habits.get())) + " habits done"), children: () => {
     const __frag2 = document.createDocumentFragment();
     const __el3 = document.createElement("div");
     __el3.className = "flex gap-2 text-xs";
@@ -93,13 +93,13 @@ export function Habits() {
     __frag2.appendChild(__el3);
     const __el8 = document.createElement("ul");
     __el8.className = "flex flex-col gap-1.5";
-    const __list9 = __rt.each(() => habits.get().filter((h) => (show_all.get() || (!__rt.truthy(h["done"])))), (h) => h["id"], (h) => {
-      const __c10 = HabitRow({ habit: () => h.get(), on_check: (id) => set_habits(habits.get().map((x) => (__rt.eq(x["id"], id) ? ({...x, "done": true, "streak": __rt.pyAdd(x["streak"], 1)}) : x))) });
+    const __list9 = __rt.each(() => habits.get().filter((h) => (show_all.get() || (!__rt.truthy(__rt.pyKey(h, "done"))))), (h) => __rt.pyKey(h, "id"), (h) => {
+      const __c10 = HabitRow({ habit: () => h.get(), on_check: (id) => set_habits(habits.get().map((x) => (__rt.eq(__rt.pyKey(x, "id"), id) ? ({...x, "done": true, "streak": __rt.pyAdd(__rt.pyKey(x, "streak"), 1)}) : x))) });
       return __c10;
     });
     __el8.appendChild(__list9);
     __frag2.appendChild(__el8);
-    const __show11 = __rt.when(() => (!__rt.truthy(habits.get().filter((h) => (!__rt.truthy(h["done"]))))), () => {
+    const __show11 = __rt.when(() => (!__rt.truthy(habits.get().filter((h) => (!__rt.truthy(__rt.pyKey(h, "done")))))), () => {
       const __el12 = document.createElement("p");
       __el12.className = "text-sm text-emerald-300";
       const __txt13 = document.createTextNode("Everything is done. See you tomorrow.");

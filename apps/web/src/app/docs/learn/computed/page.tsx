@@ -21,10 +21,9 @@ function computedLines(code: string): string {
 }
 
 export default async function Page() {
-  const [cart, prop, unpack, below] = await Promise.all([
+  const [cart, prop, below] = await Promise.all([
     readLearnDemo("cart"),
     readError("computed_prop"),
-    readError("computed_unpack"),
     readError("computed_below"),
   ]);
 
@@ -193,20 +192,16 @@ button("Send", disabled=not is_valid)`}
           <ErrorTerminal
             errors={[
               { id: "computed_prop", label: "Reusing a prop's name", file: "computed_prop.py", output: prop },
-              { id: "computed_unpack", label: "Unpacking", file: "computed_unpack.py", output: unpack },
               { id: "computed_below", label: "Using a name too early", file: "computed_below.py", output: below },
             ]}
           />
         </div>
         <List>
           <li>
-            <Strong>Reusing a name.</Strong> A value is set once. <C>label = label.strip()</C> on a prop, or{" "}
-            <C>count = count + 1</C> on state, is rejected: give the new value its own name. State only changes through its
-            setter.
-          </li>
-          <li>
-            <Strong>Unpacking.</Strong> <C>first, last = name.split()</C> is rejected; index instead:{" "}
-            <C>first = name.split()[0]</C>.
+            <Strong>Reusing a prop&apos;s name.</Strong> <C>label = label.strip()</C> on a prop is rejected: a prop
+            keeps its name, so give the new value its own, <C>clean_label = label.strip()</C>. On state,{" "}
+            <C>count = count + 1</C> is rejected too: state only changes through its setter, in a handler. A computed
+            value of your own can be set again, <C>total = total * 2</C>, which makes a new value from the old one.
           </li>
           <li>
             <Strong>Order.</Strong> As in Python, a name must be defined above where it is used.
@@ -260,7 +255,7 @@ button("Send", disabled=not is_valid)`}
             </>,
             <>Its dependencies are read from the code. No dependency list, and <C>spidder explain</C> shows them.</>,
             <>Worked out once per change, before anything shows it; an equal result writes nothing.</>,
-            <>Each name is set once, to one name, from names above it. Elements go in the view.</>,
+            <>A computed value reads names above it, and props and state keep their names. Elements go in the view.</>,
           ]}
         />
       </Part>

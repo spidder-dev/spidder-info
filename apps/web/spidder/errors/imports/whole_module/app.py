@@ -1,6 +1,6 @@
 from spidder import component, div
-from widgets import Badge
+import widgets
 
 @component
 def App():
-    return div(Badge("x"))
+    return div(widgets.Badge("x"))

@@ -7,4 +7,4 @@ test_mistakes.py:20
     screen.find(css="p")
 LookupError: find(css='p') found 2 elements: <p "Clicks: 0">, <p "Keep going.">. Say which, or use find_all()
 
-1 failed, 0 passed in 1.28s
+1 failed, 0 passed in 1.42s

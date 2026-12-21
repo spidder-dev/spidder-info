@@ -786,6 +786,38 @@ def Person(id: str):
 base = "/myapp/"
 host = "github"`}
         />
+        <H3>
+          <C>spidder deploy</C>
+        </H3>
+        <P>
+          From spidder 0.19.0, one command builds the app and puts it online. It takes the options{" "}
+          <C>spidder build</C> takes:
+        </P>
+        <CodeBlock
+          lang="bash"
+          title="Terminal"
+          code={`spidder deploy                    # GitHub Pages
+spidder deploy --host netlify     # or vercel, cloudflare, surge
+spidder deploy --dry-run          # build, and say what it would do`}
+        />
+        <List>
+          <li>
+            <Strong>GitHub Pages</Strong> is a branch of your app&apos;s own repository. spidder commits the build as the
+            whole <C>gh-pages</C> branch and pushes it with git, which asks for your password if it needs one. Your own
+            branch and files are not touched. The folder comes from the repository: <C>you.github.io/notes/</C> for a
+            repository named <C>notes</C>, as if you had built with <C>--base /notes/</C>. The first time, set the
+            repository&apos;s Pages source to the <C>gh-pages</C> branch.
+          </li>
+          <li>
+            <Strong>Netlify, Vercel, Cloudflare Pages and Surge</Strong> have their own command-line tools, which you
+            install and sign in to once. spidder runs the right one for you, and if it isn&apos;t installed, says how
+            to install it.
+          </li>
+          <li>
+            spidder holds no password or token of yours. On GitHub Pages, a deploy that changes nothing pushes
+            nothing.
+          </li>
+        </List>
       </Part>
 
       <Part id="mistakes" kind="build" title="Mistakes you will make">
@@ -818,7 +850,7 @@ host = "github"`}
           </li>
           <li>
             <Strong>Forgetting the host.</Strong> Everything works with <C>spidder dev</C>, and the first reload on the
-            real site is a 404. Build with the <C>--host</C> you deploy to.
+            real site is a 404. Build with the <C>--host</C> you deploy to, or let <C>spidder deploy</C> do it.
           </li>
           <li>
             <Strong>Expecting state to reset on a new param.</Strong> The page is kept, so its state is too. Keep

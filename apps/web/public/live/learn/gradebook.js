@@ -20,13 +20,13 @@ export function summary(scores) {
     return "no scores yet";
   }
   mean = __rt.pyDiv(__rt.pySum(scores), __rt.len(scores));
-  return ("average " + __rt.pyFormat(mean, ".1f", false) + ", " + __rt.str(grade(mean)));
+  return ("average " + __rt.pyFormat(mean, ".1f", false, true) + ", " + __rt.str(grade(mean)));
 }
 
 export function grades_given(students) {
   let counts, student, letter, parts;
   counts = ({});
-  for (student of __rt.list(students)) {
+  for (student of __rt.iterate(students)) {
     if ((!__rt.truthy(__rt.pyAttr(student, "scores")))) {
       continue;
     }

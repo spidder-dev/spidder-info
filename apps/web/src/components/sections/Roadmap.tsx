@@ -156,6 +156,12 @@ const milestones: { phase: string; title: string; body: string; status: Status }
     status: "done",
   },
   {
+    phase: "0.19",
+    title: "Much more of Python",
+    body: "Classes with methods, properties, inheritance and dunder methods, Enum, match, generators, comprehensions of every kind, unpacking, dict keys that are not strings, and if, for and def in a component's body. time, uuid, zoneinfo, deque, named tuples, NormalDist and partial join the standard library. spidder deploy puts an app online, read_text() reads a picked file, and requests can retry and show a change before the server answers. Released as 0.19.0, with spidder-ui 0.6.0.",
+    status: "done",
+  },
+  {
     phase: "Later",
     title: "A WebAssembly backend",
     body: "WASM changes only the final compile stage. It ships when real apps need faster computation between updates.",
