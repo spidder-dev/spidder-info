@@ -1,6 +1,6 @@
 // The docs' sections, one per page. Split out of the old single docs page; the bodies are as they were.
 import type { ReactNode } from "react";
-import type { DocsSectionId } from "@/lib/docs";
+import type { DocsContentId } from "@/lib/docs";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CodeBlock } from "@/components/docs/CodeBlock";
@@ -134,7 +134,7 @@ export const docsAnchors: Record<string, string> = {
   "customising": "/docs/library#customising"
 };
 
-export const docsContent: Record<DocsSectionId, { title: string; body: (d: DocsData) => ReactNode }> = {
+export const docsContent: Record<DocsContentId, { title: string; body: (d: DocsData) => ReactNode }> = {
   overview: {
     title: "What is spidder?",
     body: ({ sizes, kb }) => (
@@ -240,7 +240,7 @@ def Counter():
                 </P>
                 <P>
                   For the whole path drawn step by step, beside a counter you can click, see{" "}
-                  <A href="/how-it-works">How spidder works</A>.
+                  <A href="/docs/how-it-works">How it works: live demo</A>.
                 </P>
                 <Callout kind="note" title="Your Python never runs">
                   The <C>spidder</C> package you import from holds declarations only, so editors can autocomplete and

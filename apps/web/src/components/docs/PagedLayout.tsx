@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -14,6 +15,7 @@ export function PagedLayout({
   eyebrow,
   title,
   hero,
+  wide = false,
   children,
 }: {
   toc: PagedToc;
@@ -23,6 +25,8 @@ export function PagedLayout({
   title: ReactNode;
   /** A big header above the page, for the first page of a set. The title then sits under it, smaller. */
   hero?: ReactNode;
+  /** Let the page use the full width beside the sidebar, for a live demo next to its text. */
+  wide?: boolean;
   children: ReactNode;
 }) {
   const all = toc.flatMap((g) => g.items);
@@ -38,13 +42,13 @@ export function PagedLayout({
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-grid [mask-image:radial-gradient(60%_70%_at_50%_0%,black,transparent)]" />
         <div aria-hidden className="absolute top-[-280px] left-1/2 -z-10 h-[460px] w-[820px] -translate-x-1/2 rounded-full bg-venom/[0.10] blur-[130px]" />
 
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className={clsx("mx-auto px-5 sm:px-8", wide ? "max-w-[1440px]" : "max-w-6xl")}>
           {hero && <header className="mb-14 max-w-3xl">{hero}</header>}
 
-          <div className="grid gap-12 lg:grid-cols-[220px_minmax(0,1fr)] xl:gap-16">
+          <div className={clsx("grid gap-12 lg:grid-cols-[220px_minmax(0,1fr)]", !wide && "xl:gap-16")}>
             <PagedSidebar toc={toc} current={current} />
 
-            <article className="min-w-0 max-w-[760px]">
+            <article className={clsx("min-w-0", !wide && "max-w-[760px]")}>
               <PagedMobileNav toc={toc} current={current} />
 
               <header>

@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
   // address per page, for search engines and the visit counter.
   async redirects() {
     return [
+      // How it works moved into the docs; keep old links and search results working.
+      { source: "/how-it-works", destination: "/docs/how-it-works", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www\\.(?<host>.+)" }],
