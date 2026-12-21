@@ -428,6 +428,8 @@ for dir in "$here"/spidder/cookbook/*/; do
   scratch="$(mktemp -d)"
   cp "$dir"/*.py "$scratch/"
   (cd "$scratch" && "$repo/target/debug/spidder" build app.py --out-dir "$dest/app") >/dev/null
+  # The list of the files the build wrote, for the next build to remove: this folder is made anew each time.
+  rm -f "$dest/app/.spidder-files"
   cp "$dir/app.py" "$dest/app.py"              # the page's Download button
   # The page's title is the first line of the recipe's docstring. The recipe sits in the middle of a
   # plain page, as the cookbook shows it; an app of your own lays out its own page.

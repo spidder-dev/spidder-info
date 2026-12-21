@@ -90,20 +90,29 @@ def SignupForm():
     shown = visible(errors, left, tried)
     count = len([error for error in errors.values() if error])
 
-    return Welcome(
-        name,
-        email,
-        on_restart=lambda: (
-            set_name(""), set_email(""), set_password(""), set_agreed(False),
-            set_left(set()), set_tried(False), set_done(False),
-        ),
-    ) if done else Card(
+    def leave(field):
+        set_left(left | {field})
+
+    def submit():
+        set_tried(True)
+        set_done(count == 0)
+
+    def restart():
+        set_name("")
+        set_email("")
+        set_password("")
+        set_agreed(False)
+        set_left(set())
+        set_tried(False)
+        set_done(False)
+
+    return Welcome(name, email, on_restart=restart) if done else Card(
         title="Create your account",
         description="Free for 14 days. No card needed.",
         className="w-full max-w-sm",
         children=[
             form(
-                on_submit=lambda: (set_tried(True), set_done(count == 0)),
+                on_submit=submit,
                 className="flex flex-col gap-4",
                 children=[
                     Alert(
@@ -113,23 +122,21 @@ def SignupForm():
                     )
                     if tried and count
                     else None,
-                    div(
-                        on_focusout=lambda: set_left(left | {"name"}),
-                        children=[TextField(name, on_input=set_name, label="Full name", placeholder="Ada Lovelace", hint="First and last name.", error=shown["name"])],
+                    TextField(
+                        name, on_input=set_name, label="Full name", placeholder="Ada Lovelace", autocomplete="name",
+                        hint="First and last name.", error=shown["name"], on_blur=lambda: leave("name"),
+                    ),
+                    TextField(
+                        email, on_input=set_email, label="Email", type="email", icon="mail", autocomplete="email",
+                        placeholder="ada@example.com", hint="We'll send a confirmation link.", error=shown["email"],
+                        on_blur=lambda: leave("email"),
                     ),
                     div(
-                        on_focusout=lambda: set_left(left | {"email"}),
                         children=[
                             TextField(
-                                email, on_input=set_email, label="Email", type="email", icon="mail",
-                                placeholder="ada@example.com", hint="We'll send a confirmation link.", error=shown["email"],
-                            )
-                        ],
-                    ),
-                    div(
-                        on_focusout=lambda: set_left(left | {"password"}),
-                        children=[
-                            TextField(password, on_input=set_password, label="Password", type="password"),
+                                password, on_input=set_password, label="Password", type="password",
+                                autocomplete="new-password", on_blur=lambda: leave("password"),
+                            ),
                             # The rules turn red in place of an error line, so nothing below moves.
                             ul(
                                 className="mt-2 flex flex-col gap-1 text-xs",

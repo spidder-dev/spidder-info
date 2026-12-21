@@ -96,15 +96,20 @@ export const recipes: Recipe[] = [
           text: "Nobody wants \"Enter your email address\" while they are still typing it. A field's error appears once the user has been in it and left (the `left` set), or once they press submit (`tried`). After that it updates live, so it disappears the moment the value is right.",
         },
         {
-          title: "Leaving a field, without touching the field",
-          from: "on_focusout=lambda: set_left(left | {\"name\"})",
-          to: "),",
-          before: 1,
-          text: "`focusout` bubbles, so a plain `div` around the field hears it when focus leaves the input inside. `left | {\"name\"}` is a new set with the field added, given to the setter: state is never changed in place.",
+          title: "Handlers are plain functions",
+          from: "def leave(field):",
+          to: "set_done(False)",
+          text: "A `def` in the component that calls a setter is an event handler. `leave` records that the user has been in a field and left it: `left | {field}` is a new set with the field added, given to the setter, since state is never changed in place. `submit` marks the form as tried and finishes it only when nothing is left to fix; `restart` empties everything for **Start over**.",
+        },
+        {
+          title: "Leaving a field",
+          from: "TextField(",
+          to: 'on_blur=lambda: leave("email"),',
+          text: "`on_blur` runs when focus leaves the box, which is the moment to start showing its error. `autocomplete` tells the browser what each field is, so it can fill in the name and email and offer to save a new password.",
         },
         {
           title: "Submit always works, and says what is left",
-          from: "on_submit=lambda:",
+          from: "on_submit=submit,",
           to: "else None,",
           before: 1,
           text: "The button is never disabled: a disabled button can't tell anyone, least of all a screen reader user, why it won't work. Pressing it marks the form as tried, which shows every error, and the `Alert` (with `role=\"alert\"`, so it is read out) counts what is left. With nothing left, `done` turns true and the card becomes the welcome.",
@@ -113,7 +118,7 @@ export const recipes: Recipe[] = [
           title: "One view or the other",
           from: "return Welcome(",
           to: ") if done else Card(",
-          text: "A component body runs once, so it can't hold an `if` statement. The choice goes in the view instead, as a conditional expression: spidder swaps the welcome in for the form when `done` changes, and back again on **Start over**.",
+          text: "A component returns its view once, at the end, so the choice between two views goes in it, as a conditional expression: spidder swaps the welcome in for the form when `done` changes, and back again on **Start over**.",
         },
       ],
       variations: [
@@ -123,11 +128,11 @@ export const recipes: Recipe[] = [
           code: `# In SignupForm, under the other state:
 create, creating, create_error = post("/api/signup", then=lambda account: set_done(True))
 
-# The form sends instead of finishing at once:
-on_submit=lambda: (
-    set_tried(True),
-    create({"name": name, "email": email, "password": password}) if count == 0 else None,
-),
+# submit sends instead of finishing at once:
+def submit():
+    set_tried(True)
+    if count == 0:
+        create({"name": name, "email": email, "password": password})
 
 # And above the button:
 Alert("Could not create your account", create_error, tone="error") if create_error else None,
@@ -143,11 +148,9 @@ errors = {
     "confirm": "" if confirm == password else "The passwords don't match.",
 }
 
-div(
-    on_focusout=lambda: set_left(left | {"confirm"}),
-    children=[TextField(confirm, on_input=set_confirm, label="Confirm password", type="password",
-                        hint="Type it once more.", error=shown["confirm"])],
-),`,
+TextField(confirm, on_input=set_confirm, label="Confirm password", type="password",
+          autocomplete="new-password", hint="Type it once more.", error=shown["confirm"],
+          on_blur=lambda: leave("confirm")),`,
         },
         {
           title: "Disable the button until the form is complete",
@@ -157,25 +160,19 @@ div(
       ],
       pitfalls: [
         {
-          title: "An if statement in the component body",
-          text: "It is the first thing most people try for \"show the welcome when done\". A component's body runs once, when it is first shown, so a statement there could never react to a change. The compiler stops you and says what to write instead.",
-          mistake: "if_in_body",
+          title: "Returning early from the component",
+          text: "It is the first thing most people try for \"show the welcome when done\". An `if` in the body can work out values, but a component returns its view once, at the end, so that spidder can swap parts of it in place. The compiler stops you and says what to write instead.",
+          mistake: "early_return",
           fix: `return (
     p("Welcome aboard!") if done
     else Button("Create account", on_click=lambda: set_done(True))
 )`,
         },
         {
-          title: "A def for a handler that does two things",
-          text: "Submit has to mark the form as tried and finish it. A nested `def` isn't allowed in a component body; a lambda returning a tuple runs each call in turn.",
-          mistake: "nested_def",
-          fix: `form(on_submit=lambda: (set_tried(True), set_done(True)), children=[...])`,
-        },
-        {
           title: "Adding to the set you already have",
           text: "`left.add(\"name\")` looks right, but it changes the set in place, and nothing on the page would hear about it. The compiler refuses it. Make a new set and give it to the setter.",
           mistake: "set_add",
-          fix: `on_focusout=lambda: set_left(left | {"name"})`,
+          fix: `on_blur=lambda: set_left(left | {"name"})`,
         },
         {
           title: "An error line that pushes the button down",

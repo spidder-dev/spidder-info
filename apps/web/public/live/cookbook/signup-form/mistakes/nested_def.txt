@@ -1,5 +1,0 @@
-error: statement not supported in a component body: a nested function
-  --> nested_def.py:10:5
-   |
-10 |     def submit():
-   |     ^

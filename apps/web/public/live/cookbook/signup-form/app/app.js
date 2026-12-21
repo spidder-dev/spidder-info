@@ -365,8 +365,10 @@ marks[k]=1;
 }
 return marks;
 }
+const NOT_DICT=Symbol("not a dict");
 const isDict=(value)=>
-value!==null&&typeof value==="object"&&!Array.isArray(value)&&!(value instanceof PySet)&&!isRecord(value);
+value!==null&&typeof value==="object"&&!Array.isArray(value)&&value[NOT_DICT]===undefined;
+const isIterator=(value)=>value!=null&&value[NOT_DICT]==="iterator";
 const RECORD=Symbol("record");
 const isRecord=(value)=>value!==null&&typeof value==="object"&&value[RECORD]!==undefined;
 class PySet{
@@ -391,12 +393,52 @@ values(){
 return[...this.items.values()];
 }
 }
+PySet.prototype[NOT_DICT]="set";
 function hashKey(value){
 if(value===null||value===undefined)return"N";
 if(typeof value==="boolean"||typeof value==="number")return"n:"+Number(value);
 if(typeof value==="string")return"s:"+value;
 if(isTuple(value))return"t:"+JSON.stringify(value.map(hashKey));
 throw pyError("TypeError",`unhashable type: '${typeOf(value)}'`);
+}
+const KEYS=Symbol("keys");
+function keyName(key){
+if(typeof key==="string")return key;
+return"\0"+hashKey(key);
+return"\0";
+}
+function keyUnder(dict,name){
+if(name.charCodeAt(0)!==0)return name;
+const table=dict[KEYS];
+return table?.has(name)?table.get(name):unhash(name.slice(1));
+}
+function unhash(code){
+if(code==="N")return null;
+if(code.startsWith("n:"))return Number(code.slice(2));
+if(code.startsWith("s:"))return code.slice(2);
+if(code.startsWith("t:"))return tuple(JSON.parse(code.slice(2)).map(unhash));
+return code;
+}
+function putItem(dict,name,key,value){
+if(name.charCodeAt(0)===0&&!Object.hasOwn(dict,name)){
+let table=dict[KEYS];
+if(!table)dict[KEYS]=table=new Map();
+else if(table.has(name)&&table.get(name)!==key)dict[KEYS]=table=new Map(table);
+table.set(name,key);
+}
+dict[name]=value;
+}
+function setItem(dict,key,value){
+if(typeof key==="string")dict[key]=value;
+else putItem(dict,"\0"+hashKey(key),key,value);
+}
+function dictKeys(dict){
+if(dict[KEYS])return Object.keys(dict).map((name)=>keyUnder(dict,name));
+return Object.keys(dict);
+}
+function dictEntries(dict){
+if(dict[KEYS])return Object.keys(dict).map((name)=>[keyUnder(dict,name),dict[name]]);
+return Object.entries(dict);
 }
 const isSet=(value)=>value instanceof PySet;
 function set(items){
@@ -417,6 +459,8 @@ value===null||value===undefined
 ?"set"
 :isRecord(value)
 ?Object.getPrototypeOf(value).constructor.name
+:isIterator(value)
+?"generator"
 :isDict(value)
 ?"dict"
 :{string:"str",number:"int",boolean:"bool"}[typeof value]??typeof value;
@@ -458,17 +502,26 @@ function contains(container,item){
 if(typeof container==="string")return container.includes(item);
 if(Array.isArray(container))return container.some((x)=>eq(x,item));
 if(isSet(container))return container.has(item);
-if(isDict(container))return Object.hasOwn(container,item);
+if(isDict(container))return Object.hasOwn(container,keyName(item));
+if(isIterator(container))return seek(container,(x)=>eq(x,item));
 throw new TypeError(`argument of type '${typeName(container)}' is not iterable`);
 }
 function list(value){
 return[...toList(value)];
 }
+function seek(iterator,test){
+for(let step=iterator.next();!step.done;step=iterator.next()){
+if(test(step.value))return true;
+}
+return false;
+}
 function toList(value){
 if(Array.isArray(value))return value;
 if(isSet(value))return value.values();
 if(typeof value==="string")return[...value];
+if(isDict(value)&&value[KEYS])return dictKeys(value);
 if(isDict(value))return Object.keys(value);
+if(isIterator(value))return[...value];
 throw new TypeError(`'${typeName(value)}' object is not iterable`);
 }
 function str(value){
@@ -501,6 +554,7 @@ return`${typeOf(value)}(${fields.join(", ")})`;
 if(isSet(value))return value.size===0?"set()":"{"+value.values().map(repr).join(", ")+"}";
 if(Array.isArray(value))return"["+value.map(repr).join(", ")+"]";
 if(isDict(value)){
+if(value[KEYS])return"{"+dictEntries(value).map(([k,v])=>`${repr(k)}: ${repr(v)}`).join(", ")+"}";
 return"{"+Object.entries(value).map(([k,v])=>`${repr(k)}: ${repr(v)}`).join(", ")+"}";
 }
 return str(value);
@@ -530,9 +584,11 @@ throw pyError("TypeError",`'${typeOf(value)}' object cannot be interpreted as an
 return Number(value);
 }
 function pyAny(iterable){
+if(isIterator(iterable))return seek(iterable,truthy);
 return toList(iterable).some(truthy);
 }
 function pyAll(iterable){
+if(isIterator(iterable))return!seek(iterable,(item)=>!truthy(item));
 return toList(iterable).every(truthy);
 }
 function receiver(value,kind,method){
@@ -599,13 +655,14 @@ return/^\p{Nd}+$/u.test(receiver(text,"str","isdigit"));
 }
 function pyGet(dict,key,fallback=null){
 receiver(dict,"dict","get");
-return Object.hasOwn(dict,key)?dict[key]:fallback;
+const name=keyName(key);
+return Object.hasOwn(dict,name)?dict[name]:fallback;
 }
 function pyValues(dict){
 return Object.values(receiver(dict,"dict","values"));
 }
 function pyItems(dict){
-return Object.entries(receiver(dict,"dict","items")).map(tuple);
+return dictEntries(receiver(dict,"dict","items")).map(tuple);
 }
 function position(items,index,problem){
 if(!isInt(index)){
@@ -617,13 +674,48 @@ return at;
 }
 function pySetAt(base,index,value){
 if(isDict(base)){
-base[index]=value;
+setItem(base,index,value);
 return;
 }
 if(typeof base==="string"||isTuple(base)){
 throw pyError("TypeError",`'${typeOf(base)}' object does not support item assignment`);
 }
 base[position(base,index,"list assignment index out of range")]=value;
+}
+function sequence(value,what){
+if(typeof value==="string"||Array.isArray(value))return value;
+throw pyError("TypeError",`'${typeOf(value)}' object is not ${what}`);
+}
+function pyAt(base,index){
+if(isDict(base)){
+const name=keyName(index);
+if(Object.hasOwn(base,name))return base[name];
+throw pyError("KeyError",repr(index));
+}
+sequence(base,"subscriptable");
+const kind=typeof base==="string"?"string":isTuple(base)?"tuple":base[NOT_DICT]==="deque"?"deque":"list";
+if(!isInt(index)){
+const type=typeOf(index);
+throw pyError(
+"TypeError",
+kind==="string"?`string indices must be integers, not '${type}'`
+:kind==="deque"?`sequence index must be integer, not '${type}'`
+:`${kind} indices must be integers or slices, not ${type}`,
+);
+}
+const position=Number(index)<0?base.length+Number(index):Number(index);
+if(position<0||position>=base.length){
+throw pyError("IndexError",`${kind} index out of range`);
+}
+return base[position];
+}
+function pyKey(base,key){
+const value=base[key];
+return value!==undefined&&typeof value!=="function"&&base.constructor===Object?value:pyAt(base,key);
+}
+function pyPosition(base,index){
+const value=base.at(index);
+return value!==undefined?value:pyAt(base,index);
 }
 function group(digits){
 return digits.replace(/\B(?=(\d{3})+(?!\d))/g,",");
@@ -705,7 +797,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{effect,attr,mergeClasses,str,pyGet,when,each,uniqueId,value,pyStrip,truthy,pySplit,len,contains,tuple,pyLower,pyUpper,pyAny,list,pyIsdigit,pyAll,pyItems,pySetAt,or,signal,set,computed,pyValues,pyBitOr,mount};
+return{effect,attr,mergeClasses,str,pyGet,when,each,uniqueId,computed,value,pyStrip,truthy,pySplit,len,pyPosition,contains,tuple,pyLower,pyUpper,pyAny,list,pyIsdigit,pyAll,pyItems,pySetAt,or,signal,set,pyValues,pyBitOr,pyKey,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -883,8 +975,12 @@ const type=__props.type??(()=>"text");
 const hint=__props.hint??(()=>"");
 const error=__props.error??(()=>"");
 const icon=__props.icon??(()=>"");
+const id=__props.id??(()=>"");
+const autocomplete=__props.autocomplete??(()=>"");
+const on_blur=__props.on_blur??null;
 const className=__props.className??(()=>"");
-const field=__rt.uniqueId("field");
+const generated=__rt.uniqueId("field");
+const field=__rt.computed(()=>(id()?id():generated));
 const __el1=document.createElement("label");
 __el1.className="group/field flex flex-col gap-1.5";
 const __show2=__rt.when(()=>label(),()=>{
@@ -908,19 +1004,22 @@ return __el7;
 __el5.appendChild(__show6);
 const __el9=document.createElement("input");
 __rt.effect(()=>__rt.attr(__el9,"class",__rt.mergeClasses(("h-10 w-full rounded-lg bg-white px-3 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset transition duration-150 forced-colors:border placeholder:text-zinc-500 focus:outline-4 focus:outline-offset-0 "+__rt.str((icon()?"pl-9.5 ":""))+__rt.str((error()?"ring-red-300 focus:ring-red-500 focus:outline-red-500/15":"ring-zinc-950/12 hover:ring-zinc-950/20 focus:ring-accent focus:outline-accent/10"))),className())));
+__rt.effect(()=>__rt.attr(__el9,"id",(id()?id():null)));
 __rt.effect(()=>__rt.attr(__el9,"type",type()));
 __rt.effect(()=>__rt.attr(__el9,"value",value()));
+__rt.effect(()=>__rt.attr(__el9,"autocomplete",(autocomplete()?autocomplete():null)));
 __rt.effect(()=>__rt.attr(__el9,"placeholder",placeholder()));
 __rt.effect(()=>__rt.attr(__el9,"aria-label",(label()?label():(placeholder()?placeholder():null))));
 __rt.effect(()=>__rt.attr(__el9,"aria-invalid",(error()?"true":null)));
-__rt.effect(()=>__rt.attr(__el9,"aria-describedby",(error()?(__rt.str(field)+"-error"):(hint()?(__rt.str(field)+"-hint"):null))));
+__rt.effect(()=>__rt.attr(__el9,"aria-describedby",(error()?(__rt.str(field.get())+"-error"):(hint()?(__rt.str(field.get())+"-hint"):null))));
 __el9.addEventListener("input",(__e)=>{if(on_input)on_input(__rt.value(__e));});
+__el9.addEventListener("blur",()=>{if(on_blur)on_blur();});
 __el5.appendChild(__el9);
 __el1.appendChild(__el5);
 const __show10=__rt.when(()=>error(),()=>{
 const __el11=document.createElement("span");
 __el11.className="flex items-center gap-1.5 text-xs font-medium text-red-600";
-__rt.attr(__el11,"id",(__rt.str(field)+"-error"));
+__rt.effect(()=>__rt.attr(__el11,"id",(__rt.str(field.get())+"-error")));
 const __c12=Icon({name:()=>"error",size:()=>"sm"});
 __el11.appendChild(__c12);
 const __el13=document.createElement("span");
@@ -933,7 +1032,7 @@ return __el11;
 const __show15=__rt.when(()=>hint(),()=>{
 const __el16=document.createElement("span");
 __el16.className="text-xs text-zinc-500";
-__rt.attr(__el16,"id",(__rt.str(field)+"-hint"));
+__rt.effect(()=>__rt.attr(__el16,"id",(__rt.str(field.get())+"-hint")));
 const __txt17=document.createTextNode("");
 __rt.effect(()=>{__txt17.data=__rt.str(hint());});
 __el16.appendChild(__txt17);
@@ -1042,7 +1141,7 @@ if((!__rt.truthy(email))){
 return"Enter your email address.";
 }
 parts=__rt.pySplit(email,"@");
-if(((__rt.len(parts)!==2)||(!__rt.truthy(parts.at(0)))||(!__rt.contains(parts.at(1),"."))||__rt.contains(email," "))){
+if(((__rt.len(parts)!==2)||(!__rt.truthy(__rt.pyPosition(parts,0)))||(!__rt.contains(__rt.pyPosition(parts,1),"."))||__rt.contains(email," "))){
 return"Enter an email like ada@example.com.";
 }
 return"";
@@ -1091,7 +1190,7 @@ __el2.appendChild(__el3);
 const __el5=document.createElement("p");
 __el5.className="mt-5 text-lg font-semibold tracking-tight text-zinc-950";
 const __txt6=document.createTextNode("");
-__rt.effect(()=>{__txt6.data=("Welcome aboard, "+__rt.str(__rt.pySplit(name()).at(0))+"!");});
+__rt.effect(()=>{__txt6.data=("Welcome aboard, "+__rt.str(__rt.pyPosition(__rt.pySplit(name()),0))+"!");});
 __el5.appendChild(__txt6);
 __el2.appendChild(__el5);
 const __el7=document.createElement("p");
@@ -1124,14 +1223,33 @@ const set_done=(v)=>done.set(v);
 const errors=__rt.computed(()=>({"name":name_error(name.get()),"email":email_error(email.get()),"password":password_error(password.get()),"terms":(agreed.get()?"":"Accept the terms to continue.")}));
 const shown=__rt.computed(()=>visible(errors.get(),left.get(),tried.get()));
 const count=__rt.computed(()=>__rt.len(__rt.pyValues(errors.get()).filter((error)=>__rt.truthy(error))));
+function leave(field){
+set_left(__rt.pyBitOr(left.get(),__rt.set([field])));
+return null;
+}
+function submit(){
+set_tried(true);
+set_done((count.get()===0));
+return null;
+}
+function restart(){
+set_name("");
+set_email("");
+set_password("");
+set_agreed(false);
+set_left(__rt.set([]));
+set_tried(false);
+set_done(false);
+return null;
+}
 const __show1=__rt.when(()=>done.get(),()=>{
-const __c2=Welcome({name:()=>name.get(),email:()=>email.get(),on_restart:()=>(set_name(""),set_email(""),set_password(""),set_agreed(false),set_left(__rt.set([])),set_tried(false),set_done(false))});
+const __c2=Welcome({name:()=>name.get(),email:()=>email.get(),on_restart:restart});
 return __c2;
 },()=>{
 const __c3=Card({title:()=>"Create your account",children:()=>{
 const __el4=document.createElement("form");
 __el4.className="flex flex-col gap-4";
-__el4.addEventListener("submit",(__e)=>{__e.preventDefault();(set_tried(true),set_done((count.get()===0)));});
+__el4.addEventListener("submit",(__e)=>{__e.preventDefault();if(submit)submit();});
 const __show5=__rt.when(()=>(tried.get()&&count.get()),()=>{
 const __c6=Alert({title:()=>"Check your details",children:()=>{
 const __txt7=document.createTextNode("");
@@ -1141,48 +1259,41 @@ return __txt7;
 return __c6;
 },null);
 __el4.appendChild(__show5);
-const __el8=document.createElement("div");
-__el8.addEventListener("focusout",()=>set_left(__rt.pyBitOr(left.get(),__rt.set(["name"]))));
-const __c9=TextField({value:()=>name.get(),on_input:set_name,label:()=>"Full name",placeholder:()=>"Ada Lovelace",hint:()=>"First and last name.",error:()=>shown.get()["name"]});
-__el8.appendChild(__c9);
-__el4.appendChild(__el8);
+const __c8=TextField({value:()=>name.get(),on_input:set_name,label:()=>"Full name",placeholder:()=>"Ada Lovelace",hint:()=>"First and last name.",error:()=>__rt.pyKey(shown.get(),"name"),autocomplete:()=>"name",on_blur:()=>leave("name")});
+__el4.appendChild(__c8);
+const __c9=TextField({value:()=>email.get(),on_input:set_email,label:()=>"Email",placeholder:()=>"ada@example.com",type:()=>"email",hint:()=>"We'll send a confirmation link.",error:()=>__rt.pyKey(shown.get(),"email"),icon:()=>"mail",autocomplete:()=>"email",on_blur:()=>leave("email")});
+__el4.appendChild(__c9);
 const __el10=document.createElement("div");
-__el10.addEventListener("focusout",()=>set_left(__rt.pyBitOr(left.get(),__rt.set(["email"]))));
-const __c11=TextField({value:()=>email.get(),on_input:set_email,label:()=>"Email",placeholder:()=>"ada@example.com",type:()=>"email",hint:()=>"We'll send a confirmation link.",error:()=>shown.get()["email"],icon:()=>"mail"});
+const __c11=TextField({value:()=>password.get(),on_input:set_password,label:()=>"Password",type:()=>"password",autocomplete:()=>"new-password",on_blur:()=>leave("password")});
 __el10.appendChild(__c11);
-__el4.appendChild(__el10);
-const __el12=document.createElement("div");
-__el12.addEventListener("focusout",()=>set_left(__rt.pyBitOr(left.get(),__rt.set(["password"]))));
-const __c13=TextField({value:()=>password.get(),on_input:set_password,label:()=>"Password",type:()=>"password"});
-__el12.appendChild(__c13);
-const __el14=document.createElement("ul");
-__el14.className="mt-2 flex flex-col gap-1 text-xs";
-const __list15=__rt.each(()=>password_rules(password.get()),null,(__item0)=>{
-const __c16=Rule({text:()=>__item0.get().at(0),met:()=>__item0.get().at(1),flagged:()=>(shown.get()["password"]!=="")});
-return __c16;
+const __el12=document.createElement("ul");
+__el12.className="mt-2 flex flex-col gap-1 text-xs";
+const __list13=__rt.each(()=>password_rules(password.get()),null,(__item0)=>{
+const __c14=Rule({text:()=>__item0.get().at(0),met:()=>__item0.get().at(1),flagged:()=>(__rt.pyKey(shown.get(),"password")!=="")});
+return __c14;
 });
-__el14.appendChild(__list15);
-__el12.appendChild(__el14);
-__el4.appendChild(__el12);
-const __el17=document.createElement("div");
-const __c18=Checkbox({checked:()=>agreed.get(),on_change:set_agreed,label:()=>"I agree to the terms and privacy policy"});
-__el17.appendChild(__c18);
-const __show19=__rt.when(()=>__rt.truthy(shown.get()["terms"]),()=>{
-const __el20=document.createElement("p");
-__el20.className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600";
-const __c21=Icon({name:()=>"error",size:()=>"sm"});
-__el20.appendChild(__c21);
-const __el22=document.createElement("span");
-const __txt23=document.createTextNode("");
-__rt.effect(()=>{__txt23.data=__rt.str(shown.get()["terms"]);});
-__el22.appendChild(__txt23);
-__el20.appendChild(__el22);
-return __el20;
+__el12.appendChild(__list13);
+__el10.appendChild(__el12);
+__el4.appendChild(__el10);
+const __el15=document.createElement("div");
+const __c16=Checkbox({checked:()=>agreed.get(),on_change:set_agreed,label:()=>"I agree to the terms and privacy policy"});
+__el15.appendChild(__c16);
+const __show17=__rt.when(()=>__rt.truthy(__rt.pyKey(shown.get(),"terms")),()=>{
+const __el18=document.createElement("p");
+__el18.className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600";
+const __c19=Icon({name:()=>"error",size:()=>"sm"});
+__el18.appendChild(__c19);
+const __el20=document.createElement("span");
+const __txt21=document.createTextNode("");
+__rt.effect(()=>{__txt21.data=__rt.str(__rt.pyKey(shown.get(),"terms"));});
+__el20.appendChild(__txt21);
+__el18.appendChild(__el20);
+return __el18;
 },null);
-__el17.appendChild(__show19);
-__el4.appendChild(__el17);
-const __c24=Button({label:()=>"Create account",type:()=>"submit",className:()=>"mt-1 w-full"});
-__el4.appendChild(__c24);
+__el15.appendChild(__show17);
+__el4.appendChild(__el15);
+const __c22=Button({label:()=>"Create account",type:()=>"submit",className:()=>"mt-1 w-full"});
+__el4.appendChild(__c22);
 return __el4;
 },description:()=>"Free for 14 days. No card needed.",className:()=>"w-full max-w-sm"});
 return __c3;

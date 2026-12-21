@@ -1,5 +1,5 @@
-error: `left.add(...)` changes the value in place, so the UI never hears about it. Build a new value and pass it to the setter instead: build the new value, then call `set_left(...)`
-  --> set_add.py:11:29
+error: `left.add(...)` changes the value in place, so the UI never hears about it. Build a new value and pass it to the setter instead: `set_left(left | {item})`
+  --> set_add.py:13:25
    |
-11 |         on_focusout=lambda: left.add("name"),
-   |                             ^
+13 |         on_blur=lambda: left.add("name"),
+   |                         ^
