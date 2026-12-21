@@ -1,0 +1,6 @@
+error: `viewBox` is not an attribute spidder knows for `svg(...)`: write `aria_...` or `data_...` for others, or name the attribute in an issue
+  --> svg_viewbox.py:6:49
+  |
+6 |     return svg(rect(width=10, height=10, rx=2), viewBox="0 0 10 10")
+  |                                                 ^
+  = help: did you mean `view_box`?

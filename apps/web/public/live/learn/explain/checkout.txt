@@ -1,0 +1,54 @@
+checkout.py
+
+Checkout (line 13)
+  items  state, line 14
+    → `subtotal`, computed                     line 22
+    → `heavy`, computed                        line 21
+    → which rows the list in <ul> has          line 64
+  code  state, line 15
+    → `note`, computed                         line 31
+    → `discount`, computed                     line 29
+    → `value` of <input>                       line 91
+  express  state, line 16
+    → `shipping`, computed                     line 46
+    → `checked` of <input>                     line 103
+  subtotal  computed, line 19
+    · set again on line 22 before anything reads it
+  heavy  computed, line 20
+    · set again on line 21 before anything reads it
+  subtotal  computed, line 22
+    → `note`, computed                         line 31
+    → `discount`, computed                     line 29
+    → `shipping`, computed                     line 44
+    → `total`, computed                        line 49
+    → text in <p>                              line 105
+  heavy  computed, line 21
+    → `shipping`, computed                     line 47
+  discount  computed, line 27
+    · set again on line 29 before anything reads it
+  note  computed, line 28
+    · set again on line 31 before anything reads it
+  note  computed, line 31
+    → text in <span>                           line 98
+  discount  computed, line 29
+    → `shipping`, computed                     line 44
+    → `total`, computed                        line 49
+    → text in <p>                              line 105
+  shipping  computed, line 44
+    → `shipping`, computed                     line 46
+  shipping  computed, line 46
+    → `shipping`, computed                     line 47
+  shipping  computed, line 47
+    → `total`, computed                        line 49
+    → text in <p>                              line 105
+  total  computed, line 49
+    → text in <p>                              line 109
+  item  row item of the list in <ul>, line 64
+    → text in <span>                           line 68  (in each row)
+    → `aria-label` of <button>                 line 69  (in each row)
+    → text in <span>                           line 75  (in each row)
+    → `aria-label` of <button>                 line 76  (in each row)
+
+1 component · 16 live values · 27 wires
+10 elements and 3 text nodes are built once and never written again.
+When a value changes, only its wires are written. No component re-runs.

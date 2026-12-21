@@ -1,0 +1,1 @@
+error: the remote `origin` is https://gitlab.com/you/notes.git, not a GitHub repository, so GitHub Pages cannot serve it: name a GitHub remote with --remote, or another host with --host

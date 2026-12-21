@@ -1,0 +1,5 @@
+error: `counter.count = ...` changes `counter`, an object this function did not make: Python would change the caller's object too, and spidder never changes a live value in place. Call it on an object made here, or give the class a method that returns a new object
+  --> class_change_attr.py:14:9
+   |
+14 |         counter.count += 1
+   |         ^
