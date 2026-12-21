@@ -2,7 +2,7 @@
  * The spidder.ui components, as the components page shows them.
  *
  * Props, types and defaults are copied from the components in github.com/spidder-dev/components (as released in
- * spidder-ui 0.5.1, with spidder 0.18.1). Keep them in step with it: the page states them as fact. `since` is the
+ * spidder-ui 0.8.0, with spidder 0.19.1). Keep them in step with it: the page states them as fact. `since` is the
  * spidder version that added a component or prop; one equal to `site.nextVersion`, while that is ahead of `site.version`,
  * is not on PyPI yet.
  */
@@ -72,6 +72,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
       className(),
       { name: "expanded", type: "Optional[bool]", default: "None", description: "For a button that shows and hides something: whether it is showing, as in `expanded=open`. Screen readers say expanded or collapsed. `None` leaves it out.", since: "0.18.1" },
       { name: "popup", type: "str", default: '""', description: 'What it opens: `"menu"`, `"listbox"` or `"dialog"`, so screen readers say so before it is pressed.', since: "0.18.1" },
+      { name: "id", type: "str", default: '""', description: "The button's id, for `focus(id)`: after a dialog closes or an edit is cancelled, focus can go back to the button that started it. From spidder-ui 0.8.0.", since: "0.19.1" },
     ],
     notes: [
       "A visible focus ring shows for keyboard users only.",
@@ -196,6 +197,9 @@ export const componentDocs: Record<string, ComponentDoc> = {
       { name: "hint", type: "str", default: '""', description: "Small grey text below the box." },
       { name: "error", type: "str", default: '""', description: "Turns the box red and shows the message below it, in place of the hint.", since: "0.4.0" },
       { name: "icon", type: "str", default: '""', description: 'An `Icon` name, shown inside the box on the left, such as `"search"`.', since: "0.4.0" },
+      { name: "id", type: "str", default: '""', description: "The box's id, for `focus(id)`: a form can move the keyboard to its first field with an error. From spidder-ui 0.6.0.", since: "0.19.0" },
+      { name: "autocomplete", type: "str", default: '""', description: 'Tells the browser what the box holds, so it can offer what it knows: `"name"`, `"email"`, `"tel"`, `"username"`, `"current-password"`, `"new-password"`, `"one-time-code"` or `"off"`. From spidder-ui 0.6.0.', since: "0.19.0" },
+      { name: "on_blur", type: "Callable[[], None]", default: "None", description: "Runs when the box loses focus, for checking a field once the person has left it rather than at every keystroke. From spidder-ui 0.6.0.", since: "0.19.0" },
       className("the text box"),
     ],
     notes: [
@@ -273,19 +277,20 @@ export const componentDocs: Record<string, ComponentDoc> = {
   icon: {
     id: "icon",
     name: "Icon",
-    summary: "One of 27 icons, drawn in the current text colour. Button, TextField and Menu take icon names too.",
+    summary: "One of 37 icons, drawn in the current text colour. Button, TextField and Menu take icon names too.",
     file: "icon",
     exportName: "IconDemo",
     since: "0.4.0",
     props: [
-      { name: "name", type: "str", description: "One of the 27 names shown above." },
+      { name: "name", type: "str", description: "One of the 37 names shown above." },
       { name: "size", type: "str", default: '"md"', description: '`"sm"`, `"md"` or `"lg"`.' },
       className("the `svg`"),
     ],
     notes: [
       "It is an inline `svg` with `aria-hidden`: put the meaning in text beside it, or in a label.",
-      "The set is one dict, so an app that uses any icon ships all 27 (about 740 B gzipped).",
+      "The set is one dict, so an app that uses any icon ships all 37 (about 1 KB gzipped).",
       "`upload`, `file` and `image` are new in 0.8.1, for the file pickers.",
+      "`users`, `home`, `folder`, `chart`, `help`, `log-out`, `panel-left`, `trending-up`, `trending-down` and `clock` are new in 0.19.1, from spidder-ui 0.7.0, for app shells and dashboards.",
     ],
   },
   table: {

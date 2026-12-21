@@ -503,6 +503,22 @@ def Person(id: str):
           link&apos;s class is written. <C>People</C> stays marked on <C>/people/ada</C> because of the{" "}
           <C>startswith</C>.
         </P>
+        <H3>Naming the tab</H3>
+        <CodeBlock
+          lang="python"
+          code={`@component
+def Person(id: str):
+    person = find(id)
+    page_title(f"{person['name']} · People" if person else "No one · People")
+    ...`}
+        />
+        <P>
+          From spidder 0.19.1, <C>page_title</C> names the browser tab while the component is on the page, so a
+          bookmark or a list of tabs says which person it is. It reads <C>id</C> through <C>person</C>, so moving to
+          the next person renames the tab, as it rewrites the heading. Put one in the layout too, and the page the{" "}
+          <C>Router</C> shows wins while it is there: the tab shows the newest title on the page. It goes on a line of
+          the component&apos;s body; a handler changes the title by setting the state it reads.
+        </P>
         <H3>A search that lives in the address</H3>
         <CodeBlock lang="python" code={searchSource} />
         <P>

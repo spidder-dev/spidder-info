@@ -124,7 +124,7 @@ def Contacts():
         set_tried(False)
         reload()
 
-    create, creating, create_error = post("/api/contacts", then=lambda contact: added(contact))
+    create, creating, create_error = post("/api/contacts", then=added)
 
     name_error = "" if name.strip() else "Enter a name."
     email_error = "" if email_ok(email) else "Enter an email like ada@example.com."

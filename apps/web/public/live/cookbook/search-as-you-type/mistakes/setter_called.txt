@@ -1,4 +1,4 @@
-error: `on_input` must be a lambda calling a state setter or a callback prop, e.g. `on_input=lambda: set_count(count + 1)`, or a setter itself where the event gives a value, `on_input=set_text`. To do more, use a tuple, `lambda: (add(), set_text(""))`, or a condition, `lambda: add() if ready else None`
+error: `on_input=set_query(...)` calls `set_query` once, while the page is being built, not when the event happens. Pass the setter itself, which gets the event's value: `on_input=set_query`, or `on_input=lambda value: set_query(...)`
   --> setter_called.py:10:52
    |
 10 |         input(type="search", value=query, on_input=set_query(query), aria_label="Search people"),

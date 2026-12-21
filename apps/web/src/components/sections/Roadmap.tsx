@@ -158,7 +158,7 @@ const milestones: { phase: string; title: string; body: string; status: Status }
   {
     phase: "0.19",
     title: "Much more of Python",
-    body: "Classes with methods, properties, inheritance and dunder methods, Enum, match, generators, comprehensions of every kind, unpacking, dict keys that are not strings, and if, for and def in a component's body. time, uuid, zoneinfo, deque, named tuples, NormalDist and partial join the standard library. spidder deploy puts an app online, read_text() reads a picked file, and requests can retry and show a change before the server answers. Released as 0.19.0, with spidder-ui 0.6.0.",
+    body: "Classes with methods, properties, inheritance and dunder methods, Enum, match, generators, comprehensions of every kind, unpacking, dict keys that are not strings, and if, for and def in a component's body. time, uuid, zoneinfo, deque, named tuples, NormalDist and partial join the standard library. spidder deploy puts an app online, read_text() reads a picked file, and requests can retry and show a change before the server answers. Released as 0.19.0, with spidder-ui 0.6.0. 0.19.1 adds page_title() for the browser tab, keeps what the server said in a failed request's error, lets then= take a def, and ships with spidder-ui 0.8.0.",
     status: "done",
   },
   {

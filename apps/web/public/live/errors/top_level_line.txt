@@ -1,0 +1,5 @@
+error: `PEOPLE.sort()` at the top of a file is never run: only `NAME = value`, `def`, `class` and imports are. Sort it where it is made: `PEOPLE = sorted([...])`
+  --> top_level_line.py:4:1
+  |
+4 | PEOPLE.sort()
+  | ^

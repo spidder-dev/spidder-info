@@ -461,14 +461,48 @@ return init;
 }
 let FILE_BODY=null;
 function readResponse(response){
-if(!response.ok){
-throw new Error(`${response.status} ${response.statusText}`.trim());
-}
 const type=response.headers.get("content-type")||"";
+if(!response.ok){
+const status=`${response.status} ${response.statusText}`.trim();
+return response.text().then(
+(text)=>{
+const said=serverMessage(text,type);
+const again=[response.statusText,status].some((words)=>words&&said.toLowerCase()===words.toLowerCase());
+throw new Error(said&&!again?`${status}: ${said}`:status);
+},
+()=>{
+throw new Error(status);
+},
+);
+}
 return response.text().then((text)=>{
 if(text==="")return null;
 return type.includes("json")?JSON.parse(text):text;
 });
+}
+const SERVER_MESSAGE_LIMIT=300;
+function serverMessage(text,type){
+let said="";
+if(type.includes("json")){
+let body;
+try{
+body=JSON.parse(text);
+}catch{
+return"";
+}
+if(typeof body==="string")said=body;
+else if(body&&typeof body==="object"&&!Array.isArray(body)){
+const detail=body.detail;
+if(typeof detail==="string")said=detail;
+else if(Array.isArray(detail)&&detail[0]&&typeof detail[0].msg==="string")said=detail[0].msg;
+else if(typeof body.message==="string")said=body.message;
+else if(typeof body.error==="string")said=body.error;
+}
+}else if(type.startsWith("text/plain")){
+said=text;
+}
+said=said.trim();
+return said.length<=SERVER_MESSAGE_LIMIT?said:"";
 }
 function value(event){
 if(event.type==="keydown"||event.type==="keyup")return event.key;
@@ -1060,8 +1094,10 @@ const end_icon=__props.end_icon??(()=>"");
 const className=__props.className??(()=>"");
 const expanded=__props.expanded??(()=>null);
 const popup=__props.popup??(()=>"");
+const id=__props.id??(()=>"");
 const __el1=document.createElement("button");
 __rt.effect(()=>__rt.attr(__el1,"class",__rt.mergeClasses(("group/button relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition duration-150 ease-out select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 "+__rt.str(ACCENT_RING)+" "+__rt.str(((size()==="sm")?"h-8 rounded-lg px-3 text-xs ":((size()==="lg")?"h-11 rounded-xl px-5 text-base ":"h-9 rounded-lg px-3.5 text-sm ")))+__rt.str(((variant()==="secondary")?"bg-white text-zinc-800 ring-1 ring-zinc-950/10 shadow-[0_1px_2px_rgb(24_24_27/0.06)] hover:bg-zinc-50 hover:text-zinc-950 hover:ring-zinc-950/15 forced-colors:border":((variant()==="soft")?"bg-accent-soft text-accent-ink ring-1 ring-inset ring-accent/10 hover:bg-accent/10 forced-colors:border":((variant()==="ghost")?"text-zinc-600 hover:bg-zinc-950/5 hover:text-zinc-950":((variant()==="beam")?"border border-transparent font-semibold text-zinc-900 animate-spidder-beam [background:linear-gradient(white,white)_padding-box,conic-gradient(from_var(--spidder-angle),var(--color-zinc-200)_0%,var(--color-zinc-200)_55%,var(--color-accent-light)_75%,var(--color-accent)_88%,var(--color-zinc-200)_100%)_border-box] shadow-md shadow-accent/15 hover:shadow-lg hover:shadow-accent/20 motion-reduce:animate-none":((variant()==="danger")?("bg-red-600 bg-linear-to-b from-red-600 to-red-700 text-white ring-1 ring-red-700/70 inset-shadow-[0_1px_0_rgb(255_255_255/0.22)] shadow-[0_1px_2px_rgb(127_29_29/0.25),0_6px_16px_-6px_rgb(220_38_38/0.55)] hover:from-red-700 hover:to-red-800 forced-colors:border "+"before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-full motion-reduce:before:hidden"):"bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-md shadow-accent/25 hover:shadow-lg hover:shadow-accent/30 forced-colors:border before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-full motion-reduce:before:hidden"))))))),className())));
+__rt.effect(()=>__rt.attr(__el1,"id",(id()?id():null)));
 __rt.effect(()=>__rt.attr(__el1,"type",type()));
 __rt.effect(()=>__rt.attr(__el1,"disabled",(disabled()||loading())));
 __rt.effect(()=>__rt.attr(__el1,"aria-busy",(loading()?"true":null)));
@@ -1333,7 +1369,7 @@ const create_error=__rt.signal(null);
 const name_error=__rt.computed(()=>(__rt.pyStrip(name.get())?"":"Enter a name."));
 const email_error=__rt.computed(()=>(__rt.truthy(email_ok(email.get()))?"":"Enter an email like ada@example.com."));
 const reload=__rt.fetchJson(()=>"/api/contacts",contacts,loading,error);
-const create=__rt.send("POST",()=>"/api/contacts",creating,create_error,null,(contact)=>added(contact),null);
+const create=__rt.send("POST",()=>"/api/contacts",creating,create_error,null,added,null);
 function added(contact){
 set_name("");
 set_email("");
