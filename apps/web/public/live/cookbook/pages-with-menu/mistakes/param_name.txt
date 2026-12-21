@@ -1,0 +1,5 @@
+error: `Project()` has no prop `slug` for the path's `<slug>` (its props: id)
+  --> param_name.py:18:60
+   |
+18 |         Router({"/projects": Projects, "/projects/<slug>": Project}),
+   |                                                            ^

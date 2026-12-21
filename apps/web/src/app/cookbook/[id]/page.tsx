@@ -69,11 +69,12 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
   const folder = `spidder/cookbook/${recipe.id}`;
   const live = `public/live/cookbook/${recipe.id}`;
 
-  const [source, testSource, testRun, sizesJson, ...mistakes] = await Promise.all([
+  const [source, testSource, testRun, sizesJson, serverSource, ...mistakes] = await Promise.all([
     readDemo(`${folder}/app.py`),
     readDemo(`${folder}/test_app.py`),
     readDemo(`${live}/test.txt`),
     readDemo("public/live/cookbook/sizes.json"),
+    ready.server ? readDemo(`${folder}/server.py`) : Promise.resolve(""),
     ...ready.pitfalls.map((p) => (p.mistake ? readDemo(`${live}/mistakes/${p.mistake}.txt`) : Promise.resolve(""))),
   ]);
   const size: { js: number; css: number } = JSON.parse(sizesJson)[recipe.id];
@@ -128,7 +129,8 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
           <div className="mt-10">
             <RecipeDemo
               title={recipe.title}
-              page={`/live/cookbook/${recipe.id}/app/index.html`}
+              page={`/live/cookbook/${recipe.id}/app/${ready.router ? "frame.html#/" : "index.html"}`}
+              router={ready.router}
               height={ready.frameHeight}
               source={source}
               file={`/live/cookbook/${recipe.id}/app.py`}
@@ -138,6 +140,9 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
                   <CodeBlock code={testSource} lang="python" title="test_app.py" className="my-0 rounded-none border-0" />
                   <CodeBlock code={terminal} lang="bash" title="Terminal" className="my-0 rounded-none border-x-0 border-b-0" />
                 </>
+              }
+              server={
+                ready.server ? <CodeBlock code={serverSource} lang="python" title="server.py" className="my-0 rounded-none border-0" /> : undefined
               }
             />
             <p className="mt-3 text-[12.5px] text-silk-3">
@@ -280,11 +285,26 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
                   <>
                     Save the code as <C>app.py</C>, with the Download button above, and the tests beside it as <C>test_app.py</C>.
                   </>,
+                  ...(ready.server
+                    ? [
+                        <>
+                          Save the Server tab as <C>server.py</C>. Install what it needs, <C>pip install fastapi uvicorn</C>, and start it
+                          in a terminal of its own: <C>uvicorn server:app --port 8000</C>.
+                        </>,
+                        <>
+                          Run <C>spidder dev app.py --api http://127.0.0.1:8000</C> and open the address it prints. The app&apos;s requests
+                          to <C>/api/...</C> go to your server. Change something and save: the page reloads with it.
+                        </>,
+                      ]
+                    : [
+                        <>
+                          Run <C>spidder dev app.py</C> and open the address it prints. Change something and save: the page reloads with
+                          it.
+                        </>,
+                      ]),
                   <>
-                    Run <C>spidder dev app.py</C> and open the address it prints. Change something and save: the page reloads with it.
-                  </>,
-                  <>
-                    Run <C>spidder test</C> to check it still works, and <C>spidder build app.py</C> when it&apos;s ready to put online.
+                    Run <C>spidder test</C> to check it still works{ready.server ? <>: the tests stand in for the server with <C>mock_fetch</C>, so they need none</> : null}, and{" "}
+                    <C>spidder build app.py</C> when it&apos;s ready to put online.
                   </>,
                 ].map((step, n) => (
                   <li key={n} className="flex gap-3.5">

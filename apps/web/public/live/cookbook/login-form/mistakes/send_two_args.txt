@@ -1,0 +1,5 @@
+error: callback `send` takes 1 argument(s), found 2
+  --> send_two_args.py:12:9
+   |
+12 |         send(email, password)
+   |         ^

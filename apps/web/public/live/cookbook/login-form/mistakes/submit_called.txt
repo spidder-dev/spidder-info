@@ -1,0 +1,5 @@
+error: `on_submit` must be a lambda calling a state setter or a callback prop, e.g. `on_submit=lambda: set_count(count + 1)`, or a setter itself where the event gives a value, `on_input=set_text`. To do more, use a tuple, `lambda: (add(), set_text(""))`, or a condition, `lambda: add() if ready else None`
+  --> submit_called.py:11:19
+   |
+11 |         on_submit=send({"email": email, "password": password}),
+   |                   ^

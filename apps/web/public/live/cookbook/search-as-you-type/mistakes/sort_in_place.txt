@@ -1,0 +1,5 @@
+error: statement not supported in a component body: a call on a line of its own. A component's body works out values: call this in a handler, or set a name to what it gives
+  --> sort_in_place.py:9:5
+  |
+9 |     PEOPLE.sort()
+  |     ^

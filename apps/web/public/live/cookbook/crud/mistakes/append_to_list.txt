@@ -1,0 +1,5 @@
+error: `contacts.append()` changes `contacts`, which this function did not make: Python would change the caller's value too, and spidder never changes a live value in place. Change a copy: `mine = list(contacts)`
+  --> append_to_list.py:10:9
+   |
+10 |         contacts.append(contact)
+   |         ^

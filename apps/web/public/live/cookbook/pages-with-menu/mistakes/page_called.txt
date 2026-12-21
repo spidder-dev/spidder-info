@@ -1,0 +1,5 @@
+error: write `Overview`, not `Overview(...)`: `Router()` builds the page when its path is visited, and gives it the path's params as props
+  --> page_called.py:18:22
+   |
+18 |         Router({"/": Overview(), "/team": Team()}),
+   |                      ^
