@@ -36,7 +36,7 @@ export function Avatar() {
   __el9.className = "sr-only";
   __el9.setAttribute("type", "file");
   __el9.setAttribute("accept", "image/*");
-  __el9.addEventListener("change", (__e) => { const files = __rt.files(__e); set_photo((__rt.truthy(files) ? files.at(0) : null)); });
+  __el9.addEventListener("change", (__e) => { const files = __rt.files(__e); set_photo((__rt.truthy(files) ? __rt.pyPosition(files, 0) : null)); });
   __el7.appendChild(__el9);
   __el2.appendChild(__el7);
   __el1.appendChild(__el2);
@@ -44,7 +44,7 @@ export function Avatar() {
     const __el11 = document.createElement("p");
     __el11.className = "text-sm text-zinc-400";
     const __txt12 = document.createTextNode("");
-    __rt.effect(() => { __txt12.data = (__rt.str(photo.get()["name"]) + " · " + __rt.str(photo.get()["type"]) + " · " + __rt.pyFormat(__rt.pyDiv(photo.get()["size"], 1000), ".0f", false) + " KB"); });
+    __rt.effect(() => { __txt12.data = (__rt.str(__rt.pyKey(photo.get(), "name")) + " · " + __rt.str(__rt.pyKey(photo.get(), "type")) + " · " + __rt.pyFormat(__rt.pyDiv(__rt.pyKey(photo.get(), "size"), 1000), ".0f", false, true) + " KB"); });
     __el11.appendChild(__txt12);
     return __el11;
   }, () => {
@@ -86,7 +86,7 @@ export function Avatar() {
     const __el24 = document.createElement("p");
     __el24.className = "text-sm text-emerald-300";
     const __txt25 = document.createTextNode("");
-    __rt.effect(() => { __txt25.data = ("Saved: " + __rt.pyFormat(answer.get()["size"], ",", false) + " bytes of " + __rt.str(answer.get()["type"]) + "."); });
+    __rt.effect(() => { __txt25.data = ("Saved: " + __rt.pyFormat(__rt.pyKey(answer.get(), "size"), ",", false) + " bytes of " + __rt.str(__rt.pyKey(answer.get(), "type")) + "."); });
     __el24.appendChild(__txt25);
     return __el24;
   }, null);

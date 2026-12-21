@@ -116,6 +116,11 @@ export const docsToc = [
         label: "Helpers and constants",
         description: "Constants and plain functions at the top of a file keep logic out of the view. They compile to a JavaScript const and function.",
       },
+      {
+        id: "classes",
+        label: "Classes",
+        description: "Classes with __init__, methods, properties, one base class and dunder methods, dataclasses with methods, Enum, TypedDict and error classes, and why an object is changed only where no one else holds it.",
+      },
     ],
   },
   {

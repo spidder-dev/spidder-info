@@ -1,5 +1,0 @@
-error: `deque` from `collections` is not supported yet. From `collections`, spidder compiles `Counter`, `defaultdict`
-  --> stdlib_deque.py:1:25
-  |
-1 | from collections import deque
-  |                         ^

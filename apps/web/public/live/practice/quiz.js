@@ -50,16 +50,16 @@ export function Quiz() {
     const __el13 = document.createElement("h2");
     __el13.className = "text-lg font-semibold text-zinc-900";
     const __txt14 = document.createTextNode("");
-    __rt.effect(() => { __txt14.data = __rt.str(question.get()["text"]); });
+    __rt.effect(() => { __txt14.data = __rt.str(__rt.pyKey(question.get(), "text")); });
     __el13.appendChild(__txt14);
     __el10.appendChild(__el13);
     const __el15 = document.createElement("div");
     __el15.className = "flex flex-col gap-2";
-    const __list16 = __rt.each(() => __rt.pyEnumerate(question.get()["options"]), ([i, option]) => i, (__item0) => {
+    const __list16 = __rt.each(() => __rt.pyEnumerate(__rt.pyKey(question.get(), "options")), ([i, option]) => i, (__item0) => {
       const __el17 = document.createElement("button");
-      __rt.effect(() => __rt.attr(__el17, "class", ((answered.get() && __rt.eq(__item0.get().at(0), question.get()["answer"])) ? "rounded-lg border border-emerald-500 bg-emerald-50 px-4 py-2.5 text-left text-sm text-emerald-900" : (__rt.eq(__item0.get().at(0), picked.get()) ? "rounded-lg border border-red-400 bg-red-50 px-4 py-2.5 text-left text-sm text-red-900" : "rounded-lg border border-zinc-200 px-4 py-2.5 text-left text-sm text-zinc-800 hover:border-zinc-400 disabled:hover:border-zinc-200"))));
+      __rt.effect(() => __rt.attr(__el17, "class", ((answered.get() && __rt.eq(__item0.get().at(0), __rt.pyKey(question.get(), "answer"))) ? "rounded-lg border border-emerald-500 bg-emerald-50 px-4 py-2.5 text-left text-sm text-emerald-900" : (__rt.eq(__item0.get().at(0), picked.get()) ? "rounded-lg border border-red-400 bg-red-50 px-4 py-2.5 text-left text-sm text-red-900" : "rounded-lg border border-zinc-200 px-4 py-2.5 text-left text-sm text-zinc-800 hover:border-zinc-400 disabled:hover:border-zinc-200"))));
       __rt.effect(() => __rt.attr(__el17, "disabled", answered.get()));
-      __el17.addEventListener("click", () => (set_picked(__item0.get().at(0)), set_score((score.get() + (__rt.eq(__item0.get().at(0), question.get()["answer"]) ? 1 : 0)))));
+      __el17.addEventListener("click", () => (set_picked(__item0.get().at(0)), set_score((score.get() + (__rt.eq(__item0.get().at(0), __rt.pyKey(question.get(), "answer")) ? 1 : 0)))));
       const __txt18 = document.createTextNode("");
       __rt.effect(() => { __txt18.data = __rt.str(__item0.get().at(1)); });
       __el17.appendChild(__txt18);
@@ -73,7 +73,7 @@ export function Quiz() {
     __el20.className = "text-sm text-zinc-500";
     const __show21 = __rt.when(() => answered.get(), () => {
       const __txt22 = document.createTextNode("");
-      __rt.effect(() => { __txt22.data = __rt.str((__rt.eq(picked.get(), question.get()["answer"]) ? "Right!" : "Not quite.")); });
+      __rt.effect(() => { __txt22.data = __rt.str((__rt.eq(picked.get(), __rt.pyKey(question.get(), "answer")) ? "Right!" : "Not quite.")); });
       return __txt22;
     }, () => {
       const __txt23 = document.createTextNode("Pick an answer.");

@@ -62,7 +62,8 @@ def grades_given(students):
             [<><C key="a">for</C>, <C key="b">while</C>, <C key="c">break</C>, <C key="d">continue</C></>, <>over lists, strings, dicts, <C key="e">range</C>, and <C key="f">for i, x in enumerate(xs)</C></>],
             [<>several <C key="a">return</C>s</>, <>falling off the end returns <C key="b">None</C>, as in Python</>],
             [<><C key="a">total += x</C>, <C key="b">a, b = b, a + b</C></>, "and the other op= forms"],
-            [<><C key="a">try</C> / <C key="b">except</C> / <C key="c">finally</C>, <C key="d">raise</C></>, "covered below"],
+            [<><C key="a">try</C> / <C key="b">except</C> / <C key="c">else</C> / <C key="d">finally</C>, <C key="e">raise</C>, <C key="f">assert</C></>, "covered below"],
+            [<><C key="a">match</C>, generators with <C key="b">yield</C>, <C key="c">*args</C> and <C key="d">**kwargs</C>, functions inside functions</>, <>from spidder 0.19.0; see <A key="e" href="/docs/helpers">Helpers and constants</A></>],
           ]}
         />
         <P>
@@ -152,8 +153,9 @@ replace(ada, scores=ada.scores + [75])`}
         </P>
         <Callout kind="note" title="Records print as Python's">
           <C>str(ada)</C> is <C>Student(name=&apos;Ada&apos;, scores=[92, 88])</C>, two records are equal when their
-          fields are, and a record can&apos;t go in a set. Methods and inheritance are not supported yet: a helper that
-          takes the record does what a method would.
+          fields are, and a record can&apos;t go in a set. From spidder 0.19.0 a record can have methods too, and a
+          plain class can have <C>__init__</C>, properties and a base class: see{" "}
+          <A href="/docs/expressions">Supported Python</A>.
         </Callout>
       </Part>
 

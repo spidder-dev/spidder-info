@@ -196,13 +196,14 @@ const unmount = mount(ProfileCard, document.getElementById("app"));`}
       <Part id="rules" kind="concept" title="What this means for your code">
         <P>
           Because the body runs only once, a component body holds <C>state(...)</C> declarations, values worked out from
-          them, and one <C>return</C> of the view. A statement that would run once and then be forgotten, like an{" "}
-          <C>if</C>, is rejected, and the compiler tells you what to write instead.
+          them, and one <C>return</C> of the view, at the end. Code that would decide the view once and then be
+          forgotten, like a <C>return</C> inside an <C>if</C>, is rejected, and the compiler tells you what to write
+          instead.
         </P>
         <Table
           head={["Instead of", "Write"]}
           rows={[
-            [<>An <C key="i">if</C> statement</>, <>A conditional expression in the view: <C key="e">p(&quot;Open&quot;) if is_open else p(&quot;Closed&quot;)</C></>],
+            [<>Returning a view from inside an <C key="i">if</C></>, <>A conditional expression in the view: <C key="e">p(&quot;Open&quot;) if is_open else p(&quot;Closed&quot;)</C></>],
             [<>Storing an element, like <C key="a">header = h1(title)</C></>, <>Put it in the view, or make it a component</>],
             [<>A <C key="f">for</C> loop that builds elements</>, <>A list comprehension: <C key="l">ul([li(t) for t in todos])</C></>],
           ]}
@@ -210,8 +211,10 @@ const unmount = mount(ProfileCard, document.getElementById("app"));`}
         <Callout kind="tip" title="Expressions, not statements">
           A good rule of thumb: everything that depends on something that can change goes <Strong>in the view</Strong>, as
           an expression. Python already has expression forms for choosing (<C>x if cond else y</C>) and repeating (list
-          comprehensions), so you lose nothing. An assignment like <C>total = price * qty</C> is allowed: spidder turns it
-          into a <A href={chapterHref("computed")}>computed value</A> that stays up to date, as you&apos;ll see later.
+          comprehensions), so you lose nothing. Working a <Strong>value</Strong> out is different: an assignment like{" "}
+          <C>total = price * qty</C>, or an <C>if</C> or <C>for</C> that sets one, is allowed. spidder turns it into a{" "}
+          <A href={chapterHref("computed")}>computed value</A> that is worked out again when what it reads changes, as
+          you&apos;ll see later.
         </Callout>
       </Part>
 
@@ -220,13 +223,14 @@ const unmount = mount(ProfileCard, document.getElementById("app"));`}
         <div className="my-6">
           <ErrorTerminal
             errors={[
-              { id: "statement_if", label: "An if statement", file: "statement_if.py", output: statementIf },
+              { id: "statement_if", label: "Returning from an if", file: "statement_if.py", output: statementIf },
               { id: "view_assignment", label: "An element in a name", file: "view_assignment.py", output: assignment },
             ]}
           />
         </div>
         <P>
-          Both messages say what to write instead: an expression for the <C>if</C>, and the element placed in the view.
+          Both messages say what to write instead: one view with the choice inside it, and the element placed in the
+          view.
         </P>
       </Part>
 
@@ -248,13 +252,13 @@ const unmount = mount(ProfileCard, document.getElementById("app"));`}
               explanation: "It is construction code that returns an element. `mount` is what puts it on the page.",
             },
             {
-              question: "Why is an `if` statement rejected in a component body?",
+              question: "Why is `if is_open: return div(...)` rejected in a component body?",
               options: [
                 { text: "spidder doesn't support conditions" },
-                { text: "The body runs once, so the `if` would be decided once and never again", correct: true },
+                { text: "The body runs once, so the choice of view would be made once and never again", correct: true },
                 { text: "It makes the bundle bigger" },
               ],
-              explanation: `Conditions are supported, as expressions in the view, where they keep updating. Chapter ${chapterIndex("conditionals") + 1} covers them.`,
+              explanation: `Choices between views are supported, as expressions in the view, where they keep updating. Chapter ${chapterIndex("conditionals") + 1} covers them.`,
             },
           ]}
         />
@@ -266,7 +270,7 @@ const unmount = mount(ProfileCard, document.getElementById("app"));`}
             <>A component is <Strong>built once</Strong>: its body runs one time, when <C>mount</C> calls it.</>,
             <>A change writes only the spots that depend on it. <Strong>Nothing re-runs</Strong> and nothing is compared.</>,
             <>The compiled function is plain construction code: create elements, nest them, return the outer one.</>,
-            <>A body holds only <C>state(...)</C> and one <C>return</C>. Choices and repetition go in the view, as expressions.</>,
+            <>A body holds <C>state(...)</C>, values worked out from it, and one <C>return</C> at the end. Choices and repetition of elements go in the view, as expressions.</>,
           ]}
         />
       </Part>

@@ -24,7 +24,7 @@ export function Member(__props = {}) {
       const __el3 = document.createElement("p");
       __el3.className = "text-sm text-slate-700";
       const __txt4 = document.createTextNode("");
-      __rt.effect(() => { __txt4.data = __rt.str((__rt.truthy(member.get()) ? member.get()["bio"] : "")); });
+      __rt.effect(() => { __txt4.data = __rt.str((__rt.truthy(member.get()) ? __rt.pyKey(member.get(), "bio") : "")); });
       __el3.appendChild(__txt4);
       return __el3;
     } });
@@ -58,13 +58,13 @@ export function Team() {
   const __c7 = AsyncView({ loading: () => loading.get(), error: () => error.get(), children: () => {
     const __el8 = document.createElement("ul");
     __el8.className = "flex flex-col gap-1";
-    const __list9 = __rt.each(() => team.get(), (person) => person["id"], (person) => {
+    const __list9 = __rt.each(() => team.get(), (person) => __rt.pyKey(person, "id"), (person) => {
       const __el10 = document.createElement("li");
       const __el11 = document.createElement("button");
       __el11.className = "w-full rounded-lg px-3 py-2 text-left hover:bg-slate-100";
-      __el11.addEventListener("click", () => set_picked(person.get()["id"]));
+      __el11.addEventListener("click", () => set_picked(__rt.pyKey(person.get(), "id")));
       const __txt12 = document.createTextNode("");
-      __rt.effect(() => { __txt12.data = (__rt.str(person.get()["name"]) + ", " + __rt.str(person.get()["role"])); });
+      __rt.effect(() => { __txt12.data = (__rt.str(__rt.pyKey(person.get(), "name")) + ", " + __rt.str(__rt.pyKey(person.get(), "role"))); });
       __el11.appendChild(__txt12);
       __el10.appendChild(__el11);
       return __el10;

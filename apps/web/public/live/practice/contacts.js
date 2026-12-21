@@ -13,7 +13,7 @@ export function ContactFinder() {
   const set_city = (v) => city.set(v);
   const sort_by = __rt.devState("ContactFinder.sort_by", "name");
   const set_sort_by = (v) => sort_by.set(v);
-  const found = __rt.computed(() => __rt.sorted(CONTACTS.filter((c) => (__rt.contains(__rt.pyLower(c["name"]), __rt.pyLower(__rt.pyStrip(query.get()))) && ((city.get() === "Everywhere") || __rt.eq(c["city"], city.get())))), ((c) => __rt.pyAt(c, sort_by.get())), false));
+  const found = __rt.computed(() => __rt.sorted(CONTACTS.filter((c) => (__rt.contains(__rt.pyLower(__rt.pyKey(c, "name")), __rt.pyLower(__rt.pyStrip(query.get()))) && ((city.get() === "Everywhere") || __rt.eq(__rt.pyKey(c, "city"), city.get())))), ((c) => __rt.pyAt(c, sort_by.get())), false));
 
   const __el1 = document.createElement("div");
   __el1.className = "mx-auto flex w-full max-w-md flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-950/5";
@@ -76,30 +76,30 @@ export function ContactFinder() {
   }, () => {
     const __el20 = document.createElement("ul");
     __el20.className = "flex flex-col gap-1";
-    const __list21 = __rt.each(() => found.get(), (c) => c["id"], (c) => {
+    const __list21 = __rt.each(() => found.get(), (c) => __rt.pyKey(c, "id"), (c) => {
       const __el22 = document.createElement("li");
       __el22.className = "flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-zinc-50";
-      const __c23 = Avatar({ name: () => c.get()["name"], size: () => "sm" });
+      const __c23 = Avatar({ name: () => __rt.pyKey(c.get(), "name"), size: () => "sm" });
       __el22.appendChild(__c23);
       const __el24 = document.createElement("div");
       __el24.className = "flex flex-1 flex-col";
       const __el25 = document.createElement("span");
       __el25.className = "text-sm font-medium text-zinc-900";
       const __txt26 = document.createTextNode("");
-      __rt.effect(() => { __txt26.data = __rt.str(c.get()["name"]); });
+      __rt.effect(() => { __txt26.data = __rt.str(__rt.pyKey(c.get(), "name")); });
       __el25.appendChild(__txt26);
       __el24.appendChild(__el25);
       const __el27 = document.createElement("span");
       __el27.className = "text-xs text-zinc-500";
       const __txt28 = document.createTextNode("");
-      __rt.effect(() => { __txt28.data = __rt.str(c.get()["role"]); });
+      __rt.effect(() => { __txt28.data = __rt.str(__rt.pyKey(c.get(), "role")); });
       __el27.appendChild(__txt28);
       __el24.appendChild(__el27);
       __el22.appendChild(__el24);
       const __el29 = document.createElement("span");
       __el29.className = "text-xs text-zinc-500";
       const __txt30 = document.createTextNode("");
-      __rt.effect(() => { __txt30.data = __rt.str(c.get()["city"]); });
+      __rt.effect(() => { __txt30.data = __rt.str(__rt.pyKey(c.get(), "city")); });
       __el29.appendChild(__txt30);
       __el22.appendChild(__el29);
       return __el22;

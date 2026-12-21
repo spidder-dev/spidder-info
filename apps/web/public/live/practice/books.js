@@ -20,19 +20,19 @@ export function BookDetails(__props = {}) {
     const __el4 = document.createElement("h3");
     __el4.className = "font-semibold text-zinc-900";
     const __txt5 = document.createTextNode("");
-    __rt.effect(() => { __txt5.data = __rt.str((__rt.truthy(book.get()) ? book.get()["title"] : "")); });
+    __rt.effect(() => { __txt5.data = __rt.str((__rt.truthy(book.get()) ? __rt.pyKey(book.get(), "title") : "")); });
     __el4.appendChild(__txt5);
     __el3.appendChild(__el4);
     const __el6 = document.createElement("span");
     __el6.className = "text-xs text-zinc-500";
     const __txt7 = document.createTextNode("");
-    __rt.effect(() => { __txt7.data = __rt.str((__rt.truthy(book.get()) ? (__rt.str(book.get()["author"]) + ", " + __rt.str(book.get()["year"])) : "")); });
+    __rt.effect(() => { __txt7.data = __rt.str((__rt.truthy(book.get()) ? (__rt.str(__rt.pyKey(book.get(), "author")) + ", " + __rt.str(__rt.pyKey(book.get(), "year"))) : "")); });
     __el6.appendChild(__txt7);
     __el3.appendChild(__el6);
     const __el8 = document.createElement("p");
     __el8.className = "text-sm leading-relaxed text-zinc-700";
     const __txt9 = document.createTextNode("");
-    __rt.effect(() => { __txt9.data = __rt.str((__rt.truthy(book.get()) ? book.get()["summary"] : "")); });
+    __rt.effect(() => { __txt9.data = __rt.str((__rt.truthy(book.get()) ? __rt.pyKey(book.get(), "summary") : "")); });
     __el8.appendChild(__txt9);
     __el3.appendChild(__el8);
     return __el3;
@@ -51,7 +51,7 @@ export function BookFinder() {
   const set_genre = (v) => genre.set(v);
   const picked = __rt.devState("BookFinder.picked", 0);
   const set_picked = (v) => picked.set(v);
-  const shown = __rt.computed(() => __rt.list(__rt.or(books.get(), () => [])).filter((b) => (__rt.contains(__rt.pyLower(b["title"]), __rt.pyLower(__rt.pyStrip(query.get()))) && ((genre.get() === "All") || __rt.eq(b["genre"], genre.get())))));
+  const shown = __rt.computed(() => __rt.list(__rt.or(books.get(), () => [])).filter((b) => (__rt.contains(__rt.pyLower(__rt.pyKey(b, "title")), __rt.pyLower(__rt.pyStrip(query.get()))) && ((genre.get() === "All") || __rt.eq(__rt.pyKey(b, "genre"), genre.get())))));
   __rt.fetchJson(() => "/practice/books.json", books, loading, error);
 
   const __el1 = document.createElement("div");
@@ -90,18 +90,18 @@ export function BookFinder() {
     }, () => {
       const __el13 = document.createElement("ul");
       __el13.className = "flex flex-col gap-1";
-      const __list14 = __rt.each(() => shown.get(), (b) => b["id"], (b) => {
+      const __list14 = __rt.each(() => shown.get(), (b) => __rt.pyKey(b, "id"), (b) => {
         const __el15 = document.createElement("li");
         const __el16 = document.createElement("button");
-        __rt.effect(() => __rt.attr(__el16, "class", (__rt.eq(b.get()["id"], picked.get()) ? "flex w-full items-center justify-between gap-3 rounded-lg bg-zinc-100 px-3 py-2 text-left" : "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left hover:bg-zinc-50")));
-        __el16.addEventListener("click", () => set_picked(b.get()["id"]));
+        __rt.effect(() => __rt.attr(__el16, "class", (__rt.eq(__rt.pyKey(b.get(), "id"), picked.get()) ? "flex w-full items-center justify-between gap-3 rounded-lg bg-zinc-100 px-3 py-2 text-left" : "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left hover:bg-zinc-50")));
+        __el16.addEventListener("click", () => set_picked(__rt.pyKey(b.get(), "id")));
         const __el17 = document.createElement("span");
         __el17.className = "text-sm text-zinc-900";
         const __txt18 = document.createTextNode("");
-        __rt.effect(() => { __txt18.data = __rt.str(b.get()["title"]); });
+        __rt.effect(() => { __txt18.data = __rt.str(__rt.pyKey(b.get(), "title")); });
         __el17.appendChild(__txt18);
         __el16.appendChild(__el17);
-        const __c19 = Badge({ label: () => b.get()["genre"], tone: () => ((b.get()["genre"] === "Science") ? "blue" : ((b.get()["genre"] === "History") ? "amber" : "indigo")) });
+        const __c19 = Badge({ label: () => __rt.pyKey(b.get(), "genre"), tone: () => ((__rt.pyKey(b.get(), "genre") === "Science") ? "blue" : ((__rt.pyKey(b.get(), "genre") === "History") ? "amber" : "indigo")) });
         __el16.appendChild(__c19);
         __el15.appendChild(__el16);
         return __el15;

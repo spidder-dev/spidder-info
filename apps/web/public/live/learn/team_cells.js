@@ -16,7 +16,7 @@ export function Team() {
   __el1.className = "flex w-[36rem] max-w-full flex-col gap-3 text-zinc-900";
   const __c2 = Table({ columns: () => COLUMNS, rows: () => team.get(), empty: () => "Everyone has gone home", cell: (row, key) => {
     const __build4 = () => {
-      const __c3 = Button({ label: () => "Remove", on_click: () => set_team(team.get().filter((m) => (!__rt.eq(m["id"], row.get()["id"])))), variant: () => "ghost", size: () => "sm" });
+      const __c3 = Button({ label: () => "Remove", on_click: () => set_team(team.get().filter((m) => (!__rt.eq(__rt.pyKey(m, "id"), __rt.pyKey(row.get(), "id"))))), variant: () => "ghost", size: () => "sm" });
       return __c3;
     };
     const __build8 = () => {
@@ -24,7 +24,7 @@ export function Team() {
       __el5.className = "flex items-center gap-2";
       const __c6 = TableCell({ column: () => STATUS, row: () => row.get() });
       __el5.appendChild(__c6);
-      const __c7 = Button({ label: () => "Swap", on_click: () => set_team(team.get().map((m) => (__rt.eq(m["id"], row.get()["id"]) ? ({...m, "status": ((m["status"] === "Active") ? "Away" : "Active")}) : m))), variant: () => "ghost", size: () => "sm" });
+      const __c7 = Button({ label: () => "Swap", on_click: () => set_team(team.get().map((m) => (__rt.eq(__rt.pyKey(m, "id"), __rt.pyKey(row.get(), "id")) ? ({...m, "status": ((__rt.pyKey(m, "status") === "Active") ? "Away" : "Active")}) : m))), variant: () => "ghost", size: () => "sm" });
       __el5.appendChild(__c7);
       return __el5;
     };

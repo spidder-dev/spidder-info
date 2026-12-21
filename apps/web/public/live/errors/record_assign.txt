@@ -1,4 +1,4 @@
-error: a helper function cannot contain an assignment to a field: a record is not changed in place here; make a new one, `todo = replace(todo, done=True)`
+error: `task.done = ...` changes `task`, an object this function did not make: Python would change the caller's object too, and spidder never changes a live value in place. Make a new one instead: `task = replace(task, done=...)`
   --> record_assign.py:13:5
    |
 13 |     task.done = True

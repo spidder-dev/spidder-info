@@ -238,10 +238,16 @@ compiled app.py -> dist/release/app.js (release, ${sizes.tracker.releaseRaw} byt
             <C>dist/</C> is static files and nothing else, so any static host serves it. To try it first:
           </P>
           <CodeBlock lang="bash" title="Terminal" code={`python3 -m http.server -d dist     # http://localhost:8000/`} />
-          <Callout kind="warning" title="Start from an empty dist/">
-            <C>spidder build</C> writes over its own files but deletes nothing. A file you removed from <C>public/</C>, or
-            one left by an older build, stays in <C>dist/</C>. Delete the folder before a build you&apos;re going to
-            upload.
+          <P>
+            Or let spidder put it online: <C>spidder deploy</C> builds the app and pushes it to GitHub Pages, or hands it
+            to Netlify, Vercel, Cloudflare Pages or Surge with their own tools. The{" "}
+            <Ch slug="pages">Pages</Ch> chapter shows how.
+          </P>
+          <Callout kind="note" title="Old files are cleared">
+            <C>spidder build</C> lists the files it writes in <C>dist/.spidder-files</C>, and the next build removes them
+            first, once the app has compiled, so a file left by an older build doesn&apos;t linger. It never removes a
+            file it didn&apos;t write, such as a <C>CNAME</C> you put there. From spidder 0.19.0; before it, delete{" "}
+            <C>dist/</C> yourself.
           </Callout>
         </Step>
       </Part>

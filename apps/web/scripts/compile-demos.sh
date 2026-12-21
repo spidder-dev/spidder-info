@@ -200,6 +200,8 @@ for app in pages_first pages_hello pages pages_errors pages_url; do
   (cd "$scratch" && "$repo/target/debug/spidder" build "$app.py" --base "/live/learn/$app/" --host cloudflare) \
     >"$build/$app.txt"
   cp -r "$scratch/dist" "$dir"
+  # The list of the files the build wrote, for the next build to remove: this folder is made anew each time.
+  rm -f "$dir/.spidder-files"
   rm -rf "$scratch"
   cp "$dir/index.html" "$build/$app-index.html.txt"
   python3 - "$dir/index.html" "$dir/frame.html" "/live/learn/$app" <<'PY'
