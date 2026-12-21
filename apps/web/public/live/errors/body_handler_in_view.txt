@@ -1,0 +1,5 @@
+error: `add` changes state, so it runs from a handler (`on_click=add`), not while a value is worked out
+  --> body_handler_in_view.py:11:69
+   |
+11 |     return div(p(f"Count: {count}"), button("Add", on_click=add), p(add()))
+   |                                                                     ^

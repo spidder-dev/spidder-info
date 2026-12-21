@@ -1,0 +1,46 @@
+playlist.py
+
+SongRow (line 7)
+  song  prop, line 7
+    → `aria-label` of <button>                 line 28
+    → text in <span>                           line 39
+    → text in <span>                           line 40
+    → `aria-label` of <button>                 line 46
+  starred  state, line 8
+    → class of <button>                        line 28
+    → `aria-label` of <button>                 line 28
+    → `aria-pressed` of <button>               line 28
+    → text in <button>                         line 28
+  gone  state, line 9
+    → class of <li>                            line 25
+  starring  set by a request, line 12
+    → `disabled` of <button>                   line 28
+  star_error  set by a request, line 12
+    → `problem`, computed                      line 23
+  removing  set by a request, line 17
+    → `disabled` of <button>                   line 46
+  remove_error  set by a request, line 17
+    → `problem`, computed                      line 23
+  problem  computed, line 23
+    → class of <span>                          line 40
+    → text in <span>                           line 40
+
+Playlist (line 58)
+  songs  fetched, line 60
+    → `status`, computed                       line 63
+    → whether <ul> or nothing shows            line 84
+    → which rows the list in <ul> has          line 86  (while <ul> shows)
+  loading  fetched, line 60
+    → `status`, computed                       line 63
+    → `disabled` of <button>                   line 76
+  error  fetched, line 60
+    → `status`, computed                       line 63
+    → class of <p>                             line 75
+  status  computed, line 63
+    → text in <p>                              line 75
+  song  row item of the list in <ul>, line 86
+    → prop `song` of SongRow                   line 86  (while <ul> shows, in each row)
+
+2 components · 13 live values · 24 wires
+5 elements and 2 text nodes are built once and never written again.
+When a value changes, only its wires are written. No component re-runs.

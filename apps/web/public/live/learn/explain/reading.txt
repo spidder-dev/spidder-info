@@ -1,0 +1,89 @@
+reading.py
+
+ReadingChart (line 39)
+  week  state, line 40
+    → `minutes`, computed                      line 44
+    → `summary`, computed                      line 59
+    → `aria-pressed` of <button>               line 67  (in each row)
+  goal  state, line 41
+    → `top`, computed                          line 45
+    → `met`, computed                          line 57
+    → `summary`, computed                      line 59
+    → class of <path>                          line 99  (in each row)
+    → `y1` of <line>                           line 118
+    → `y2` of <line>                           line 118
+    → `y` of <text>                            line 126
+    → `value` of <input>                       line 139
+    → text in <span>                           line 148
+    → text in <td>                             line 162  (while <table> shows, in each row)
+  as_table  state, line 42
+    → `aria-expanded` of <button>              line 152
+    → text in <button>                         line 152
+    → whether <table> or nothing shows         line 158
+  minutes  computed, line 44
+    → `top`, computed                          line 45
+    → `met`, computed                          line 57
+    → `best`, computed                         line 58
+    → `summary`, computed                      line 59
+    → which rows the list in <g> has           line 98
+    → `y` of <text>                            line 110
+    → text in <text>                           line 110
+    → text in <p>                              line 151
+    → which rows the list in <tbody> has       line 162  (while <table> shows)
+  top  computed, line 45
+    → `ticks`, computed                        line 46
+    → `y1` of <line>                           line 88  (in each row)
+    → `y2` of <line>                           line 88  (in each row)
+    → `y` of <text>                            line 89  (in each row)
+    → `d` of <path>                            line 99  (in each row)
+    → `y` of <text>                            line 110
+    → `y1` of <line>                           line 118
+    → `y2` of <line>                           line 118
+    → `y` of <text>                            line 126
+  ticks  computed, line 46
+    → which rows the list in <g> has           line 85
+  plot_height  computed, line 47
+    → `y1` of <line>                           line 88  (in each row)
+    → `y2` of <line>                           line 88  (in each row)
+    → `y` of <text>                            line 89  (in each row)
+    → `d` of <path>                            line 99  (in each row)
+    → `y` of <text>                            line 110
+    → `y1` of <line>                           line 118
+    → `y2` of <line>                           line 118
+    → `y` of <text>                            line 126
+  step  computed, line 48
+    → `d` of <path>                            line 99  (in each row)
+    → `x` of <text>                            line 110
+    → `x` of <text>                            line 129  (in each row)
+  met  computed, line 57
+    → `summary`, computed                      line 59
+    → text in <p>                              line 151
+  best  computed, line 58
+    → `x` of <text>                            line 110
+    → `y` of <text>                            line 110
+    → text in <text>                           line 110
+  summary  computed, line 59
+    → `aria-label` of <svg>                    line 77
+  name  row item of the list in <div>, line 66
+    → `aria-pressed` of <button>               line 67  (in each row)
+    → text in <button>                         line 67  (in each row)
+  t  row item of the list in <g>, line 85
+    → `y1` of <line>                           line 88  (in each row)
+    → `y2` of <line>                           line 88  (in each row)
+    → `y` of <text>                            line 89  (in each row)
+    → text in <text>                           line 89  (in each row)
+  i, m  row item of the list in <g>, line 98
+    → class of <path>                          line 99  (in each row)
+    → `d` of <path>                            line 99  (in each row)
+    → text in <title>                          line 102  (in each row)
+  i, day  row item of the list in <g>, line 128
+    → `x` of <text>                            line 129  (in each row)
+    → text in <text>                           line 129  (in each row)
+  day, m  row item of the list in <tbody>, line 162
+    → text in <td>                             line 162  (while <table> shows, in each row)
+    → text in <td>                             line 162  (while <table> shows, in each row)
+    → text in <td>                             line 162  (while <table> shows, in each row)
+
+1 component · 16 live values · 66 wires
+22 elements and 5 text nodes are built once and never written again.
+When a value changes, only its wires are written. No component re-runs.

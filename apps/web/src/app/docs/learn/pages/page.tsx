@@ -818,6 +818,10 @@ spidder deploy --dry-run          # build, and say what it would do`}
             nothing.
           </li>
         </List>
+        <P>
+          <A href={chapterHref("deploy")}>Putting it online</A> goes through a deploy step by step, with what each
+          command prints.
+        </P>
       </Part>
 
       <Part id="mistakes" kind="build" title="Mistakes you will make">

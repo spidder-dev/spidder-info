@@ -28,7 +28,8 @@ export function parseExplain(text: string): Report | null {
     const header = raw.match(/^(\S+) \(line (\d+)\)$/);
     // A name may be several, unpacked from one row: "i, item".
     const valueLine = raw.match(/^ {2}(\S+(?:, \S+)*) {2}(.+), line (\d+)$/);
-    const wireLine = raw.match(/^ {4}→ (.+?)\s{2,}line (\d+)(?:\s+\((.+)\))?$/);
+    // The line number is in a column, but a long target pushes it along with a single space.
+    const wireLine = raw.match(/^ {4}→ (.+?)\s+line (\d+)(?:\s+\((.+)\))?$/);
     const noteLine = raw.match(/^ {4}· (.+)$/);
 
     if (header) {
