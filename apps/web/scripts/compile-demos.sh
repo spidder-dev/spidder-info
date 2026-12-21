@@ -450,9 +450,18 @@ if not doc:
     sys.exit(f"error: {sys.argv[1]} needs a docstring; its first line is the recipe's title")
 title = doc.splitlines()[0].rstrip(".")
 page = open(sys.argv[2]).read()
-# One column as wide as the page, so a recipe that is w-full max-w-md takes the width it has and no more.
-style = ("<style>body{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;"
-         "padding:24px;box-sizing:border-box;background:#fafafa}#app{width:100%;display:flex;justify-content:center}</style>")
+# One column as wide as the page, so a recipe that is w-full max-w-md takes the width it has and no more. A Router
+# recipe is a whole app, with its own sidebar or header: it fills the frame, edge to edge. Every recipe is set in
+# Geist, the site's own typeface (public/fonts, with its licence); an app of your own uses the system's, or yours.
+font = ('@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;'
+        'font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;'
+        '--default-font-family:var(--font-sans)}')
+if sys.argv[3]:
+    style = f"<style>{font}body{{margin:0;min-height:100dvh}}#app{{min-height:100dvh;display:flex}}</style>"
+else:
+    style = (f"<style>{font}body{{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);"
+             "place-items:center;padding:24px;box-sizing:border-box;background:#fafafa}"
+             "#app{width:100%;display:flex;justify-content:center}</style>")
 start, end = page.index("<title>"), page.index("</title>") + len("</title>")
 page = page[:start] + f"<title>{title} · spidder cookbook</title>\n    {style}" + page[end:]
 if os.path.exists(os.path.join(os.path.dirname(sys.argv[2]), "standin.js")):
@@ -536,8 +545,10 @@ for dir in "$here"/spidder/cookbook/*/; do
   # Served from public/, so a recipe built with --base finds its files where the site has them.
   url="http://127.0.0.1:$port/live/cookbook/$id/app/index.html"
   [[ -f "$cookbook/$id/app/frame.html" ]] && url="http://127.0.0.1:$port/live/cookbook/$id/app/frame.html#/"
+  # 800 px wide: as close as the recipes allow (above the md breakpoint, so a recipe keeps its desktop layout),
+  # at 1.8x, so the picture is 1440 by 1080 as before.
   "$browser" --headless=new --disable-gpu --no-first-run --user-data-dir="$profile" --hide-scrollbars \
-    --window-size=960,720 --force-device-scale-factor=1.5 --virtual-time-budget=3000 \
+    --window-size=800,600 --force-device-scale-factor=1.8 --virtual-time-budget=3000 \
     --screenshot="$cookbook/$id/thumbnail.png" "$url" >/dev/null 2>&1
   [[ -s "$cookbook/$id/thumbnail.png" ]] || { echo "error: no picture of spidder/cookbook/$id" >&2; kill "$server"; exit 1; }
 done

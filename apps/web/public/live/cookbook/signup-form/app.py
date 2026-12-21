@@ -4,8 +4,11 @@ Each field shows its error once you leave it, and submitting too early says how
 many fields are left to fix.
 """
 
-from spidder import component, state, div, form, p, ul, li, span
-from spidder.ui import Alert, Button, Card, Checkbox, Icon, TextField
+from spidder import component, state, div, form, h1, p, ul, li, span
+from spidder.ui import Alert, Avatar, Button, Checkbox, Icon, TextField
+
+# What the product gives you, beside the form.
+PERKS = ["Unlimited projects and tasks", "Invite your whole team", "Cancel any time, keep your data"]
 
 
 def name_error(name: str) -> str:
@@ -52,19 +55,63 @@ def Rule(text: str, met: bool, flagged: bool):
 
 @component
 def Welcome(name: str, email: str, on_restart):
-    return Card(
-        className="w-full max-w-sm",
+    return div(
+        className="flex flex-1 flex-col items-center justify-center py-10 text-center",
         children=[
             div(
-                className="flex flex-col items-center text-center",
+                className="flex size-12 items-center justify-center rounded-full bg-zinc-900 text-white ring-8 ring-zinc-100",
+                children=[Icon("check", size="lg")],
+            ),
+            p(f"Welcome aboard, {name.split()[0]}!", className="mt-6 text-xl font-semibold tracking-tight text-zinc-950"),
+            p(f"We sent a confirmation link to {email}.", className="mt-1.5 text-sm text-zinc-500"),
+            Button("Start over", on_click=on_restart, variant="secondary", className="mt-8"),
+        ],
+    )
+
+
+@component
+def Pitch():
+    """The dark half of the card: what signing up gets you. Hidden on a phone, where the form needs the room."""
+    return div(
+        className="relative hidden flex-col justify-between overflow-hidden bg-zinc-950 p-10 text-white md:flex",
+        children=[
+            # A faint grid of dots behind it all.
+            div(
+                aria_hidden="true",
+                className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.09)_1px,transparent_1px)] "
+                "[background-size:18px_18px] [mask-image:linear-gradient(to_bottom,black,transparent)]",
+            ),
+            div(
+                className="relative flex items-center gap-2.5 text-sm font-semibold",
+                children=[span("O", aria_hidden="true", className="grid size-7 place-items-center rounded-md bg-white text-zinc-950"), span("Orbit")],
+            ),
+            div(
+                className="relative",
                 children=[
-                    div(
-                        className="flex size-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/50",
-                        children=[Icon("success", size="lg")],
+                    p("Plan, track and ship, with everyone on the same page.", className="text-2xl font-semibold tracking-tight text-balance"),
+                    ul(
+                        className="mt-6 flex flex-col gap-3 text-sm text-zinc-300",
+                        children=[
+                            li(
+                                className="flex items-center gap-3",
+                                children=[span(className="grid size-5 place-items-center rounded-full bg-white/10 text-white", children=[Icon("check", size="sm")]), span(perk)],
+                                key=perk,
+                            )
+                            for perk in PERKS
+                        ],
                     ),
-                    p(f"Welcome aboard, {name.split()[0]}!", className="mt-5 text-lg font-semibold tracking-tight text-zinc-950"),
-                    p(f"We sent a confirmation link to {email}.", className="mt-1.5 text-sm text-zinc-500"),
-                    Button("Start over", on_click=on_restart, variant="secondary", className="mt-6 w-full"),
+                ],
+            ),
+            div(
+                className="relative flex items-center gap-3 border-t border-white/10 pt-6",
+                children=[
+                    Avatar("Grace Hopper", size="sm", className="bg-none bg-white/10 text-white shadow-none ring-white/10"),
+                    p(
+                        children=[
+                            span("“We moved the whole team over in an afternoon.”", className="block text-sm text-zinc-200"),
+                            span("Grace Hopper, Engineering manager", className="block text-xs text-zinc-400"),
+                        ]
+                    ),
                 ],
             ),
         ],
@@ -106,57 +153,70 @@ def SignupForm():
         set_tried(False)
         set_done(False)
 
-    return Welcome(name, email, on_restart=restart) if done else Card(
-        title="Create your account",
-        description="Free for 14 days. No card needed.",
-        className="w-full max-w-sm",
+    return div(
+        className="grid w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
+        "ring-1 ring-zinc-950/[0.07] md:grid-cols-2",
         children=[
-            form(
-                on_submit=submit,
-                className="flex flex-col gap-4",
+            div(
+                className="flex flex-col p-6 sm:p-10",
                 children=[
-                    Alert(
-                        "Check your details",
-                        f"{count} {'field needs' if count == 1 else 'fields need'} your attention.",
-                        tone="error",
-                    )
-                    if tried and count
-                    else None,
-                    TextField(
-                        name, on_input=set_name, label="Full name", placeholder="Ada Lovelace", autocomplete="name",
-                        hint="First and last name.", error=shown["name"], on_blur=lambda: leave("name"),
-                    ),
-                    TextField(
-                        email, on_input=set_email, label="Email", type="email", icon="mail", autocomplete="email",
-                        placeholder="ada@example.com", hint="We'll send a confirmation link.", error=shown["email"],
-                        on_blur=lambda: leave("email"),
-                    ),
-                    div(
+                    Welcome(name, email, on_restart=restart)
+                    if done
+                    else div(
                         children=[
-                            TextField(
-                                password, on_input=set_password, label="Password", type="password",
-                                autocomplete="new-password", on_blur=lambda: leave("password"),
+                            h1("Create your account", className="text-xl font-semibold tracking-tight text-zinc-950"),
+                            p("Free for 14 days. No card needed.", className="mt-1 mb-6 text-sm text-zinc-500"),
+                            form(
+                                on_submit=submit,
+                                className="flex flex-col gap-4",
+                                children=[
+                                    Alert(
+                                        "Check your details",
+                                        f"{count} {'field needs' if count == 1 else 'fields need'} your attention.",
+                                        tone="error",
+                                    )
+                                    if tried and count
+                                    else None,
+                                    TextField(
+                                        name, on_input=set_name, label="Full name", placeholder="Ada Lovelace", autocomplete="name",
+                                        hint="First and last name.", error=shown["name"], on_blur=lambda: leave("name"),
+                                    ),
+                                    TextField(
+                                        email, on_input=set_email, label="Email", type="email", icon="mail", autocomplete="email",
+                                        placeholder="ada@example.com", hint="We'll send a confirmation link.", error=shown["email"],
+                                        on_blur=lambda: leave("email"),
+                                    ),
+                                    div(
+                                        children=[
+                                            TextField(
+                                                password, on_input=set_password, label="Password", type="password",
+                                                autocomplete="new-password", on_blur=lambda: leave("password"),
+                                            ),
+                                            # The rules turn red in place of an error line, so nothing below moves.
+                                            ul(
+                                                className="mt-2 flex flex-col gap-1 text-xs",
+                                                children=[Rule(text, met, shown["password"] != "") for text, met in password_rules(password)],
+                                            ),
+                                        ],
+                                    ),
+                                    div(
+                                        children=[
+                                            Checkbox(agreed, on_change=set_agreed, label="I agree to the terms and privacy policy"),
+                                            p(
+                                                className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600",
+                                                children=[Icon("error", size="sm"), span(shown["terms"])],
+                                            )
+                                            if shown["terms"]
+                                            else None,
+                                        ]
+                                    ),
+                                    Button("Create account", type="submit", className="mt-1 w-full"),
+                                ],
                             ),
-                            # The rules turn red in place of an error line, so nothing below moves.
-                            ul(
-                                className="mt-2 flex flex-col gap-1 text-xs",
-                                children=[Rule(text, met, shown["password"] != "") for text, met in password_rules(password)],
-                            ),
-                        ],
-                    ),
-                    div(
-                        children=[
-                            Checkbox(agreed, on_change=set_agreed, label="I agree to the terms and privacy policy"),
-                            p(
-                                className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600",
-                                children=[Icon("error", size="sm"), span(shown["terms"])],
-                            )
-                            if shown["terms"]
-                            else None,
                         ]
                     ),
-                    Button("Create account", type="submit", className="mt-1 w-full"),
                 ],
             ),
+            Pitch(),
         ],
     )

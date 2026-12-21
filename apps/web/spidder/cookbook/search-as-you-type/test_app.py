@@ -32,7 +32,7 @@ def test_says_when_no_one_matches():
     screen = render(PeopleSearch())
     fill(screen.find(label="Search people"), "zzz")
     assert screen.has(text="No one matches “zzz”.")
-    # The × in the box and the button under the message both clear it: press the one under the message.
+    # Clear in the box and the button under the message both clear it: press the one under the message.
     click(screen.find_all(role="button", name="Clear search")[-1])
     assert len(names(screen)) == len(PEOPLE)
     assert screen.find(label="Search people").value == ""

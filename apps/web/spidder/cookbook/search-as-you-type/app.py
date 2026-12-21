@@ -6,8 +6,8 @@ matches the list says so with a way back. Escape or the clear button empties
 the search.
 """
 
-from spidder import component, state, focus, unique_id, button, div, input, label, li, mark, p, span, ul
-from spidder.ui import Avatar, Badge, Card, Icon
+from spidder import component, state, focus, unique_id, button, div, h1, input, kbd, label, li, mark, p, span, ul
+from spidder.ui import Avatar, Icon
 
 PEOPLE = [
     {"name": "Ada Lovelace", "role": "Engineering lead", "team": "Platform"},
@@ -36,7 +36,7 @@ def Highlight(text: str, query: str):
     return span(
         children=[
             span(text[:start] if start >= 0 else text),
-            mark(text[start:end], className="rounded-sm bg-amber-200/70 text-inherit") if start >= 0 else None,
+            mark(text[start:end], className="rounded-[3px] bg-amber-100 px-px text-zinc-950 ring-1 ring-amber-300/60") if start >= 0 else None,
             span(text[end:]) if start >= 0 else None,
         ]
     )
@@ -45,9 +45,9 @@ def Highlight(text: str, query: str):
 @component
 def Person(person: dict, query: str):
     return li(
-        className="flex items-center gap-3 py-3",
+        className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-zinc-50",
         children=[
-            Avatar(person["name"], size="sm"),
+            Avatar(person["name"], size="sm", className="bg-none bg-zinc-100 text-zinc-700 shadow-none"),
             div(
                 className="min-w-0 flex-1",
                 children=[
@@ -55,7 +55,7 @@ def Person(person: dict, query: str):
                     p(Highlight(person["role"], query), className="truncate text-xs text-zinc-500"),
                 ],
             ),
-            Badge(person["team"]),
+            span(person["team"], className="shrink-0 rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600"),
         ],
     )
 
@@ -71,71 +71,73 @@ def PeopleSearch():
         set_query("")
         focus(box)
 
-    return Card(
-        title="Team directory",
-        description="Search by name or role.",
-        className="w-full max-w-md",
+    return div(
+        className="w-full max-w-lg",
         children=[
+            h1("Team directory", className="text-xl font-semibold tracking-tight text-zinc-950"),
+            p(f"Search {len(PEOPLE)} people by name or role.", className="mt-1 mb-5 text-sm text-zinc-500"),
             div(
-                className="flex flex-col gap-1.5",
+                className="overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
+                "ring-1 ring-zinc-950/[0.07]",
                 children=[
-                    label("Search people", for_=box, className="text-sm font-medium text-zinc-800"),
                     div(
-                        className="relative flex items-center",
+                        className="relative flex items-center border-b border-zinc-100",
                         children=[
-                            span(className="pointer-events-none absolute left-3 text-zinc-400", children=[Icon("search")]),
+                            label("Search people", for_=box, className="sr-only"),
+                            span(className="pointer-events-none absolute left-4 text-zinc-400", children=[Icon("search", size="lg")]),
                             input(
                                 id=box,
                                 type="search",
                                 value=query,
                                 on_input=set_query,
                                 on_keydown=lambda key: clear() if key == "Escape" else None,
-                                placeholder="Try “engineer” or “grace”",
+                                placeholder="Search by name or role…",
                                 autocomplete="off",
                                 spellcheck="false",
-                                className="h-10 w-full rounded-lg bg-white pr-10 pl-9.5 text-sm text-zinc-950 "
-                                "shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset ring-zinc-950/12 transition "
-                                "duration-150 placeholder:text-zinc-500 hover:ring-zinc-950/20 focus:outline-4 "
-                                "focus:outline-offset-0 focus:outline-accent/10 focus:ring-accent forced-colors:border "
-                                "[&::-webkit-search-cancel-button]:appearance-none",
+                                className="h-14 w-full bg-transparent pr-24 pl-12 text-base text-zinc-950 outline-none "
+                                "placeholder:text-zinc-400 focus-visible:bg-zinc-50/60 [&::-webkit-search-cancel-button]:appearance-none",
                             ),
                             button(
                                 type="button",
                                 aria_label="Clear search",
                                 on_click=clear,
-                                className="absolute right-1.5 flex size-7 items-center justify-center rounded-md "
-                                "text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-3 "
-                                "focus-visible:outline-offset-2 focus-visible:outline-accent/50",
-                                children=[Icon("x", size="sm")],
+                                className="absolute right-3 flex items-center gap-1.5 rounded-md px-1.5 py-1 text-xs text-zinc-500 "
+                                "transition hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-zinc-900",
+                                children=[span("Clear"), kbd("Esc", className="rounded border border-zinc-200 bg-zinc-50 px-1 font-sans text-[10px] text-zinc-500")],
                             )
                             if query
                             else None,
                         ],
                     ),
-                ],
-            ),
-            # Read out when it changes, so a screen reader hears how many are left without leaving the box.
-            p(
-                f"{len(found)} of {len(PEOPLE)} people" if wanted else f"{len(PEOPLE)} people",
-                aria_live="polite",
-                className="-mb-3 text-xs font-medium text-zinc-500",
-            ),
-            ul(
-                className="divide-y divide-zinc-100 border-t border-zinc-100",
-                children=[Person(person, wanted, key=person["name"]) for person in found],
-            )
-            if found
-            else div(
-                className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-zinc-200 px-6 py-10 text-center",
-                children=[
-                    p(f"No one matches “{wanted}”.", className="text-sm font-medium text-zinc-900"),
-                    p("Check the spelling, or search for part of a name.", className="text-sm text-zinc-500"),
-                    button(
-                        "Clear search",
-                        type="button",
-                        on_click=clear,
-                        className="text-sm font-medium text-accent-ink underline-offset-4 hover:underline "
-                        "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50",
+                    div(
+                        className="h-[26rem] overflow-y-auto p-2",
+                        children=[
+                            ul(children=[Person(person, wanted, key=person["name"]) for person in found])
+                            if found
+                            else div(
+                                className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center",
+                                children=[
+                                    span(className="mb-2 grid size-10 place-items-center rounded-full bg-zinc-100 text-zinc-500", children=[Icon("search")]),
+                                    p(f"No one matches “{wanted}”.", className="text-sm font-medium text-zinc-900"),
+                                    p("Check the spelling, or search for part of a name.", className="text-sm text-zinc-500"),
+                                    button(
+                                        "Clear search",
+                                        type="button",
+                                        on_click=clear,
+                                        className="mt-2 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-900 "
+                                        "shadow-xs hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900",
+                                    ),
+                                ],
+                            ),
+                        ],
+                    ),
+                    div(
+                        className="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/70 px-4 py-2.5 text-xs text-zinc-500",
+                        children=[
+                            # Read out when it changes, so a screen reader hears how many are left without leaving the box.
+                            p(f"{len(found)} of {len(PEOPLE)} people" if wanted else f"{len(PEOPLE)} people", aria_live="polite"),
+                            p(children=[kbd("Esc", className="rounded border border-zinc-200 bg-white px-1 font-sans text-[10px]"), span(" clears the search")]),
+                        ],
                     ),
                 ],
             ),
