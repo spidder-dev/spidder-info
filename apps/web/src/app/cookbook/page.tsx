@@ -32,10 +32,10 @@ export default function CookbookPage() {
             </p>
             <p className="mt-3 text-[15px] leading-relaxed text-pretty text-silk-3">
               Recipes are patterns to copy into your app. To learn spidder first, start with the{" "}
-              <Link href="/examples" className="text-silk-2 underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-venom-bright">
-                Examples
+              <Link href="/docs/learn" className="text-silk-2 underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-venom-bright">
+                course
               </Link>
-              : smaller apps that teach a few ideas at a time, with tasks to practise.
+              : chapters that teach a few ideas at a time, with practice projects to build.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-2.5 text-[12.5px]">
               <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-silk-2">spidder {site.version}</span>

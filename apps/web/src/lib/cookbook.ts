@@ -653,7 +653,7 @@ def submit():
         },
         {
           title: "Ask before deleting",
-          text: "A `Dialog` between the button and the request. The [Projects table](/examples/projects) example builds one step by step. **Delete with undo** is the other way: no question first, and a few seconds to take it back.",
+          text: "A `Dialog` between the button and the request. The [Projects table](/docs/learn/practice/projects) practice project builds one step by step. **Delete with undo** is the other way: no question first, and a few seconds to take it back.",
           code: `asking, set_asking = state(False)
 
 Button("Delete", on_click=lambda: set_asking(True), variant="ghost", size="sm"),
