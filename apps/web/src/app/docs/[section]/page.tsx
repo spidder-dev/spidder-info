@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { docsContent, loadDocsData } from "@/components/docs/content";
 import { PagedLayout } from "@/components/docs/PagedLayout";
-import { docsGroupOf, docsHref, docsPagedToc, docsSections, type DocsSectionId } from "@/lib/docs";
+import { docsGroupOf, docsHref, docsPagedToc, docsSections, isDocsContentId, type DocsContentId } from "@/lib/docs";
 import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: Promise<{ section: string }> };
 
-/** Every section but the first, which is /docs itself. */
-const paged = docsSections.filter((s) => s.id !== "overview");
+/** Every section but the first, which is /docs itself, and those with a page of their own. */
+const paged = docsSections.filter((s) => s.id !== "overview" && isDocsContentId(s.id));
 
 export function generateStaticParams() {
   return paged.map((s) => ({ section: s.id }));
 }
 
 function find(id: string) {
-  return paged.find((s) => s.id === id)?.id as DocsSectionId | undefined;
+  return paged.find((s) => s.id === id)?.id as DocsContentId | undefined;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

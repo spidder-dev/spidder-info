@@ -22,6 +22,11 @@ export const docsToc = [
         description: "The one idea to hold on to: a component body runs once, builds real DOM nodes, and connects each reactive value to the nodes that show it.",
       },
       {
+        id: "how-it-works",
+        label: "How it works: live demo",
+        description: "Follow one counter from a Python file to one write on the page: how spidder's compiler parses, analyses and generates JavaScript at build time, and what runs in the browser when you click.",
+      },
+      {
         id: "comparison",
         label: "Compared with React",
         description: "If you have used React, most ideas map across directly: state, props, children, conditionals, lists and effects, side by side.",
@@ -266,6 +271,16 @@ export const docsToc = [
 ] as const;
 
 export type DocsSectionId = (typeof docsToc)[number]["items"][number]["id"];
+
+/** Sections with a page of their own under app/docs/, instead of a body in docsContent. */
+export const docsOwnPages = ["how-it-works"] as const satisfies readonly DocsSectionId[];
+
+/** The sections docsContent writes, which the [section] route renders. */
+export type DocsContentId = Exclude<DocsSectionId, (typeof docsOwnPages)[number]>;
+
+export function isDocsContentId(id: DocsSectionId): id is DocsContentId {
+  return !(docsOwnPages as readonly DocsSectionId[]).includes(id);
+}
 
 /** Every section, flattened, for lookups by id. */
 export const docsSections: readonly { id: DocsSectionId; label: string; description: string }[] = docsToc.flatMap((g) => [...g.items]);
