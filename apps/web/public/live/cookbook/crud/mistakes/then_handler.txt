@@ -1,5 +1,0 @@
-error: `then=` takes a function to run after it succeeds: `reload`, a callback prop, or a lambda with at most one parameter, which receives the answer
-  --> then_handler.py:14:60
-   |
-14 |     create, creating, create_error = post("/api/contacts", then=added)
-   |                                                            ^

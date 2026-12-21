@@ -238,7 +238,7 @@ TextField(confirm, on_input=set_confirm, label="Confirm password", type="passwor
           title: "A status, in words",
           from: "def problem(error: str) -> str:",
           to: "return f\"Couldn't reach the server",
-          text: "A failed request's error is its status, such as `401 Unauthorized`. Turn the ones you expect into sentences: 401 is a wrong email or password, 429 is too many tries. Anything else is the network or the server, and says so.",
+          text: "A failed request's error starts with its status, such as `401 Unauthorized`, and goes on with what the server said, if it said something short. Turn the statuses you expect into sentences: 401 is a wrong email or password, 429 is too many tries. Anything else is the network or the server, and says so.",
         },
         {
           title: "Signed in, and signed out",
@@ -599,7 +599,7 @@ return Card(children=[
           title: "Turning a status into words",
           from: "def problem(error: str) -> str:",
           to: "return f\"That didn't go through",
-          text: "A failed request's error is its status, such as `409 Conflict`. The server's own message isn't passed on, so turn the statuses you expect into sentences for the user, and fall back to the status itself for the rest.",
+          text: "A failed request's error starts with its status, such as `409 Conflict`, and from 0.19.1 goes on with what the server said, if it said something short: `409 Conflict: email already used`. Match on the status, which is the same from any server, and turn the ones you expect into sentences for the user. For the rest, the whole error, server's words and all, is the best you can show.",
         },
         {
           title: "Edit in place",
@@ -678,14 +678,8 @@ Dialog(
     reload()`,
         },
         {
-          title: "Giving then= a def by name",
-          text: "`then=` takes `reload`, a callback prop, or a lambda with at most one parameter. To run a `def`, wrap it in a lambda that passes the answer on.",
-          mistake: "then_handler",
-          fix: `create, creating, create_error = post("/api/contacts", then=lambda contact: added(contact))`,
-        },
-        {
           title: "Showing the server's message",
-          text: "The error is the status, such as `409 Conflict`, not the body the server sent with it. Match on the statuses you expect, as `problem` does, rather than waiting for words that never arrive.",
+          text: "From 0.19.1 the error carries the server's message after the status, when the server sends a short one: as JSON `detail` (FastAPI's), `message` or `error`, or as plain text. Show it as it is only if your server writes its messages for people. Otherwise match on the status, as `problem` does: the words are the server's to change, and an HTML error page never comes through.",
         },
         {
           title: "Keying rows by position",

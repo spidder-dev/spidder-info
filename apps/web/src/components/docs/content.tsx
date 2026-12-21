@@ -1262,7 +1262,8 @@ input(on_keydown=lambda key: submit() if key == "Enter" else None)`}
                   <li>
                     <Strong>A setter can be the handler.</Strong> <C>on_input=set_name</C> is short for{" "}
                     <C>on_input=lambda text: set_name(text)</C>. It works wherever a value is given, including callback
-                    props and <C>then=</C>; on <C>on_click</C>, which gives none, write the lambda.
+                    props and <C>then=</C>; on <C>on_click</C>, which gives none, write the lambda. From 0.19.1, <C>then=</C> and{" "}
+                    <C>optimistic=</C> also take a <C>def</C> of the component&apos;s by name, as an event does.
                   </li>
                   <li>
                     <Strong>Only these events give a value.</Strong> A parameter on <C>on_click</C> or any other event is a
@@ -2098,7 +2099,7 @@ user, loading, error, reload = fetch(f"/api/users/{user_id}")`}
                   rows={[
                     ["data (first name)", <>The parsed JSON, or the text for a text response. <C key="a">None</C> until it arrives.</>],
                     [<C key="a">loading</C>, <><C key="b">True</C> while a request is out</>],
-                    [<C key="a">error</C>, <>A message when it fails, such as <C key="b">&quot;404 Not Found&quot;</C>; otherwise <C key="c">None</C></>],
+                    [<C key="a">error</C>, <>A message when it fails, such as <C key="b">&quot;404 Not Found&quot;</C>; otherwise <C key="c">None</C>. From 0.19.1 it goes on with what the server said, if it sent a short message: <C key="d">&quot;422 Unprocessable Content: name is required&quot;</C>.</>],
                     [<C key="a">reload</C>, <>Optional. Fetches again: <C key="b">lambda: reload()</C>, or <C key="c">on_click=reload</C></>],
                   ]}
                 />
@@ -2175,9 +2176,9 @@ form(
                   rows={[
                     [<C key="a">create(body)</C>, <>sends. A dict or list goes as JSON, a string as text, no argument as no body.</>],
                     [<C key="a">creating</C>, <><C key="b">True</C> while its request is out. Calls made meanwhile are ignored, so a double click sends once.</>],
-                    [<C key="a">create_error</C>, <>a message such as <C key="b">&quot;500 Internal Server Error&quot;</C>, or <C key="c">None</C></>],
+                    [<C key="a">create_error</C>, <>a message such as <C key="b">&quot;500 Internal Server Error&quot;</C>, or <C key="c">None</C>. From 0.19.1 it goes on with what the server said, if it sent a short message: <C key="d">&quot;422 Unprocessable Content: name is required&quot;</C>. Match on the status with <C key="e">startswith</C>.</>],
                     ["a fourth name", "optional: the server's answer. An empty answer (204) is None."],
-                    [<C key="a">then=</C>, <>runs after a success: <C key="b">reload</C>, a callback prop, or a lambda that receives the answer. Not after a failure.</>],
+                    [<C key="a">then=</C>, <>runs after a success: <C key="b">reload</C>, a callback prop, a setter, a lambda that receives the answer, or a <C key="c">def</C> of the component&apos;s with at most one parameter (from 0.19.1). Not after a failure.</>],
                     [<C key="a">headers=</C>, <>a dict of headers. <C key="b">fetch</C> takes it too; a header that reads state refetches when it changes.</>],
                     [<C key="a">credentials=</C>, <><C key="b">&quot;omit&quot;</C>, <C key="c">&quot;same-origin&quot;</C> or <C key="d">&quot;include&quot;</C>. <C key="e">fetch</C> takes it too.</>],
                     [<C key="a">retries=</C>, <>how many more times to try when the network fails or the server is busy, from 0 to 10. <C key="b">fetch</C> takes it too. From 0.19.0; see <A key="c" href="/docs/fetching#retries">Fetching data</A>.</>],
@@ -2685,6 +2686,35 @@ def Person(id: str):
                   the same shape, such as <C>/people/&lt;id&gt;</C> and <C>/people/&lt;name&gt;</C>. Each mistake is
                   reported at its line, before anything runs.
                 </P>
+                <H3 id="title">The tab&apos;s title</H3>
+                <P>
+                  <C>page_title(text)</C> names the browser tab while the component is on the page. New in 0.19.1.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`@component
+def Person(id: str):
+    person = find(id)
+    page_title(f"{person['name']} · People" if person else "No one · People")
+    return h1(person["name"] if person else f"No one called {id}")`}
+                />
+                <List>
+                  <li>
+                    <Strong>It follows state.</Strong> A title that reads state, such as{" "}
+                    <C>page_title(f&quot;({"{"}unread{"}"}) Inbox&quot;)</C>, changes with it. A handler changes the
+                    title by setting that state.
+                  </li>
+                  <li>
+                    <Strong>The newest wins.</Strong> The tab shows the newest title still on the page, so a page the{" "}
+                    <C>Router</C> shows names itself over the layout around it. When the last one leaves, the
+                    page&apos;s own <C>&lt;title&gt;</C> comes back.
+                  </li>
+                  <li>
+                    <Strong>A line of the body.</Strong> It goes on a line of its own in the component&apos;s body, not
+                    in a handler or a helper, and takes one string. It is <C>page_title</C>, not <C>title</C>, because{" "}
+                    <C>title</C> is SVG&apos;s element. In a test, <C>screen.title</C> reads it.
+                  </li>
+                </List>
                 <H3 id="errors">When a page raises an error</H3>
                 <P>
                   New in 0.7.0. A page can fail while it runs: <C>int(id)</C> at <C>/people/abc</C> raises <C>ValueError</C>, as in
@@ -3166,7 +3196,8 @@ def Toast():
                 <P>
                   <C>render(App(), url=&quot;/people/42&quot;)</C> opens an app with a{" "}
                   <A href="/docs/pages">Router</A> at that path. <C>screen.url</C> is the path it is at now, after a
-                  link or <C>navigate()</C>:
+                  link or <C>navigate()</C>, and <C>screen.title</C> is the tab&apos;s title, as{" "}
+                  <A href="/docs/pages#title">page_title()</A> set it (from 0.19.1):
                 </P>
                 <CodeBlock
                   lang="python"
@@ -3674,13 +3705,13 @@ Card("Profile", children=[
                 <Table
                   head={["Component", "Props", "Notes"]}
                   rows={[
-                    [<C key="a">Button</C>, "label, on_click, variant, size, disabled, type, icon, loading, end_icon", <><C key="b">variant</C>: primary, secondary, soft, danger, ghost, beam. <C key="c">size</C>: sm, md, lg</>],
+                    [<C key="a">Button</C>, "label, on_click, variant, size, disabled, type, icon, loading, end_icon, expanded, popup, id", <><C key="b">variant</C>: primary, secondary, soft, danger, ghost, beam. <C key="c">size</C>: sm, md, lg</>],
                     [<C key="a">Badge</C>, "label, tone, dot", <><C key="b">tone</C>: slate, green, amber, red, blue, indigo</>],
                     [<C key="a">Avatar</C>, "name, size", "Initials in a circle; the same name always gets the same colour"],
                     [<C key="a">Card</C>, "title, children, description, icon, highlight", <>All optional. <C key="b">highlight</C> sends light round the border</>],
                     [<C key="a">Stack</C>, "children, gap, horizontal, justify", <><C key="b">gap</C>: sm, md, lg. <C key="c">justify</C>: start, center, end, between</>],
-                    [<C key="a">Icon</C>, "name, size", "27 icons, drawn in the current text colour"],
-                    [<C key="a">TextField</C>, "value, on_input, label, placeholder, type, hint, error, icon", <><C key="b">on_input</C> receives the text. <C key="c">error</C> turns it red</>],
+                    [<C key="a">Icon</C>, "name, size", "37 icons, drawn in the current text colour"],
+                    [<C key="a">TextField</C>, "value, on_input, label, placeholder, type, hint, error, icon, id, autocomplete, on_blur", <><C key="b">on_input</C> receives the text. <C key="c">error</C> turns it red</>],
                     [<C key="a">Checkbox</C>, "checked, on_change, label, description, disabled", <>Clicking anywhere on it toggles it. <C key="b">disabled</C> locks it</>],
                     [<C key="a">Switch</C>, "checked, on_change, label, description, disabled", <>Announced as a switch, with <C key="b">aria-checked</C>. <C key="c">disabled</C> locks it, new in 0.10.0</>],
                     [<C key="a">Select</C>, "value, options, on_change, label", <><C key="b">options</C> is a list of strings</>],

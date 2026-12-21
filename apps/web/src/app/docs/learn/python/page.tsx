@@ -19,7 +19,7 @@ function exported(code: string, name: string): string {
 }
 
 export default async function Page() {
-  const [invoice, pyrules, money, moneyJs, helperChange, helperArgs, stringMethod] = await Promise.all([
+  const [invoice, pyrules, money, moneyJs, helperChange, helperArgs, stringMethod, dictAttribute, topLevelLine] = await Promise.all([
     readLearnDemo("invoice"),
     readLearnDemo("pyrules"),
     readDemo("spidder/learn/lib/money.py"),
@@ -27,6 +27,8 @@ export default async function Page() {
     readError("helper_change"),
     readError("helper_args"),
     readError("string_method"),
+    readError("dict_attribute"),
+    readError("top_level_line"),
   ]);
 
   return (
@@ -264,6 +266,8 @@ def tally(words):
               { id: "helper_change", label: "Changing what a helper was given", file: "helper_change.py", output: helperChange },
               { id: "helper_args", label: "A helper's arguments", file: "helper_args.py", output: helperArgs },
               { id: "string_method", label: "An unsupported method", file: "string_method.py", output: stringMethod },
+              { id: "dict_attribute", label: "A dict's key as an attribute", file: "dict_attribute.py", output: dictAttribute },
+              { id: "top_level_line", label: "A line at the top that does something", file: "top_level_line.py", output: topLevelLine },
             ]}
           />
         </div>
@@ -276,6 +280,17 @@ def tally(words):
             <Strong>A method that isn&apos;t supported.</Strong> The error lists the ones that are.{" "}
             <C>%</C>-formatting, <C>&quot;%d items&quot; % n</C>, raises a <C>TypeError</C> that says to use an
             f-string; <C>str.format</C> works.
+          </li>
+          <li>
+            <Strong>Reading a dict&apos;s key as an attribute.</Strong> <C>ACCOUNT.name</C> is JavaScript&apos;s way;
+            Python raises <C>AttributeError</C>. Write <C>ACCOUNT[&quot;name&quot;]</C>, or{" "}
+            <C>ACCOUNT.get(&quot;name&quot;)</C> for a key that may be missing. From spidder 0.19.1 it is an error when
+            the app compiles, for a value that is surely a dict, such as a constant.
+          </li>
+          <li>
+            <Strong>A line at the top of the file that does something.</Strong> Only constants, <C>def</C>s, classes and
+            imports are compiled there, so <C>PEOPLE.sort()</C> or a bare call would never run. From spidder 0.19.1 it
+            is an error that says what to write instead, such as <C>PEOPLE = sorted([...])</C>.
           </li>
         </List>
       </Part>

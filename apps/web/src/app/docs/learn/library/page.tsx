@@ -19,13 +19,13 @@ function Ch({ slug }: { slug: ChapterSlug }) {
 }
 
 const components: [string, string, ReactNode][] = [
-  ["Button", "label, on_click, variant, size, disabled, type, icon, loading, end_icon, expanded, popup", <>An action. <C key="a">variant</C> is primary, secondary, soft, danger, ghost or beam; <C key="b">size</C> is sm, md or lg. <C key="c">loading=True</C> shows a spinner.</>],
+  ["Button", "label, on_click, variant, size, disabled, type, icon, loading, end_icon, expanded, popup, id", <>An action. <C key="a">variant</C> is primary, secondary, soft, danger, ghost or beam; <C key="b">size</C> is sm, md or lg. <C key="c">loading=True</C> shows a spinner.</>],
   ["Badge", "label, tone, dot", <>A small status label. <C key="a">tone</C> is slate, green, amber, red, blue or indigo.</>],
   ["Avatar", "name, size", "A person's initials in a circle, always the same colour for the same name."],
   ["Card", "title, children, description, icon, highlight", "A panel, with an optional title, description and icon."],
   ["Stack", "children, gap, horizontal, justify", <>Spaces its children in a column, or a row with <C key="a">horizontal=True</C>.</>],
-  ["Icon", "name, size", <>One of 27 icons, such as <C key="a">&quot;check&quot;</C> or <C key="b">&quot;trash&quot;</C>.</>],
-  ["TextField", "value, on_input, label, placeholder, type, hint, error, icon", <>A text box. <C key="a">on_input</C> receives the text; <C key="b">error</C> turns it red.</>],
+  ["Icon", "name, size", <>One of 37 icons, such as <C key="a">&quot;check&quot;</C> or <C key="b">&quot;trash&quot;</C>.</>],
+  ["TextField", "value, on_input, label, placeholder, type, hint, error, icon, id, autocomplete, on_blur", <>A text box. <C key="a">on_input</C> receives the text; <C key="b">error</C> turns it red.</>],
   ["Checkbox", "checked, on_change, label, description, disabled", <>Yes or no. Clicking the label toggles it too. <C key="a">on_change</C> receives a bool; <C key="b">disabled</C> locks it.</>],
   ["Switch", "checked, on_change, label, description, disabled", <>On or off, announced to screen readers as a switch. <C key="a">disabled</C> locks it (new in 0.10.0).</>],
   ["Select", "value, options, on_change, label", <>One of a list of strings. <C key="a">on_change</C> receives the one picked.</>],

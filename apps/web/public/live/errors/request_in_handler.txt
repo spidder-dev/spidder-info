@@ -1,0 +1,5 @@
+error: `put()` goes on a line of the component's body, not in a handler: `send, sending, error = put("/api/note")` declares the request once, and the handler calls `send(...)` to make it
+  --> request_in_handler.py:9:31
+  |
+9 |         send, saving, error = put("/api/note")
+  |                               ^

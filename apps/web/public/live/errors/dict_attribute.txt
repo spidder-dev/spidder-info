@@ -1,0 +1,5 @@
+error: `ACCOUNT` is a dict, so `ACCOUNT.name` raises AttributeError: a dict's keys are read with `ACCOUNT["name"]`, or `ACCOUNT.get("name")` for one that may be missing
+  --> dict_attribute.py:9:12
+  |
+9 |         h1(ACCOUNT.name),
+  |            ^
