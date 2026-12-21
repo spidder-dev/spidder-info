@@ -427,24 +427,60 @@ for dir in "$here"/spidder/cookbook/*/; do
   mkdir -p "$dest"
   scratch="$(mktemp -d)"
   cp "$dir"/*.py "$scratch/"
-  (cd "$scratch" && "$repo/target/debug/spidder" build app.py --out-dir "$dest/app") >/dev/null
-  # The list of the files the build wrote, for the next build to remove: this folder is made anew each time.
-  rm -f "$dest/app/.spidder-files"
+  # A recipe with a Router is built as a site in a folder of its own, as the pages chapter's apps are, since a
+  # Router reads the address of the page it is in. The cookbook frames its frame.html, made below.
+  base=""
+  if grep -q "Router(" "$dir/app.py"; then base="/live/cookbook/$id/app"; fi
+  (cd "$scratch" && "$repo/target/debug/spidder" build app.py --out-dir "$dest/app" ${base:+--base "$base/"}) >/dev/null
+  # The list of the files the build wrote, for the next build to remove: this folder is made anew each time. And
+  # the 404.html a Router app gets for GitHub Pages: the frame opens frame.html, so this site has no use for it.
+  rm -f "$dest/app/.spidder-files" "$dest/app/404.html"
+  # A recipe that talks to a server answers from a stand-in in its own page, written in standin.js to do what
+  # its server.py does. It goes first, so it is in place before the app's first request.
+  if [[ -f "$dir/standin.js" ]]; then
+    cat "$here/spidder/cookbook/_standin.js" "$dir/standin.js" >"$dest/app/standin.js"
+  fi
   cp "$dir/app.py" "$dest/app.py"              # the page's Download button
   # The page's title is the first line of the recipe's docstring. The recipe sits in the middle of a
   # plain page, as the cookbook shows it; an app of your own lays out its own page.
-  python3 - "$dir/app.py" "$dest/app/index.html" <<'PY'
-import ast, sys
+  python3 - "$dir/app.py" "$dest/app/index.html" "$base" <<'PY'
+import ast, os, sys
 doc = ast.get_docstring(ast.parse(open(sys.argv[1]).read()))
 if not doc:
     sys.exit(f"error: {sys.argv[1]} needs a docstring; its first line is the recipe's title")
 title = doc.splitlines()[0].rstrip(".")
 page = open(sys.argv[2]).read()
-style = ("<style>body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;"
-         "box-sizing:border-box;background:#fafafa}</style>")
+# One column as wide as the page, so a recipe that is w-full max-w-md takes the width it has and no more.
+style = ("<style>body{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;"
+         "padding:24px;box-sizing:border-box;background:#fafafa}#app{width:100%;display:flex;justify-content:center}</style>")
 start, end = page.index("<title>"), page.index("</title>") + len("</title>")
 page = page[:start] + f"<title>{title} · spidder cookbook</title>\n    {style}" + page[end:]
+if os.path.exists(os.path.join(os.path.dirname(sys.argv[2]), "standin.js")):
+    page = page.replace("</head>", '  <script src="./standin.js"></script>\n  </head>', 1)
 open(sys.argv[2], "w").write(page)
+# A Router app opens at frame.html#/path. Its first script, the site's and not spidder's, puts BASE/path in the
+# address before the app reads it, as a host's rewrite would, and tells the page around the frame about every
+# change of address, so the cookbook can show an address bar with Back and Forward.
+if sys.argv[3]:
+    glue = """<head>
+    <script>
+      (function () {
+        var base = "BASE";
+        history.replaceState(null, "", base + (location.hash.slice(1) || "/"));
+        function tell(kind, state) {
+          if (parent === window) return;
+          var at = location.pathname.slice(base.length) + location.search + location.hash;
+          parent.postMessage({ routerAt: { kind: kind, key: (state && state.spidder) || null, at: at } }, location.origin);
+        }
+        var push = history.pushState, replace = history.replaceState;
+        history.pushState = function (state) { push.apply(history, arguments); tell("push", state); };
+        history.replaceState = function (state) { replace.apply(history, arguments); tell("replace", state); };
+        addEventListener("popstate", function (event) { tell("pop", event.state); });
+        tell("load", null);
+      })();
+    </script>""".replace("BASE", sys.argv[3])
+    assert page.count("<head>") == 1
+    open(os.path.join(os.path.dirname(sys.argv[2]), "frame.html"), "w").write(page.replace("<head>", glue))
 PY
   [[ $first -eq 1 ]] || echo "," >>"$sizes"
   first=0
@@ -482,7 +518,7 @@ if [[ -z "$browser" ]]; then
   exit 1
 fi
 port_file="$(mktemp)"
-python3 - "$cookbook" "$port_file" <<'PY' &
+python3 - "$here/public" "$port_file" <<'PY' &
 import functools, http.server, sys
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -497,9 +533,12 @@ port="$(cat "$port_file")"
 profile="$(mktemp -d)"
 for dir in "$here"/spidder/cookbook/*/; do
   id="$(basename "$dir")"
+  # Served from public/, so a recipe built with --base finds its files where the site has them.
+  url="http://127.0.0.1:$port/live/cookbook/$id/app/index.html"
+  [[ -f "$cookbook/$id/app/frame.html" ]] && url="http://127.0.0.1:$port/live/cookbook/$id/app/frame.html#/"
   "$browser" --headless=new --disable-gpu --no-first-run --user-data-dir="$profile" --hide-scrollbars \
     --window-size=960,720 --force-device-scale-factor=1.5 --virtual-time-budget=3000 \
-    --screenshot="$cookbook/$id/thumbnail.png" "http://127.0.0.1:$port/$id/app/index.html" >/dev/null 2>&1
+    --screenshot="$cookbook/$id/thumbnail.png" "$url" >/dev/null 2>&1
   [[ -s "$cookbook/$id/thumbnail.png" ]] || { echo "error: no picture of spidder/cookbook/$id" >&2; kill "$server"; exit 1; }
 done
 kill "$server"
