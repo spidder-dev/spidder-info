@@ -219,6 +219,16 @@ A merge to main deploys itself. Once the `check` workflow passes for the push, t
 - **A failed check deploys nothing:** the site keeps running the last version that passed.
 - **The key the workflow uses can run only the deploy script.** It sits in the `production` environment, which accepts deployments from main alone.
 - **Backups:** the `backup` service dumps both databases every day into `BACKUP_DIR` and keeps 14 days: `spidder_ui-<date>.sql.gz` (the waitlist) and `umami-<date>.sql.gz` (the visit counts). A failed dump is logged and never replaces a good one: see `docker compose logs backup`. To restore one, load it into an empty database: `gunzip -c spidder_ui-<date>.sql.gz | psql -d spidder_ui`.
+- **Off-server copies:** the `offsite` service copies those dumps to a Backblaze B2 bucket every 6 hours and keeps them there for 90 days, so losing the server doesn't lose the waitlist. Each file is encrypted with `OFFSITE_PASSPHRASE` before it leaves; the names stay readable. Set the four `OFFSITE_*` values in `.env.prod` to turn it on (see `.env.prod.example`); until then it copies nothing. See `docker compose logs offsite`. Keep a copy of the passphrase away from the server: without it the copies can't be read. To fetch one back, on any machine with [rclone](https://rclone.org/install/):
+
+  ```sh
+  export RCLONE_CONFIG_B2_TYPE=b2 RCLONE_CONFIG_B2_ACCOUNT=<key id> RCLONE_CONFIG_B2_KEY=<key>
+  export RCLONE_CONFIG_OFFSITE_TYPE=crypt RCLONE_CONFIG_OFFSITE_REMOTE=b2:<bucket>/spidder-info \
+    RCLONE_CONFIG_OFFSITE_FILENAME_ENCRYPTION=off RCLONE_CONFIG_OFFSITE_DIRECTORY_NAME_ENCRYPTION=false
+  read -rsp 'Passphrase: ' p && export RCLONE_CONFIG_OFFSITE_PASSWORD="$(rclone obscure "$p")"
+  rclone ls offsite:                                  # what's there
+  rclone copy offsite:spidder_ui-<date>.sql.gz .      # a plain .sql.gz, as above
+  ```
 - **After changing `deploy/deploy.sh`,** copy it to the server by hand (`install -m 755 deploy/deploy.sh /home/spidder/deploy.sh`). The server runs its own copy, so a deploy never rewrites the script that is running it.
 
 ## Contributing
