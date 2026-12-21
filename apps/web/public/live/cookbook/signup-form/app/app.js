@@ -564,9 +564,19 @@ const error=new Error(message);
 error.name=name;
 return error;
 }
+const isNum=(value)=>typeof value==="number"||typeof value==="boolean";
 const isInt=(value)=>typeof value==="boolean"||Number.isInteger(value);
 const typeOf=(value)=>
 typeof value==="number"&&!Number.isInteger(value)?"float":typeName(value);
+function operands(symbol,a,b){
+if(!isNum(a)||!isNum(b)){
+throw pyError(
+"TypeError",
+`unsupported operand type(s) for ${symbol}: '${typeOf(a)}' and '${typeOf(b)}'`,
+);
+}
+return[Number(a),Number(b)];
+}
 function pyBitOr(a,b){
 if(isSet(a)&&isSet(b))return new PySet([...a.values(),...b.values()]);
 return bits("|",a,b,(x,y)=>x|y);
@@ -576,6 +586,19 @@ if(!isInt(a)||!isInt(b)){
 throw pyError("TypeError",`unsupported operand type(s) for ${symbol}: '${typeOf(a)}' and '${typeOf(b)}'`);
 }
 return Number(op(BigInt(Number(a)),BigInt(Number(b))));
+}
+function pyMod(a,b){
+if(typeof a==="string"){
+throw pyError("TypeError","`%` formatting of strings is not supported: use an f-string");
+}
+const[x,y]=operands("%",a,b);
+if(y===0){
+const message=isInt(a)&&isInt(b)?"integer modulo by zero":"float modulo";
+throw pyError("ZeroDivisionError",message);
+}
+let r=x%y;
+if(r!==0&&r<0!==y<0)r+=y;
+return r;
 }
 function integer(value){
 if(!isInt(value)){
@@ -650,8 +673,41 @@ const parts=text.split(separator);
 if(limit<0||parts.length<=limit+1)return parts;
 return[...parts.slice(0,limit),parts.slice(limit).join(separator)];
 }
+function pyJoin(separator,iterable){
+receiver(separator,"str","join");
+const items=toList(iterable);
+items.forEach((item,i)=>{
+if(typeof item!=="string"){
+throw pyError(
+"TypeError",
+`sequence item ${i}: expected str instance, ${typeOf(item)} found`,
+);
+}
+});
+return items.join(separator);
+}
+function pyFind(text,part,start,end){
+receiver(text,"str","find");
+strArg(part,"find");
+if(start===undefined&&end===undefined)return text.indexOf(part);
+const area=strArea(text,start,end,part);
+const at=area?area.part.indexOf(part):-1;
+return at<0?-1:area.from+at;
+}
 function pyIsdigit(text){
 return/^\p{Nd}+$/u.test(receiver(text,"str","isdigit"));
+}
+function strBounds(length,start,end){
+const at=(value,fallback)=>{
+if(value===undefined||value===null)return fallback;
+const n=integer(value);
+return n<0?Math.max(0,length+n):n;
+};
+return[at(start,0),Math.min(at(end,length),length)];
+}
+function strArea(text,start,end,sub){
+const[from,to]=strBounds(text.length,start,end);
+return to-from<sub.length?null:{from,part:text.slice(from,to)};
 }
 function pyGet(dict,key,fallback=null){
 receiver(dict,"dict","get");
@@ -663,6 +719,11 @@ return Object.values(receiver(dict,"dict","values"));
 }
 function pyItems(dict){
 return dictEntries(receiver(dict,"dict","items")).map(tuple);
+}
+function pyItem(base,index){
+if(isDict(base))return pyAt(base,index);
+const value=base.at(index);
+return value!==undefined?value:pyAt(base,index);
 }
 function position(items,index,problem){
 if(!isInt(index)){
@@ -716,6 +777,38 @@ return value!==undefined&&typeof value!=="function"&&base.constructor===Object?v
 function pyPosition(base,index){
 const value=base.at(index);
 return value!==undefined?value:pyAt(base,index);
+}
+function pySlice(base,start,stop,step){
+sequence(base,"subscriptable");
+const length=base.length;
+const bound=(value)=>{
+if(value===null||value===undefined)return null;
+if(!isInt(value)){
+throw pyError(
+"TypeError",
+"slice indices must be integers or None or have an __index__ method",
+);
+}
+return Number(value);
+};
+step=bound(step)??1;
+if(step===0)throw pyError("ValueError","slice step cannot be zero");
+const clamp=(value,fallback)=>{
+if(value===null)return fallback;
+if(value<0)value+=length;
+if(step>0)return Math.min(Math.max(value,0),length);
+return Math.min(Math.max(value,-1),length-1);
+};
+const from=clamp(bound(start),step>0?0:length-1);
+const to=clamp(bound(stop),step>0?length:-1);
+const items=typeof base==="string"?[...base]:base;
+if(step===1){
+const part=items.slice(from,Math.max(from,to));
+return typeof base==="string"?part.join(""):isTuple(base)?tuple(part):part;
+}
+const out=[];
+for(let i=from;step>0?i<to:i>to;i+=step)out.push(items[i]);
+return typeof base==="string"?out.join(""):isTuple(base)?tuple(out):out;
 }
 function group(digits){
 return digits.replace(/\B(?=(\d{3})+(?!\d))/g,",");
@@ -797,12 +890,12 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{effect,attr,mergeClasses,str,pyGet,when,each,uniqueId,computed,value,pyStrip,truthy,pySplit,len,pyPosition,contains,tuple,pyLower,pyUpper,pyAny,list,pyIsdigit,pyAll,pyItems,pySetAt,or,signal,set,pyValues,pyBitOr,pyKey,mount};
+return{effect,attr,mergeClasses,str,pyGet,when,each,computed,pyUpper,pyJoin,pySlice,pySplit,pyItem,pyMod,pyFind,len,pyAt,uniqueId,value,pyStrip,truthy,pyPosition,contains,tuple,pyLower,pyAny,list,pyIsdigit,pyAll,pyItems,pySetAt,or,signal,set,pyValues,pyBitOr,pyKey,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
-const SURFACE="bg-white ring-1 ring-zinc-950/[0.07] shadow-[0_1px_2px_rgb(24_24_27/0.04),0_8px_24px_-8px_rgb(24_24_27/0.08)] forced-colors:border";
-const ICONS=({"check":"M5 12.5l4.5 4.5L19 7.5","x":"M6 6l12 12M18 6L6 18","plus":"M12 5v14M5 12h14","minus":"M5 12h14","chevron-down":"M6 9l6 6 6-6","chevron-up":"M6 15l6-6 6 6","chevron-right":"M9 6l6 6-6 6","chevron-left":"M15 6l-6 6 6 6","chevrons-up-down":"M8 9l4-4 4 4M8 15l4 4 4-4","arrow-right":"M5 12h14M13 6l6 6-6 6","info":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01","success":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5","warning":"M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01","error":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5","search":"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4","mail":"M4 6h16v12H4zM4 7l8 6 8-6","user":"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0","settings":"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8","edit":"M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4","copy":"M9 9h11v11H9zM5 15H4V4h11v1","trash":"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3","download":"M12 4v11M7 10l5 5 5-5M5 20h14","upload":"M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3","file":"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5","image":"M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01","more":"M5 12h.01M12 12h.01M19 12h.01","calendar":"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"});
+const ICONS=({"check":"M5 12.5l4.5 4.5L19 7.5","x":"M6 6l12 12M18 6L6 18","plus":"M12 5v14M5 12h14","minus":"M5 12h14","chevron-down":"M6 9l6 6 6-6","chevron-up":"M6 15l6-6 6 6","chevron-right":"M9 6l6 6-6 6","chevron-left":"M15 6l-6 6 6 6","chevrons-up-down":"M8 9l4-4 4 4M8 15l4 4 4-4","arrow-right":"M5 12h14M13 6l6 6-6 6","info":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01","success":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5","warning":"M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01","error":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5","search":"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4","mail":"M4 6h16v12H4zM4 7l8 6 8-6","user":"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0","settings":"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8","users":"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.4a6.5 6.5 0 0 1 3 5.6","home":"M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM10 20v-5.5h4V20","folder":"M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z","chart":"M4 4v15a1 1 0 0 0 1 1h15M8.5 16v-4M12.5 16V8M16.5 16v-6","help":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5M12 17v.01","log-out":"M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9","panel-left":"M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9.5 4v16","trending-up":"M3 17l6-6 4 4 8-8M15 7h6v6","trending-down":"M3 7l6 6 4-4 8 8M15 17h6v-6","clock":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2","edit":"M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4","copy":"M9 9h11v11H9zM5 15H4V4h11v1","trash":"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3","download":"M12 4v11M7 10l5 5 5-5M5 20h14","upload":"M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3","file":"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5","image":"M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01","more":"M5 12h.01M12 12h.01M19 12h.01","calendar":"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"});
+const AVATAR_TONES=["bg-linear-to-br from-zinc-600 to-zinc-900","bg-linear-to-br from-emerald-700 to-teal-800","bg-linear-to-br from-amber-700 to-orange-800","bg-linear-to-br from-sky-700 to-blue-800","bg-linear-to-br from-rose-700 to-pink-800","bg-linear-to-br from-lime-700 to-green-800"];
 function Icon(__props={}){
 const name=__props.name;
 const size=__props.size??(()=>"md");
@@ -921,49 +1014,21 @@ return __el9;
 __el1.appendChild(__show8);
 return __el1;
 }
-function Card(__props={}){
-const title=__props.title??(()=>"");
-const children=__props.children??null;
-const description=__props.description??(()=>"");
-const icon=__props.icon??(()=>"");
-const highlight=__props.highlight??(()=>false);
+function Avatar(__props={}){
+const name=__props.name;
+const size=__props.size??(()=>"md");
 const className=__props.className??(()=>"");
-const __el1=document.createElement("div");
-__rt.effect(()=>__rt.attr(__el1,"class",__rt.mergeClasses(("flex flex-col gap-6 rounded-2xl p-6 "+__rt.str((highlight()?"border border-transparent animate-spidder-beam motion-reduce:animate-none [background:linear-gradient(white,white)_padding-box,conic-gradient(from_var(--spidder-angle),var(--color-zinc-200)_0%,var(--color-zinc-200)_50%,var(--color-accent-light)_72%,var(--color-accent)_86%,var(--color-zinc-200)_100%)_border-box] shadow-xl shadow-accent/10":SURFACE))),className())));
-const __show2=__rt.when(()=>title(),()=>{
-const __el3=document.createElement("div");
-__el3.className="flex items-start gap-3.5";
-const __show4=__rt.when(()=>icon(),()=>{
-const __el5=document.createElement("span");
-__el5.className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-ink ring-1 ring-inset ring-accent/10";
-const __c6=Icon({name:()=>icon(),size:()=>"lg"});
-__el5.appendChild(__c6);
-return __el5;
-},null);
-__el3.appendChild(__show4);
-const __el7=document.createElement("div");
-__el7.className="flex flex-col gap-1";
-const __el8=document.createElement("h3");
-__el8.className="text-base font-semibold tracking-tight text-zinc-950";
-const __txt9=document.createTextNode("");
-__rt.effect(()=>{__txt9.data=__rt.str(title());});
-__el8.appendChild(__txt9);
-__el7.appendChild(__el8);
-const __show10=__rt.when(()=>description(),()=>{
-const __el11=document.createElement("p");
-__el11.className="text-sm text-zinc-500";
-const __txt12=document.createTextNode("");
-__rt.effect(()=>{__txt12.data=__rt.str(description());});
-__el11.appendChild(__txt12);
-return __el11;
-},null);
-__el7.appendChild(__show10);
-__el3.appendChild(__el7);
-return __el3;
-},null);
-__el1.appendChild(__show2);
-const __slot13=children?children():document.createDocumentFragment();
-__el1.appendChild(__slot13);
+const initials=__rt.computed(()=>__rt.pyUpper(__rt.pyJoin("",__rt.pySlice(__rt.pySplit(name()).map((part)=>__rt.pyItem(part,0)),null,2,null))));
+const letters=__rt.computed(()=>"ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+const tone=__rt.computed(()=>__rt.pyMod((__rt.pyFind(letters.get(),__rt.pySlice(initials.get(),null,1,null))+__rt.pyFind(letters.get(),__rt.pySlice(initials.get(),-1,null,null))+__rt.len(name())),6));
+const __el1=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el1,"class",__rt.mergeClasses(("inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white ring-2 ring-white shadow-[0_1px_2px_rgb(24_24_27/0.15)] "+__rt.str(((size()==="sm")?"size-7 text-[11px] ":((size()==="lg")?"size-12 text-base ":"size-9 text-sm ")))+__rt.str(__rt.pyAt(AVATAR_TONES,tone.get()))),className())));
+__el1.setAttribute("role","img");
+__rt.effect(()=>__rt.attr(__el1,"aria-label",name()));
+__rt.effect(()=>__rt.attr(__el1,"title",name()));
+const __txt2=document.createTextNode("");
+__rt.effect(()=>{__txt2.data=__rt.str(initials.get());});
+__el1.appendChild(__txt2);
 return __el1;
 }
 function TextField(__props={}){
@@ -1123,15 +1188,16 @@ __el5.appendChild(__el8);
 __el1.appendChild(__el5);
 return __el1;
 }
-return{ACCENT_RING,SURFACE,ICONS,Icon,Spinner,Button,Card,TextField,Checkbox,Alert};
+return{ACCENT_RING,ICONS,AVATAR_TONES,Icon,Spinner,Button,Avatar,TextField,Checkbox,Alert};
 })();
 const __m_app=(()=>{
 const Alert=__m_spidder_ui.Alert;
+const Avatar=__m_spidder_ui.Avatar;
 const Button=__m_spidder_ui.Button;
-const Card=__m_spidder_ui.Card;
 const Checkbox=__m_spidder_ui.Checkbox;
 const Icon=__m_spidder_ui.Icon;
 const TextField=__m_spidder_ui.TextField;
+const PERKS=["Unlimited projects and tasks","Invite your whole team","Cancel any time, keep your data"];
 function name_error(name){
 return(__rt.pyStrip(name)?"":"Enter your name.");
 }
@@ -1179,31 +1245,94 @@ function Welcome(__props={}){
 const name=__props.name;
 const email=__props.email;
 const on_restart=__props.on_restart;
-const __c1=Card({children:()=>{
+const __el1=document.createElement("div");
+__el1.className="flex flex-1 flex-col items-center justify-center py-10 text-center";
 const __el2=document.createElement("div");
-__el2.className="flex flex-col items-center text-center";
+__el2.className="flex size-12 items-center justify-center rounded-full bg-zinc-900 text-white ring-8 ring-zinc-100";
+const __c3=Icon({name:()=>"check",size:()=>"lg"});
+__el2.appendChild(__c3);
+__el1.appendChild(__el2);
+const __el4=document.createElement("p");
+__el4.className="mt-6 text-xl font-semibold tracking-tight text-zinc-950";
+const __txt5=document.createTextNode("");
+__rt.effect(()=>{__txt5.data=("Welcome aboard, "+__rt.str(__rt.pyPosition(__rt.pySplit(name()),0))+"!");});
+__el4.appendChild(__txt5);
+__el1.appendChild(__el4);
+const __el6=document.createElement("p");
+__el6.className="mt-1.5 text-sm text-zinc-500";
+const __txt7=document.createTextNode("");
+__rt.effect(()=>{__txt7.data=("We sent a confirmation link to "+__rt.str(email())+".");});
+__el6.appendChild(__txt7);
+__el1.appendChild(__el6);
+const __c8=Button({label:()=>"Start over",on_click:on_restart,variant:()=>"secondary",className:()=>"mt-8"});
+__el1.appendChild(__c8);
+return __el1;
+}
+function Pitch(){
+const __el1=document.createElement("div");
+__el1.className="relative hidden flex-col justify-between overflow-hidden bg-zinc-950 p-10 text-white md:flex";
+const __el2=document.createElement("div");
+__el2.className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.09)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:linear-gradient(to_bottom,black,transparent)]";
+__el2.setAttribute("aria-hidden","true");
+__el1.appendChild(__el2);
 const __el3=document.createElement("div");
-__el3.className="flex size-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/50";
-const __c4=Icon({name:()=>"success",size:()=>"lg"});
-__el3.appendChild(__c4);
-__el2.appendChild(__el3);
-const __el5=document.createElement("p");
-__el5.className="mt-5 text-lg font-semibold tracking-tight text-zinc-950";
-const __txt6=document.createTextNode("");
-__rt.effect(()=>{__txt6.data=("Welcome aboard, "+__rt.str(__rt.pyPosition(__rt.pySplit(name()),0))+"!");});
-__el5.appendChild(__txt6);
-__el2.appendChild(__el5);
-const __el7=document.createElement("p");
-__el7.className="mt-1.5 text-sm text-zinc-500";
-const __txt8=document.createTextNode("");
-__rt.effect(()=>{__txt8.data=("We sent a confirmation link to "+__rt.str(email())+".");});
-__el7.appendChild(__txt8);
-__el2.appendChild(__el7);
-const __c9=Button({label:()=>"Start over",on_click:on_restart,variant:()=>"secondary",className:()=>"mt-6 w-full"});
-__el2.appendChild(__c9);
-return __el2;
-},className:()=>"w-full max-w-sm"});
-return __c1;
+__el3.className="relative flex items-center gap-2.5 text-sm font-semibold";
+const __el4=document.createElement("span");
+__el4.className="grid size-7 place-items-center rounded-md bg-white text-zinc-950";
+__el4.setAttribute("aria-hidden","true");
+const __txt5=document.createTextNode("O");
+__el4.appendChild(__txt5);
+__el3.appendChild(__el4);
+const __el6=document.createElement("span");
+const __txt7=document.createTextNode("Orbit");
+__el6.appendChild(__txt7);
+__el3.appendChild(__el6);
+__el1.appendChild(__el3);
+const __el8=document.createElement("div");
+__el8.className="relative";
+const __el9=document.createElement("p");
+__el9.className="text-2xl font-semibold tracking-tight text-balance";
+const __txt10=document.createTextNode("Plan, track and ship, with everyone on the same page.");
+__el9.appendChild(__txt10);
+__el8.appendChild(__el9);
+const __el11=document.createElement("ul");
+__el11.className="mt-6 flex flex-col gap-3 text-sm text-zinc-300";
+const __list12=__rt.each(()=>PERKS,(perk)=>perk,(perk)=>{
+const __el13=document.createElement("li");
+__el13.className="flex items-center gap-3";
+const __el14=document.createElement("span");
+__el14.className="grid size-5 place-items-center rounded-full bg-white/10 text-white";
+const __c15=Icon({name:()=>"check",size:()=>"sm"});
+__el14.appendChild(__c15);
+__el13.appendChild(__el14);
+const __el16=document.createElement("span");
+const __txt17=document.createTextNode("");
+__rt.effect(()=>{__txt17.data=__rt.str(perk.get());});
+__el16.appendChild(__txt17);
+__el13.appendChild(__el16);
+return __el13;
+});
+__el11.appendChild(__list12);
+__el8.appendChild(__el11);
+__el1.appendChild(__el8);
+const __el18=document.createElement("div");
+__el18.className="relative flex items-center gap-3 border-t border-white/10 pt-6";
+const __c19=Avatar({name:()=>"Grace Hopper",size:()=>"sm",className:()=>"bg-none bg-white/10 text-white shadow-none ring-white/10"});
+__el18.appendChild(__c19);
+const __el20=document.createElement("p");
+const __el21=document.createElement("span");
+__el21.className="block text-sm text-zinc-200";
+const __txt22=document.createTextNode("“We moved the whole team over in an afternoon.”");
+__el21.appendChild(__txt22);
+__el20.appendChild(__el21);
+const __el23=document.createElement("span");
+__el23.className="block text-xs text-zinc-400";
+const __txt24=document.createTextNode("Grace Hopper, Engineering manager");
+__el23.appendChild(__txt24);
+__el20.appendChild(__el23);
+__el18.appendChild(__el20);
+__el1.appendChild(__el18);
+return __el1;
 }
 function SignupForm(){
 const name=__rt.signal("");
@@ -1242,66 +1371,84 @@ set_tried(false);
 set_done(false);
 return null;
 }
-const __show1=__rt.when(()=>done.get(),()=>{
-const __c2=Welcome({name:()=>name.get(),email:()=>email.get(),on_restart:restart});
-return __c2;
+const __el1=document.createElement("div");
+__el1.className="grid w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] md:grid-cols-2";
+const __el2=document.createElement("div");
+__el2.className="flex flex-col p-6 sm:p-10";
+const __show3=__rt.when(()=>done.get(),()=>{
+const __c4=Welcome({name:()=>name.get(),email:()=>email.get(),on_restart:restart});
+return __c4;
 },()=>{
-const __c3=Card({title:()=>"Create your account",children:()=>{
-const __el4=document.createElement("form");
-__el4.className="flex flex-col gap-4";
-__el4.addEventListener("submit",(__e)=>{__e.preventDefault();if(submit)submit();});
-const __show5=__rt.when(()=>(tried.get()&&count.get()),()=>{
-const __c6=Alert({title:()=>"Check your details",children:()=>{
-const __txt7=document.createTextNode("");
-__rt.effect(()=>{__txt7.data=(__rt.str(count.get())+" "+__rt.str(((count.get()===1)?"field needs":"fields need"))+" your attention.");});
-return __txt7;
+const __el5=document.createElement("div");
+const __el6=document.createElement("h1");
+__el6.className="text-xl font-semibold tracking-tight text-zinc-950";
+const __txt7=document.createTextNode("Create your account");
+__el6.appendChild(__txt7);
+__el5.appendChild(__el6);
+const __el8=document.createElement("p");
+__el8.className="mt-1 mb-6 text-sm text-zinc-500";
+const __txt9=document.createTextNode("Free for 14 days. No card needed.");
+__el8.appendChild(__txt9);
+__el5.appendChild(__el8);
+const __el10=document.createElement("form");
+__el10.className="flex flex-col gap-4";
+__el10.addEventListener("submit",(__e)=>{__e.preventDefault();if(submit)submit();});
+const __show11=__rt.when(()=>(tried.get()&&count.get()),()=>{
+const __c12=Alert({title:()=>"Check your details",children:()=>{
+const __txt13=document.createTextNode("");
+__rt.effect(()=>{__txt13.data=(__rt.str(count.get())+" "+__rt.str(((count.get()===1)?"field needs":"fields need"))+" your attention.");});
+return __txt13;
 },tone:()=>"error"});
-return __c6;
+return __c12;
 },null);
-__el4.appendChild(__show5);
-const __c8=TextField({value:()=>name.get(),on_input:set_name,label:()=>"Full name",placeholder:()=>"Ada Lovelace",hint:()=>"First and last name.",error:()=>__rt.pyKey(shown.get(),"name"),autocomplete:()=>"name",on_blur:()=>leave("name")});
-__el4.appendChild(__c8);
-const __c9=TextField({value:()=>email.get(),on_input:set_email,label:()=>"Email",placeholder:()=>"ada@example.com",type:()=>"email",hint:()=>"We'll send a confirmation link.",error:()=>__rt.pyKey(shown.get(),"email"),icon:()=>"mail",autocomplete:()=>"email",on_blur:()=>leave("email")});
-__el4.appendChild(__c9);
-const __el10=document.createElement("div");
-const __c11=TextField({value:()=>password.get(),on_input:set_password,label:()=>"Password",type:()=>"password",autocomplete:()=>"new-password",on_blur:()=>leave("password")});
-__el10.appendChild(__c11);
-const __el12=document.createElement("ul");
-__el12.className="mt-2 flex flex-col gap-1 text-xs";
-const __list13=__rt.each(()=>password_rules(password.get()),null,(__item0)=>{
-const __c14=Rule({text:()=>__item0.get().at(0),met:()=>__item0.get().at(1),flagged:()=>(__rt.pyKey(shown.get(),"password")!=="")});
-return __c14;
+__el10.appendChild(__show11);
+const __c14=TextField({value:()=>name.get(),on_input:set_name,label:()=>"Full name",placeholder:()=>"Ada Lovelace",hint:()=>"First and last name.",error:()=>__rt.pyKey(shown.get(),"name"),autocomplete:()=>"name",on_blur:()=>leave("name")});
+__el10.appendChild(__c14);
+const __c15=TextField({value:()=>email.get(),on_input:set_email,label:()=>"Email",placeholder:()=>"ada@example.com",type:()=>"email",hint:()=>"We'll send a confirmation link.",error:()=>__rt.pyKey(shown.get(),"email"),icon:()=>"mail",autocomplete:()=>"email",on_blur:()=>leave("email")});
+__el10.appendChild(__c15);
+const __el16=document.createElement("div");
+const __c17=TextField({value:()=>password.get(),on_input:set_password,label:()=>"Password",type:()=>"password",autocomplete:()=>"new-password",on_blur:()=>leave("password")});
+__el16.appendChild(__c17);
+const __el18=document.createElement("ul");
+__el18.className="mt-2 flex flex-col gap-1 text-xs";
+const __list19=__rt.each(()=>password_rules(password.get()),null,(__item0)=>{
+const __c20=Rule({text:()=>__item0.get().at(0),met:()=>__item0.get().at(1),flagged:()=>(__rt.pyKey(shown.get(),"password")!=="")});
+return __c20;
 });
-__el12.appendChild(__list13);
-__el10.appendChild(__el12);
-__el4.appendChild(__el10);
-const __el15=document.createElement("div");
-const __c16=Checkbox({checked:()=>agreed.get(),on_change:set_agreed,label:()=>"I agree to the terms and privacy policy"});
-__el15.appendChild(__c16);
-const __show17=__rt.when(()=>__rt.truthy(__rt.pyKey(shown.get(),"terms")),()=>{
-const __el18=document.createElement("p");
-__el18.className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600";
-const __c19=Icon({name:()=>"error",size:()=>"sm"});
-__el18.appendChild(__c19);
-const __el20=document.createElement("span");
-const __txt21=document.createTextNode("");
-__rt.effect(()=>{__txt21.data=__rt.str(__rt.pyKey(shown.get(),"terms"));});
-__el20.appendChild(__txt21);
-__el18.appendChild(__el20);
-return __el18;
+__el18.appendChild(__list19);
+__el16.appendChild(__el18);
+__el10.appendChild(__el16);
+const __el21=document.createElement("div");
+const __c22=Checkbox({checked:()=>agreed.get(),on_change:set_agreed,label:()=>"I agree to the terms and privacy policy"});
+__el21.appendChild(__c22);
+const __show23=__rt.when(()=>__rt.truthy(__rt.pyKey(shown.get(),"terms")),()=>{
+const __el24=document.createElement("p");
+__el24.className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600";
+const __c25=Icon({name:()=>"error",size:()=>"sm"});
+__el24.appendChild(__c25);
+const __el26=document.createElement("span");
+const __txt27=document.createTextNode("");
+__rt.effect(()=>{__txt27.data=__rt.str(__rt.pyKey(shown.get(),"terms"));});
+__el26.appendChild(__txt27);
+__el24.appendChild(__el26);
+return __el24;
 },null);
-__el15.appendChild(__show17);
-__el4.appendChild(__el15);
-const __c22=Button({label:()=>"Create account",type:()=>"submit",className:()=>"mt-1 w-full"});
-__el4.appendChild(__c22);
-return __el4;
-},description:()=>"Free for 14 days. No card needed.",className:()=>"w-full max-w-sm"});
-return __c3;
+__el21.appendChild(__show23);
+__el10.appendChild(__el21);
+const __c28=Button({label:()=>"Create account",type:()=>"submit",className:()=>"mt-1 w-full"});
+__el10.appendChild(__c28);
+__el5.appendChild(__el10);
+return __el5;
 });
-return __show1;
+__el2.appendChild(__show3);
+__el1.appendChild(__el2);
+const __c29=Pitch();
+__el1.appendChild(__c29);
+return __el1;
 }
-return{name_error,email_error,password_rules,password_error,visible,Rule,Welcome,SignupForm};
+return{PERKS,name_error,email_error,password_rules,password_error,visible,Rule,Welcome,Pitch,SignupForm};
 })();
+const __x_PERKS=__m_app.PERKS;
 const __x_name_error=__m_app.name_error;
 const __x_email_error=__m_app.email_error;
 const __x_password_rules=__m_app.password_rules;
@@ -1309,8 +1456,9 @@ const __x_password_error=__m_app.password_error;
 const __x_visible=__m_app.visible;
 const __x_Rule=__m_app.Rule;
 const __x_Welcome=__m_app.Welcome;
+const __x_Pitch=__m_app.Pitch;
 const __x_SignupForm=__m_app.SignupForm;
 const __x_mount=__rt.mount;
 const __x_signal=__rt.signal;
 const __x_effect=__rt.effect;
-export{__x_name_error as name_error,__x_email_error as email_error,__x_password_rules as password_rules,__x_password_error as password_error,__x_visible as visible,__x_Rule as Rule,__x_Welcome as Welcome,__x_SignupForm as SignupForm,__x_mount as mount,__x_signal as signal,__x_effect as effect};
+export{__x_PERKS as PERKS,__x_name_error as name_error,__x_email_error as email_error,__x_password_rules as password_rules,__x_password_error as password_error,__x_visible as visible,__x_Rule as Rule,__x_Welcome as Welcome,__x_Pitch as Pitch,__x_SignupForm as SignupForm,__x_mount as mount,__x_signal as signal,__x_effect as effect};

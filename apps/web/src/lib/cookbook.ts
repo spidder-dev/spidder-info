@@ -74,7 +74,7 @@ export const recipes: Recipe[] = [
     ready: {
       exportName: "SignupForm",
       intro:
-        "A signup card that checks as you go without nagging. Each field keeps quiet until you leave it, then says exactly what is wrong. The password shows its rules as a checklist that ticks off while you type. Press **Create account** too early and a summary tells you how many fields are left; fill everything in and you are welcomed by name.",
+        "A signup page, the form beside a panel on what you get, that checks as you go without nagging. Each field keeps quiet until you leave it, then says exactly what is wrong. The password shows its rules as a checklist that ticks off while you type. Press **Create account** too early and a summary tells you how many fields are left; fill everything in and you are welcomed by name.",
       uses: [
         { label: "state", href: "/docs/state" },
         { label: "Computed values", href: "/docs/computed" },
@@ -83,7 +83,7 @@ export const recipes: Recipe[] = [
         { label: "TextField", href: "/components/text-field" },
         { label: "Checkbox", href: "/components/checkbox" },
         { label: "Alert", href: "/components/alert" },
-        { label: "Card", href: "/components/card" },
+        { label: "Avatar", href: "/components/avatar" },
       ],
       frameHeight: 760,
       keyLines: [
@@ -122,13 +122,13 @@ export const recipes: Recipe[] = [
           from: "on_submit=submit,",
           to: "else None,",
           before: 1,
-          text: "The button is never disabled: a disabled button can't tell anyone, least of all a screen reader user, why it won't work. Pressing it marks the form as tried, which shows every error, and the `Alert` (with `role=\"alert\"`, so it is read out) counts what is left. With nothing left, `done` turns true and the card becomes the welcome.",
+          text: "The button is never disabled: a disabled button can't tell anyone, least of all a screen reader user, why it won't work. Pressing it marks the form as tried, which shows every error, and the `Alert` (with `role=\"alert\"`, so it is read out) counts what is left. With nothing left, `done` turns true and the form becomes the welcome.",
         },
         {
           title: "One view or the other",
-          from: "return Welcome(",
-          to: ") if done else Card(",
-          text: "A component returns its view once, at the end, so the choice between two views goes in it, as a conditional expression: spidder swaps the welcome in for the form when `done` changes, and back again on **Start over**.",
+          from: "Welcome(name, email, on_restart=restart)",
+          to: "else div(",
+          text: "A component returns its view once, at the end, so the choice between two views goes in it, as a conditional expression: spidder swaps the welcome in for the form when `done` changes, and back again on **Start over**. The dark panel beside them stays put.",
         },
       ],
       variations: [
@@ -218,9 +218,9 @@ TextField(confirm, on_input=set_confirm, label="Confirm password", type="passwor
         { label: "TextField", href: "/components/text-field" },
         { label: "Checkbox", href: "/components/checkbox" },
         { label: "Alert", href: "/components/alert" },
-        { label: "Card", href: "/components/card" },
+        { label: "Avatar", href: "/components/avatar" },
       ],
-      frameHeight: 560,
+      frameHeight: 660,
       keyLines: [
         {
           title: "One post, and a check before it goes",
@@ -249,8 +249,8 @@ TextField(confirm, on_input=set_confirm, label="Confirm password", type="passwor
         {
           title: "One view or the other",
           from: "Dashboard(account, heading=",
-          to: "else Card(",
-          text: "`account` is `None` until the server says yes, so the view is the card or the dashboard by it. Each keeps its own state: the dashboard's sign-out request lives and goes with it.",
+          to: "else div(",
+          text: "`account` is `None` until the server says yes, so the view is the sign-in form or the dashboard by it. Each keeps its own state: the dashboard's sign-out request lives and goes with it.",
         },
       ],
       variations: [
@@ -335,18 +335,17 @@ form(on_submit=submit, children=[...])`,
     ready: {
       exportName: "PeopleSearch",
       intro:
-        "A team directory that narrows with every key. It matches names and roles, ignoring case, and marks the match in each row. A count above the list says how many are left, and screen readers hear it without leaving the box. When no one matches, the list says so and offers a way back. **Escape** or the **×** empties the search and leaves the cursor in the box.",
+        "A team directory that narrows with every key. It matches names and roles, ignoring case, and marks the match in each row. A count under the list says how many are left, and screen readers hear it without leaving the box. When no one matches, the list says so and offers a way back. **Escape** or **Clear** empties the search and leaves the cursor in the box.",
       uses: [
         { label: "state", href: "/docs/state" },
         { label: "Computed values", href: "/docs/computed" },
         { label: "Lists and keys", href: "/docs/lists" },
         { label: "Events", href: "/docs/events" },
         { label: "focus()", href: "/docs/learn/accessibility" },
-        { label: "Card", href: "/components/card" },
+        { label: "Icon", href: "/components/icon" },
         { label: "Avatar", href: "/components/avatar" },
-        { label: "Badge", href: "/components/badge" },
       ],
-      frameHeight: 920,
+      frameHeight: 640,
       keyLines: [
         {
           title: "The list is worked out from the query",
@@ -364,7 +363,7 @@ form(on_submit=submit, children=[...])`,
           title: "Clearing leaves you in the box",
           from: "def clear():",
           to: "focus(box)",
-          text: "The **×** and **Clear search** buttons are clicked, so focus would stay on them, and the **×** goes as the box empties. `focus(box)` puts the cursor back in the search, ready for the next try.",
+          text: "The two **Clear** buttons are clicked, so focus would stay on them, and the one in the box goes as it empties. `focus(box)` puts the cursor back in the search, ready for the next try.",
         },
         {
           title: "Marking the match",
@@ -375,7 +374,7 @@ form(on_submit=submit, children=[...])`,
         {
           title: "A count that is read out",
           from: "# Read out when it changes",
-          to: "aria_live=\"polite\",",
+          to: "p(f\"{len(found)} of {len(PEOPLE)} people\" if wanted",
           text: "`aria_live=\"polite\"` makes screen readers read this line when it changes, after what they are saying, so someone typing hears \"2 of 10 people\" without leaving the box.",
         },
         {
@@ -429,7 +428,7 @@ found = [
           fix: `ul([li(name, key=name) for name in sorted(PEOPLE) if query.lower() in name.lower()])`,
         },
         {
-          title: "Two × buttons",
+          title: "Two clear buttons",
           text: "Chrome and Safari draw their own clear button inside a search box, and it would sit beside this one. The box hides it with `[&::-webkit-search-cancel-button]:appearance-none`.",
         },
         {
@@ -438,7 +437,7 @@ found = [
         },
       ],
       keyboard: [
-        { keys: ["Tab"], action: "Into the search box, then to the × while it has text" },
+        { keys: ["Tab"], action: "Into the search box, then to Clear while it has text" },
         { keys: ["Escape"], action: "Empty the search" },
       ],
       related: ["search-in-url", "api-list", "todos-with-filters"],
@@ -458,13 +457,13 @@ found = [
       exportName: "Orders",
       server: true,
       intro:
-        "A list of recent orders from a server, with every state a real list has. Placeholder rows hold the shape of the list while it first loads. If the server can't be reached, a message says so with a **Try again** button. **Refresh** reloads in place: the list stays on screen, and if the refresh fails, the old list stays with a note saying so. Use the controls under the preview to slow the network or take the server down.",
+        "A list of recent orders from a server, with totals worked out from it and every state a real list has. Placeholder rows hold the shape of the list while it first loads. If the server can't be reached, a message says so with a **Try again** button. **Refresh** reloads in place: the list stays on screen, and if the refresh fails, the old list stays with a note saying so. Use the controls under the preview to slow the network or take the server down.",
       uses: [
         { label: "fetch", href: "/docs/fetching" },
         { label: "retries=", href: "/docs/learn/network-failures" },
         { label: "Computed values", href: "/docs/computed" },
         { label: "Lists and keys", href: "/docs/lists" },
-        { label: "Card", href: "/components/card" },
+        { label: "Avatar", href: "/components/avatar" },
         { label: "Skeleton", href: "/components/skeleton" },
         { label: "Badge", href: "/components/badge" },
         { label: "Button", href: "/components/button" },
@@ -582,7 +581,7 @@ return Card(children=[
         { label: "Avatar", href: "/components/avatar" },
         { label: "Button", href: "/components/button" },
       ],
-      frameHeight: 780,
+      frameHeight: 520,
       keyLines: [
         {
           title: "Each change is a request you name once",
@@ -710,24 +709,27 @@ Dialog(
     id: "pages-with-menu",
     number: 15,
     title: "Pages with a menu",
-    summary: "A Router, the current page marked in the menu, and a 404 page.",
+    summary: "An app shell: a sidebar that marks where you are, a breadcrumb, a Router and a 404 page.",
     category: "structure",
     level: "Beginner",
     ready: {
       exportName: "App",
       router: true,
       intro:
-        "A small workspace with three pages and a menu that marks the one you are on. Each page has its own address, so Back, Forward, reloading and sharing a link all work, and the page changes without reloading. A project's own page keeps **Projects** marked, and an address that matches nothing gets a 404 page with a way home. Use the address bar above the preview: go Back, or type `/reports` and press Enter.",
+        "A workspace app with a sidebar: an overview, a sortable table of projects with a page for each, and the team. Each page has its own address, so Back, Forward, reloading and sharing a link all work, and the page changes without reloading. The sidebar marks where you are, a project's page keeps **Projects** marked too, the breadcrumb leads back, and an address that matches nothing gets a 404 page inside the app. On a phone the sidebar becomes a drawer: try the Phone width. Use the address bar above the preview: go Back, or type `/reports` and press Enter.",
       uses: [
         { label: "Router", href: "/docs/learn/pages" },
         { label: "location()", href: "/docs/learn/pages" },
         { label: "Lists and keys", href: "/docs/lists" },
         { label: "Accessibility", href: "/docs/learn/accessibility" },
+        { label: "Table", href: "/components/table" },
+        { label: "Drawer", href: "/components/drawer" },
+        { label: "Icon", href: "/components/icon" },
         { label: "Badge", href: "/components/badge" },
         { label: "Avatar", href: "/components/avatar" },
         { label: "Progress", href: "/components/progress" },
       ],
-      frameHeight: 460,
+      frameHeight: 640,
       keyLines: [
         {
           title: "One table of pages",
@@ -737,9 +739,9 @@ Dialog(
         },
         {
           title: "Links are plain links",
-          from: "def MenuLink(label: str, to: str):",
-          to: "+ (\"bg-zinc-900 text-white\"",
-          text: "A menu item is an ordinary `a` with an `href`. Once the app has a Router, a click on a link to one of its pages changes the page in place, and Ctrl-click, middle-click and Copy link address still do what they always do. `location()` gives the path as a live value, so every link re-marks itself when it changes.",
+          from: "def SideLink(label: str, to: str, icon: str = \"\", on_go=None):",
+          to: "+ (\"bg-zinc-200/70 text-zinc-950\" if current",
+          text: "A sidebar item is an ordinary `a` with an `href`. Once the app has a Router, a click on a link to one of its pages changes the page in place, and Ctrl-click, middle-click and Copy link address still do what they always do. `location()` gives the path as a live value, so every link re-marks itself when it changes: `aria-current=\"page\"` on the page you are on, `\"true\"` on the section it sits in.",
         },
         {
           title: "Under a menu item, not only on it",
@@ -756,14 +758,26 @@ Dialog(
         {
           title: "A 404 page that helps",
           from: "def NotFound():",
-          to: "a(\"Go to the overview\"",
-          text: "It says which address it couldn't find, suggests why, and links home. The menu above it still works, and no item is marked.",
+          to: "children=[Icon(\"home\"), span(\"Go to the overview\")],",
+          text: "It says which address it couldn't find, suggests why, and links home. It shows inside the app, so the sidebar beside it still works, and no item is marked.",
+        },
+        {
+          title: "The sidebar becomes a drawer",
+          from: "Drawer(",
+          to: "if drawer",
+          text: "On a phone the sidebar is hidden (`hidden md:flex`) and the button in the header opens the same `SideNav` in a `Drawer`. Its `on_go` closes the drawer when a link is followed, as the link changes the page. The drawer keeps the focus inside while open, and gives it back to the button when it closes.",
+        },
+        {
+          title: "A breadcrumb from the path",
+          from: "def trail(path: str) -> list:",
+          to: "return [(section[0], path)] if section else [(\"Page not found\", path)]",
+          text: "Worked out from the path, like the marks in the sidebar: a project's page gets **Projects › Beacon**, with Projects a link back. The last step is the page you are on, marked `aria-current=\"page\"` and not a link.",
         },
         {
           title: "Saying where you went",
           from: "# Read out when the page changes",
-          to: "p(f\"{section[0] if section else 'Page not found'} page\"",
-          text: "A click on a menu link leaves the focus on the link, and the page under it changes in silence. This line, hidden from view, is read out by screen readers when it changes. `section` is worked out from the path at the top of `App`.",
+          to: "p(f\"{steps[-1][0]} page\"",
+          text: "A click on a sidebar link leaves the focus on the link, and the page beside it changes in silence. This line, hidden from view, is read out by screen readers when it changes: the last step of the breadcrumb.",
         },
       ],
       variations: [
@@ -787,14 +801,17 @@ def Project(id: str):
     )`,
         },
         {
-          title: "A menu on the side",
-          text: "The same menu and router in a grid: across the top on a phone, down the side from the `sm` breakpoint up.",
-          code: `div(className="grid sm:grid-cols-[180px_1fr]", children=[
-    nav(aria_label="Main", className="p-3", children=[
-        ul(className="flex gap-1 sm:flex-col",
-           children=[li(MenuLink(label, to), key=to) for label, to in MENU]),
+          title: "A menu across the top",
+          text: "For an app with a few pages, the same links in a header instead of a sidebar. `SideLink` works as it is; only the layout around it changes.",
+          code: `div(className="min-h-dvh", children=[
+    header(className="flex items-center gap-6 border-b border-zinc-200 px-4 h-14", children=[
+        Workspace(),
+        nav(aria_label="Main", children=[
+            ul(className="flex gap-1",
+               children=[li(SideLink(label, to, icon), key=to) for label, icon, to in MENU]),
+        ]),
     ]),
-    main(className="px-5 py-6", children=[Router({...}, not_found=NotFound)]),
+    main(className="px-4 py-6", children=[Router({...}, not_found=NotFound)]),
 ])`,
         },
       ],
@@ -821,8 +838,9 @@ def Project(id: str):
         },
       ],
       keyboard: [
-        { keys: ["Tab"], action: "The logo, then each menu link, then the page" },
-        { keys: ["Enter"], action: "Follow the focused link" },
+        { keys: ["Tab"], action: "The workspace, the sidebar links, the header, then the page" },
+        { keys: ["Enter"], action: "Follow the focused link, or open the drawer from its button" },
+        { keys: ["Esc"], action: "Close the drawer" },
       ],
       related: ["app-layout", "list-detail", "login-gate"],
     },

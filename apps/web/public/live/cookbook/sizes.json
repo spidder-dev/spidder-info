@@ -1,8 +1,8 @@
 {
-  "api-list": { "js": 15677, "css": 7041 },
-  "crud": { "js": 15647, "css": 6811 },
-  "login-form": { "js": 15986, "css": 7758 },
-  "pages-with-menu": { "js": 14787, "css": 5615 },
-  "search-as-you-type": { "js": 12669, "css": 5715 },
-  "signup-form": { "js": 14845, "css": 7280 }
+  "api-list": { "js": 16131, "css": 7235 },
+  "crud": { "js": 16079, "css": 7111 },
+  "login-form": { "js": 16490, "css": 7886 },
+  "pages-with-menu": { "js": 25108, "css": 7829 },
+  "search-as-you-type": { "js": 12425, "css": 4689 },
+  "signup-form": { "js": 16881, "css": 7920 }
 }

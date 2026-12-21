@@ -930,8 +930,7 @@ return{effect,attr,mergeClasses,str,pyGet,when,each,computed,pyUpper,pyJoin,pySl
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
-const SURFACE="bg-white ring-1 ring-zinc-950/[0.07] shadow-[0_1px_2px_rgb(24_24_27/0.04),0_8px_24px_-8px_rgb(24_24_27/0.08)] forced-colors:border";
-const ICONS=({"check":"M5 12.5l4.5 4.5L19 7.5","x":"M6 6l12 12M18 6L6 18","plus":"M12 5v14M5 12h14","minus":"M5 12h14","chevron-down":"M6 9l6 6 6-6","chevron-up":"M6 15l6-6 6 6","chevron-right":"M9 6l6 6-6 6","chevron-left":"M15 6l-6 6 6 6","chevrons-up-down":"M8 9l4-4 4 4M8 15l4 4 4-4","arrow-right":"M5 12h14M13 6l6 6-6 6","info":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01","success":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5","warning":"M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01","error":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5","search":"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4","mail":"M4 6h16v12H4zM4 7l8 6 8-6","user":"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0","settings":"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8","edit":"M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4","copy":"M9 9h11v11H9zM5 15H4V4h11v1","trash":"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3","download":"M12 4v11M7 10l5 5 5-5M5 20h14","upload":"M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3","file":"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5","image":"M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01","more":"M5 12h.01M12 12h.01M19 12h.01","calendar":"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"});
+const ICONS=({"check":"M5 12.5l4.5 4.5L19 7.5","x":"M6 6l12 12M18 6L6 18","plus":"M12 5v14M5 12h14","minus":"M5 12h14","chevron-down":"M6 9l6 6 6-6","chevron-up":"M6 15l6-6 6 6","chevron-right":"M9 6l6 6-6 6","chevron-left":"M15 6l-6 6 6 6","chevrons-up-down":"M8 9l4-4 4 4M8 15l4 4 4-4","arrow-right":"M5 12h14M13 6l6 6-6 6","info":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01","success":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5","warning":"M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01","error":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5","search":"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4","mail":"M4 6h16v12H4zM4 7l8 6 8-6","user":"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0","settings":"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8","users":"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.4a6.5 6.5 0 0 1 3 5.6","home":"M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM10 20v-5.5h4V20","folder":"M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z","chart":"M4 4v15a1 1 0 0 0 1 1h15M8.5 16v-4M12.5 16V8M16.5 16v-6","help":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5M12 17v.01","log-out":"M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9","panel-left":"M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9.5 4v16","trending-up":"M3 17l6-6 4 4 8-8M15 7h6v6","trending-down":"M3 7l6 6 4-4 8 8M15 17h6v-6","clock":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2","edit":"M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4","copy":"M9 9h11v11H9zM5 15H4V4h11v1","trash":"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3","download":"M12 4v11M7 10l5 5 5-5M5 20h14","upload":"M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3","file":"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5","image":"M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01","more":"M5 12h.01M12 12h.01M19 12h.01","calendar":"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"});
 const AVATAR_TONES=["bg-linear-to-br from-zinc-600 to-zinc-900","bg-linear-to-br from-emerald-700 to-teal-800","bg-linear-to-br from-amber-700 to-orange-800","bg-linear-to-br from-sky-700 to-blue-800","bg-linear-to-br from-rose-700 to-pink-800","bg-linear-to-br from-lime-700 to-green-800"];
 function Icon(__props={}){
 const name=__props.name;
@@ -1066,51 +1065,6 @@ __rt.effect(()=>__rt.attr(__el1,"title",name()));
 const __txt2=document.createTextNode("");
 __rt.effect(()=>{__txt2.data=__rt.str(initials.get());});
 __el1.appendChild(__txt2);
-return __el1;
-}
-function Card(__props={}){
-const title=__props.title??(()=>"");
-const children=__props.children??null;
-const description=__props.description??(()=>"");
-const icon=__props.icon??(()=>"");
-const highlight=__props.highlight??(()=>false);
-const className=__props.className??(()=>"");
-const __el1=document.createElement("div");
-__rt.effect(()=>__rt.attr(__el1,"class",__rt.mergeClasses(("flex flex-col gap-6 rounded-2xl p-6 "+__rt.str((highlight()?"border border-transparent animate-spidder-beam motion-reduce:animate-none [background:linear-gradient(white,white)_padding-box,conic-gradient(from_var(--spidder-angle),var(--color-zinc-200)_0%,var(--color-zinc-200)_50%,var(--color-accent-light)_72%,var(--color-accent)_86%,var(--color-zinc-200)_100%)_border-box] shadow-xl shadow-accent/10":SURFACE))),className())));
-const __show2=__rt.when(()=>title(),()=>{
-const __el3=document.createElement("div");
-__el3.className="flex items-start gap-3.5";
-const __show4=__rt.when(()=>icon(),()=>{
-const __el5=document.createElement("span");
-__el5.className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-ink ring-1 ring-inset ring-accent/10";
-const __c6=Icon({name:()=>icon(),size:()=>"lg"});
-__el5.appendChild(__c6);
-return __el5;
-},null);
-__el3.appendChild(__show4);
-const __el7=document.createElement("div");
-__el7.className="flex flex-col gap-1";
-const __el8=document.createElement("h3");
-__el8.className="text-base font-semibold tracking-tight text-zinc-950";
-const __txt9=document.createTextNode("");
-__rt.effect(()=>{__txt9.data=__rt.str(title());});
-__el8.appendChild(__txt9);
-__el7.appendChild(__el8);
-const __show10=__rt.when(()=>description(),()=>{
-const __el11=document.createElement("p");
-__el11.className="text-sm text-zinc-500";
-const __txt12=document.createTextNode("");
-__rt.effect(()=>{__txt12.data=__rt.str(description());});
-__el11.appendChild(__txt12);
-return __el11;
-},null);
-__el7.appendChild(__show10);
-__el3.appendChild(__el7);
-return __el3;
-},null);
-__el1.appendChild(__show2);
-const __slot13=children?children():document.createDocumentFragment();
-__el1.appendChild(__slot13);
 return __el1;
 }
 function TextField(__props={}){
@@ -1270,15 +1224,16 @@ __el5.appendChild(__el8);
 __el1.appendChild(__el5);
 return __el1;
 }
-return{ACCENT_RING,SURFACE,ICONS,AVATAR_TONES,Icon,Spinner,Button,Avatar,Card,TextField,Checkbox,Alert};
+return{ACCENT_RING,ICONS,AVATAR_TONES,Icon,Spinner,Button,Avatar,TextField,Checkbox,Alert};
 })();
 const __m_app=(()=>{
 const Alert=__m_spidder_ui.Alert;
 const Avatar=__m_spidder_ui.Avatar;
 const Button=__m_spidder_ui.Button;
-const Card=__m_spidder_ui.Card;
 const Checkbox=__m_spidder_ui.Checkbox;
+const Icon=__m_spidder_ui.Icon;
 const TextField=__m_spidder_ui.TextField;
+const PANEL="rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] sm:p-8";
 function problem(error){
 if(__rt.pyStartswith(error,"401")){
 return"That email and password don't match. Check them and try again.";
@@ -1291,20 +1246,25 @@ return("Couldn't reach the server ("+__rt.str(error)+"). Try again in a moment."
 function Stat(__props={}){
 const label=__props.label;
 const value=__props.value;
+const icon=__props.icon;
 const __el1=document.createElement("div");
-__el1.className="rounded-xl bg-zinc-50 p-4 ring-1 ring-inset ring-zinc-950/5";
-const __el2=document.createElement("p");
-__el2.className="text-2xl font-semibold tabular-nums text-zinc-950";
-const __txt3=document.createTextNode("");
-__rt.effect(()=>{__txt3.data=__rt.str(value());});
-__el2.appendChild(__txt3);
+__el1.className="rounded-xl border border-zinc-200 p-4";
+const __el2=document.createElement("div");
+__el2.className="flex items-center justify-between text-sm text-zinc-500";
+const __el3=document.createElement("span");
+const __txt4=document.createTextNode("");
+__rt.effect(()=>{__txt4.data=__rt.str(label());});
+__el3.appendChild(__txt4);
+__el2.appendChild(__el3);
+const __c5=Icon({name:()=>icon(),className:()=>"text-zinc-400"});
+__el2.appendChild(__c5);
 __el1.appendChild(__el2);
-const __el4=document.createElement("p");
-__el4.className="text-sm text-zinc-500";
-const __txt5=document.createTextNode("");
-__rt.effect(()=>{__txt5.data=__rt.str(label());});
-__el4.appendChild(__txt5);
-__el1.appendChild(__el4);
+const __el6=document.createElement("p");
+__el6.className="mt-2 text-3xl font-semibold tracking-tight tabular-nums text-zinc-950";
+const __txt7=document.createTextNode("");
+__rt.effect(()=>{__txt7.data=__rt.str(value());});
+__el6.appendChild(__txt7);
+__el1.appendChild(__el6);
 return __el1;
 }
 function Dashboard(__props={}){
@@ -1314,51 +1274,82 @@ const on_signed_out=__props.on_signed_out;
 const leaving=__rt.signal(false);
 const leave_error=__rt.signal(null);
 const leave=__rt.send("POST",()=>"/api/logout",leaving,leave_error,null,(answer)=>on_signed_out(),null);
-const __c1=Card({children:()=>{
-const __frag2=document.createDocumentFragment();
-const __el3=document.createElement("div");
-__el3.className="flex items-center gap-3";
-const __c4=Avatar({name:()=>__rt.pyKey(account(),"name")});
-__el3.appendChild(__c4);
-const __el5=document.createElement("div");
-__el5.className="min-w-0 flex-1";
-const __el6=document.createElement("h2");
-__el6.className="truncate text-base font-semibold text-zinc-950 outline-none";
-__rt.effect(()=>__rt.attr(__el6,"id",heading()));
-__el6.setAttribute("tabindex","-1");
-const __txt7=document.createTextNode("");
-__rt.effect(()=>{__txt7.data=("Welcome back, "+__rt.str(__rt.pyPosition(__rt.pySplit(__rt.pyKey(account(),"name")," "),0)));});
-__el6.appendChild(__txt7);
-__el5.appendChild(__el6);
-const __el8=document.createElement("p");
-__el8.className="truncate text-sm text-zinc-500";
-const __txt9=document.createTextNode("");
-__rt.effect(()=>{__txt9.data=__rt.str(__rt.pyKey(account(),"email"));});
-__el8.appendChild(__txt9);
-__el5.appendChild(__el8);
-__el3.appendChild(__el5);
-__frag2.appendChild(__el3);
+const __el1=document.createElement("div");
+__rt.attr(__el1,"class",("flex w-full max-w-md flex-col gap-5 "+__rt.str(PANEL)));
+const __el2=document.createElement("div");
+__el2.className="flex items-center gap-3";
+const __c3=Avatar({name:()=>__rt.pyKey(account(),"name"),className:()=>"bg-none bg-zinc-100 text-zinc-700 shadow-none"});
+__el2.appendChild(__c3);
+const __el4=document.createElement("div");
+__el4.className="min-w-0 flex-1";
+const __el5=document.createElement("h2");
+__el5.className="truncate text-base font-semibold text-zinc-950 outline-none";
+__rt.effect(()=>__rt.attr(__el5,"id",heading()));
+__el5.setAttribute("tabindex","-1");
+const __txt6=document.createTextNode("");
+__rt.effect(()=>{__txt6.data=("Welcome back, "+__rt.str(__rt.pyPosition(__rt.pySplit(__rt.pyKey(account(),"name")," "),0)));});
+__el5.appendChild(__txt6);
+__el4.appendChild(__el5);
+const __el7=document.createElement("p");
+__el7.className="truncate text-sm text-zinc-500";
+const __txt8=document.createTextNode("");
+__rt.effect(()=>{__txt8.data=__rt.str(__rt.pyKey(account(),"email"));});
+__el7.appendChild(__txt8);
+__el4.appendChild(__el7);
+__el2.appendChild(__el4);
+const __c9=Button({label:()=>"Sign out",on_click:()=>leave(),variant:()=>"secondary",size:()=>"sm",icon:()=>"log-out",loading:()=>leaving.get()});
+__el2.appendChild(__c9);
+__el1.appendChild(__el2);
 const __el10=document.createElement("div");
 __el10.className="grid grid-cols-2 gap-3";
-const __c11=Stat({label:()=>"Tasks due today",value:()=>__rt.pyKey(account(),"tasks_due")});
+const __c11=Stat({label:()=>"Due today",value:()=>__rt.pyKey(account(),"tasks_due"),icon:()=>"clock"});
 __el10.appendChild(__c11);
-const __c12=Stat({label:()=>"Unread messages",value:()=>__rt.pyKey(account(),"unread")});
+const __c12=Stat({label:()=>"Unread",value:()=>__rt.pyKey(account(),"unread"),icon:()=>"mail"});
 __el10.appendChild(__c12);
-__frag2.appendChild(__el10);
-const __show13=__rt.when(()=>__rt.truthy(leave_error.get()),()=>{
-const __c14=Alert({title:()=>"Couldn't sign you out",children:()=>{
-const __txt15=document.createTextNode("");
-__rt.effect(()=>{__txt15.data=(__rt.str(leave_error.get())+". Try again.");});
-return __txt15;
+__el1.appendChild(__el10);
+const __el13=document.createElement("p");
+__el13.className="flex items-center gap-2 text-xs text-zinc-500";
+const __el14=document.createElement("span");
+__el14.className="size-1.5 rounded-full bg-emerald-500";
+__el13.appendChild(__el14);
+const __el15=document.createElement("span");
+const __txt16=document.createTextNode("Signed in on this device just now");
+__el15.appendChild(__txt16);
+__el13.appendChild(__el15);
+__el1.appendChild(__el13);
+const __show17=__rt.when(()=>__rt.truthy(leave_error.get()),()=>{
+const __c18=Alert({title:()=>"Couldn't sign you out",children:()=>{
+const __txt19=document.createTextNode("");
+__rt.effect(()=>{__txt19.data=(__rt.str(leave_error.get())+". Try again.");});
+return __txt19;
 },tone:()=>"error"});
-return __c14;
+return __c18;
 },null);
-__frag2.appendChild(__show13);
-const __c16=Button({label:()=>"Sign out",on_click:()=>leave(),variant:()=>"secondary",loading:()=>leaving.get(),className:()=>"w-full"});
-__frag2.appendChild(__c16);
-return __frag2;
-},className:()=>"w-full max-w-sm"});
-return __c1;
+__el1.appendChild(__show17);
+return __el1;
+}
+function Demo(){
+const __el1=document.createElement("p");
+__el1.className="mt-6 text-center text-sm text-zinc-500";
+const __el2=document.createElement("span");
+const __txt3=document.createTextNode("Try ");
+__el2.appendChild(__txt3);
+__el1.appendChild(__el2);
+const __el4=document.createElement("code");
+__el4.className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10";
+const __txt5=document.createTextNode("ada@example.com");
+__el4.appendChild(__txt5);
+__el1.appendChild(__el4);
+const __el6=document.createElement("span");
+const __txt7=document.createTextNode(" with ");
+__el6.appendChild(__txt7);
+__el1.appendChild(__el6);
+const __el8=document.createElement("code");
+__el8.className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10";
+const __txt9=document.createTextNode("analytical");
+__el8.appendChild(__txt9);
+__el1.appendChild(__el8);
+return __el1;
 }
 function Login(){
 const ids=__rt.uniqueId("login");
@@ -1401,40 +1392,63 @@ const __show1=__rt.when(()=>__rt.truthy(account.get()),()=>{
 const __c2=Dashboard({account:()=>account.get(),heading:()=>(__rt.str(ids)+"-welcome"),on_signed_out:signed_out});
 return __c2;
 },()=>{
-const __c3=Card({title:()=>"Sign in",children:()=>{
-const __el4=document.createElement("form");
-__el4.className="flex flex-col gap-4";
-__el4.addEventListener("submit",(__e)=>{__e.preventDefault();if(submit)submit();});
-const __c5=TextField({value:()=>email.get(),on_input:set_email,label:()=>"Email",type:()=>"email",error:()=>(tried.get()?email_error.get():""),autocomplete:()=>"username"});
-__el4.appendChild(__c5);
-const __c6=TextField({value:()=>password.get(),on_input:set_password,label:()=>"Password",type:()=>(show.get()?"text":"password"),error:()=>(tried.get()?password_error.get():""),id:()=>(__rt.str(ids)+"-password"),autocomplete:()=>"current-password"});
-__el4.appendChild(__c6);
-const __c7=Checkbox({checked:()=>show.get(),on_change:set_show,label:()=>"Show password"});
-__el4.appendChild(__c7);
-const __show8=__rt.when(()=>__rt.truthy(__rt.and(error.get(),()=>(!signing_in.get()))),()=>{
-const __c9=Alert({title:()=>"Couldn't sign you in",children:()=>{
-const __txt10=document.createTextNode("");
-__rt.effect(()=>{__txt10.data=__rt.str(problem(error.get()));});
-return __txt10;
+const __el3=document.createElement("div");
+__el3.className="w-full max-w-sm";
+const __el4=document.createElement("div");
+__el4.className="mb-8 flex flex-col items-center text-center";
+const __el5=document.createElement("span");
+__el5.className="grid size-10 place-items-center rounded-xl bg-zinc-900 text-base font-semibold text-white shadow-sm";
+__el5.setAttribute("aria-hidden","true");
+const __txt6=document.createTextNode("O");
+__el5.appendChild(__txt6);
+__el4.appendChild(__el5);
+const __el7=document.createElement("h1");
+__el7.className="mt-5 text-xl font-semibold tracking-tight text-zinc-950";
+const __txt8=document.createTextNode("Sign in to Orbit");
+__el7.appendChild(__txt8);
+__el4.appendChild(__el7);
+const __el9=document.createElement("p");
+__el9.className="mt-1 text-sm text-zinc-500";
+const __txt10=document.createTextNode("Welcome back. Enter your details to continue.");
+__el9.appendChild(__txt10);
+__el4.appendChild(__el9);
+__el3.appendChild(__el4);
+const __el11=document.createElement("form");
+__rt.attr(__el11,"class",("flex flex-col gap-4 "+__rt.str(PANEL)));
+__el11.addEventListener("submit",(__e)=>{__e.preventDefault();if(submit)submit();});
+const __c12=TextField({value:()=>email.get(),on_input:set_email,label:()=>"Email",type:()=>"email",error:()=>(tried.get()?email_error.get():""),autocomplete:()=>"username"});
+__el11.appendChild(__c12);
+const __c13=TextField({value:()=>password.get(),on_input:set_password,label:()=>"Password",type:()=>(show.get()?"text":"password"),error:()=>(tried.get()?password_error.get():""),id:()=>(__rt.str(ids)+"-password"),autocomplete:()=>"current-password"});
+__el11.appendChild(__c13);
+const __c14=Checkbox({checked:()=>show.get(),on_change:set_show,label:()=>"Show password"});
+__el11.appendChild(__c14);
+const __show15=__rt.when(()=>__rt.truthy(__rt.and(error.get(),()=>(!signing_in.get()))),()=>{
+const __c16=Alert({title:()=>"Couldn't sign you in",children:()=>{
+const __txt17=document.createTextNode("");
+__rt.effect(()=>{__txt17.data=__rt.str(problem(error.get()));});
+return __txt17;
 },tone:()=>"error"});
-return __c9;
+return __c16;
 },null);
-__el4.appendChild(__show8);
-const __c11=Button({label:()=>(signing_in.get()?"Signing in…":"Sign in"),type:()=>"submit",loading:()=>signing_in.get(),className:()=>"w-full"});
-__el4.appendChild(__c11);
-return __el4;
-},description:()=>"Try ada@example.com with the password analytical.",className:()=>"w-full max-w-sm"});
-return __c3;
+__el11.appendChild(__show15);
+const __c18=Button({label:()=>(signing_in.get()?"Signing in…":"Sign in"),type:()=>"submit",loading:()=>signing_in.get(),className:()=>"w-full"});
+__el11.appendChild(__c18);
+__el3.appendChild(__el11);
+const __c19=Demo();
+__el3.appendChild(__c19);
+return __el3;
 });
 return __show1;
 }
-return{problem,Stat,Dashboard,Login};
+return{PANEL,problem,Stat,Dashboard,Demo,Login};
 })();
+const __x_PANEL=__m_app.PANEL;
 const __x_problem=__m_app.problem;
 const __x_Stat=__m_app.Stat;
 const __x_Dashboard=__m_app.Dashboard;
+const __x_Demo=__m_app.Demo;
 const __x_Login=__m_app.Login;
 const __x_mount=__rt.mount;
 const __x_signal=__rt.signal;
 const __x_effect=__rt.effect;
-export{__x_problem as problem,__x_Stat as Stat,__x_Dashboard as Dashboard,__x_Login as Login,__x_mount as mount,__x_signal as signal,__x_effect as effect};
+export{__x_PANEL as PANEL,__x_problem as problem,__x_Stat as Stat,__x_Dashboard as Dashboard,__x_Demo as Demo,__x_Login as Login,__x_mount as mount,__x_signal as signal,__x_effect as effect};
