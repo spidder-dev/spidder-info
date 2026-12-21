@@ -66,6 +66,11 @@ export default function ExamplesPage() {
           each builds on the one before. Save an example in a file of the same name, run <C>spidder dev</C> with that
           name, and try its tasks. Change something and save: the page reloads with it.
         </P>
+        <P>
+          Examples are for learning: each one teaches a few ideas, with tasks that make you use them. When you are
+          building a screen for a real app, the <A href="/cookbook">Cookbook</A> has finished ones to copy, each with
+          its tests and the mistakes to avoid.
+        </P>
         <div className="my-8 flex flex-col gap-8">
           {exampleGroups.map((g, gi) => (
             <section key={g.group}>
