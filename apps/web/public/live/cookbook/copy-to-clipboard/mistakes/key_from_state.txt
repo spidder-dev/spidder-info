@@ -1,0 +1,5 @@
+error: a list key must be computed from the row's item alone, so it stays stable while other state changes
+  --> key_from_state.py:27:63
+   |
+27 |                     CopiedFor(2, on_done=lambda: set_over(n), key=copies)
+   |                                                               ^
