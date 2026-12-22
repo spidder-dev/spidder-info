@@ -43,6 +43,7 @@ def test_close_applies_to_every_picked_ticket():
     closed = [row for row in rows if "Closed" in row.text]
     assert len(closed) == 3
     assert not box(screen, "Can't reset my password").checked
+    assert screen.find(role="status").has(text="2 tickets closed.")
 
 
 def test_assign_to_me():
@@ -51,6 +52,7 @@ def test_assign_to_me():
     click(screen.find(role="button", name="Assign to me"))
     row = [r for r in screen.find_all(role="row") if "VAT number" in r.text][0]
     assert "You" in row.text
+    assert screen.find(role="status").has(text="1 ticket assigned to you.")
 
 
 def test_delete_asks_first():
@@ -72,6 +74,7 @@ def test_delete_removes_them():
     assert not screen.has(text="Can't reset my password")
     assert not screen.has(role="dialog")
     assert screen.find(text="Inbox").focused
+    assert screen.find(role="status").has(text="1 ticket deleted.")
 
 
 def test_clear_unpicks_everything():

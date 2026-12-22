@@ -38,6 +38,7 @@ def test_saving_uploads_it_and_shows_it_everywhere():
     assert sent.requests[0].files == ["me.png"]
     # The top bar, the settings card and both comments.
     assert pictures(screen) == ["/api/pictures/2"] * 4
+    assert screen.find(role="status").has(text="Picture saved")
     assert screen.has(text="Current")
     assert screen.has(role="button", name="Remove picture")
 
@@ -50,6 +51,7 @@ def test_the_server_turning_it_down_says_why():
     click(screen.find(role="button", name="Save picture"))
     assert screen.has(text="That file isn't a PNG, JPG or WebP picture.")
     assert screen.has(role="button", name="Save picture")
+    assert not screen.has(text="Picture saved")
 
 
 def test_the_wrong_type_is_turned_away_before_it_goes():

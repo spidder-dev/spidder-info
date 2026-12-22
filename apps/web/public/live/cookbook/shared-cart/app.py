@@ -2,16 +2,19 @@
 
 A small shop with three pages: the catalogue, a page for each product, and
 the cart. Add something on any of them and the count in the header updates
-at once; go from page to page and the cart is still there, because it
-belongs to the app, not to the page that shows it.
+at once, and a toast says what went in; go from page to page and the cart
+is still there, because it belongs to the app, not to the page that shows
+it.
 """
 
 from spidder import Router, a, button, component, div, h1, h2, header, li, location, main, nav, p, span, state, ul
-from spidder.ui import Badge, Button, Icon
+from spidder.ui import Badge, Button, Icon, Toast
 
 # The cart, for the whole app: a list of {"id", "qty"}. Made at the top of the file, it is shared by every
 # component that reads it, and it lives as long as the app, whichever page is showing.
 cart, set_cart = state([])
+# What the catalogue last added, for the toast that says so: `n` counts the adds, so each one starts a new toast.
+added_note, set_added_note = state({"n": 0, "name": ""})
 
 PRODUCTS = [
     {"id": "dot-grid", "name": "Dot grid notebook", "price": 18.0, "colour": "bg-stone-300", "note": "A5, 160 pages, lay-flat binding",
@@ -67,6 +70,10 @@ def Swatch(product: dict, big: bool = False):
 
 @component
 def Card(product: dict):
+    def add():
+        set_cart(added(cart, product["id"], 1))
+        set_added_note({"n": added_note["n"] + 1, "name": product["name"]})
+
     return li(
         className="flex flex-col",
         children=[
@@ -80,7 +87,7 @@ def Card(product: dict):
                 className="mt-2 flex items-center justify-between",
                 children=[
                     span(money(product["price"]), className="text-sm tabular-nums text-zinc-900"),
-                    Button("Add", on_click=lambda: set_cart(added(cart, product["id"], 1)), variant="secondary", size="sm", icon="plus"),
+                    Button("Add", on_click=add, variant="secondary", size="sm", icon="plus"),
                 ],
             ),
         ],
@@ -304,6 +311,21 @@ def App():
             main(
                 className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6",
                 children=[Router({"/": Shop, "/products/<id>": Product, "/cart": Cart}, not_found=NotFound)],
+            ),
+            # Outside the Router too, so it stays while you go to the cart. It is keyed by the count of adds, so
+            # each add starts a toast, and its time, afresh: a list of one, since only a list's rows take a key.
+            div(
+                children=[
+                    Toast(
+                        f"{note['name']}. {count(cart)} in your cart.",
+                        title="Added to cart",
+                        tone="success",
+                        seconds=4,
+                        on_close=lambda: set_added_note({"n": added_note["n"], "name": ""}),
+                        key=note["n"],
+                    )
+                    for note in ([added_note] if added_note["name"] else [])
+                ]
             ),
         ],
     )

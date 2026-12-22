@@ -9,7 +9,7 @@ is a set of ids, so it survives changes to the tickets themselves.
 from typing import Callable
 
 from spidder import component, focus, state, button, div, h1, input, p, span, table, tbody, td, th, thead, tr
-from spidder.ui import Badge, Button, Dialog, Icon
+from spidder.ui import Badge, Button, Dialog, Icon, Toast
 
 TICKETS = [
     {"id": 481, "subject": "Can't reset my password", "customer": "Ada Lovelace", "status": "Open", "owner": "", "updated": "2 min ago"},
@@ -78,8 +78,12 @@ def Inbox():
     # The ids of the picked tickets: a set, so picking twice is harmless and order doesn't matter.
     selected, set_selected = state(set())
     confirming, set_confirming = state(False)
+    # What the last action did, for the toast that says so. `n` counts the actions, so each starts a toast of its own.
+    done, set_done = state({"n": 0, "text": ""})
 
     count = len(selected)
+    # Worked out before an action clears the selection: in a handler, a state read after its setter gives the new value.
+    picked_words = f"{count} {'ticket' if count == 1 else 'tickets'}"
     waiting = {status: len([t for t in tickets if t["status"] == status]) for status in ["Open", "Pending"]}
     everything = {ticket["id"] for ticket in tickets}
     all_state = "false" if count == 0 else "true" if selected == everything else "mixed"
@@ -90,14 +94,18 @@ def Inbox():
     def toggle_all():
         set_selected(set() if all_state == "true" else everything)
 
-    def update(changes: dict):
+    def update(changes: dict, said: str):
+        text = f"{picked_words} {said}."
         set_tickets([{**ticket, **changes} if ticket["id"] in selected else ticket for ticket in tickets])
         set_selected(set())
+        set_done({"n": done["n"] + 1, "text": text})
 
     def delete():
+        text = f"{picked_words} deleted."
         set_tickets([ticket for ticket in tickets if ticket["id"] not in selected])
         set_selected(set())
         set_confirming(False)
+        set_done({"n": done["n"] + 1, "text": text})
         focus("inbox-title")
 
     return div(
@@ -112,8 +120,8 @@ def Inbox():
                         className="flex flex-1 flex-wrap items-center gap-2",
                         children=[
                             span(f"{count} selected", className="mr-2 text-sm font-semibold text-zinc-950 tabular-nums"),
-                            Button("Close", on_click=lambda: update({"status": "Closed"}), variant="secondary", size="sm", icon="check"),
-                            Button("Assign to me", on_click=lambda: update({"owner": ME}), variant="secondary", size="sm", icon="user"),
+                            Button("Close", on_click=lambda: update({"status": "Closed"}, "closed"), variant="secondary", size="sm", icon="check"),
+                            Button("Assign to me", on_click=lambda: update({"owner": ME}, "assigned to you"), variant="secondary", size="sm", icon="user"),
                             Button("Delete", on_click=lambda: set_confirming(True), variant="secondary", size="sm", icon="trash",
                                    className="text-red-600"),
                             Button("Clear", on_click=lambda: set_selected(set()), variant="ghost", size="sm", className="ml-auto"),
@@ -174,5 +182,12 @@ def Inbox():
             )
             if confirming
             else None,
+            # The rows change where they are, but a delete takes them away: this says what happened, either way.
+            div(
+                children=[
+                    Toast(note["text"], tone="success", on_close=lambda: set_done({"n": done["n"], "text": ""}), key=note["n"])
+                    for note in ([done] if done["text"] else [])
+                ]
+            ),
         ],
     )

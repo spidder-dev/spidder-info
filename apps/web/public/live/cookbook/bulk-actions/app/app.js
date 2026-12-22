@@ -360,6 +360,29 @@ const active=document.activeElement;
 const lost=!active||active===document.body||el.contains(active);
 if(lost&&previous&&previous!==document.body&&previous.isConnected)previous.focus();
 }
+const NAV_KEYS=new Set([
+"ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Home","End","PageUp","PageDown"," ","Enter",
+]);
+function widgetKeys(event){
+if(event.target===event.currentTarget&&NAV_KEYS.has(event.key))event.preventDefault();
+}
+function every(seconds,fn){
+let id=null;
+const alive=lifetime(()=>clearInterval(id));
+queueMicrotask(()=>{
+if(alive())id=setInterval(()=>untrack(fn),untrack(seconds)*1000);
+});
+}
+function lifetime(stop){
+let alive=true;
+if(OWNER){
+OWNER.push(()=>{
+alive=false;
+if(stop)stop();
+});
+}
+return()=>alive;
+}
 function value(event){
 if(event.type==="keydown"||event.type==="keyup")return event.key;
 const el=event.target;
@@ -554,6 +577,11 @@ if(value%1&&Math.abs(value)<1e-4)return value.toExponential().replace(/e-(\d)$/,
 }
 return String(value);
 }
+function floatStr(value){
+if(typeof value!=="number"||!Number.isInteger(value))return str(value);
+if(Math.abs(value)>=1e16)return value.toExponential();
+return Object.is(value,-0)?"-0.0":value+".0";
+}
 function repr(value){
 if(typeof value==="string"){
 const quote=value.includes("'")&&!value.includes('"')?'"':"'";
@@ -596,6 +624,18 @@ throw pyError(
 }
 return[Number(a),Number(b)];
 }
+function pyAdd(a,b){
+if(isNum(a)&&isNum(b))return Number(a)+Number(b);
+if(typeof a==="string"&&typeof b==="string")return a+b;
+if(Array.isArray(a)&&Array.isArray(b)&&isTuple(a)===isTuple(b)){
+return isTuple(a)?tuple([...a,...b]):[...a,...b];
+}
+if(typeof a==="string"||Array.isArray(a)){
+const kind=typeOf(a);
+throw pyError("TypeError",`can only concatenate ${kind} (not "${typeOf(b)}") to ${kind}`);
+}
+throw pyError("TypeError",`unsupported operand type(s) for +: '${typeOf(a)}' and '${typeOf(b)}'`);
+}
 function pyBitOr(a,b){
 if(isSet(a)&&isSet(b))return new PySet([...a.values(),...b.values()]);
 return bits("|",a,b,(x,y)=>x|y);
@@ -610,6 +650,74 @@ function pySub(a,b){
 if(isSet(a)&&isSet(b))return new PySet(a.values().filter((item)=>!b.has(item)));
 const[x,y]=operands("-",a,b);
 return x-y;
+}
+function pyMul(a,b){
+if(isNum(a)&&isNum(b))return Number(a)*Number(b);
+const[sequence,times]=isNum(a)?[b,a]:[a,b];
+if(typeof sequence==="string"||Array.isArray(sequence)){
+if(!isInt(times)){
+throw pyError("TypeError",`can't multiply sequence by non-int of type '${typeOf(times)}'`);
+}
+const count=Math.max(0,Number(times));
+if(typeof sequence==="string")return sequence.repeat(count);
+const out=[];
+for(let i=0;i<count;i++)out.push(...sequence);
+return isTuple(sequence)?tuple(out):out;
+}
+throw pyError(
+"TypeError",
+`unsupported operand type(s) for *: '${typeOf(a)}' and '${typeOf(b)}'`,
+);
+}
+function pyDiv(a,b){
+const[x,y]=operands("/",a,b);
+if(y===0)throw pyError("ZeroDivisionError","division by zero");
+return x/y;
+}
+function integer(value){
+if(!isInt(value)){
+throw pyError("TypeError",`'${typeOf(value)}' object cannot be interpreted as an integer`);
+}
+return Number(value);
+}
+function fixed(value,digits){
+if(!Number.isFinite(value))return String(value);
+if(Math.abs(value)>=1e21){
+return BigInt(value).toString()+(digits>0?"."+"0".repeat(digits):"");
+}
+const exact=value.toFixed(Math.min(100,digits+30));
+const point=exact.indexOf(".");
+const rest=exact.slice(point+1+digits);
+if(/^50*$/.test(rest)){
+const kept=exact.slice(0,point+1+digits).replace(/\.$/,"");
+const last=kept[kept.length-1];
+if(Number(last)%2===0)return kept;
+}
+return value.toFixed(digits);
+}
+function pyRound(value,digits){
+if(!isNum(value)){
+throw pyError("TypeError",`type ${typeOf(value)} doesn't define __round__ method`);
+}
+value=Number(value);
+const places=digits===undefined||digits===null?0:integer(digits);
+if(!Number.isFinite(value)){
+if(digits===undefined||digits===null){
+throw pyError(
+Number.isNaN(value)?"ValueError":"OverflowError",
+Number.isNaN(value)
+?"cannot convert float NaN to integer"
+:"cannot convert float infinity to integer",
+);
+}
+return value;
+}
+if(places<0){
+const unit=10**-places;
+return Number(fixed(value/unit,0))*unit;
+}
+const rounded=Number(fixed(value,places));
+return Object.is(rounded,-0)?0:rounded;
 }
 function receiver(value,kind,method){
 const ok=kind==="str"?typeof value==="string":kind==="set"?isSet(value):isDict(value);
@@ -747,7 +855,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{effect,attr,mergeClasses,str,pyGet,when,each,uniqueId,modal,focusSoon,pyKey,value,truthy,pyAt,signal,set,computed,len,pyDictFrom,eq,pyBitOr,pySub,contains,focus,mount};
+return{effect,attr,mergeClasses,str,pyGet,when,each,signal,pyRound,pyMul,every,pySub,widgetKeys,value,floatStr,pyDiv,uniqueId,modal,focusSoon,pyKey,truthy,pyAt,set,computed,len,pyDictFrom,eq,pyBitOr,contains,pyAdd,focus,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -901,6 +1009,65 @@ __el7.appendChild(__txt8);
 __el1.appendChild(__el7);
 return __el1;
 }
+function Toast(__props={}){
+const message=__props.message;
+const on_close=__props.on_close;
+const seconds=__props.seconds??(()=>5);
+const tone=__props.tone??(()=>"info");
+const title=__props.title??(()=>"");
+const className=__props.className??(()=>"");
+const left=__rt.signal(__rt.pyRound(__rt.pyMul(seconds(),10)));
+const set_left=(v)=>left.set(v);
+const hovered=__rt.signal(false);
+const set_hovered=(v)=>hovered.set(v);
+const focused=__rt.signal(false);
+const set_focused=(v)=>focused.set(v);
+__rt.every(()=>0.1,()=>(((!hovered.get())&&(!focused.get()))?((left.get()<=1)?on_close():set_left(__rt.pySub(left.get(),1))):undefined));
+const __el1=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el1,"class",__rt.mergeClasses("fixed right-6 bottom-6 z-50 flex w-84 items-start gap-3 overflow-hidden rounded-2xl bg-zinc-900/95 p-4 text-sm text-white ring-1 ring-white/10 backdrop-blur-md shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] starting:translate-y-4 starting:scale-95 starting:opacity-0 motion-reduce:transition-none forced-colors:border",className())));
+__el1.setAttribute("role","status");
+__el1.addEventListener("mouseenter",()=>set_hovered(true));
+__el1.addEventListener("mouseleave",()=>set_hovered(false));
+__el1.addEventListener("focusin",()=>set_focused(true));
+__el1.addEventListener("focusout",()=>set_focused(false));
+__el1.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const key=__rt.value(__e);((key==="Escape")?on_close():undefined);});
+const __el2=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el2,"class",("flex size-7 shrink-0 items-center justify-center rounded-full ring-1 "+__rt.str(((tone()==="success")?"bg-emerald-400/15 text-emerald-400 ring-emerald-400/30":((tone()==="error")?"bg-red-400/15 text-red-400 ring-red-400/30":"bg-white/10 text-zinc-200 ring-white/20"))))));
+const __c3=Icon({name:()=>((tone()==="success")?"check":((tone()==="error")?"x":"info")),size:()=>"sm"});
+__el2.appendChild(__c3);
+__el1.appendChild(__el2);
+const __el4=document.createElement("div");
+__el4.className="flex flex-1 flex-col gap-0.5 pt-0.5";
+const __show5=__rt.when(()=>title(),()=>{
+const __el6=document.createElement("span");
+__el6.className="font-semibold text-white";
+const __txt7=document.createTextNode("");
+__rt.effect(()=>{__txt7.data=__rt.str(title());});
+__el6.appendChild(__txt7);
+return __el6;
+},null);
+__el4.appendChild(__show5);
+const __el8=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el8,"class",(title()?"text-zinc-400":"font-medium text-white")));
+const __txt9=document.createTextNode("");
+__rt.effect(()=>{__txt9.data=__rt.str(message());});
+__el8.appendChild(__txt9);
+__el4.appendChild(__el8);
+__el1.appendChild(__el4);
+const __el10=document.createElement("button");
+__rt.attr(__el10,"class",("-m-1 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:bg-white/10 hover:text-white "+__rt.str(ACCENT_RING)));
+__el10.setAttribute("type","button");
+__el10.setAttribute("aria-label","Close");
+__el10.addEventListener("click",()=>{if(on_close)on_close();});
+const __c11=Icon({name:()=>"x"});
+__el10.appendChild(__c11);
+__el1.appendChild(__el10);
+const __el12=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el12,"class",("absolute inset-x-0 bottom-0 h-0.5 origin-left transition-transform duration-100 ease-linear "+__rt.str(((tone()==="success")?"bg-linear-to-r from-emerald-400 to-teal-300":((tone()==="error")?"bg-linear-to-r from-red-400 to-rose-300":"bg-linear-to-r from-white/70 to-white/30"))))));
+__rt.effect(()=>__rt.attr(__el12,"style",("transform: scaleX("+__rt.floatStr(__rt.pyDiv(left.get(),__rt.pyRound(__rt.pyMul(seconds(),10))))+")")));
+__el1.appendChild(__el12);
+return __el1;
+}
 function Dialog(__props={}){
 const title=__props.title;
 const on_close=__props.on_close;
@@ -976,13 +1143,14 @@ __el3.appendChild(__el4);
 __el1.appendChild(__el3);
 return __el1;
 }
-return{ACCENT_RING,ICONS,Icon,Spinner,Button,Badge,Dialog};
+return{ACCENT_RING,ICONS,Icon,Spinner,Button,Badge,Toast,Dialog};
 })();
 const __m_app=(()=>{
 const Badge=__m_spidder_ui.Badge;
 const Button=__m_spidder_ui.Button;
 const Dialog=__m_spidder_ui.Dialog;
 const Icon=__m_spidder_ui.Icon;
+const Toast=__m_spidder_ui.Toast;
 const TICKETS=[({"id":481,"subject":"Can't reset my password","customer":"Ada Lovelace","status":"Open","owner":"","updated":"2 min ago"}),({"id":480,"subject":"Invoice shows the wrong VAT number","customer":"Grace Hopper","status":"Open","owner":"","updated":"18 min ago"}),({"id":479,"subject":"Export to CSV times out","customer":"Alan Turing","status":"Pending","owner":"Sam","updated":"1 hour ago"}),({"id":478,"subject":"Add a second admin to our plan","customer":"Katherine Johnson","status":"Open","owner":"","updated":"3 hours ago"}),({"id":477,"subject":"Dark mode on the mobile app?","customer":"Margaret Hamilton","status":"Pending","owner":"Sam","updated":"Yesterday"}),({"id":476,"subject":"Webhook retries after a 500","customer":"Linus Torvalds","status":"Closed","owner":"Priya","updated":"Yesterday"})];
 const TONES=({"Open":"blue","Pending":"amber","Closed":"slate"});
 const ME="You";
@@ -1066,7 +1234,10 @@ const selected=__rt.signal(__rt.set([]));
 const set_selected=(v)=>selected.set(v);
 const confirming=__rt.signal(false);
 const set_confirming=(v)=>confirming.set(v);
+const done=__rt.signal(({"n":0,"text":""}));
+const set_done=(v)=>done.set(v);
 const count=__rt.computed(()=>__rt.len(selected.get()));
+const picked_words=__rt.computed(()=>(__rt.str(count.get())+" "+__rt.str(((count.get()===1)?"ticket":"tickets"))));
 const waiting=__rt.computed(()=>__rt.pyDictFrom(["Open","Pending"].map((status)=>[status,__rt.len(tickets.get().filter((t)=>__rt.eq(__rt.pyKey(t,"status"),status)))])));
 const everything=__rt.computed(()=>__rt.set(tickets.get().map((ticket)=>__rt.pyKey(ticket,"id"))));
 const all_state=__rt.computed(()=>((count.get()===0)?"false":(__rt.eq(selected.get(),everything.get())?"true":"mixed")));
@@ -1078,15 +1249,21 @@ function toggle_all(){
 set_selected(((all_state.get()==="true")?__rt.set([]):everything.get()));
 return null;
 }
-function update(changes){
+function update(changes,said){
+let text;
+text=(__rt.str(picked_words.get())+" "+__rt.str(said)+".");
 set_tickets(tickets.get().map((ticket)=>(__rt.contains(selected.get(),__rt.pyKey(ticket,"id"))?({...ticket,...changes}):ticket)));
 set_selected(__rt.set([]));
+set_done(({"n":__rt.pyAdd(__rt.pyKey(done.get(),"n"),1),"text":text}));
 return null;
 }
 function delete$(){
+let text;
+text=(__rt.str(picked_words.get())+" deleted.");
 set_tickets(tickets.get().filter((ticket)=>(!__rt.contains(selected.get(),__rt.pyKey(ticket,"id")))));
 set_selected(__rt.set([]));
 set_confirming(false);
+set_done(({"n":__rt.pyAdd(__rt.pyKey(done.get(),"n"),1),"text":text}));
 __rt.focus("inbox-title");
 return null;
 }
@@ -1103,9 +1280,9 @@ const __txt6=document.createTextNode("");
 __rt.effect(()=>{__txt6.data=(__rt.str(count.get())+" selected");});
 __el5.appendChild(__txt6);
 __el4.appendChild(__el5);
-const __c7=Button({label:()=>"Close",on_click:()=>update(({"status":"Closed"})),variant:()=>"secondary",size:()=>"sm",icon:()=>"check"});
+const __c7=Button({label:()=>"Close",on_click:()=>update(({"status":"Closed"}),"closed"),variant:()=>"secondary",size:()=>"sm",icon:()=>"check"});
 __el4.appendChild(__c7);
-const __c8=Button({label:()=>"Assign to me",on_click:()=>update(({"owner":ME})),variant:()=>"secondary",size:()=>"sm",icon:()=>"user"});
+const __c8=Button({label:()=>"Assign to me",on_click:()=>update(({"owner":ME}),"assigned to you"),variant:()=>"secondary",size:()=>"sm",icon:()=>"user"});
 __el4.appendChild(__c8);
 const __c9=Button({label:()=>"Delete",on_click:()=>set_confirming(true),variant:()=>"secondary",size:()=>"sm",icon:()=>"trash",className:()=>"text-red-600"});
 __el4.appendChild(__c9);
@@ -1196,6 +1373,13 @@ return __el37;
 return __c36;
 },null);
 __el1.appendChild(__show35);
+const __el40=document.createElement("div");
+const __list41=__rt.each(()=>(__rt.truthy(__rt.pyKey(done.get(),"text"))?[done.get()]:[]),(note)=>__rt.pyKey(note,"n"),(note)=>{
+const __c42=Toast({message:()=>__rt.pyKey(note.get(),"text"),on_close:()=>set_done(({"n":__rt.pyKey(done.get(),"n"),"text":""})),tone:()=>"success"});
+return __c42;
+});
+__el40.appendChild(__list41);
+__el1.appendChild(__el40);
 return __el1;
 }
 return{TICKETS,TONES,ME,BOX,SelectAll,TicketRow,Inbox};

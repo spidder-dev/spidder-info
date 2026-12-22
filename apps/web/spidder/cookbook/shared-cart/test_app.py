@@ -1,4 +1,4 @@
-from spidder.testing import click, render
+from spidder.testing import click, render, wait
 
 from app import App
 
@@ -18,6 +18,32 @@ def test_adding_on_the_shop_updates_the_header():
     screen = render(App())
     click(screen.find(role="button", name="Add", css="li:nth-child(2) button"))
     assert cart_link(screen).attr("aria-label") == "Cart, 1 item"
+
+
+def test_adding_on_the_shop_says_so():
+    screen = render(App())
+    click(screen.find(role="button", name="Add", css="li:nth-child(2) button"))
+    toast = screen.find(role="status")
+    assert toast.has(text="Added to cart")
+    assert toast.has(text="Brass pen. 1 in your cart.")
+
+
+def test_the_next_add_takes_the_toasts_place():
+    screen = render(App())
+    click(screen.find(role="button", name="Add", css="li:nth-child(2) button"))
+    click(screen.find(role="button", name="Add", css="li:nth-child(5) button"))
+    assert len(screen.find_all(role="status")) == 1
+    assert screen.find(role="status").has(text="Fountain pen ink. 2 in your cart.")
+
+
+def test_the_toast_goes_by_itself_or_when_closed():
+    screen = render(App())
+    click(screen.find(role="button", name="Add", css="li:nth-child(1) button"))
+    wait(4.5)
+    assert not screen.has(role="status")
+    click(screen.find(role="button", name="Add", css="li:nth-child(1) button"))
+    click(screen.find(role="status").find(role="button", name="Close"))
+    assert not screen.has(role="status")
 
 
 def test_a_product_page_adds_its_quantity():
