@@ -70,7 +70,7 @@ export default async function Page() {
       slug="library"
       learn={[
         "import ready-made components from spidder.ui instead of styling your own",
-        "know the thirty-two components and the props each one takes",
+        "know the thirty-five components and the props each one takes",
         "build a settings page with tabs, fields, a switch and an alert, without a single class of your own",
         "see that a release build ships only the library components you use",
       ]}
@@ -326,7 +326,7 @@ accent = "blue-600"`}
         <Recap
           points={[
             <>
-              <C>from spidder.ui import Button, Card, TextField</C> gives you thirty-two styled, accessible components.
+              <C>from spidder.ui import Button, Card, TextField</C> gives you thirty-five styled, accessible components.
             </>,
             <>They are ordinary spidder components: calls are checked, props carry wires, callbacks work as in your own.</>,
             <>A release build ships only the library components your app reaches.</>,

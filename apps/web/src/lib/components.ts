@@ -2,7 +2,7 @@
  * The spidder.ui components, as the components page shows them.
  *
  * Props, types and defaults are copied from the components in github.com/spidder-dev/components (as released in
- * spidder-ui 0.8.0, with spidder 0.19.1). Keep them in step with it: the page states them as fact. `since` is the
+ * spidder-ui 0.9.0, with spidder 0.20.0). Keep them in step with it: the page states them as fact. `since` is the
  * spidder version that added a component or prop; one equal to `site.nextVersion`, while that is ahead of `site.version`,
  * is not on PyPI yet.
  */
@@ -39,6 +39,8 @@ export type ComponentDoc = {
   source?: string;
   /** Its preview is this site's (apps/web/spidder/components/<file>.py), not one from spidder-dev/components. */
   sitePreview?: boolean;
+  /** Its preview takes the frame's whole width: it has no width of its own until a video or an image loads. */
+  wide?: boolean;
 };
 
 const children: Prop = { name: "children", type: "element or list", default: "None", description: "What goes inside." };
@@ -277,20 +279,21 @@ export const componentDocs: Record<string, ComponentDoc> = {
   icon: {
     id: "icon",
     name: "Icon",
-    summary: "One of 37 icons, drawn in the current text colour. Button, TextField and Menu take icon names too.",
+    summary: "One of 41 icons, drawn in the current text colour. Button, TextField and Menu take icon names too.",
     file: "icon",
     exportName: "IconDemo",
     since: "0.4.0",
     props: [
-      { name: "name", type: "str", description: "One of the 37 names shown above." },
+      { name: "name", type: "str", description: "One of the 41 names shown above." },
       { name: "size", type: "str", default: '"md"', description: '`"sm"`, `"md"` or `"lg"`.' },
       className("the `svg`"),
     ],
     notes: [
       "It is an inline `svg` with `aria-hidden`: put the meaning in text beside it, or in a label.",
-      "The set is one dict, so an app that uses any icon ships all 37 (about 1 KB gzipped).",
+      "The set is one dict, so an app that uses any icon ships all 41 (about 1 KB gzipped).",
       "`upload`, `file` and `image` are new in 0.8.1, for the file pickers.",
       "`users`, `home`, `folder`, `chart`, `help`, `log-out`, `panel-left`, `trending-up`, `trending-down` and `clock` are new in 0.19.1, from spidder-ui 0.7.0, for app shells and dashboards.",
+      "`play`, `pause`, `volume` and `volume-off` are new in 0.20.0, from spidder-ui 0.9.0, for media controls.",
     ],
   },
   table: {
@@ -429,6 +432,89 @@ export const componentDocs: Record<string, ComponentDoc> = {
       "It is always one element, so it can be a list row of its own: `[FileThumbnail(f, key=f[\"name\"]) for f in files]`. Give each a `key`.",
       "Images are shown with `preview()`, which frees the picture's memory when the file changes or the thumbnail leaves the page.",
       "A hairline edge is drawn over the picture, so a white image keeps its shape on a white page.",
+    ],
+  },
+  image: {
+    id: "image",
+    name: "Image",
+    alias: "img, picture",
+    summary: "An image with a shimmering placeholder while it loads, a fade in once it has, and a quiet fallback if it can't be loaded. Reload in the preview makes new Images, so the placeholders show again; the third points at a file that isn't there.",
+    file: "image",
+    exportName: "ImageDemo",
+    since: "0.20.0",
+    wide: true,
+    props: [
+      { name: "src", type: "str", description: "The image's address." },
+      { name: "alt", type: "str", description: 'What the image shows, for people who can\'t see it. Pass `""` for an image that is only decoration, so screen readers skip it.' },
+      { name: "width", type: "int", default: "0", description: "The image's width, with `height`, to give the box its shape before the image arrives. `0` leaves it out." },
+      { name: "height", type: "int", default: "0", description: "The image's height, with `width`." },
+      { name: "srcset", type: "str", default: '""', description: 'Files of other widths, for the browser to pick from for the space: `"photo-small.jpg 400w, photo.jpg 1200w"`.' },
+      { name: "sizes", type: "str", default: '""', description: 'How wide the image shows, so the browser can pick from `srcset`: `"(min-width: 640px) 220px, 100vw"`.' },
+      { name: "ratio", type: "str", default: '""', description: '`"square"`, `"video"` (16:9), `"photo"` (3:2) or `"portrait"` (3:4): the box\'s shape, kept before and after the image arrives. Without it, `width` and `height` give the shape, and without them the box takes the image\'s own size once loaded.' },
+      { name: "fit", type: "str", default: '"cover"', description: '`"cover"` fills the box, cropping the edges. `"contain"` shows all of the image.' },
+      { name: "lazy", type: "bool", default: "True", description: "Waits until the image is about to scroll into view before loading it. Pass `False` for an image at the top of the page." },
+      { name: "caption", type: "str", default: '""', description: "Puts the image in a `figure`, with this caption below." },
+      { name: "fallback", type: "str", default: '"Image unavailable"', description: "Shown, with an image icon, when the file can't be loaded. Screen readers still read `alt`." },
+      className("the box, or the figure when there is a caption"),
+    ],
+    notes: [
+      "Give the box a shape with `ratio`, or `width` and `height`, so the text around it doesn't jump when the image arrives.",
+      "The placeholder starts again only for a new Image. To show it for each new picture, give the Image a `key` that changes with `src`.",
+      "Needs spidder 0.20.0 and spidder-ui 0.9.0: `pip install -U spidder spidder-ui`.",
+    ],
+  },
+  "audio-player": {
+    id: "audio-player",
+    name: "AudioPlayer",
+    alias: "audio, music player",
+    summary: "A compact player for one sound: a play button in the accent colour, the title and subtitle, a seek bar with the time, and mute. The preview has one player, a three-track playlist that moves to the next track when one ends, and a player whose file isn't there.",
+    file: "audio_player",
+    exportName: "AudioPlayerDemo",
+    since: "0.20.0",
+    wide: true,
+    props: [
+      { name: "src", type: "str", description: "The sound's address." },
+      { name: "title", type: "str", default: '""', description: "Shown in the player, and names its seek bar for screen readers." },
+      { name: "subtitle", type: "str", default: '""', description: "A second, quieter line: an artist, an album, or the track's place in a list." },
+      { name: "autoplay", type: "bool", default: "False", description: "Starts it as soon as it appears. Browsers allow that only once the person has clicked, tapped or pressed a key on the page, as for the next track of a playlist; otherwise it waits for Play." },
+      { name: "on_ended", type: "Callable[[], None]", default: "None", description: "Runs when it reaches the end: move to the next track here." },
+      className(),
+    ],
+    notes: [
+      'A playlist is one player per track. Give it a `key`, so each track starts fresh: `AudioPlayer(track["src"], title=track["title"], key=track["id"], autoplay=True, on_ended=next_track)`.',
+      "Without a `key` the player keeps its place when `src` changes.",
+      'The seek bar is a range input, so the arrow keys move through the sound and screen readers hear "0:12 of 1:05". Mute is one button that says whether it is pressed.',
+      "A file that can't be played shows why in the player.",
+      "Needs spidder 0.20.0 and spidder-ui 0.9.0: `pip install -U spidder spidder-ui`.",
+    ],
+  },
+  "video-player": {
+    id: "video-player",
+    name: "VideoPlayer",
+    alias: "video",
+    summary: "A video with controls of its own, laid over the picture as modern players lay them: play and pause, back and forward 10 seconds, mute and volume, the time, and speed. With chapters, the seek bar is split into one segment per chapter, and a Chapters button opens a list to jump to one.",
+    file: "video_player",
+    exportName: "VideoPlayerDemo",
+    since: "0.20.0",
+    wide: true,
+    props: [
+      { name: "src", type: "str", description: "The video's address." },
+      { name: "poster", type: "str", default: '""', description: "A picture shown before it plays." },
+      { name: "title", type: "str", default: '""', description: "Names the video for screen readers." },
+      { name: "captions", type: "str", default: '""', description: "A WebVTT file of captions, shown from the start." },
+      { name: "captions_label", type: "str", default: '"English"', description: "The captions' name, as the browser lists them." },
+      { name: "captions_lang", type: "str", default: '"en"', description: "The captions' language." },
+      { name: "chapters", type: "list", default: "[]", description: 'A list of `{"start": seconds, "title": "..."}`, in order, the first starting at 0.' },
+      { name: "on_ended", type: "Callable[[], None]", default: "None", description: "Runs when the video reaches the end." },
+      className("the player"),
+    ],
+    notes: [
+      "The controls fade while it plays and come back when the pointer or the keyboard is on the player. On a touch screen they stay.",
+      "With the video focused, Space or K plays and pauses, the arrow keys skip 10 seconds, and M mutes. Escape closes the chapters list.",
+      "The controls follow the player's own width, not the screen's: a narrow player keeps play, mute, the time and Chapters, and adds speed, skip, volume and the chapter's name as it gets wider. On a small player the chapters list covers the video, with a Close button.",
+      "Captions sit above the controls in Chrome, Edge and Safari. Firefox doesn't let a page move them.",
+      "The controls are white, as players' are, since the video under them is usually dark.",
+      "Needs spidder 0.20.0 and spidder-ui 0.9.0: `pip install -U spidder spidder-ui`.",
     ],
   },
   progress: {
@@ -789,6 +875,14 @@ export const componentsToc = [
       { id: "file-picker", label: "FilePicker" },
       { id: "multi-file-picker", label: "MultiFilePicker" },
       { id: "file-thumbnail", label: "FileThumbnail" },
+    ],
+  },
+  {
+    group: "Media",
+    items: [
+      { id: "image", label: "Image" },
+      { id: "audio-player", label: "AudioPlayer" },
+      { id: "video-player", label: "VideoPlayer" },
     ],
   },
   {

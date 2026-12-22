@@ -73,7 +73,7 @@ export async function ComponentBody({ doc }: { doc: ComponentDoc }) {
           ))}
         </>
       )}
-      <LiveExample src={`/live/components/${doc.file}.js`} exportName={doc.exportName} light showWrites={false} title={`${doc.name}, live`} />
+      <LiveExample src={`/live/components/${doc.file}.js`} exportName={doc.exportName} light showWrites={false} wide={doc.wide} title={`${doc.name}, live`} />
       <CodeBlock code={code} lang="python" title={`${doc.file}.py`} />
       <h3 className="mt-8 mb-1 text-[16px] font-semibold tracking-tight text-silk">Props</h3>
       <Table

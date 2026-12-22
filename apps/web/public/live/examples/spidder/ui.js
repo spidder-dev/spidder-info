@@ -5,7 +5,7 @@ export const ACCENT_RING = "focus-visible:outline-3 focus-visible:outline-offset
 
 export const SURFACE = "bg-white ring-1 ring-zinc-950/[0.07] shadow-[0_1px_2px_rgb(24_24_27/0.04),0_8px_24px_-8px_rgb(24_24_27/0.08)] forced-colors:border";
 
-export const ICONS = ({"check": "M5 12.5l4.5 4.5L19 7.5", "x": "M6 6l12 12M18 6L6 18", "plus": "M12 5v14M5 12h14", "minus": "M5 12h14", "chevron-down": "M6 9l6 6 6-6", "chevron-up": "M6 15l6-6 6 6", "chevron-right": "M9 6l6 6-6 6", "chevron-left": "M15 6l-6 6 6 6", "chevrons-up-down": "M8 9l4-4 4 4M8 15l4 4 4-4", "arrow-right": "M5 12h14M13 6l6 6-6 6", "info": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01", "success": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5", "warning": "M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01", "error": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5", "search": "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4", "mail": "M4 6h16v12H4zM4 7l8 6 8-6", "user": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0", "settings": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8", "users": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.4a6.5 6.5 0 0 1 3 5.6", "home": "M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM10 20v-5.5h4V20", "folder": "M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z", "chart": "M4 4v15a1 1 0 0 0 1 1h15M8.5 16v-4M12.5 16V8M16.5 16v-6", "help": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5M12 17v.01", "log-out": "M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9", "panel-left": "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9.5 4v16", "trending-up": "M3 17l6-6 4 4 8-8M15 7h6v6", "trending-down": "M3 7l6 6 4-4 8 8M15 17h6v-6", "clock": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2", "edit": "M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4", "copy": "M9 9h11v11H9zM5 15H4V4h11v1", "trash": "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3", "download": "M12 4v11M7 10l5 5 5-5M5 20h14", "upload": "M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3", "file": "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5", "image": "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01", "more": "M5 12h.01M12 12h.01M19 12h.01", "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"});
+export const ICONS = ({"check": "M5 12.5l4.5 4.5L19 7.5", "x": "M6 6l12 12M18 6L6 18", "plus": "M12 5v14M5 12h14", "minus": "M5 12h14", "chevron-down": "M6 9l6 6 6-6", "chevron-up": "M6 15l6-6 6 6", "chevron-right": "M9 6l6 6-6 6", "chevron-left": "M15 6l-6 6 6 6", "chevrons-up-down": "M8 9l4-4 4 4M8 15l4 4 4-4", "arrow-right": "M5 12h14M13 6l6 6-6 6", "info": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01", "success": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5", "warning": "M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01", "error": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5", "search": "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4", "mail": "M4 6h16v12H4zM4 7l8 6 8-6", "user": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0", "settings": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8", "users": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.4a6.5 6.5 0 0 1 3 5.6", "home": "M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM10 20v-5.5h4V20", "folder": "M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z", "chart": "M4 4v15a1 1 0 0 0 1 1h15M8.5 16v-4M12.5 16V8M16.5 16v-6", "help": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5M12 17v.01", "log-out": "M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9", "panel-left": "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9.5 4v16", "trending-up": "M3 17l6-6 4 4 8-8M15 7h6v6", "trending-down": "M3 7l6 6 4-4 8 8M15 17h6v-6", "clock": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2", "edit": "M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4", "copy": "M9 9h11v11H9zM5 15H4V4h11v1", "trash": "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3", "download": "M12 4v11M7 10l5 5 5-5M5 20h14", "upload": "M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3", "file": "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5", "image": "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01", "more": "M5 12h.01M12 12h.01M19 12h.01", "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4", "play": "M7 4.5v15l12-7.5z", "pause": "M6.5 5h3.5v14H6.5zM14 5h3.5v14H14z", "volume": "M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13", "volume-off": "M11 5L6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5"});
 
 export const AVATAR_TONES = ["bg-linear-to-br from-zinc-600 to-zinc-900", "bg-linear-to-br from-emerald-700 to-teal-800", "bg-linear-to-br from-amber-700 to-orange-800", "bg-linear-to-br from-sky-700 to-blue-800", "bg-linear-to-br from-rose-700 to-pink-800", "bg-linear-to-br from-lime-700 to-green-800"];
 
@@ -30,6 +30,28 @@ export const _SLIDE_FROM = ({"right": "starting:translate-x-full", "left": "star
 export const _WIDTH = ({"sm": "max-w-sm", "md": "max-w-md", "lg": "max-w-xl"});
 
 export const _STEP = "inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition duration-150 select-none motion-reduce:transition-none ";
+
+export const _VIDEO_PLAY = "M8 5.5v13l10.5-6.5z";
+
+export const _VIDEO_PAUSE = "M7 5h3v14H7zM14 5h3v14h-3z";
+
+export const _VIDEO_BACK = "M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5";
+
+export const _VIDEO_FORWARD = "M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5";
+
+export const _VIDEO_SPEAKER = "M4 9.5v5h3.5L12 18V6L7.5 9.5z";
+
+export const _VIDEO_LOUD = "M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11";
+
+export const _VIDEO_SILENT = "M16 9.5l5 5M21 9.5l-5 5";
+
+export const _VIDEO_LIST = "M4 6h16M4 12h16M4 18h10";
+
+export const _VIDEO_CLOSE = "M6 6l12 12M18 6L6 18";
+
+export const _VIDEO_SPEEDS = ["0.5", "0.75", "1", "1.25", "1.5", "2"];
+
+export const _VIDEO_SKIP = 10.0;
 
 export function _calendar_back(day, monday_first) {
   return (__rt.truthy(monday_first) ? __rt.pyMethod(day, "weekday", [], ({})) : __rt.pyMod(__rt.pyAdd(__rt.pyMethod(day, "weekday", [], ({})), 1), 7));
@@ -165,6 +187,47 @@ export function files_total_label(files) {
   count = __rt.len(files);
   total = __rt.pySum(__rt.list(files).map((f) => __rt.pyKey(f, "size")));
   return (__rt.str(count) + " file" + __rt.str(((count === 1) ? "" : "s")) + " · " + __rt.str(file_size_label(total)));
+}
+
+export function _media_clock(seconds) {
+  let whole;
+  whole = __rt.pyInt(seconds);
+  return (__rt.str(__rt.pyFloordiv(whole, 60)) + ":" + __rt.pyFormat(__rt.pyMod(whole, 60), "02d", false));
+}
+
+export function _video_clock(seconds) {
+  let whole, hours;
+  whole = __rt.pyInt(seconds);
+  hours = __rt.pyFloordiv(whole, 3600);
+  if ((hours > 0)) {
+    return (__rt.str(hours) + ":" + __rt.pyFormat(__rt.pyFloordiv(__rt.pyMod(whole, 3600), 60), "02d", false) + ":" + __rt.pyFormat(__rt.pyMod(whole, 60), "02d", false));
+  }
+  return (__rt.str(__rt.pyFloordiv(whole, 60)) + ":" + __rt.pyFormat(__rt.pyMod(whole, 60), "02d", false));
+}
+
+export function _chapter_at(marks, seconds) {
+  let current, index, mark;
+  current = 0;
+  for ([index, mark] of __rt.pyEnumerate(marks)) {
+    if (__rt.pyGe(seconds, __rt.pyKey(mark, "start"))) {
+      current = index;
+    }
+  }
+  return current;
+}
+
+export function _chapter_end(marks, index, length) {
+  if ((__rt.pyAdd(index, 1) < __rt.len(marks))) {
+    return __rt.pyKey(__rt.pyAt(marks, __rt.pyAdd(index, 1)), "start");
+  }
+  return __rt.pyMax(length, __rt.pyAdd(__rt.pyKey(__rt.pyAt(marks, index), "start"), 1));
+}
+
+export function _chapter_played(marks, index, at, length) {
+  let start, share;
+  start = __rt.pyKey(__rt.pyAt(marks, index), "start");
+  share = __rt.pyDiv(__rt.pySub(at, start), __rt.pySub(_chapter_end(marks, index, length), start));
+  return __rt.pyMul(__rt.pyMin(__rt.pyMax(share, 0.0), 1.0), 100);
 }
 
 export function Icon(__props = {}) {
@@ -401,6 +464,101 @@ export function Avatar(__props = {}) {
   __rt.effect(() => { __txt2.data = __rt.str(initials.get()); });
   __el1.appendChild(__txt2);
   return __el1;
+}
+
+export function _ImageBox(__props = {}) {
+  const src = __props.src;
+  const alt = __props.alt;
+  const width = __props.width;
+  const height = __props.height;
+  const srcset = __props.srcset;
+  const sizes = __props.sizes;
+  const ratio = __props.ratio;
+  const fit = __props.fit;
+  const lazy = __props.lazy;
+  const fallback = __props.fallback;
+  const className = __props.className;
+
+  const loaded = __rt.devState("_ImageBox.loaded", false);
+  const set_loaded = (v) => loaded.set(v);
+  const failed = __rt.devState("_ImageBox.failed", false);
+  const set_failed = (v) => failed.set(v);
+  const waiting = __rt.computed(() => ((!loaded.get()) && (!failed.get())));
+  const shape = __rt.computed(() => ((ratio() === "square") ? "aspect-square" : ((ratio() === "video") ? "aspect-video" : ((ratio() === "photo") ? "aspect-[3/2]" : ((ratio() === "portrait") ? "aspect-[3/4]" : "")))));
+  const measured = __rt.computed(() => ((shape.get() === "") && (width() > 0) && (height() > 0)));
+  const sized = __rt.computed(() => ((shape.get() !== "") || measured.get()));
+
+  const __el1 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("relative overflow-hidden rounded-xl bg-zinc-100 forced-colors:border " + __rt.str(shape.get())), className())));
+  __rt.effect(() => __rt.attr(__el1, "style", (measured.get() ? ("aspect-ratio: " + __rt.str(width()) + " / " + __rt.str(height())) : null)));
+  const __show2 = __rt.when(() => waiting.get(), () => {
+    const __el3 = document.createElement("span");
+    __el3.className = "absolute inset-0 bg-[linear-gradient(90deg,var(--color-zinc-100)_0%,var(--color-zinc-200)_50%,var(--color-zinc-100)_100%)] bg-size-[200%_100%] animate-spidder-shimmer motion-reduce:animate-none";
+    __el3.setAttribute("aria-hidden", "true");
+    return __el3;
+  }, null);
+  __el1.appendChild(__show2);
+  const __show4 = __rt.when(() => failed.get(), () => {
+    const __el5 = document.createElement("span");
+    __el5.className = "absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-center text-sm text-zinc-600";
+    __el5.setAttribute("aria-hidden", "true");
+    const __c6 = Icon({ name: () => "image", className: () => "text-zinc-400" });
+    __el5.appendChild(__c6);
+    const __el7 = document.createElement("span");
+    const __txt8 = document.createTextNode("");
+    __rt.effect(() => { __txt8.data = __rt.str(fallback()); });
+    __el7.appendChild(__txt8);
+    __el5.appendChild(__el7);
+    return __el5;
+  }, null);
+  __el1.appendChild(__show4);
+  const __el9 = document.createElement("img");
+  __rt.effect(() => __rt.attr(__el9, "class", ("relative block transition-opacity duration-300 motion-reduce:transition-none " + __rt.str((sized.get() ? "size-full " : "h-auto max-w-full ")) + __rt.str(((fit() === "contain") ? "object-contain " : "object-cover ")) + __rt.str((loaded.get() ? "opacity-100" : "opacity-0")) + __rt.str((((!loaded.get()) && (!sized.get())) ? " min-h-24 w-full" : "")))));
+  __rt.effect(() => __rt.attr(__el9, "src", __rt.appUrl(src())));
+  __rt.effect(() => __rt.attr(__el9, "alt", alt()));
+  __rt.effect(() => __rt.attr(__el9, "width", ((width() > 0) ? width() : null)));
+  __rt.effect(() => __rt.attr(__el9, "height", ((height() > 0) ? height() : null)));
+  __rt.effect(() => __rt.attr(__el9, "srcset", (srcset() ? srcset() : null)));
+  __rt.effect(() => __rt.attr(__el9, "sizes", (sizes() ? sizes() : null)));
+  __rt.effect(() => __rt.attr(__el9, "loading", (lazy() ? "lazy" : null)));
+  __rt.effect(() => __rt.attr(__el9, "decoding", (lazy() ? "async" : null)));
+  __el9.addEventListener("load", () => set_loaded(true));
+  __el9.addEventListener("error", () => set_failed(true));
+  __el1.appendChild(__el9);
+  return __el1;
+}
+
+export function Image(__props = {}) {
+  const src = __props.src;
+  const alt = __props.alt;
+  const width = __props.width ?? (() => 0);
+  const height = __props.height ?? (() => 0);
+  const srcset = __props.srcset ?? (() => "");
+  const sizes = __props.sizes ?? (() => "");
+  const ratio = __props.ratio ?? (() => "");
+  const fit = __props.fit ?? (() => "cover");
+  const lazy = __props.lazy ?? (() => true);
+  const caption = __props.caption ?? (() => "");
+  const fallback = __props.fallback ?? (() => "Image unavailable");
+  const className = __props.className ?? (() => "");
+
+  const __show1 = __rt.when(() => caption(), () => {
+    const __el2 = document.createElement("figure");
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses("flex flex-col gap-2", className())));
+    const __c3 = _ImageBox({ src: () => src(), alt: () => alt(), width: () => width(), height: () => height(), srcset: () => srcset(), sizes: () => sizes(), ratio: () => ratio(), fit: () => fit(), lazy: () => lazy(), fallback: () => fallback(), className: () => "" });
+    __el2.appendChild(__c3);
+    const __el4 = document.createElement("figcaption");
+    __el4.className = "text-sm text-zinc-500";
+    const __txt5 = document.createTextNode("");
+    __rt.effect(() => { __txt5.data = __rt.str(caption()); });
+    __el4.appendChild(__txt5);
+    __el2.appendChild(__el4);
+    return __el2;
+  }, () => {
+    const __c6 = _ImageBox({ src: () => src(), alt: () => alt(), width: () => width(), height: () => height(), srcset: () => srcset(), sizes: () => sizes(), ratio: () => ratio(), fit: () => fit(), lazy: () => lazy(), fallback: () => fallback(), className: () => className() });
+    return __c6;
+  });
+  return __show1;
 }
 
 export function Card(__props = {}) {
@@ -2509,6 +2667,525 @@ export function MultiFilePicker(__props = {}) {
     return __c39;
   }, null);
   __el1.appendChild(__show38);
+  return __el1;
+}
+
+export function AudioPlayer(__props = {}) {
+  const src = __props.src;
+  const title = __props.title ?? (() => "");
+  const subtitle = __props.subtitle ?? (() => "");
+  const autoplay = __props.autoplay ?? (() => false);
+  const on_ended = __props.on_ended ?? null;
+  const className = __props.className ?? (() => "");
+
+  const playing = __rt.devState("AudioPlayer.playing", autoplay());
+  const set_playing = (v) => playing.set(v);
+  const at = __rt.devState("AudioPlayer.at", 0.0);
+  const set_at = (v) => at.set(v);
+  const length = __rt.devState("AudioPlayer.length", 0.0);
+  const set_length = (v) => length.set(v);
+  const muted = __rt.devState("AudioPlayer.muted", false);
+  const set_muted = (v) => muted.set(v);
+  const problem = __rt.devState("AudioPlayer.problem", "");
+  const set_problem = (v) => problem.set(v);
+  const part = __rt.computed(() => ((length.get() > 0) ? __rt.pyMul(__rt.pyMin(__rt.pyDiv(at.get(), length.get()), 1.0), 100) : 0));
+  function failed(why) {
+    set_problem((__rt.pyStartswith(why, "The browser wouldn't start") ? "" : why));
+    return null;
+  }
+
+  const __el1 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses((__rt.str(SURFACE) + " flex w-full max-w-md items-center gap-4 rounded-2xl p-4"), className())));
+  const __el2 = document.createElement("audio");
+  __rt.effect(() => __rt.attr(__el2, "src", __rt.appUrl(src())));
+  __el2.setAttribute("preload", "metadata");
+  __rt.effect(() => { __el2.muted = __rt.truthy(muted.get()); });
+  __el2.addEventListener("play", () => set_playing(true));
+  __el2.addEventListener("pause", () => set_playing(false));
+  __el2.addEventListener("timeupdate", (__e) => { if (set_at) set_at(__rt.media(__e)); });
+  __el2.addEventListener("loadedmetadata", (__e) => { const seconds = __rt.media(__e); set_length(__rt.or(seconds, () => 0.0)); });
+  __el2.addEventListener("ended", () => { if (on_ended) on_ended(); });
+  __el2.addEventListener("error", (__e) => { if (!__rt.mediaFailed(__e)) return; if (failed) failed(__rt.mediaError(__e)); }, true);
+  __rt.effect(() => __rt.mediaPaused(__el2, (!playing.get())));
+  __rt.effect(() => __rt.mediaSeek(__el2, at.get()));
+  __el1.appendChild(__el2);
+  const __el3 = document.createElement("button");
+  __rt.attr(__el3, "class", ("grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-accent text-accent-contrast shadow-md shadow-accent/25 transition hover:brightness-110 active:scale-95 motion-reduce:transition-none " + __rt.str(ACCENT_RING)));
+  __el3.setAttribute("type", "button");
+  __rt.effect(() => __rt.attr(__el3, "aria-label", ((playing.get() ? "Pause " : "Play ") + (title() ? title() : "audio"))));
+  __el3.addEventListener("click", () => set_playing((!playing.get())));
+  const __c4 = Icon({ name: () => (playing.get() ? "pause" : "play"), size: () => "lg", className: () => "fill-current" });
+  __el3.appendChild(__c4);
+  __el1.appendChild(__el3);
+  const __el5 = document.createElement("div");
+  __el5.className = "flex min-w-0 flex-1 flex-col gap-1.5";
+  const __show6 = __rt.when(() => (title() || subtitle()), () => {
+    const __el7 = document.createElement("div");
+    __el7.className = "flex min-w-0 items-baseline gap-2";
+    const __show8 = __rt.when(() => title(), () => {
+      const __el9 = document.createElement("span");
+      __el9.className = "truncate text-sm font-medium text-zinc-900";
+      const __txt10 = document.createTextNode("");
+      __rt.effect(() => { __txt10.data = __rt.str(title()); });
+      __el9.appendChild(__txt10);
+      return __el9;
+    }, null);
+    __el7.appendChild(__show8);
+    const __show11 = __rt.when(() => subtitle(), () => {
+      const __el12 = document.createElement("span");
+      __el12.className = "truncate text-xs text-zinc-500";
+      const __txt13 = document.createTextNode("");
+      __rt.effect(() => { __txt13.data = __rt.str(subtitle()); });
+      __el12.appendChild(__txt13);
+      return __el12;
+    }, null);
+    __el7.appendChild(__show11);
+    return __el7;
+  }, null);
+  __el5.appendChild(__show6);
+  const __el14 = document.createElement("div");
+  __el14.className = "relative flex h-[18px] items-center";
+  const __el15 = document.createElement("div");
+  __el15.className = "absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-zinc-950/[0.08] forced-colors:border forced-colors:border-[color:CanvasText]";
+  const __el16 = document.createElement("div");
+  __el16.className = "h-full rounded-full bg-accent forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText]";
+  __rt.effect(() => __rt.attr(__el16, "style", ("width: calc(" + __rt.str(part.get()) + "% + " + __rt.floatStr(__rt.pySub(9, __rt.pyDiv(__rt.pyMul(part.get(), 18), 100))) + "px)")));
+  __el15.appendChild(__el16);
+  __el14.appendChild(__el15);
+  const __el17 = document.createElement("input");
+  __rt.attr(__el17, "class", ("relative m-0 h-[18px] w-full cursor-pointer appearance-none bg-transparent focus:outline-none disabled:cursor-default [&::-webkit-slider-runnable-track]:h-full [&::-moz-range-track]:h-full [&::-moz-range-track]:bg-transparent " + __rt.str(_THUMB) + " [&::-webkit-slider-thumb]:size-[14px] [&::-moz-range-thumb]:size-[14px] [&::-moz-range-thumb]:border-0 [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_rgb(24_24_27/0.12),0_1px_3px_rgb(24_24_27/0.2)] [&::-moz-range-thumb]:shadow-[0_0_0_1px_rgb(24_24_27/0.12),0_1px_3px_rgb(24_24_27/0.2)] hover:[&::-webkit-slider-thumb]:scale-110 hover:[&::-moz-range-thumb]:scale-110"));
+  __el17.setAttribute("type", "range");
+  __el17.setAttribute("min", "0");
+  __rt.effect(() => __rt.attr(__el17, "max", length.get()));
+  __el17.setAttribute("step", "0.1");
+  __rt.effect(() => __rt.attr(__el17, "value", at.get()));
+  __rt.effect(() => __rt.attr(__el17, "disabled", (length.get() <= 0)));
+  __rt.effect(() => __rt.attr(__el17, "aria-label", (title() ? title() : "Position")));
+  __rt.effect(() => __rt.attr(__el17, "aria-valuetext", (__rt.str(_media_clock(at.get())) + " of " + __rt.str(_media_clock(length.get())))));
+  __el17.addEventListener("input", (__e) => { const moved = __rt.value(__e); set_at(__rt.pyFloat(moved)); });
+  __el14.appendChild(__el17);
+  __el5.appendChild(__el14);
+  const __el18 = document.createElement("div");
+  __el18.className = "flex justify-between font-mono text-[11px] tabular-nums text-zinc-500";
+  __el18.setAttribute("aria-hidden", "true");
+  const __el19 = document.createElement("span");
+  const __txt20 = document.createTextNode("");
+  __rt.effect(() => { __txt20.data = __rt.str(_media_clock(at.get())); });
+  __el19.appendChild(__txt20);
+  __el18.appendChild(__el19);
+  const __el21 = document.createElement("span");
+  const __show22 = __rt.when(() => (length.get() > 0), () => {
+    const __txt23 = document.createTextNode("");
+    __rt.effect(() => { __txt23.data = __rt.str(_media_clock(length.get())); });
+    return __txt23;
+  }, () => {
+    const __txt24 = document.createTextNode("–:––");
+    return __txt24;
+  });
+  __el21.appendChild(__show22);
+  __el18.appendChild(__el21);
+  __el5.appendChild(__el18);
+  const __show25 = __rt.when(() => problem.get(), () => {
+    const __el26 = document.createElement("p");
+    __el26.className = "text-xs text-red-700";
+    __el26.setAttribute("role", "alert");
+    const __txt27 = document.createTextNode("");
+    __rt.effect(() => { __txt27.data = __rt.str(problem.get()); });
+    __el26.appendChild(__txt27);
+    return __el26;
+  }, null);
+  __el5.appendChild(__show25);
+  __el1.appendChild(__el5);
+  const __el28 = document.createElement("button");
+  __rt.attr(__el28, "class", ("grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-zinc-500 transition hover:bg-zinc-950/[0.05] hover:text-zinc-900 " + __rt.str(ACCENT_RING)));
+  __el28.setAttribute("type", "button");
+  __el28.setAttribute("aria-label", "Mute");
+  __rt.effect(() => __rt.attr(__el28, "aria-pressed", (muted.get() ? "true" : "false")));
+  __el28.addEventListener("click", () => set_muted((!muted.get())));
+  const __c29 = Icon({ name: () => (muted.get() ? "volume-off" : "volume") });
+  __el28.appendChild(__c29);
+  __el1.appendChild(__el28);
+  return __el1;
+}
+
+export function _VideoGlyph(__props = {}) {
+  const d = __props.d;
+  const solid = __props.solid ?? (() => true);
+  const size = __props.size ?? (() => "size-5");
+
+  const __el1 = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  __rt.effect(() => __rt.attr(__el1, "class", ("shrink-0 " + __rt.str(size()))));
+  __el1.setAttribute("viewBox", "0 0 24 24");
+  __el1.setAttribute("aria-hidden", "true");
+  const __show2 = __rt.when(() => solid(), () => {
+    const __el3 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    __rt.effect(() => __rt.attr(__el3, "d", d()));
+    __el3.setAttribute("fill", "currentColor");
+    return __el3;
+  }, () => {
+    const __el4 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    __rt.effect(() => __rt.attr(__el4, "d", d()));
+    __el4.setAttribute("fill", "none");
+    __el4.setAttribute("stroke", "currentColor");
+    __el4.setAttribute("stroke-width", "2");
+    __el4.setAttribute("stroke-linecap", "round");
+    __el4.setAttribute("stroke-linejoin", "round");
+    return __el4;
+  });
+  __el1.appendChild(__show2);
+  return __el1;
+}
+
+export function VideoPlayer(__props = {}) {
+  const src = __props.src;
+  const poster = __props.poster ?? (() => "");
+  const title = __props.title ?? (() => "");
+  const captions = __props.captions ?? (() => "");
+  const captions_label = __props.captions_label ?? (() => "English");
+  const captions_lang = __props.captions_lang ?? (() => "en");
+  const chapters = __props.chapters ?? (() => []);
+  const on_ended = __props.on_ended ?? null;
+  const className = __props.className ?? (() => "");
+
+  const ids = __rt.uniqueId("video");
+  const playing = __rt.devState("VideoPlayer.playing", false);
+  const set_playing = (v) => playing.set(v);
+  const at = __rt.devState("VideoPlayer.at", 0.0);
+  const set_at = (v) => at.set(v);
+  const volume = __rt.devState("VideoPlayer.volume", 1.0);
+  const set_volume = (v) => volume.set(v);
+  const muted = __rt.devState("VideoPlayer.muted", false);
+  const set_muted = (v) => muted.set(v);
+  const speed = __rt.devState("VideoPlayer.speed", "1");
+  const set_speed = (v) => speed.set(v);
+  const length = __rt.devState("VideoPlayer.length", 0.0);
+  const set_length = (v) => length.set(v);
+  const problem = __rt.devState("VideoPlayer.problem", "");
+  const set_problem = (v) => problem.set(v);
+  const listing = __rt.devState("VideoPlayer.listing", false);
+  const set_listing = (v) => listing.set(v);
+  const marks = __rt.computed(() => (__rt.truthy(chapters()) ? chapters() : [({"start": 0.0, "title": ""})]));
+  const now = __rt.computed(() => _chapter_at(marks.get(), at.get()));
+  const name = __rt.computed(() => (title() ? title() : "Video"));
+  const button_look = __rt.computed(() => "size-8 shrink-0 cursor-pointer place-items-center rounded-full text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white @md:size-9");
+  const control = __rt.computed(() => ("grid " + __rt.str(button_look.get())));
+  const skip = __rt.computed(() => ("hidden @xs:grid " + __rt.str(button_look.get())));
+  function go_to(seconds) {
+    set_at(__rt.pyMin(__rt.pyMax(0.0, seconds), length.get()));
+    return null;
+  }
+  function key(pressed) {
+    if (((pressed === " ") || (pressed === "k"))) {
+      set_playing((!playing.get()));
+    } else if ((pressed === "ArrowLeft")) {
+      go_to(__rt.pySub(at.get(), _VIDEO_SKIP));
+    } else if ((pressed === "ArrowRight")) {
+      go_to((at.get() + _VIDEO_SKIP));
+    } else if ((pressed === "m")) {
+      set_muted((!muted.get()));
+    }
+    return null;
+  }
+  function loudness(level) {
+    set_volume(__rt.pyDiv(level, 100));
+    set_muted(false);
+    return null;
+  }
+  function play_chapter(index) {
+    set_at(__rt.pyKey(__rt.pyAt(marks.get(), index), "start"));
+    set_playing(true);
+    set_listing(false);
+    return null;
+  }
+  function close_list() {
+    set_listing(false);
+    __rt.focus((__rt.str(ids) + "-chapters"));
+    return null;
+  }
+  function clicked() {
+    if (listing.get()) {
+      set_listing(false);
+    } else {
+      set_playing((!playing.get()));
+    }
+    return null;
+  }
+  function failed(why) {
+    set_problem((__rt.pyStartswith(why, "The browser wouldn't start") ? "" : why));
+    return null;
+  }
+
+  const __el1 = document.createElement("section");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("@container group/player relative w-full overflow-hidden rounded-2xl bg-black text-white shadow-xl ring-1 ring-zinc-950/10 forced-colors:border", className())));
+  __rt.effect(() => __rt.attr(__el1, "aria-label", name.get()));
+  __el1.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const pressed = __rt.value(__e); (((pressed === "Escape") && listing.get()) ? close_list() : undefined); });
+  const __el2 = document.createElement("video");
+  __el2.className = "block aspect-video w-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white [&::-webkit-media-text-track-container]:[transform:translateY(-4rem)] @md:[&::-webkit-media-text-track-container]:[transform:translateY(-4.5rem)]";
+  __rt.effect(() => __rt.attr(__el2, "poster", __rt.appUrl((poster() ? poster() : null))));
+  __rt.effect(() => __rt.attr(__el2, "crossorigin", (captions() ? "anonymous" : null)));
+  __el2.setAttribute("preload", "metadata");
+  __el2.setAttribute("playsinline", "");
+  __el2.setAttribute("tabindex", "0");
+  __rt.effect(() => __rt.attr(__el2, "aria-label", (__rt.str(name.get()) + ". Space plays and pauses, the arrow keys skip 10 seconds, M mutes.")));
+  __rt.effect(() => { __el2.muted = __rt.truthy(muted.get()); });
+  __el2.addEventListener("play", () => set_playing(true));
+  __el2.addEventListener("pause", () => set_playing(false));
+  __el2.addEventListener("timeupdate", (__e) => { if (set_at) set_at(__rt.media(__e)); });
+  __el2.addEventListener("loadedmetadata", (__e) => { const seconds = __rt.media(__e); set_length(__rt.or(seconds, () => 0.0)); });
+  __el2.addEventListener("ended", () => { if (on_ended) on_ended(); });
+  __el2.addEventListener("error", (__e) => { if (!__rt.mediaFailed(__e)) return; if (failed) failed(__rt.mediaError(__e)); }, true);
+  __el2.addEventListener("click", () => { if (clicked) clicked(); });
+  __el2.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); if (key) key(__rt.value(__e)); });
+  const __el3 = document.createElement("source");
+  __rt.effect(() => __rt.attr(__el3, "src", __rt.appUrl(src())));
+  __el2.appendChild(__el3);
+  const __show4 = __rt.when(() => captions(), () => {
+    const __el5 = document.createElement("track");
+    __el5.setAttribute("kind", "captions");
+    __rt.effect(() => __rt.attr(__el5, "src", __rt.appUrl(captions())));
+    __rt.effect(() => __rt.attr(__el5, "srclang", captions_lang()));
+    __rt.effect(() => __rt.attr(__el5, "label", captions_label()));
+    __el5.setAttribute("default", "");
+    return __el5;
+  }, null);
+  __el2.appendChild(__show4);
+  __rt.effect(() => __rt.mediaPaused(__el2, (!playing.get())));
+  __rt.effect(() => __rt.mediaSeek(__el2, at.get()));
+  __rt.effect(() => __rt.mediaVolume(__el2, volume.get()));
+  __rt.effect(() => __rt.mediaSpeed(__el2, __rt.pyFloat(speed.get())));
+  __el1.appendChild(__el2);
+  const __show6 = __rt.when(() => ((!playing.get()) && (!problem.get()) && (!listing.get())), () => {
+    const __el7 = document.createElement("div");
+    __el7.className = "pointer-events-none absolute inset-x-0 top-0 bottom-14 grid place-items-center @md:bottom-0";
+    __el7.setAttribute("aria-hidden", "true");
+    const __el8 = document.createElement("span");
+    __el8.className = "grid size-12 place-items-center rounded-full bg-white/15 shadow-xl ring-1 ring-white/30 backdrop-blur-md transition group-hover/player:scale-105 group-hover/player:bg-white/25 motion-reduce:transition-none @3xs:size-14 @md:size-18";
+    const __c9 = _VideoGlyph({ d: () => _VIDEO_PLAY, size: () => "size-5 translate-x-0.5 @3xs:size-6 @md:size-8" });
+    __el8.appendChild(__c9);
+    __el7.appendChild(__el8);
+    return __el7;
+  }, null);
+  __el1.appendChild(__show6);
+  const __show10 = __rt.when(() => problem.get(), () => {
+    const __el11 = document.createElement("p");
+    __el11.className = "absolute inset-x-6 top-1/2 -translate-y-1/2 rounded-xl bg-black/75 px-4 py-3 text-center text-sm backdrop-blur";
+    __el11.setAttribute("role", "alert");
+    const __txt12 = document.createTextNode("");
+    __rt.effect(() => { __txt12.data = __rt.str(problem.get()); });
+    __el11.appendChild(__txt12);
+    return __el11;
+  }, null);
+  __el1.appendChild(__show10);
+  const __show13 = __rt.when(() => __rt.truthy(__rt.and(listing.get(), () => chapters())), () => {
+    const __el14 = document.createElement("div");
+    __el14.className = "absolute inset-2 z-10 overflow-y-auto rounded-xl bg-zinc-900/95 p-1.5 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl @md:inset-auto @md:right-3 @md:bottom-[4.75rem] @md:max-h-[calc(100%-5.5rem)] @md:w-64 @md:rounded-2xl @md:bg-zinc-900/90";
+    __rt.attr(__el14, "id", (__rt.str(ids) + "-list"));
+    const __el15 = document.createElement("div");
+    __el15.className = "flex items-center justify-between";
+    const __el16 = document.createElement("p");
+    __el16.className = "px-2.5 text-xs font-medium text-white/60";
+    const __txt17 = document.createTextNode("Chapters");
+    __el16.appendChild(__txt17);
+    __el15.appendChild(__el16);
+    const __el18 = document.createElement("button");
+    __el18.className = "grid size-8 cursor-pointer place-items-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white";
+    __el18.setAttribute("type", "button");
+    __el18.setAttribute("aria-label", "Close chapters");
+    __el18.addEventListener("click", () => { if (close_list) close_list(); });
+    const __c19 = _VideoGlyph({ d: () => _VIDEO_CLOSE, solid: () => false, size: () => "size-4" });
+    __el18.appendChild(__c19);
+    __el15.appendChild(__el18);
+    __el14.appendChild(__el15);
+    const __el20 = document.createElement("ol");
+    const __list21 = __rt.each(() => __rt.pyEnumerate(marks.get()), ([index, mark]) => __rt.str(index), (__item1) => {
+      const __el22 = document.createElement("li");
+      const __el23 = document.createElement("button");
+      __rt.effect(() => __rt.attr(__el23, "class", ("flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left transition focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white " + __rt.str((__rt.eq(__item1.get().at(0), now.get()) ? "bg-white/15 text-white" : "text-white/85 hover:bg-white/10")))));
+      __el23.setAttribute("type", "button");
+      __rt.effect(() => __rt.attr(__el23, "aria-label", (__rt.str(__rt.pyKey(__item1.get().at(1), "title")) + ", from " + __rt.str(_video_clock(__rt.pyKey(__item1.get().at(1), "start"))))));
+      __rt.effect(() => __rt.attr(__el23, "aria-current", (__rt.eq(__item1.get().at(0), now.get()) ? "true" : null)));
+      __el23.addEventListener("click", () => play_chapter(__item1.get().at(0)));
+      const __el24 = document.createElement("span");
+      __el24.className = "w-12 shrink-0 font-mono text-[11px] tabular-nums text-white/60";
+      const __txt25 = document.createTextNode("");
+      __rt.effect(() => { __txt25.data = __rt.str(_video_clock(__rt.pyKey(__item1.get().at(1), "start"))); });
+      __el24.appendChild(__txt25);
+      __el23.appendChild(__el24);
+      const __el26 = document.createElement("span");
+      __el26.className = "min-w-0 flex-1";
+      const __el27 = document.createElement("span");
+      __el27.className = "block truncate text-sm";
+      const __txt28 = document.createTextNode("");
+      __rt.effect(() => { __txt28.data = __rt.str(__rt.pyKey(__item1.get().at(1), "title")); });
+      __el27.appendChild(__txt28);
+      __el26.appendChild(__el27);
+      const __el29 = document.createElement("span");
+      __el29.className = "mt-1.5 block h-0.5 overflow-hidden rounded-full bg-white/15";
+      const __el30 = document.createElement("span");
+      __el30.className = "block h-full bg-white";
+      __rt.effect(() => __rt.attr(__el30, "style", ("width: " + __rt.str(_chapter_played(marks.get(), __item1.get().at(0), at.get(), length.get())) + "%")));
+      __el29.appendChild(__el30);
+      __el26.appendChild(__el29);
+      __el23.appendChild(__el26);
+      __el22.appendChild(__el23);
+      return __el22;
+    });
+    __el20.appendChild(__list21);
+    __el14.appendChild(__el20);
+    return __el14;
+  }, null);
+  __el1.appendChild(__show13);
+  const __el31 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el31, "class", ("pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/40 to-transparent px-2 pt-10 pb-1.5 transition-opacity duration-300 motion-reduce:transition-none @md:px-4 @md:pt-16 @md:pb-2.5 " + __rt.str(((playing.get() && (!listing.get())) ? "opacity-0 group-hover/player:opacity-100 group-focus-within/player:opacity-100 pointer-coarse:opacity-100" : "opacity-100")))));
+  const __el32 = document.createElement("div");
+  __el32.className = "group/bar pointer-events-auto relative mx-1 flex h-5 items-center rounded has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-white";
+  const __el33 = document.createElement("div");
+  __el33.className = "flex w-full gap-[3px]";
+  __el33.setAttribute("aria-hidden", "true");
+  const __list34 = __rt.each(() => __rt.pyEnumerate(marks.get()), ([index, mark]) => __rt.str(index), (__item1) => {
+    const __el35 = document.createElement("div");
+    __el35.className = "h-1 overflow-hidden rounded-full bg-white/25 transition-[height] group-hover/bar:h-1.5 motion-reduce:transition-none";
+    __rt.effect(() => __rt.attr(__el35, "style", ("flex: " + __rt.str(__rt.pySub(_chapter_end(marks.get(), __item1.get().at(0), length.get()), __rt.pyKey(__item1.get().at(1), "start"))) + " 1 0%")));
+    const __el36 = document.createElement("div");
+    __el36.className = "h-full bg-white";
+    __rt.effect(() => __rt.attr(__el36, "style", ("width: " + __rt.str(_chapter_played(marks.get(), __item1.get().at(0), at.get(), length.get())) + "%")));
+    __el35.appendChild(__el36);
+    return __el35;
+  });
+  __el33.appendChild(__list34);
+  __el32.appendChild(__el33);
+  const __el37 = document.createElement("span");
+  __el37.className = "absolute size-3.5 -translate-x-1/2 scale-0 rounded-full bg-white shadow transition group-hover/bar:scale-100 motion-reduce:transition-none";
+  __el37.setAttribute("aria-hidden", "true");
+  __rt.effect(() => __rt.attr(__el37, "style", ("left: " + __rt.str(((length.get() > 0) ? __rt.pyMul(__rt.pyDiv(at.get(), length.get()), 100) : 0)) + "%")));
+  __el32.appendChild(__el37);
+  const __el38 = document.createElement("input");
+  __el38.className = "absolute inset-0 w-full cursor-pointer opacity-0";
+  __el38.setAttribute("type", "range");
+  __el38.setAttribute("min", "0");
+  __rt.effect(() => __rt.attr(__el38, "max", length.get()));
+  __el38.setAttribute("step", "0.1");
+  __rt.effect(() => __rt.attr(__el38, "value", at.get()));
+  __el38.setAttribute("aria-label", "Position");
+  __rt.effect(() => __rt.attr(__el38, "aria-valuetext", ((__rt.str(_video_clock(at.get())) + " of " + __rt.str(_video_clock(length.get()))) + (__rt.truthy(chapters()) ? (", " + __rt.str(__rt.pyKey(__rt.pyAt(marks.get(), now.get()), "title"))) : ""))));
+  __el38.addEventListener("input", (__e) => { const moved = __rt.value(__e); set_at(__rt.pyFloat(moved)); });
+  __el32.appendChild(__el38);
+  __el31.appendChild(__el32);
+  const __el39 = document.createElement("div");
+  __el39.className = "pointer-events-auto mt-0.5 flex items-center @md:mt-1 @md:gap-0.5";
+  const __el40 = document.createElement("button");
+  __rt.effect(() => __rt.attr(__el40, "class", control.get()));
+  __el40.setAttribute("type", "button");
+  __rt.effect(() => __rt.attr(__el40, "aria-label", (playing.get() ? "Pause" : "Play")));
+  __el40.addEventListener("click", () => set_playing((!playing.get())));
+  const __c41 = _VideoGlyph({ d: () => (playing.get() ? _VIDEO_PAUSE : _VIDEO_PLAY) });
+  __el40.appendChild(__c41);
+  __el39.appendChild(__el40);
+  const __el42 = document.createElement("button");
+  __rt.effect(() => __rt.attr(__el42, "class", skip.get()));
+  __el42.setAttribute("type", "button");
+  __el42.setAttribute("aria-label", "Back 10 seconds");
+  __el42.addEventListener("click", () => go_to(__rt.pySub(at.get(), _VIDEO_SKIP)));
+  const __c43 = _VideoGlyph({ d: () => _VIDEO_BACK, solid: () => false });
+  __el42.appendChild(__c43);
+  __el39.appendChild(__el42);
+  const __el44 = document.createElement("button");
+  __rt.effect(() => __rt.attr(__el44, "class", skip.get()));
+  __el44.setAttribute("type", "button");
+  __el44.setAttribute("aria-label", "Forward 10 seconds");
+  __el44.addEventListener("click", () => go_to((at.get() + _VIDEO_SKIP)));
+  const __c45 = _VideoGlyph({ d: () => _VIDEO_FORWARD, solid: () => false });
+  __el44.appendChild(__c45);
+  __el39.appendChild(__el44);
+  const __el46 = document.createElement("button");
+  __rt.effect(() => __rt.attr(__el46, "class", control.get()));
+  __el46.setAttribute("type", "button");
+  __el46.setAttribute("aria-label", "Mute");
+  __rt.effect(() => __rt.attr(__el46, "aria-pressed", (muted.get() ? "true" : "false")));
+  __el46.addEventListener("click", () => set_muted((!muted.get())));
+  const __el47 = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  __el47.setAttribute("class", "size-5");
+  __el47.setAttribute("viewBox", "0 0 24 24");
+  __el47.setAttribute("aria-hidden", "true");
+  const __el48 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  __rt.attr(__el48, "d", _VIDEO_SPEAKER);
+  __el48.setAttribute("fill", "currentColor");
+  __el47.appendChild(__el48);
+  const __el49 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  __rt.effect(() => __rt.attr(__el49, "d", (muted.get() ? _VIDEO_SILENT : _VIDEO_LOUD)));
+  __el49.setAttribute("fill", "none");
+  __el49.setAttribute("stroke", "currentColor");
+  __el49.setAttribute("stroke-width", "2");
+  __el49.setAttribute("stroke-linecap", "round");
+  __el47.appendChild(__el49);
+  __el46.appendChild(__el47);
+  __el39.appendChild(__el46);
+  const __el50 = document.createElement("input");
+  __el50.className = "hidden w-20 cursor-pointer accent-white @md:block";
+  __el50.setAttribute("type", "range");
+  __el50.setAttribute("min", "0");
+  __el50.setAttribute("max", "100");
+  __el50.setAttribute("step", "5");
+  __rt.effect(() => __rt.attr(__el50, "value", (muted.get() ? 0 : __rt.pyMul(volume.get(), 100))));
+  __el50.setAttribute("aria-label", "Volume");
+  __rt.effect(() => __rt.attr(__el50, "aria-valuetext", (muted.get() ? "Muted" : (__rt.pyFormat(__rt.pyMul(volume.get(), 100), ".0f", false, true) + "%"))));
+  __el50.addEventListener("input", (__e) => { const level = __rt.value(__e); loudness(__rt.pyFloat(level)); });
+  __el39.appendChild(__el50);
+  const __el51 = document.createElement("p");
+  __el51.className = "ml-1 flex min-w-0 flex-1 items-baseline gap-2 text-sm @md:ml-2";
+  const __el52 = document.createElement("span");
+  __el52.className = "shrink-0 font-mono text-xs tabular-nums text-white/90";
+  const __txt53 = document.createTextNode("");
+  __rt.effect(() => { __txt53.data = (__rt.str(_video_clock(at.get())) + " / " + __rt.str(_video_clock(length.get()))); });
+  __el52.appendChild(__txt53);
+  __el51.appendChild(__el52);
+  const __show54 = __rt.when(() => __rt.truthy(chapters()), () => {
+    const __el55 = document.createElement("span");
+    __el55.className = "hidden truncate text-white/70 @lg:inline";
+    const __txt56 = document.createTextNode("");
+    __rt.effect(() => { __txt56.data = __rt.str(__rt.pyKey(__rt.pyAt(marks.get(), now.get()), "title")); });
+    __el55.appendChild(__txt56);
+    return __el55;
+  }, null);
+  __el51.appendChild(__show54);
+  __el39.appendChild(__el51);
+  const __show57 = __rt.when(() => __rt.truthy(chapters()), () => {
+    const __el58 = document.createElement("button");
+    __rt.effect(() => __rt.attr(__el58, "class", ("flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2 py-1.5 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-white @md:px-3 " + __rt.str((listing.get() ? "bg-white/25" : "bg-white/10 hover:bg-white/20")))));
+    __el58.setAttribute("type", "button");
+    __rt.attr(__el58, "id", (__rt.str(ids) + "-chapters"));
+    __el58.setAttribute("aria-label", "Chapters");
+    __rt.effect(() => __rt.attr(__el58, "aria-expanded", (listing.get() ? "true" : "false")));
+    __rt.effect(() => __rt.attr(__el58, "aria-controls", (listing.get() ? (__rt.str(ids) + "-list") : null)));
+    __el58.addEventListener("click", () => set_listing((!listing.get())));
+    const __c59 = _VideoGlyph({ d: () => _VIDEO_LIST, solid: () => false, size: () => "size-4" });
+    __el58.appendChild(__c59);
+    const __el60 = document.createElement("span");
+    __el60.className = "hidden @md:inline";
+    const __txt61 = document.createTextNode("Chapters");
+    __el60.appendChild(__txt61);
+    __el58.appendChild(__el60);
+    return __el58;
+  }, null);
+  __el39.appendChild(__show57);
+  const __el62 = document.createElement("select");
+  __el62.className = "ml-1 hidden shrink-0 cursor-pointer appearance-none rounded-full bg-white/10 px-2.5 py-1.5 text-xs font-medium tabular-nums text-white transition [text-align-last:center] hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white @3xs:block @md:ml-1.5 @md:px-3";
+  __el62.setAttribute("aria-label", "Speed");
+  __el62.addEventListener("change", (__e) => { if (set_speed) set_speed(__rt.value(__e)); });
+  const __list63 = __rt.each(() => _VIDEO_SPEEDS, null, (s) => {
+    const __el64 = document.createElement("option");
+    __el64.className = "bg-zinc-900";
+    __rt.effect(() => __rt.attr(__el64, "value", s.get()));
+    const __txt65 = document.createTextNode("");
+    __rt.effect(() => { __txt65.data = (__rt.str(s.get()) + "×"); });
+    __el64.appendChild(__txt65);
+    return __el64;
+  });
+  __el62.appendChild(__list63);
+  __rt.effect(() => __rt.attr(__el62, "value", speed.get()));
+  __el39.appendChild(__el62);
+  __el31.appendChild(__el39);
+  __el1.appendChild(__el31);
   return __el1;
 }
 //# sourceMappingURL=ui.js.map
