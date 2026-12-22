@@ -1269,6 +1269,7 @@ const Button=__m_spidder_ui.Button;
 const Checkbox=__m_spidder_ui.Checkbox;
 const Icon=__m_spidder_ui.Icon;
 const TextField=__m_spidder_ui.TextField;
+const DEMO=({"email":"ada@example.com","password":"analytical"});
 const PANEL="rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] sm:p-8";
 function problem(error){
 if(__rt.pyStartswith(error,"401")){
@@ -1364,27 +1365,33 @@ return __c18;
 __el1.appendChild(__show17);
 return __el1;
 }
-function Demo(){
-const __el1=document.createElement("p");
-__el1.className="mt-6 text-center text-sm text-zinc-500";
-const __el2=document.createElement("span");
-const __txt3=document.createTextNode("Try ");
-__el2.appendChild(__txt3);
+function Demo(__props={}){
+const on_use=__props.on_use;
+const __el1=document.createElement("div");
+__el1.className="mt-6 flex flex-col items-center gap-3";
+const __el2=document.createElement("p");
+__el2.className="text-center text-sm text-zinc-500";
+const __el3=document.createElement("span");
+const __txt4=document.createTextNode("Try ");
+__el3.appendChild(__txt4);
+__el2.appendChild(__el3);
+const __el5=document.createElement("code");
+__el5.className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10";
+const __txt6=document.createTextNode(__rt.str(__rt.pyKey(DEMO,"email")));
+__el5.appendChild(__txt6);
+__el2.appendChild(__el5);
+const __el7=document.createElement("span");
+const __txt8=document.createTextNode(" with ");
+__el7.appendChild(__txt8);
+__el2.appendChild(__el7);
+const __el9=document.createElement("code");
+__el9.className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10";
+const __txt10=document.createTextNode(__rt.str(__rt.pyKey(DEMO,"password")));
+__el9.appendChild(__txt10);
+__el2.appendChild(__el9);
 __el1.appendChild(__el2);
-const __el4=document.createElement("code");
-__el4.className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10";
-const __txt5=document.createTextNode("ada@example.com");
-__el4.appendChild(__txt5);
-__el1.appendChild(__el4);
-const __el6=document.createElement("span");
-const __txt7=document.createTextNode(" with ");
-__el6.appendChild(__txt7);
-__el1.appendChild(__el6);
-const __el8=document.createElement("code");
-__el8.className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10";
-const __txt9=document.createTextNode("analytical");
-__el8.appendChild(__txt9);
-__el1.appendChild(__el8);
+const __c11=Button({label:()=>"Use demo account",on_click:on_use,variant:()=>"secondary",size:()=>"sm",icon:()=>"user"});
+__el1.appendChild(__c11);
 return __el1;
 }
 function Login(){
@@ -1410,6 +1417,13 @@ set_show(false);
 set_tried(false);
 set_account(answer);
 __rt.focus((__rt.str(ids)+"-welcome"));
+return null;
+}
+function use_demo(){
+set_email(__rt.pyKey(DEMO,"email"));
+set_password(__rt.pyKey(DEMO,"password"));
+set_tried(false);
+__rt.focus((__rt.str(ids)+"-submit"));
 return null;
 }
 function signed_out(){
@@ -1467,17 +1481,18 @@ return __txt17;
 return __c16;
 },null);
 __el11.appendChild(__show15);
-const __c18=Button({label:()=>(signing_in.get()?"Signing in…":"Sign in"),type:()=>"submit",loading:()=>signing_in.get(),className:()=>"w-full"});
+const __c18=Button({label:()=>(signing_in.get()?"Signing in…":"Sign in"),type:()=>"submit",loading:()=>signing_in.get(),className:()=>"w-full",id:()=>(__rt.str(ids)+"-submit")});
 __el11.appendChild(__c18);
 __el3.appendChild(__el11);
-const __c19=Demo();
+const __c19=Demo({on_use:use_demo});
 __el3.appendChild(__c19);
 return __el3;
 });
 return __show1;
 }
-return{PANEL,problem,Stat,Dashboard,Demo,Login};
+return{DEMO,PANEL,problem,Stat,Dashboard,Demo,Login};
 })();
+const __x_DEMO=__m_app.DEMO;
 const __x_PANEL=__m_app.PANEL;
 const __x_problem=__m_app.problem;
 const __x_Stat=__m_app.Stat;
@@ -1487,4 +1502,4 @@ const __x_Login=__m_app.Login;
 const __x_mount=__rt.mount;
 const __x_signal=__rt.signal;
 const __x_effect=__rt.effect;
-export{__x_PANEL as PANEL,__x_problem as problem,__x_Stat as Stat,__x_Dashboard as Dashboard,__x_Demo as Demo,__x_Login as Login,__x_mount as mount,__x_signal as signal,__x_effect as effect};
+export{__x_DEMO as DEMO,__x_PANEL as PANEL,__x_problem as problem,__x_Stat as Stat,__x_Dashboard as Dashboard,__x_Demo as Demo,__x_Login as Login,__x_mount as mount,__x_signal as signal,__x_effect as effect};

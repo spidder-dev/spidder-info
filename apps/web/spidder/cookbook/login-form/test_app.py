@@ -11,6 +11,20 @@ def sign_in(screen: Screen, email="ada@example.com", password="analytical"):
     click(screen.find(role="button", name="Sign in"))
 
 
+def test_the_demo_button_fills_in_the_account():
+    login = mock_fetch("/api/login", method="POST", json=ADA)
+    screen = render(Login())
+    click(screen.find(role="button", name="Use demo account"))
+    assert screen.find(label="Email").value == "ada@example.com"
+    assert screen.find(label="Password").value == "analytical"
+    sign_in_button = screen.find(role="button", name="Sign in")
+    assert sign_in_button.focused
+    assert login.requests == []
+    click(sign_in_button)
+    assert login.requests[0].json == {"email": "ada@example.com", "password": "analytical"}
+    assert screen.has(role="heading", name="Welcome back, Ada")
+
+
 def test_signs_in_and_shows_the_dashboard():
     login = mock_fetch("/api/login", method="POST", json=ADA)
     screen = render(Login())
