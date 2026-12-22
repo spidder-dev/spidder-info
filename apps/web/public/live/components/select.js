@@ -5,17 +5,21 @@ import { Select } from "./spidder/ui.js";
 export function SelectDemo() {
   const size = __rt.devState("SelectDemo.size", "Medium");
   const set_size = (v) => size.set(v);
+  const country = __rt.devState("SelectDemo.country", "");
+  const set_country = (v) => country.set(v);
 
   const __el1 = document.createElement("div");
   __el1.className = "flex w-[18rem] max-w-full flex-col gap-3";
   const __c2 = Select({ value: () => size.get(), options: () => ["Small", "Medium", "Large"], on_change: set_size, label: () => "Size" });
   __el1.appendChild(__c2);
-  const __el3 = document.createElement("p");
-  __el3.className = "text-sm text-zinc-500";
-  const __txt4 = document.createTextNode("");
-  __rt.effect(() => { __txt4.data = ("You picked " + __rt.str(size.get()) + "."); });
-  __el3.appendChild(__txt4);
-  __el1.appendChild(__el3);
+  const __c3 = Select({ value: () => country.get(), options: () => ["India", "Japan", "Peru"], on_change: set_country, label: () => "Country", placeholder: () => "Pick a country" });
+  __el1.appendChild(__c3);
+  const __el4 = document.createElement("p");
+  __el4.className = "text-sm text-zinc-500";
+  const __txt5 = document.createTextNode("");
+  __rt.effect(() => { __txt5.data = __rt.str((("You picked " + __rt.str(size.get()) + ".") + (country.get() ? (" Country: " + __rt.str(country.get()) + ".") : ""))); });
+  __el4.appendChild(__txt5);
+  __el1.appendChild(__el4);
   return __el1;
 }
 //# sourceMappingURL=select.js.map

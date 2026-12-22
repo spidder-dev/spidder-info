@@ -2,7 +2,7 @@
 import * as __rt from "./runtime.js";
 import { Icon } from "./spidder/ui.js";
 
-export const NAMES = ["check", "x", "plus", "minus", "chevron-down", "chevron-up", "chevron-left", "chevron-right", "chevrons-up-down", "arrow-right", "info", "success", "warning", "error", "search", "mail", "user", "users", "settings", "home", "folder", "chart", "help", "log-out", "panel-left", "trending-up", "trending-down", "clock", "edit", "copy", "trash", "download", "more", "calendar", "play", "pause", "volume", "volume-off"];
+export const NAMES = ["check", "x", "plus", "minus", "chevron-down", "chevron-up", "chevron-left", "chevron-right", "chevrons-up-down", "arrow-right", "info", "success", "warning", "error", "search", "mail", "user", "users", "settings", "home", "folder", "chart", "help", "log-out", "panel-left", "trending-up", "trending-down", "clock", "edit", "copy", "trash", "download", "more", "calendar", "play", "pause", "volume", "volume-off", "external-link", "eye", "eye-off", "menu", "bell"];
 
 export function IconDemo() {
   const __el1 = document.createElement("div");
