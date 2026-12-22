@@ -1,0 +1,5 @@
+error: `cart.append(...)` changes the value in place, so the UI never hears about it. Build a new value and pass it to the setter instead: `set_cart(cart + [item])`
+  --> append_to_cart.py:9:43
+  |
+9 |     return Button("Add", on_click=lambda: cart.append({"id": id, "qty": 1}))
+  |                                           ^
