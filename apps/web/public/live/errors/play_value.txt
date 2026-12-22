@@ -1,0 +1,5 @@
+error: `on_play` does not give a value, so its lambda takes no parameter: `on_play=lambda: ...`. A value comes with `on_input` and `on_change` (what was typed or picked), `on_keydown` and `on_keyup` (the key) and `on_drop` (the files dropped); on a video or an audio, `on_timeupdate`, `on_seeking` and `on_seeked` (where it is), `on_loadedmetadata` and `on_durationchange` (how long it is), `on_volumechange`, `on_ratechange`, `on_progress` (how far it has loaded) and `on_error` (what went wrong)
+  --> play_value.py:7:50
+  |
+7 |     return video(src="/media/clock.mp4", on_play=lambda seconds: set_at(seconds))
+  |                                                  ^

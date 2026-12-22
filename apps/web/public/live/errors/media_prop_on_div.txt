@@ -1,0 +1,5 @@
+error: `paused` says what a video or an audio is doing, so it belongs on `video(...)` or `audio(...)`, not on `div(...)`
+  --> media_prop_on_div.py:7:47
+  |
+7 |     return div(video(src="/media/clock.mp4"), paused=not playing)
+  |                                               ^
