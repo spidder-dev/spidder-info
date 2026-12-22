@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Inline } from "@/components/changelog/Blocks";
 import { PlannedRecipe, RecipeCard } from "@/components/cookbook/RecipeCard";
 import { RecipeDemo } from "@/components/cookbook/RecipeDemo";
+import { RecipeNav } from "@/components/cookbook/RecipeNav";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 import { C, P } from "@/components/docs/prose";
 import { Report } from "@/components/sections/ErrorTerminal";
@@ -55,7 +56,7 @@ const sections = [
 
 function SectionTitle({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="mt-16 mb-2 scroll-mt-28 text-[24px] font-semibold tracking-[-0.025em] text-silk first:mt-0">
+    <h2 id={id} className="mt-16 mb-2 scroll-mt-40 text-[24px] font-semibold tracking-[-0.025em] text-silk first:mt-0">
       <a href={`#${id}`} className="hover:text-silk-2">
         {children}
       </a>
@@ -97,15 +98,7 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
         <div aria-hidden className="absolute top-[-280px] left-1/2 -z-10 h-[460px] w-[820px] -translate-x-1/2 rounded-full bg-venom/[0.10] blur-[130px]" />
 
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-silk-3">
-            <Link href="/cookbook" className="hover:text-silk">
-              Cookbook
-            </Link>
-            <ChevronRight aria-hidden className="size-3.5" />
-            <Link href={`/cookbook#${category.id}`} className="hover:text-silk">
-              {category.title}
-            </Link>
-          </nav>
+          <RecipeNav category={category} prev={prev} next={next} position={i + 1} total={readyRecipes.length} />
 
           <header className="mt-6 max-w-3xl">
             <p className="eyebrow">Recipe {String(recipe.number).padStart(2, "0")}</p>
@@ -329,7 +322,7 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
             </article>
 
             <aside className="hidden lg:block">
-              <nav aria-label="On this page" className="sticky top-28">
+              <nav aria-label="On this page" className="sticky top-40">
                 <p className="text-[11px] font-medium tracking-[0.12em] text-silk-3 uppercase">On this page</p>
                 <ul className="mt-3 flex flex-col border-l border-white/[0.07]">
                   {sections.map((s) => (
@@ -371,12 +364,19 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
                 <span className="mt-1 block text-[15px] font-medium text-silk-2 group-hover:text-silk">All recipes</span>
               </Link>
             )}
-            {next && (
+            {next ? (
               <Link href={recipeHref(next.id)} className="group rounded-xl border border-venom/30 bg-venom/[0.05] p-4 text-right hover:border-venom/60">
                 <span className="flex items-center justify-end gap-1.5 text-[12px] text-venom-bright">
                   Next recipe <ArrowRight className="size-3.5" />
                 </span>
                 <span className="mt-1 block text-[15px] font-medium text-silk">{next.title}</span>
+              </Link>
+            ) : (
+              <Link href="/cookbook" className="group rounded-xl border border-venom/30 bg-venom/[0.05] p-4 text-right hover:border-venom/60">
+                <span className="flex items-center justify-end gap-1.5 text-[12px] text-venom-bright">
+                  That was the last one <ArrowRight className="size-3.5" />
+                </span>
+                <span className="mt-1 block text-[15px] font-medium text-silk">All recipes</span>
               </Link>
             )}
           </nav>
