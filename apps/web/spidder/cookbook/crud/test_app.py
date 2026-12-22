@@ -23,6 +23,20 @@ def test_adds_a_contact():
     assert added.requests[0].json == {"name": "Grace Hopper", "email": "grace@example.com"}
     assert screen.has(text="Grace Hopper")
     assert screen.find(label="Name").value == ""
+    toast = screen.find(role="status")
+    assert toast.has(text="Contact added")
+    assert toast.has(text="Grace Hopper is in your contacts.")
+
+
+def test_a_refused_contact_says_why_and_nothing_else():
+    mock_fetch("/api/contacts", json=[ADA])
+    mock_fetch("/api/contacts", method="POST", status=409, json={"detail": "email already used"})
+    screen = render(Contacts())
+    fill(screen.find(label="Name"), "Ada Again")
+    fill(screen.find(label="Email"), "ada@example.com")
+    click(screen.find(role="button", name="Add contact"))
+    assert screen.has(role="alert")
+    assert not screen.has(text="Contact added")
 
 
 def test_an_incomplete_contact_is_not_sent():

@@ -269,7 +269,7 @@ def SignInFirst():
     exportName: "App",
     router: true,
     intro:
-      "A stationery shop with three pages: the catalogue, a page for each product, and the cart. Click **Add** on a card and the count in the header goes up at once; open a product, pick a quantity and add it; open the cart and change a line. Go from page to page, or use Back, and the cart is still there, because it belongs to the app, not to the page that shows it. A reload empties it, as it would any state.",
+      "A stationery shop with three pages: the catalogue, a page for each product, and the cart. Click **Add** on a card and the count in the header goes up at once, and a toast says what went in; open a product, pick a quantity and add it; open the cart and change a line. Go from page to page, or use Back, and the cart is still there, because it belongs to the app, not to the page that shows it. A reload empties it, as it would any state.",
     uses: [
       { label: "Shared state", href: "/docs/learn/shared-state" },
       { label: "Router", href: "/docs/learn/pages" },
@@ -277,6 +277,7 @@ def SignInFirst():
       { label: "Lists and keys", href: "/docs/lists" },
       { label: "Button", href: "/components/button" },
       { label: "Icon", href: "/components/icon" },
+      { label: "Toast", href: "/components/toast" },
     ],
     frameHeight: 640,
     keyLines: [
@@ -296,8 +297,14 @@ def SignInFirst():
       {
         title: "Add from any page",
         from: "def Card(product: dict):",
-        to: "Button(\"Add\", on_click=lambda: set_cart(added(cart, product[\"id\"], 1))",
-        text: "A card in the catalogue sets the cart directly. Nothing is passed down through the pages and nothing is passed back up: any component can read `cart` and call `set_cart`.",
+        to: "Button(\"Add\", on_click=add,",
+        text: "A card in the catalogue sets the cart directly. Nothing is passed down through the pages and nothing is passed back up: any component can read `cart` and call `set_cart`. It also notes what it added, for the toast.",
+      },
+      {
+        title: "A toast for every add from the catalogue",
+        from: "# Outside the Router too",
+        to: "for note in ([added_note] if added_note[\"name\"] else [])",
+        text: "A count in the header is easy to miss, so an add from a card also says so, where people look: \"Added to cart. Brass pen. 1 in your cart.\" The note is shared state like the cart, and the toast sits beside the Router, so it stays while you go to the cart. Each add counts up `n`, and the toast is keyed by it: a quick second add replaces the toast and starts its four seconds again, rather than leaving the old one to close early. It closes itself, waits while the pointer is on it, and is a `role=\"status\"`, so screen readers read it out. A product's own page says it in a line under its button instead, beside the quantity you picked.",
       },
       {
         title: "The count in the header",

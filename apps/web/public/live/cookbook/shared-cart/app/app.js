@@ -591,6 +591,29 @@ const name=utility
 .replace(/-(normal|tight|tighter|snug|relaxed|loose|wide|wider|widest|nowrap|pre|pre-line|pre-wrap|break-spaces|hidden|visible|scroll|clip|pointer|default|wait|text|move|not-allowed|in|out|in-out|linear|start|end|center|between|around|evenly|stretch|baseline)$/,"");
 return[variants,name];
 }
+const NAV_KEYS=new Set([
+"ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Home","End","PageUp","PageDown"," ","Enter",
+]);
+function widgetKeys(event){
+if(event.target===event.currentTarget&&NAV_KEYS.has(event.key))event.preventDefault();
+}
+function every(seconds,fn){
+let id=null;
+const alive=lifetime(()=>clearInterval(id));
+queueMicrotask(()=>{
+if(alive())id=setInterval(()=>untrack(fn),untrack(seconds)*1000);
+});
+}
+function lifetime(stop){
+let alive=true;
+if(OWNER){
+OWNER.push(()=>{
+alive=false;
+if(stop)stop();
+});
+}
+return()=>alive;
+}
 function value(event){
 if(event.type==="keydown"||event.type==="keyup")return event.key;
 const el=event.target;
@@ -816,6 +839,17 @@ throw pyError(
 `unsupported operand type(s) for *: '${typeOf(a)}' and '${typeOf(b)}'`,
 );
 }
+function pyDiv(a,b){
+const[x,y]=operands("/",a,b);
+if(y===0)throw pyError("ZeroDivisionError","division by zero");
+return x/y;
+}
+function integer(value){
+if(!isInt(value)){
+throw pyError("TypeError",`'${typeOf(value)}' object cannot be interpreted as an integer`);
+}
+return Number(value);
+}
 function pySum(iterable,start=0){
 if(typeof start==="string"){
 throw pyError("TypeError","sum() can't sum strings [use ''.join(seq) instead]");
@@ -840,6 +874,30 @@ const last=kept[kept.length-1];
 if(Number(last)%2===0)return kept;
 }
 return value.toFixed(digits);
+}
+function pyRound(value,digits){
+if(!isNum(value)){
+throw pyError("TypeError",`type ${typeOf(value)} doesn't define __round__ method`);
+}
+value=Number(value);
+const places=digits===undefined||digits===null?0:integer(digits);
+if(!Number.isFinite(value)){
+if(digits===undefined||digits===null){
+throw pyError(
+Number.isNaN(value)?"ValueError":"OverflowError",
+Number.isNaN(value)
+?"cannot convert float NaN to integer"
+:"cannot convert float infinity to integer",
+);
+}
+return value;
+}
+if(places<0){
+const unit=10**-places;
+return Number(fixed(value/unit,0))*unit;
+}
+const rounded=Number(fixed(value,places));
+return Object.is(rounded,-0)?0:rounded;
 }
 function receiver(value,kind,method){
 const ok=kind==="str"?typeof value==="string":kind==="set"?isSet(value):isDict(value);
@@ -1055,7 +1113,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{effect,attr,mergeClasses,str,pyGet,when,each,signal,eq,pyKey,truthy,pyPosition,pyFormat,list,pyAdd,pySum,pyMul,appUrl,computed,and,pySub,urlPath,urlQuery,router,mount};
+return{effect,attr,mergeClasses,str,pyGet,when,each,signal,pyRound,pyMul,every,pySub,widgetKeys,value,floatStr,pyDiv,eq,pyKey,truthy,pyPosition,pyFormat,list,pyAdd,pySum,appUrl,computed,and,urlPath,urlQuery,router,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -1180,13 +1238,75 @@ return __el9;
 __el1.appendChild(__show8);
 return __el1;
 }
-return{ACCENT_RING,ICONS,Icon,Spinner,Button};
+function Toast(__props={}){
+const message=__props.message;
+const on_close=__props.on_close;
+const seconds=__props.seconds??(()=>5);
+const tone=__props.tone??(()=>"info");
+const title=__props.title??(()=>"");
+const className=__props.className??(()=>"");
+const left=__rt.signal(__rt.pyRound(__rt.pyMul(seconds(),10)));
+const set_left=(v)=>left.set(v);
+const hovered=__rt.signal(false);
+const set_hovered=(v)=>hovered.set(v);
+const focused=__rt.signal(false);
+const set_focused=(v)=>focused.set(v);
+__rt.every(()=>0.1,()=>(((!hovered.get())&&(!focused.get()))?((left.get()<=1)?on_close():set_left(__rt.pySub(left.get(),1))):undefined));
+const __el1=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el1,"class",__rt.mergeClasses("fixed right-6 bottom-6 z-50 flex w-84 items-start gap-3 overflow-hidden rounded-2xl bg-zinc-900/95 p-4 text-sm text-white ring-1 ring-white/10 backdrop-blur-md shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] starting:translate-y-4 starting:scale-95 starting:opacity-0 motion-reduce:transition-none forced-colors:border",className())));
+__el1.setAttribute("role","status");
+__el1.addEventListener("mouseenter",()=>set_hovered(true));
+__el1.addEventListener("mouseleave",()=>set_hovered(false));
+__el1.addEventListener("focusin",()=>set_focused(true));
+__el1.addEventListener("focusout",()=>set_focused(false));
+__el1.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const key=__rt.value(__e);((key==="Escape")?on_close():undefined);});
+const __el2=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el2,"class",("flex size-7 shrink-0 items-center justify-center rounded-full ring-1 "+__rt.str(((tone()==="success")?"bg-emerald-400/15 text-emerald-400 ring-emerald-400/30":((tone()==="error")?"bg-red-400/15 text-red-400 ring-red-400/30":"bg-white/10 text-zinc-200 ring-white/20"))))));
+const __c3=Icon({name:()=>((tone()==="success")?"check":((tone()==="error")?"x":"info")),size:()=>"sm"});
+__el2.appendChild(__c3);
+__el1.appendChild(__el2);
+const __el4=document.createElement("div");
+__el4.className="flex flex-1 flex-col gap-0.5 pt-0.5";
+const __show5=__rt.when(()=>title(),()=>{
+const __el6=document.createElement("span");
+__el6.className="font-semibold text-white";
+const __txt7=document.createTextNode("");
+__rt.effect(()=>{__txt7.data=__rt.str(title());});
+__el6.appendChild(__txt7);
+return __el6;
+},null);
+__el4.appendChild(__show5);
+const __el8=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el8,"class",(title()?"text-zinc-400":"font-medium text-white")));
+const __txt9=document.createTextNode("");
+__rt.effect(()=>{__txt9.data=__rt.str(message());});
+__el8.appendChild(__txt9);
+__el4.appendChild(__el8);
+__el1.appendChild(__el4);
+const __el10=document.createElement("button");
+__rt.attr(__el10,"class",("-m-1 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:bg-white/10 hover:text-white "+__rt.str(ACCENT_RING)));
+__el10.setAttribute("type","button");
+__el10.setAttribute("aria-label","Close");
+__el10.addEventListener("click",()=>{if(on_close)on_close();});
+const __c11=Icon({name:()=>"x"});
+__el10.appendChild(__c11);
+__el1.appendChild(__el10);
+const __el12=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el12,"class",("absolute inset-x-0 bottom-0 h-0.5 origin-left transition-transform duration-100 ease-linear "+__rt.str(((tone()==="success")?"bg-linear-to-r from-emerald-400 to-teal-300":((tone()==="error")?"bg-linear-to-r from-red-400 to-rose-300":"bg-linear-to-r from-white/70 to-white/30"))))));
+__rt.effect(()=>__rt.attr(__el12,"style",("transform: scaleX("+__rt.floatStr(__rt.pyDiv(left.get(),__rt.pyRound(__rt.pyMul(seconds(),10))))+")")));
+__el1.appendChild(__el12);
+return __el1;
+}
+return{ACCENT_RING,ICONS,Icon,Spinner,Button,Toast};
 })();
 const __m_app=(()=>{
 const Button=__m_spidder_ui.Button;
 const Icon=__m_spidder_ui.Icon;
+const Toast=__m_spidder_ui.Toast;
 const cart=__rt.signal([]);
 const set_cart=(v)=>cart.set(v);
+const added_note=__rt.signal(({"n":0,"name":""}));
+const set_added_note=(v)=>added_note.set(v);
 const PRODUCTS=[({"id":"dot-grid","name":"Dot grid notebook","price":18.0,"colour":"bg-stone-300","note":"A5, 160 pages, lay-flat binding","about":"Cream paper with a faint 5 mm dot grid, thick enough for a fountain pen. The binding opens flat on the desk."}),({"id":"brass-pen","name":"Brass pen","price":42.0,"colour":"bg-amber-200","note":"Solid brass, refillable","about":"Machined from one bar of brass. It darkens as you use it, and takes any standard refill."}),({"id":"linen-journal","name":"Linen journal","price":28.0,"colour":"bg-emerald-900/80","note":"Cloth cover, ribbon marker","about":"A green linen cover over 200 lined pages, with two ribbons to keep your place."}),({"id":"desk-pad","name":"Desk pad","price":24.0,"colour":"bg-zinc-800","note":"50 tear-off sheets","about":"A week on every sheet, to plan in pencil and tear off on Friday."}),({"id":"ink","name":"Fountain pen ink","price":16.0,"colour":"bg-sky-900/80","note":"Blue-black, 50 ml","about":"A quick-drying blue-black that stays put on cheap paper and washes out of shirts."}),({"id":"pencils","name":"Pencil set","price":12.0,"colour":"bg-orange-200","note":"Six pencils, 2H to 4B","about":"Cedar pencils in six grades, from a light 2H for plans to a soft 4B for sketches."})];
 function find(id){
 let found;
@@ -1224,6 +1344,11 @@ return __el1;
 }
 function Card(__props={}){
 const product=__props.product;
+function add(){
+set_cart(added(cart.get(),__rt.pyKey(product(),"id"),1));
+set_added_note(({"n":__rt.pyAdd(__rt.pyKey(added_note.get(),"n"),1),"name":__rt.pyKey(product(),"name")}));
+return null;
+}
 const __el1=document.createElement("li");
 __el1.className="flex flex-col";
 const __el2=document.createElement("a");
@@ -1252,7 +1377,7 @@ const __txt10=document.createTextNode("");
 __rt.effect(()=>{__txt10.data=__rt.str(money(__rt.pyKey(product(),"price")));});
 __el9.appendChild(__txt10);
 __el8.appendChild(__el9);
-const __c11=Button({label:()=>"Add",on_click:()=>set_cart(added(cart.get(),__rt.pyKey(product(),"id"),1)),variant:()=>"secondary",size:()=>"sm",icon:()=>"plus"});
+const __c11=Button({label:()=>"Add",on_click:add,variant:()=>"secondary",size:()=>"sm",icon:()=>"plus"});
 __el8.appendChild(__c11);
 __el1.appendChild(__el8);
 return __el1;
@@ -1616,12 +1741,21 @@ const __router12=__rt.router([
 ],(__p)=>NotFound());
 __el11.appendChild(__router12);
 __el1.appendChild(__el11);
+const __el13=document.createElement("div");
+const __list14=__rt.each(()=>(__rt.truthy(__rt.pyKey(added_note.get(),"name"))?[added_note.get()]:[]),(note)=>__rt.pyKey(note,"n"),(note)=>{
+const __c15=Toast({message:()=>(__rt.str(__rt.pyKey(note.get(),"name"))+". "+__rt.str(count(cart.get()))+" in your cart."),on_close:()=>set_added_note(({"n":__rt.pyKey(added_note.get(),"n"),"name":""})),seconds:()=>4,tone:()=>"success",title:()=>"Added to cart"});
+return __c15;
+});
+__el13.appendChild(__list14);
+__el1.appendChild(__el13);
 return __el1;
 }
-return{cart,set_cart,PRODUCTS,find,money,added,count,subtotal,Swatch,Card,Shop,ProductDetail,Product,Line,Cart,NotFound,CartLink,App};
+return{cart,set_cart,added_note,set_added_note,PRODUCTS,find,money,added,count,subtotal,Swatch,Card,Shop,ProductDetail,Product,Line,Cart,NotFound,CartLink,App};
 })();
 const __x_cart=__m_app.cart;
 const __x_set_cart=__m_app.set_cart;
+const __x_added_note=__m_app.added_note;
+const __x_set_added_note=__m_app.set_added_note;
 const __x_PRODUCTS=__m_app.PRODUCTS;
 const __x_find=__m_app.find;
 const __x_money=__m_app.money;
@@ -1641,4 +1775,4 @@ const __x_App=__m_app.App;
 const __x_mount=__rt.mount;
 const __x_signal=__rt.signal;
 const __x_effect=__rt.effect;
-export{__x_cart as cart,__x_set_cart as set_cart,__x_PRODUCTS as PRODUCTS,__x_find as find,__x_money as money,__x_added as added,__x_count as count,__x_subtotal as subtotal,__x_Swatch as Swatch,__x_Card as Card,__x_Shop as Shop,__x_ProductDetail as ProductDetail,__x_Product as Product,__x_Line as Line,__x_Cart as Cart,__x_NotFound as NotFound,__x_CartLink as CartLink,__x_App as App,__x_mount as mount,__x_signal as signal,__x_effect as effect};
+export{__x_cart as cart,__x_set_cart as set_cart,__x_added_note as added_note,__x_set_added_note as set_added_note,__x_PRODUCTS as PRODUCTS,__x_find as find,__x_money as money,__x_added as added,__x_count as count,__x_subtotal as subtotal,__x_Swatch as Swatch,__x_Card as Card,__x_Shop as Shop,__x_ProductDetail as ProductDetail,__x_Product as Product,__x_Line as Line,__x_Cart as Cart,__x_NotFound as NotFound,__x_CartLink as CartLink,__x_App as App,__x_mount as mount,__x_signal as signal,__x_effect as effect};

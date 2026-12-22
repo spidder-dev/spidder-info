@@ -10,7 +10,7 @@ bar, the settings card and your comments.
 from typing import Optional
 
 from spidder import component, delete, fetch, post, preview, state, div, h1, h2, header, img, li, main, p, span, ul
-from spidder.ui import Button, FilePicker, Skeleton
+from spidder.ui import Button, FilePicker, Skeleton, Toast
 
 TYPES = "image/png,image/jpeg,image/webp"
 LIMIT = 5_000_000
@@ -52,9 +52,14 @@ def Picture(url: Optional[str], name: str, size: str = "size-8", text: str = "te
 def Settings():
     me, loading, error, reload = fetch("/api/me")
     picked, set_picked = state(None)
+    # Counts the saves, for the toast that says one worked: each starts a toast of its own.
+    saves, set_saves = state(0)
+    toast_open, set_toast_open = state(False)
 
     def saved(answer):
         set_picked(None)
+        set_saves(saves + 1)
+        set_toast_open(True)
         reload()
 
     upload, uploading, upload_error, answer, progress = post("/api/me/picture", then=saved)
@@ -183,6 +188,19 @@ def Settings():
                         ],
                     ),
                 ],
+            ),
+            # The new picture looks like the preview it replaces, so this says it went.
+            div(
+                children=[
+                    Toast(
+                        "It shows next to your name across the workspace.",
+                        title="Picture saved",
+                        tone="success",
+                        on_close=lambda: set_toast_open(False),
+                        key=n,
+                    )
+                    for n in ([saves] if toast_open else [])
+                ]
             ),
         ],
     )

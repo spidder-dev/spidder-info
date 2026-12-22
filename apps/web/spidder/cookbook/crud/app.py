@@ -8,7 +8,7 @@ shows what the server holds.
 from typing import Callable
 
 from spidder import component, state, fetch, post, put, delete, focus, unique_id, div, form, h1, p, span, ul, li
-from spidder.ui import Avatar, Button, Icon, TextField
+from spidder.ui import Avatar, Button, Icon, TextField, Toast
 
 
 def problem(error: str) -> str:
@@ -117,11 +117,14 @@ def Contacts():
     name, set_name = state("")
     email, set_email = state("")
     tried, set_tried = state(False)
+    # The contact just added, for the toast that says so. `n` counts the adds, so each starts a toast of its own.
+    just_added, set_just_added = state({"n": 0, "name": ""})
 
     def added(contact):
         set_name("")
         set_email("")
         set_tried(False)
+        set_just_added({"n": just_added["n"] + 1, "name": contact["name"]})
         reload()
 
     create, creating, create_error = post("/api/contacts", then=added)
@@ -187,5 +190,18 @@ def Contacts():
                 children=[ContactRow(contact, key=contact["id"], on_changed=reload) for contact in contacts],
             ),
             span(f"{len(contacts)} contacts" if contacts else "", aria_live="polite", className="sr-only"),
+            # The new contact goes at the end of the list, which may be out of sight: this says it is there.
+            div(
+                children=[
+                    Toast(
+                        f"{note['name']} is in your contacts.",
+                        title="Contact added",
+                        tone="success",
+                        on_close=lambda: set_just_added({"n": just_added["n"], "name": ""}),
+                        key=note["n"],
+                    )
+                    for note in ([just_added] if just_added["name"] else [])
+                ]
+            ),
         ],
     )

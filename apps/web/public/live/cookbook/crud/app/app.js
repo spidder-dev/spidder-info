@@ -341,6 +341,19 @@ if(flushing)return queueMicrotask(focusNow);
 document.getElementById(str(id))?.focus();
 });
 }
+const NAV_KEYS=new Set([
+"ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Home","End","PageUp","PageDown"," ","Enter",
+]);
+function widgetKeys(event){
+if(event.target===event.currentTarget&&NAV_KEYS.has(event.key))event.preventDefault();
+}
+function every(seconds,fn){
+let id=null;
+const alive=lifetime(()=>clearInterval(id));
+queueMicrotask(()=>{
+if(alive())id=setInterval(()=>untrack(fn),untrack(seconds)*1000);
+});
+}
 function lifetime(stop){
 let alive=true;
 if(OWNER){
@@ -668,6 +681,11 @@ if(value%1&&Math.abs(value)<1e-4)return value.toExponential().replace(/e-(\d)$/,
 }
 return String(value);
 }
+function floatStr(value){
+if(typeof value!=="number"||!Number.isInteger(value))return str(value);
+if(Math.abs(value)>=1e16)return value.toExponential();
+return Object.is(value,-0)?"-0.0":value+".0";
+}
 function repr(value){
 if(typeof value==="string"){
 const quote=value.includes("'")&&!value.includes('"')?'"':"'";
@@ -709,6 +727,46 @@ throw pyError(
 }
 return[Number(a),Number(b)];
 }
+function pyAdd(a,b){
+if(isNum(a)&&isNum(b))return Number(a)+Number(b);
+if(typeof a==="string"&&typeof b==="string")return a+b;
+if(Array.isArray(a)&&Array.isArray(b)&&isTuple(a)===isTuple(b)){
+return isTuple(a)?tuple([...a,...b]):[...a,...b];
+}
+if(typeof a==="string"||Array.isArray(a)){
+const kind=typeOf(a);
+throw pyError("TypeError",`can only concatenate ${kind} (not "${typeOf(b)}") to ${kind}`);
+}
+throw pyError("TypeError",`unsupported operand type(s) for +: '${typeOf(a)}' and '${typeOf(b)}'`);
+}
+function pySub(a,b){
+if(isSet(a)&&isSet(b))return new PySet(a.values().filter((item)=>!b.has(item)));
+const[x,y]=operands("-",a,b);
+return x-y;
+}
+function pyMul(a,b){
+if(isNum(a)&&isNum(b))return Number(a)*Number(b);
+const[sequence,times]=isNum(a)?[b,a]:[a,b];
+if(typeof sequence==="string"||Array.isArray(sequence)){
+if(!isInt(times)){
+throw pyError("TypeError",`can't multiply sequence by non-int of type '${typeOf(times)}'`);
+}
+const count=Math.max(0,Number(times));
+if(typeof sequence==="string")return sequence.repeat(count);
+const out=[];
+for(let i=0;i<count;i++)out.push(...sequence);
+return isTuple(sequence)?tuple(out):out;
+}
+throw pyError(
+"TypeError",
+`unsupported operand type(s) for *: '${typeOf(a)}' and '${typeOf(b)}'`,
+);
+}
+function pyDiv(a,b){
+const[x,y]=operands("/",a,b);
+if(y===0)throw pyError("ZeroDivisionError","division by zero");
+return x/y;
+}
 function pyMod(a,b){
 if(typeof a==="string"){
 throw pyError("TypeError","`%` formatting of strings is not supported: use an f-string");
@@ -727,6 +785,45 @@ if(!isInt(value)){
 throw pyError("TypeError",`'${typeOf(value)}' object cannot be interpreted as an integer`);
 }
 return Number(value);
+}
+function fixed(value,digits){
+if(!Number.isFinite(value))return String(value);
+if(Math.abs(value)>=1e21){
+return BigInt(value).toString()+(digits>0?"."+"0".repeat(digits):"");
+}
+const exact=value.toFixed(Math.min(100,digits+30));
+const point=exact.indexOf(".");
+const rest=exact.slice(point+1+digits);
+if(/^50*$/.test(rest)){
+const kept=exact.slice(0,point+1+digits).replace(/\.$/,"");
+const last=kept[kept.length-1];
+if(Number(last)%2===0)return kept;
+}
+return value.toFixed(digits);
+}
+function pyRound(value,digits){
+if(!isNum(value)){
+throw pyError("TypeError",`type ${typeOf(value)} doesn't define __round__ method`);
+}
+value=Number(value);
+const places=digits===undefined||digits===null?0:integer(digits);
+if(!Number.isFinite(value)){
+if(digits===undefined||digits===null){
+throw pyError(
+Number.isNaN(value)?"ValueError":"OverflowError",
+Number.isNaN(value)
+?"cannot convert float NaN to integer"
+:"cannot convert float infinity to integer",
+);
+}
+return value;
+}
+if(places<0){
+const unit=10**-places;
+return Number(fixed(value/unit,0))*unit;
+}
+const rounded=Number(fixed(value,places));
+return Object.is(rounded,-0)?0:rounded;
 }
 function receiver(value,kind,method){
 const ok=kind==="str"?typeof value==="string":kind==="set"?isSet(value):isDict(value);
@@ -1004,7 +1101,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{effect,attr,mergeClasses,str,pyGet,when,each,computed,pyUpper,pyJoin,pySlice,pySplit,pyItem,pyMod,pyFind,len,pyAt,uniqueId,value,pyStartswith,pyPosition,contains,signal,pyKey,or,send,focus,truthy,and,pyStrip,fetchJson,mount};
+return{effect,attr,mergeClasses,str,pyGet,when,each,computed,pyUpper,pyJoin,pySlice,pySplit,pyItem,pyMod,pyFind,len,pyAt,uniqueId,value,signal,pyRound,pyMul,every,pySub,widgetKeys,floatStr,pyDiv,pyStartswith,pyPosition,contains,pyKey,or,send,focus,truthy,and,pyStrip,fetchJson,pyAdd,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -1224,13 +1321,73 @@ return __show15;
 __el1.appendChild(__show10);
 return __el1;
 }
-return{ACCENT_RING,ICONS,AVATAR_TONES,Icon,Spinner,Button,Avatar,TextField};
+function Toast(__props={}){
+const message=__props.message;
+const on_close=__props.on_close;
+const seconds=__props.seconds??(()=>5);
+const tone=__props.tone??(()=>"info");
+const title=__props.title??(()=>"");
+const className=__props.className??(()=>"");
+const left=__rt.signal(__rt.pyRound(__rt.pyMul(seconds(),10)));
+const set_left=(v)=>left.set(v);
+const hovered=__rt.signal(false);
+const set_hovered=(v)=>hovered.set(v);
+const focused=__rt.signal(false);
+const set_focused=(v)=>focused.set(v);
+__rt.every(()=>0.1,()=>(((!hovered.get())&&(!focused.get()))?((left.get()<=1)?on_close():set_left(__rt.pySub(left.get(),1))):undefined));
+const __el1=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el1,"class",__rt.mergeClasses("fixed right-6 bottom-6 z-50 flex w-84 items-start gap-3 overflow-hidden rounded-2xl bg-zinc-900/95 p-4 text-sm text-white ring-1 ring-white/10 backdrop-blur-md shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] starting:translate-y-4 starting:scale-95 starting:opacity-0 motion-reduce:transition-none forced-colors:border",className())));
+__el1.setAttribute("role","status");
+__el1.addEventListener("mouseenter",()=>set_hovered(true));
+__el1.addEventListener("mouseleave",()=>set_hovered(false));
+__el1.addEventListener("focusin",()=>set_focused(true));
+__el1.addEventListener("focusout",()=>set_focused(false));
+__el1.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const key=__rt.value(__e);((key==="Escape")?on_close():undefined);});
+const __el2=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el2,"class",("flex size-7 shrink-0 items-center justify-center rounded-full ring-1 "+__rt.str(((tone()==="success")?"bg-emerald-400/15 text-emerald-400 ring-emerald-400/30":((tone()==="error")?"bg-red-400/15 text-red-400 ring-red-400/30":"bg-white/10 text-zinc-200 ring-white/20"))))));
+const __c3=Icon({name:()=>((tone()==="success")?"check":((tone()==="error")?"x":"info")),size:()=>"sm"});
+__el2.appendChild(__c3);
+__el1.appendChild(__el2);
+const __el4=document.createElement("div");
+__el4.className="flex flex-1 flex-col gap-0.5 pt-0.5";
+const __show5=__rt.when(()=>title(),()=>{
+const __el6=document.createElement("span");
+__el6.className="font-semibold text-white";
+const __txt7=document.createTextNode("");
+__rt.effect(()=>{__txt7.data=__rt.str(title());});
+__el6.appendChild(__txt7);
+return __el6;
+},null);
+__el4.appendChild(__show5);
+const __el8=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el8,"class",(title()?"text-zinc-400":"font-medium text-white")));
+const __txt9=document.createTextNode("");
+__rt.effect(()=>{__txt9.data=__rt.str(message());});
+__el8.appendChild(__txt9);
+__el4.appendChild(__el8);
+__el1.appendChild(__el4);
+const __el10=document.createElement("button");
+__rt.attr(__el10,"class",("-m-1 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:bg-white/10 hover:text-white "+__rt.str(ACCENT_RING)));
+__el10.setAttribute("type","button");
+__el10.setAttribute("aria-label","Close");
+__el10.addEventListener("click",()=>{if(on_close)on_close();});
+const __c11=Icon({name:()=>"x"});
+__el10.appendChild(__c11);
+__el1.appendChild(__el10);
+const __el12=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el12,"class",("absolute inset-x-0 bottom-0 h-0.5 origin-left transition-transform duration-100 ease-linear "+__rt.str(((tone()==="success")?"bg-linear-to-r from-emerald-400 to-teal-300":((tone()==="error")?"bg-linear-to-r from-red-400 to-rose-300":"bg-linear-to-r from-white/70 to-white/30"))))));
+__rt.effect(()=>__rt.attr(__el12,"style",("transform: scaleX("+__rt.floatStr(__rt.pyDiv(left.get(),__rt.pyRound(__rt.pyMul(seconds(),10))))+")")));
+__el1.appendChild(__el12);
+return __el1;
+}
+return{ACCENT_RING,ICONS,AVATAR_TONES,Icon,Spinner,Button,Avatar,TextField,Toast};
 })();
 const __m_app=(()=>{
 const Avatar=__m_spidder_ui.Avatar;
 const Button=__m_spidder_ui.Button;
 const Icon=__m_spidder_ui.Icon;
 const TextField=__m_spidder_ui.TextField;
+const Toast=__m_spidder_ui.Toast;
 function problem(error){
 if(__rt.pyStartswith(error,"409")){
 return"That email is already on the list.";
@@ -1364,6 +1521,8 @@ const email=__rt.signal("");
 const set_email=(v)=>email.set(v);
 const tried=__rt.signal(false);
 const set_tried=(v)=>tried.set(v);
+const just_added=__rt.signal(({"n":0,"name":""}));
+const set_just_added=(v)=>just_added.set(v);
 const creating=__rt.signal(false);
 const create_error=__rt.signal(null);
 const name_error=__rt.computed(()=>(__rt.pyStrip(name.get())?"":"Enter a name."));
@@ -1374,6 +1533,7 @@ function added(contact){
 set_name("");
 set_email("");
 set_tried(false);
+set_just_added(({"n":__rt.pyAdd(__rt.pyKey(just_added.get(),"n"),1),"name":__rt.pyKey(contact,"name")}));
 reload();
 return null;
 }
@@ -1488,6 +1648,13 @@ const __txt36=document.createTextNode("");
 __rt.effect(()=>{__txt36.data=__rt.str((__rt.truthy(contacts.get())?(__rt.str(__rt.len(contacts.get()))+" contacts"):""));});
 __el35.appendChild(__txt36);
 __el1.appendChild(__el35);
+const __el37=document.createElement("div");
+const __list38=__rt.each(()=>(__rt.truthy(__rt.pyKey(just_added.get(),"name"))?[just_added.get()]:[]),(note)=>__rt.pyKey(note,"n"),(note)=>{
+const __c39=Toast({message:()=>(__rt.str(__rt.pyKey(note.get(),"name"))+" is in your contacts."),on_close:()=>set_just_added(({"n":__rt.pyKey(just_added.get(),"n"),"name":""})),tone:()=>"success",title:()=>"Contact added"});
+return __c39;
+});
+__el37.appendChild(__list38);
+__el1.appendChild(__el37);
 return __el1;
 }
 return{problem,email_ok,ContactRow,Contacts};
