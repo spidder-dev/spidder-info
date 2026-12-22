@@ -239,6 +239,13 @@ export const chapters = [
     minutes: 15,
   },
   {
+    slug: "media",
+    title: "Images, video and audio",
+    summary: "Show images with alt text, a loading state and a fallback, and build a video player whose play, seek, volume and speed come from state.",
+    concepts: ["alt", "on_load", "on_error", "paused=", "current_time=", "media events", "autoplay"],
+    minutes: 20,
+  },
+  {
     slug: "pages",
     title: "Pages",
     summary: "Give an app several pages with a Router, pass part of the address as a prop, and put it online on any static host.",

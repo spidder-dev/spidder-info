@@ -1,0 +1,35 @@
+player.py
+
+Player (line 12)
+  playing  state, line 15
+    → `paused` of <video>                      line 36
+    → text in <button>                         line 61  (while text shows)
+  at  state, line 16
+    → `current_time` of <video>                line 36
+    → `value` of <input>                       line 70
+    → text in <span>                           line 80
+  volume  state, line 17
+    → `volume` of <video>                      line 36
+    → `value` of <input>                       line 91
+  muted  state, line 18
+    → `muted` of <video>                       line 36
+    → text in <button>                         line 86
+    → `disabled` of <input>                    line 91
+  speed  state, line 19
+    → `playback_rate` of <video>               line 36
+    → `value` of <select>                      line 102
+  length  state, line 21
+    → `max` of <input>                         line 70
+    → text in <span>                           line 80
+  ended  state, line 22
+    → whether text or text shows               line 62
+  problem  state, line 23
+    → whether <p> or nothing shows             line 111
+    → text in <p>                              line 111  (while <p> shows)
+  s  row item of the list in <select>, line 103
+    → `value` of <option>                      line 103  (in each row)
+    → text in <option>                         line 103  (in each row)
+
+1 component · 9 live values · 19 wires
+12 elements and 3 text nodes are built once and never written again.
+When a value changes, only its wires are written. No component re-runs.
