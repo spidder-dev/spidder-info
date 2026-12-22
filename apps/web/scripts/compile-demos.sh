@@ -462,8 +462,11 @@ else:
              "#app{width:100%;display:flex;justify-content:center}</style>")
 start, end = page.index("<title>"), page.index("</title>") + len("</title>")
 page = page[:start] + f"<title>{title} · spidder cookbook</title>\n    {style}" + page[end:]
+# The stand-in is named from the site's root: a Router app's frame puts the app's path in the address before
+# this script loads, and a relative ./standin.js would then be looked for under it, as at /products/standin.js.
 if os.path.exists(os.path.join(os.path.dirname(sys.argv[2]), "standin.js")):
-    page = page.replace("</head>", '  <script src="./standin.js"></script>\n  </head>', 1)
+    recipe = os.path.basename(os.path.dirname(os.path.dirname(sys.argv[2])))
+    page = page.replace("</head>", f'  <script src="/live/cookbook/{recipe}/app/standin.js"></script>\n  </head>', 1)
 open(sys.argv[2], "w").write(page)
 # A Router app opens at frame.html#/path. Its first script, the site's and not spidder's, puts BASE/path in the
 # address before the app reads it, as a host's rewrite would, and tells the page around the frame about every
