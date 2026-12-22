@@ -132,6 +132,8 @@ def VideoPlayer():
     icon_button = "grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
 
     return section(
+        # Escape closes the chapters list from anywhere in the player, the Chapters button included.
+        on_keydown=lambda name: close_list() if name == "Escape" and listing else None,
         className="w-full max-w-3xl overflow-hidden rounded-3xl bg-zinc-950 text-white shadow-2xl shadow-zinc-950/30 ring-1 ring-white/10",
         children=[
             div(
@@ -185,7 +187,6 @@ def VideoPlayer():
                     # The chapters, over the video above the controls, while Chapters is open. Escape closes it.
                     div(
                         id=f"{ids}-list",
-                        on_keydown=lambda name: close_list() if name == "Escape" else None,
                         className="absolute right-3 bottom-[4.75rem] z-10 max-h-[calc(100%-5.5rem)] w-64 overflow-y-auto rounded-2xl bg-zinc-900/90 p-1.5 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl sm:right-5",
                         children=[
                             p("Chapters", className="px-2.5 pt-1.5 pb-1 text-xs font-medium text-white/50"),

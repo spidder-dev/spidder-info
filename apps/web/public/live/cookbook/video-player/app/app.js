@@ -886,7 +886,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{pyInt,str,pyFloordiv,pyFormat,pyMod,pyEnumerate,pyGe,pyKey,pyAdd,len,pyAt,pyMax,pyDiv,pySub,pyMul,pyMin,effect,attr,when,uniqueId,signal,computed,focus,appUrl,truthy,media,or,mediaFailed,mediaError,widgetKeys,value,mediaPaused,mediaSeek,mediaVolume,mediaSpeed,pyFloat,each,eq,mount};
+return{pyInt,str,pyFloordiv,pyFormat,pyMod,pyEnumerate,pyGe,pyKey,pyAdd,len,pyAt,pyMax,pyDiv,pySub,pyMul,pyMin,effect,attr,when,uniqueId,signal,computed,focus,widgetKeys,value,appUrl,truthy,media,or,mediaFailed,mediaError,mediaPaused,mediaSeek,mediaVolume,mediaSpeed,pyFloat,each,eq,mount};
 })();
 const __m_app=(()=>{
 const MEDIA="https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@c210337e883e083f1863066828ab781e01f89fbd/apps/web/public/media";
@@ -1016,6 +1016,7 @@ return null;
 }
 const __el1=document.createElement("section");
 __el1.className="w-full max-w-3xl overflow-hidden rounded-3xl bg-zinc-950 text-white shadow-2xl shadow-zinc-950/30 ring-1 ring-white/10";
+__el1.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const name=__rt.value(__e);(((name==="Escape")&&listing.get())?close_list():undefined);});
 const __el2=document.createElement("div");
 __el2.className="group relative bg-black";
 const __el3=document.createElement("video");
@@ -1080,7 +1081,6 @@ const __show14=__rt.when(()=>listing.get(),()=>{
 const __el15=document.createElement("div");
 __el15.className="absolute right-3 bottom-[4.75rem] z-10 max-h-[calc(100%-5.5rem)] w-64 overflow-y-auto rounded-2xl bg-zinc-900/90 p-1.5 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl sm:right-5";
 __rt.attr(__el15,"id",(__rt.str(ids)+"-list"));
-__el15.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const name=__rt.value(__e);((name==="Escape")?close_list():undefined);});
 const __el16=document.createElement("p");
 __el16.className="px-2.5 pt-1.5 pb-1 text-xs font-medium text-white/50";
 const __txt17=document.createTextNode("Chapters");

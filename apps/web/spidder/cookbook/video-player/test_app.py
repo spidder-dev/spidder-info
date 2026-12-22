@@ -84,6 +84,10 @@ def test_escape_or_the_video_closes_the_list():
     press(chapters.find(role="button", name="A low tone, from 0:00"), "Escape")
     assert not screen.has(css="ol")
     assert screen.find(role="button", name="Chapters").focused
+    # From the Chapters button itself, as right after opening it.
+    open_chapters(screen)
+    press(screen.find(role="button", name="Chapters"), "Escape")
+    assert not screen.has(css="ol")
     open_chapters(screen)
     # A click on the video closes the list without playing.
     click(clip)
