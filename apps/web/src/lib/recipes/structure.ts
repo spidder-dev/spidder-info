@@ -138,7 +138,7 @@ def Project(id: str):
     exportName: "App",
     router: true,
     intro:
-      "An invoicing app with public pages and private ones. Click **Invoices** while signed out: you are sent to sign in, and the address bar above the preview shows `/login?next=%2Finvoices`, the page you wanted. Sign in with `ada@ledger.app` and `ledger` and you land on that page, not on a default one, and Back doesn't bounce you to the sign-in form. Open an invoice, sign out, then press Back: the private page asks you to sign in again. Type `/settings?tab=email` in the address bar while signed out, and the query comes back with you too. The account lives in the browser here, so the demo runs on its own; a real app asks its server, as the variations show.",
+      "An invoicing app with public pages and private ones. Click **Invoices** while signed out: you are sent to sign in, and the address bar above the preview shows `/login?next=%2Finvoices`, the page you wanted. Sign in with `ada@ledger.app` and `ledger` (**Use demo account** fills them in) and you land on that page, not on a default one, and Back doesn't bounce you to the sign-in form. Open an invoice, sign out, then press Back: the private page asks you to sign in again. Type `/settings?tab=email` in the address bar while signed out, and the query comes back with you too. The account lives in the browser here, so the demo runs on its own; a real app asks its server, as the variations show.",
     uses: [
       { label: "Router", href: "/docs/learn/pages" },
       { label: "location()", href: "/docs/learn/pages#location" },

@@ -37,6 +37,21 @@ def test_the_query_comes_back_too():
     assert screen.url == "/settings?tab=email"
 
 
+def test_the_demo_button_fills_in_the_account():
+    screen = render(App(), url="/invoices")
+    fill(screen.find(label="Password"), "lovelace")
+    click(screen.find(role="button", name="Sign in"))
+    assert screen.has(role="alert")
+    click(screen.find(role="button", name="Use demo account"))
+    assert screen.find(label="Email").value == "ada@ledger.app"
+    assert screen.find(label="Password").value == "ledger"
+    assert not screen.has(role="alert")
+    sign_in_button = screen.find(role="button", name="Sign in")
+    assert sign_in_button.focused
+    click(sign_in_button)
+    assert screen.url == "/invoices"
+
+
 def test_a_wrong_password_stays_on_the_page():
     screen = render(App(), url="/invoices")
     sign_in(screen, password="lovelace")
