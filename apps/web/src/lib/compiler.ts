@@ -11,7 +11,12 @@ export const elements = [
   "wbr", "sup", "sub", "mark", "time", "abbr", "cite", "ins", "progress", "meter", "output",
   "optgroup", "tfoot", "caption", "colgroup", "col", "picture", "source", "video", "audio",
   "track", "canvas", "iframe", "g", "rect", "line", "polyline", "polygon", "ellipse", "text",
-  "tspan", "title", "defs", "linear_gradient", "radial_gradient", "stop", "clip_path",
+  "tspan", "title", "defs", "linear_gradient", "radial_gradient", "stop", "clip_path", "i", "b",
+  "u", "s", "q", "dfn", "var", "samp", "bdi", "bdo", "data", "ruby", "rt", "rp", "del_", "hgroup",
+  "search", "menu", "map_", "area", "use", "image", "symbol", "mask", "pattern", "marker",
+  "text_path", "foreign_object", "filter_", "fe_gaussian_blur", "fe_offset", "fe_blend",
+  "fe_color_matrix", "fe_composite", "fe_drop_shadow", "fe_flood", "fe_merge", "fe_merge_node",
+  "fe_morphology", "fe_turbulence", "fe_displacement_map",
 ];
 
 /** Attribute names accepted as written. Any `aria_*` or `data_*` name is accepted too. */
@@ -30,5 +35,12 @@ export const attributes = [
   "fill_rule", "clip_rule", "stroke_opacity", "stroke_dasharray", "stroke_dashoffset",
   "stroke_miterlimit", "text_anchor", "dominant_baseline", "font_size", "font_family",
   "font_weight", "offset", "stop_color", "stop_opacity", "gradient_units", "gradient_transform",
-  "preserve_aspect_ratio", "path_length", "vector_effect", "clip_path",
+  "preserve_aspect_ratio", "path_length", "vector_effect", "clip_path", "crossorigin",
+  "fetchpriority", "usemap", "coords", "shape", "mask", "mask_units", "mask_content_units",
+  "pattern_units", "pattern_content_units", "pattern_transform", "marker_width", "marker_height",
+  "marker_units", "ref_x", "ref_y", "orient", "marker_start", "marker_mid", "marker_end",
+  "start_offset", "method", "spacing", "side", "filter", "filter_units", "primitive_units", "in_",
+  "in2", "result", "std_deviation", "mode", "operator", "values", "flood_color", "flood_opacity",
+  "base_frequency", "num_octaves", "seed", "stitch_tiles", "scale", "x_channel_selector",
+  "y_channel_selector", "radius", "k1", "k2", "k3", "k4", "color_interpolation_filters",
 ];

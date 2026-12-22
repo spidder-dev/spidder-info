@@ -1136,10 +1136,13 @@ div(children=[h1("Title"), p("Body")])`}
                   rows={[
                     ["SVG names", <>Underscores become dashes, <C key="a">stroke_width</C> is <C key="b">stroke-width</C>, except the names SVG writes in camel case: <C key="c">view_box</C>, <C key="d">gradient_units</C>, <C key="e">gradient_transform</C>, <C key="f">preserve_aspect_ratio</C> and <C key="g">path_length</C>. <C key="h">linear_gradient</C>, <C key="i">radial_gradient</C> and <C key="j">clip_path</C> are written <C key="k">&lt;linearGradient&gt;</C>, <C key="l">&lt;radialGradient&gt;</C> and <C key="m">&lt;clipPath&gt;</C>.</>],
                     ["True or false words", <><C key="a">draggable</C>, <C key="b">contenteditable</C> and <C key="c">spellcheck</C> are written as <C key="d">&quot;true&quot;</C> or <C key="e">&quot;false&quot;</C>, so <C key="f">draggable=False</C> stops an image being dragged.</>],
-                    ["Elements with no children", <><C key="a">br</C>, <C key="b">wbr</C>, <C key="c">hr</C>, <C key="d">img</C>, <C key="e">input</C>, <C key="f">col</C>, <C key="g">source</C> and <C key="h">track</C>: a child given to one is a compile error.</>],
+                    ["Elements with no children", <><C key="a">br</C>, <C key="b">wbr</C>, <C key="c">hr</C>, <C key="d">img</C>, <C key="e">input</C>, <C key="f">col</C>, <C key="g">source</C>, <C key="h">track</C> and <C key="i">area</C>: a child given to one is a compile error.</>],
+                    ["Names Python keeps", <><C key="a">del_</C>, <C key="b">map_</C> and <C key="c">filter_</C> end with an underscore, as <C key="d">for_</C> does, because <C key="e">del</C> is a keyword and <C key="f">map</C> and <C key="g">filter</C> are builtins you still want. So does the attribute <C key="h">in_</C>. The underscore is dropped in the page.</>],
+                    ["SVG effects", <><C key="a">text_path</C>, <C key="b">foreign_object</C> and the <C key="c">fe_</C> effects, such as <C key="d">fe_gaussian_blur</C>, are written as SVG writes them: <C key="e">&lt;textPath&gt;</C>, <C key="f">&lt;foreignObject&gt;</C>, <C key="g">&lt;feGaussianBlur&gt;</C>. Their attributes too: <C key="h">std_deviation</C> is <C key="i">stdDeviation</C>, <C key="j">marker_end</C> is <C key="k">marker-end</C>.</>],
                     ["Your names first", <>Some newer elements are ordinary words: <C key="a">time</C>, <C key="b">text</C>, <C key="c">title</C>, <C key="d">line</C>, <C key="e">progress</C>. Where your app has a helper, constant, import or callable prop by that name, the name is yours, not the element.</>],
-                    [<C key="a">muted</C>, <>Set as a property too, so <C key="b">video(muted=is_muted)</C> follows state; the attribute alone only sets how a video starts.</>],
-                    ["Addresses", <><C key="a">src</C> on media and frames, <C key="b">poster</C>, <C key="c">cite</C> and each address in a <C key="d">srcset</C> are handled as <C key="e">href</C> is: never a <C key="f">javascript:</C> address, and put under the app&apos;s folder for <C key="g">--base</C>.</>],
+                    [<C key="a">muted</C>, <>Set as a property too, so <C key="b">video(muted=is_muted)</C> follows state; the attribute alone only sets how a video starts. <C key="c">paused=</C>, <C key="d">current_time=</C>, <C key="e">volume=</C> and <C key="f">playback_rate=</C> drive a video or an audio from state: see <A key="g" href="/docs/media#playback">Images, video and audio</A>.</>],
+                    ["Addresses", <><C key="a">src</C> on media and frames, <C key="b">poster</C>, <C key="c">cite</C>, <C key="h">href</C> on an <C key="i">area</C> or an SVG <C key="j">image</C> or <C key="k">use</C>, and each address in a <C key="d">srcset</C> are handled as <C key="e">href</C> is: never a <C key="f">javascript:</C> address, and put under the app&apos;s folder for <C key="g">--base</C>.</>],
+                    ["Left out", <><C key="a">embed</C> and <C key="b">object</C>: they run plugins and pages the app doesn&apos;t control. See <A key="c" href="/docs/media#not-built-in">Images, video and audio</A>.</>],
                   ]}
                 />
                 <H3>Dialogs, focus and icons</H3>
@@ -1228,6 +1231,239 @@ button("Toggle", on_click=lambda: set_open(not is_open))`}
                     [<C key="4">lambda e: set_count(1)</C>, <>Rejected on <C key="c">on_click</C>: a click gives no value</>],
                   ]}
                 />
+                <P>
+                  These events give a value too: <C>on_timeupdate</C>, <C>on_loadedmetadata</C>, <C>on_volumechange</C>,{" "}
+                  <C>on_error</C> and the rest on a <C>video</C> or an <C>audio</C>, and <C>on_load</C> on an{" "}
+                  <C>img</C>. See <A href="/docs/media#events">Images, video and audio</A>.
+                </P>
+      </>
+    ),
+  },
+  media: {
+    title: "Images, video and audio",
+    body: () => (
+      <>
+                <P>
+                  Images, video and audio are elements like any other: <C>img</C>, <C>picture</C>, <C>video</C>,{" "}
+                  <C>audio</C>, <C>source</C> and <C>track</C>. New in 0.20.0: a video or an audio plays, pauses, seeks
+                  and changes volume and speed from <Strong>state</Strong>. Its events give values you can store: the
+                  time, the length, the volume, or what went wrong. An image&apos;s <C>on_load</C> gives its size.
+                </P>
+                <LiveExample src="/live/docs_media.js" exportName="Player" title="docs_media.py, compiled and running" />
+                <CodeBlock
+                  lang="python"
+                  code={`playing, set_playing = state(False)
+at, set_at = state(0.0)
+
+video(
+    source(src="/media/clock.webm", type="video/webm"),
+    source(src="/media/clock.mp4", type="video/mp4"),
+    track(kind="captions", src="/media/clock.vtt", srclang="en", label="English", default=True),
+    poster="/media/clock.jpg",
+    paused=not playing,                        # state says whether it plays
+    current_time=at,                           # and where it is
+    on_play=lambda: set_playing(True),         # its events keep state in step
+    on_pause=lambda: set_playing(False),
+    on_timeupdate=set_at,                      # gives the time, in seconds
+)
+button("Pause" if playing else "Play", on_click=lambda: set_playing(not playing))`}
+                />
+
+                <H3 id="images">Images</H3>
+                <CodeBlock
+                  lang="python"
+                  code={`img(src="/photos/bike.jpg", alt="A red bicycle against a wall", width=1200, height=800)
+img(src="/divider.svg", alt="")                       # only decoration: a screen reader skips it
+img(src=photo["url"], alt=photo["caption"], loading="lazy", decoding="async")
+img(src="/photos/bike-small.jpg", srcset="/photos/bike-small.jpg 400w, /photos/bike.jpg 1200w",
+    sizes="(min-width: 768px) 50vw, 100vw", alt="A red bicycle")
+picture(
+    source(srcset="/photos/bike.avif", type="image/avif"),
+    img(src="/photos/bike.jpg", alt="A red bicycle"),
+)`}
+                />
+                <List>
+                  <li>
+                    <Strong>Give every image <C>alt=</C>.</Strong> Say what it shows. Write <C>alt=&quot;&quot;</C>{" "}
+                    for an image that is only decoration, so a screen reader skips it. An <C>img</C> with no{" "}
+                    <C>alt</C> at all is a warning from <C>spidder build</C>, <C>spidder dev</C> and{" "}
+                    <C>spidder check</C>.
+                  </li>
+                  <li>
+                    <C>width=</C> and <C>height=</C> keep the page from jumping as the image loads: the browser saves the
+                    space. A class can still size it.
+                  </li>
+                  <li>
+                    <C>loading=&quot;lazy&quot;</C> waits until the image is near the screen.{" "}
+                    <C>fetchpriority=&quot;high&quot;</C> hurries the one that matters most.
+                  </li>
+                  <li>
+                    <C>src</C>, <C>srcset</C> and <C>poster</C> are addresses like <C>href</C>: never a{" "}
+                    <C>javascript:</C> one, and put under your app&apos;s folder by <C>--base</C>.
+                  </li>
+                </List>
+                <P>
+                  <C>on_load</C> gives the image&apos;s own size, before any styling, as{" "}
+                  <C>{"{"}&quot;width&quot;: 1200, &quot;height&quot;: 800{"}"}</C>. <C>on_error</C> runs when it
+                  can&apos;t load, so you can show something else:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`size, set_size = state(None)
+broken, set_broken = state(False)
+
+p("The photo couldn't load") if broken else img(
+    src=photo["url"],
+    alt=photo["caption"],
+    on_load=set_size,                          # {"width": ..., "height": ...}
+    on_error=lambda: set_broken(True),
+)
+p(f"{size['width']} × {size['height']}") if size else None`}
+                />
+
+                <H3 id="video-and-audio">Video and audio</H3>
+                <P>
+                  Give one <C>src=</C>, or several <C>source</C> children in the order to try: the browser plays the
+                  first it can. <C>track</C> adds captions or subtitles from a WebVTT file. The attributes are
+                  HTML&apos;s:
+                </P>
+                <Table
+                  head={["Attribute", "Does"]}
+                  rows={[
+                    [<C key="a">controls=True</C>, "The browser's own play button, time bar and volume"],
+                    [<C key="a">poster=</C>, "An image shown before a video plays"],
+                    [<C key="a">preload=</C>, <><C key="b">&quot;none&quot;</C>, <C key="c">&quot;metadata&quot;</C> (enough to know the length) or <C key="d">&quot;auto&quot;</C></>],
+                    [<C key="a">loop=True</C>, "Starts again at the end"],
+                    [<C key="a">playsinline=True</C>, "Plays in the page on a phone, not full screen"],
+                    [<C key="a">muted=</C>, <>Follows state: <C key="b">muted=is_muted</C> mutes and unmutes it</>],
+                    [<C key="a">autoplay=True</C>, <>Starts on its own, but only if it is muted. See <A key="b" href="#autoplay">Autoplay</A></>],
+                  ]}
+                />
+
+                <H3 id="playback">Playback from state</H3>
+                <P>
+                  Four props say what a video or an audio is doing. Each is set again whenever the state it reads
+                  changes, so a button only changes state:
+                </P>
+                <Table
+                  head={["Prop", "Does"]}
+                  rows={[
+                    [<C key="a">paused=</C>, <>Plays or pauses it: <C key="b">paused=not playing</C></>],
+                    [<C key="a">current_time=</C>, "Seeks, in seconds"],
+                    [<C key="a">volume=</C>, "From 0 to 1. A value outside is kept within"],
+                    [<C key="a">playback_rate=</C>, <>Speed: <C key="b">1</C> as recorded, <C key="c">2</C> twice as fast. A new source keeps it</>],
+                  ]}
+                />
+                <P>
+                  The video can also change by itself: it ends, someone uses its <C>controls</C>, or the phone pauses it
+                  for a call. Its events tell you, so keep state in step with them. <C>on_play</C> and{" "}
+                  <C>on_pause</C> set <C>playing</C>, and <C>on_timeupdate</C> sets <C>at</C>, as in the example
+                  above.
+                </P>
+                <List>
+                  <li>
+                    <Strong>Seeking doesn&apos;t stutter.</Strong> <C>current_time=at</C> with{" "}
+                    <C>on_timeupdate=set_at</C> is a loop: the video says where it is, and state sends it there.
+                    spidder seeks only when the time is more than a quarter of a second from where the video is, so
+                    the loop does nothing until you move <C>at</C> yourself, from a slider or a Skip button.
+                  </li>
+                  <li>
+                    These props are only for <C>video</C> and <C>audio</C>. <C>paused=</C> on a <C>div</C> is a compile
+                    error, and so is <C>autoplay=</C> with <C>paused=</C>: both say whether it plays. Keep{" "}
+                    <C>paused=</C>.
+                  </li>
+                </List>
+
+                <H3 id="events">Events that give values</H3>
+                <P>
+                  On a <C>video</C> or an <C>audio</C>, these handlers may take one parameter, as a text field&apos;s{" "}
+                  <C>on_input</C> does. The others, such as <C>on_play</C>, <C>on_pause</C>, <C>on_ended</C>,{" "}
+                  <C>on_playing</C> and <C>on_waiting</C>, give nothing.
+                </P>
+                <Table
+                  head={["Handler", "Gives"]}
+                  rows={[
+                    [<><C key="a">on_timeupdate</C>, <C key="b">on_seeking</C>, <C key="c">on_seeked</C></>, "Where it is, in seconds, a float"],
+                    [<><C key="a">on_loadedmetadata</C>, <C key="b">on_durationchange</C></>, <>How long it is, in seconds. <C key="c">None</C> while unknown, <C key="d">inf</C> for a live stream</>],
+                    [<C key="a">on_volumechange</C>, "Its volume, from 0 to 1"],
+                    [<C key="a">on_ratechange</C>, "Its speed"],
+                    [<C key="a">on_progress</C>, "How far it has loaded from where it is, in seconds: what it can play without waiting"],
+                    [<C key="a">on_error</C>, "What went wrong, in a sentence you can show"],
+                    [<><C key="a">on_load</C>, on an <C key="b">img</C></>, <><C key="c">{"{"}&quot;width&quot;: ..., &quot;height&quot;: ...{"}"}</C>, its own size</>],
+                  ]}
+                />
+                <P>
+                  <C>on_error</C> runs once the video can&apos;t play: when its <C>src</C> fails, or when the last of its{" "}
+                  <C>source</C>s does. The sentence says why, such as &quot;The video can&apos;t be played: its file
+                  wasn&apos;t found, or its format isn&apos;t supported.&quot;, or that the network failed, or that the
+                  file is damaged.
+                </P>
+
+                <H3 id="autoplay">Autoplay</H3>
+                <P>
+                  Browsers don&apos;t start a video or an audio with sound before someone has clicked on the page. So{" "}
+                  <C>autoplay=True</C> works on a muted video, such as a background loop, and otherwise the video sits
+                  still. <C>spidder build</C> warns about <C>autoplay=True</C> without <C>muted=True</C>.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`video(src="/media/waves.mp4", autoplay=True, muted=True, loop=True, playsinline=True, aria_hidden="true")`}
+                />
+                <P>
+                  The same applies to <C>paused=False</C> set before anyone has clicked. When the browser refuses,
+                  spidder sends the video an <C>error</C> and a <C>pause</C>. <C>on_error</C> gets &quot;The browser
+                  wouldn&apos;t start the video before someone clicked on the page: start it from a button, or mute
+                  it.&quot;, and state that follows <C>on_pause</C> turns back, so the button says Play again.
+                  Started from a click, it plays.
+                </P>
+
+                <H3 id="testing">Testing</H3>
+                <P>
+                  In a test, no file plays and nothing loads by itself, so a test gives the same result each time.{" "}
+                  <C>fire()</C> says what happened. A found video reads <C>paused</C>, <C>current_time</C>,{" "}
+                  <C>duration</C>, <C>volume</C>, <C>muted</C> and <C>playback_rate</C>:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="tests/test_player.py"
+                  code={`from spidder.testing import click, fire, render
+
+from components.player import Player
+
+
+def test_plays_to_the_end():
+    screen = render(Player())
+    talk = screen.find(css="video")
+    fire(talk, "loadedmetadata", duration=20)
+    click(screen.find(role="button", name="Play"))
+    assert not talk.paused
+    fire(talk, "timeupdate", current_time=12.5)
+    assert screen.has(text="0:12 / 0:20")
+    fire(talk, "ended")                        # it pauses at the end, as a browser's does
+    assert screen.find(role="button", name="Play")
+
+
+def test_shows_the_photo_size():
+    screen = render(Photo())
+    fire(screen.find(role="img", name="A red bicycle"), "load", width=1200, height=800)
+    assert screen.has(text="1200 × 800")`}
+                />
+                <P>
+                  See <A href="/docs/testing#media">Testing</A> for what <C>fire()</C> takes.
+                </P>
+
+                <H3 id="not-built-in">Not built in</H3>
+                <List>
+                  <li>
+                    <C>embed</C> and <C>object</C> are left out on purpose: they run plugins and pages you don&apos;t
+                    control. Use <C>video</C>, <C>audio</C>, <C>img</C>, or an <C>iframe</C> with <C>sandbox=</C>.
+                  </li>
+                  <li>
+                    The camera and microphone, recording, Web Audio, streaming formats such as HLS, full screen and
+                    picture-in-picture are reached through <A href="/docs/javascript">Calling JavaScript</A>. Give the
+                    element <C>use=</C> to hand it to your JavaScript.
+                  </li>
+                </List>
       </>
     ),
   },
@@ -3034,6 +3270,7 @@ AssertionError: assert '1' == '3'
                     [<C key="a">press(field, &quot;Enter&quot;)</C>, "Presses a key. Enter in a text field sends its form"],
                     [<C key="a">submit(form)</C>, "Sends a form, given the form or anything in it"],
                     [<C key="a">pick(field, &quot;beach.jpg&quot;)</C>, <>Picks files on a file input; see <A key="b" href="#files">Files</A></>],
+                    [<C key="a">fire(video, &quot;ended&quot;)</C>, <>Says what a video, an audio or an image did by itself; see <A key="b" href="#media">Video, audio and images</A></>],
                   ]}
                 />
                 <P>
@@ -3238,6 +3475,39 @@ def test_uploads_what_was_picked():
     assert screen.has(text="Saved 2 photos")
     assert sent.requests[0].files == ["beach.jpg", "dog.png"]`}
                 />
+
+                <H3 id="media">Video, audio and images</H3>
+                <P>
+                  In a test, no file plays or loads, and nothing the browser&apos;s own loading reports is heard, so a
+                  test gives the same result each time. <C>fire(element, event)</C> says what a video, an audio or an
+                  image did, having first set what it reports. New in 0.20.0:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`fire(video, "loadedmetadata", duration=95)
+fire(video, "play")
+fire(video, "timeupdate", current_time=30)
+fire(video, "volumechange", volume=0.5, muted=True)
+fire(video, "ended")              # pauses it too, so on_pause runs, as in a browser
+fire(video, "error")              # its file wasn't found
+fire(img, "load", width=800, height=600)
+fire(img, "error")`}
+                />
+                <Table
+                  head={["On a found video or audio", "Is"]}
+                  rows={[
+                    [<C key="a">paused</C>, <><C key="b">True</C> or <C key="c">False</C></>],
+                    [<C key="a">current_time</C>, "Where it is, in seconds"],
+                    [<C key="a">duration</C>, <>How long it is, or <C key="b">None</C> until <C key="c">fire(video, &quot;loadedmetadata&quot;, duration=...)</C></>],
+                    [<><C key="a">volume</C>, <C key="b">muted</C>, <C key="c">playback_rate</C></>, "Its volume, from 0 to 1, whether it is muted, and its speed"],
+                  ]}
+                />
+                <P>
+                  The app&apos;s own <C>paused=</C>, <C>current_time=</C>, <C>volume=</C> and <C>playback_rate=</C>{" "}
+                  set these as they would in a browser, and the video answers with the events a browser sends:{" "}
+                  <C>click()</C> on a Play button that sets <C>paused=False</C> sends <C>play</C>, so{" "}
+                  <C>on_play</C> runs. See <A href="/docs/media#testing">Images, video and audio</A> for a whole test.
+                </P>
 
                 <H3 id="recipes">How do I test...</H3>
                 <P>
@@ -4523,6 +4793,19 @@ Checked 2 files: 2 errors.`}
                   when the app is built, and a file of helper functions needs no component of its own. A file that
                   nothing imports is not part of the build, so it is checked only if you name it.
                 </P>
+                <H3 id="warnings">Warnings</H3>
+                <P>
+                  A warning is code that builds and runs, but probably not as you meant. <C>spidder build</C> and{" "}
+                  <C>spidder dev</C> print them too, and still build.
+                </P>
+                <Table
+                  head={["Warning", "Why"]}
+                  rows={[
+                    [<>A class name put together from pieces, <C key="a">f&quot;bg-{"{tone}"}-100&quot;</C></>, <>Tailwind never sees it whole, so a production build has no CSS for it. See <A key="b" href="/docs/styling">Styling</A></>],
+                    [<>An <C key="a">img</C> without <C key="b">alt=</C></>, <>Someone who can&apos;t see it doesn&apos;t know what it shows. Say what it shows, or write <C key="c">alt=&quot;&quot;</C> for decoration. An <C key="d">area</C> with a link gets it too. From 0.20.0</>],
+                    [<><C key="a">autoplay=True</C> on a video or an audio with sound</>, <>Browsers don&apos;t start one before someone has clicked on the page. Add <C key="b">muted=True</C>, or start it from a button. From 0.20.0</>],
+                  ]}
+                />
                 <H3>In VS Code</H3>
                 <P>
                   The <A href={site.vscode}>spidder extension</A> underlines every error and warning where it is as you

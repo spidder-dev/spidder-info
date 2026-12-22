@@ -59,6 +59,7 @@ export function Uploads() {
       const __el16 = document.createElement("img");
       __el16.className = "aspect-square w-full rounded object-cover";
       __rt.effect(() => __rt.attr(__el16, "src", __rt.appUrl(__rt.preview(f.get()))));
+      __el16.setAttribute("alt", "");
       __el15.appendChild(__el16);
       const __el17 = document.createElement("span");
       __el17.className = "truncate";
