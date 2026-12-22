@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        var base = "/live/cookbook/page-titles/app";
+        history.replaceState(null, "", base + (location.hash.slice(1) || "/"));
+        function tell(kind, state) {
+          if (parent === window) return;
+          var at = location.pathname.slice(base.length) + location.search + location.hash;
+          parent.postMessage({ routerAt: { kind: kind, key: (state && state.spidder) || null, at: at } }, location.origin);
+        }
+        var push = history.pushState, replace = history.replaceState;
+        history.pushState = function (state) { push.apply(history, arguments); tell("push", state); };
+        history.replaceState = function (state) { replace.apply(history, arguments); tell("replace", state); };
+        addEventListener("popstate", function (event) { tell("pop", event.state); });
+        tell("load", null);
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page titles and focus · spidder cookbook</title>
+    <style>@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;--default-font-family:var(--font-sans)}body{margin:0;min-height:100dvh}#app{min-height:100dvh;display:flex}</style>
+    <meta name="spidder-base" content="/live/cookbook/page-titles/app/" />
+    <link rel="stylesheet" href="/live/cookbook/page-titles/app/styles.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      import { mount, App } from "/live/cookbook/page-titles/app/app.js";
+      mount(App, document.getElementById("app"));
+    </script>
+  </body>
+</html>

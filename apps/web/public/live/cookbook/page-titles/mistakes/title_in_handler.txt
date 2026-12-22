@@ -1,0 +1,5 @@
+error: `page_title()` goes in the component's body, on a line of its own, not in a handler or helper. It follows the state it reads, so a handler changes the title by setting that state
+  --> title_in_handler.py:11:9
+   |
+11 |         page_title("Inbox · Relay")
+   |         ^
