@@ -1,0 +1,5 @@
+error: `indeterminate` is not an attribute spidder knows for `input(...)`: write `aria_...` or `data_...` for others, or name the attribute in an issue
+  --> indeterminate.py:12:75
+   |
+12 |             input(type="checkbox", checked=len(selected) == len(TICKETS), indeterminate=some,
+   |                                                                           ^
