@@ -130,7 +130,11 @@ def VideoPlayer():
         set_volume(level / 100)
         set_muted(False)
 
-    icon_button = "grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white @md:size-9"
+    # The controls size themselves by the player's width, not the screen's: a small player has smaller buttons,
+    # and the skip buttons and speed give way first.
+    button_look = "size-8 shrink-0 cursor-pointer place-items-center rounded-full text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white @md:size-9"
+    icon_button = "grid " + button_look
+    skip_button = "hidden @xs:grid " + button_look
 
     return section(
         # Escape closes the chapters list from anywhere in the player, the Chapters button included.
@@ -293,8 +297,8 @@ def VideoPlayer():
                                         on_click=lambda: set_playing(not playing),
                                         className=icon_button,
                                     ),
-                                    button(Glyph(BACK, solid=False), aria_label="Back 5 seconds", on_click=lambda: go_to(at - SKIP), className="hidden @xs:grid " + icon_button),
-                                    button(Glyph(FORWARD, solid=False), aria_label="Forward 5 seconds", on_click=lambda: go_to(at + SKIP), className="hidden @xs:grid " + icon_button),
+                                    button(Glyph(BACK, solid=False), aria_label="Back 5 seconds", on_click=lambda: go_to(at - SKIP), className=skip_button),
+                                    button(Glyph(FORWARD, solid=False), aria_label="Forward 5 seconds", on_click=lambda: go_to(at + SKIP), className=skip_button),
                                     div(
                                         className="flex items-center",
                                         children=[
@@ -346,7 +350,7 @@ def VideoPlayer():
                                         value=speed,
                                         aria_label="Speed",
                                         on_change=set_speed,
-                                        className="ml-1 hidden shrink-0 cursor-pointer appearance-none rounded-full bg-white/10 px-2.5 py-1.5 text-xs font-medium tabular-nums text-white [text-align-last:center] transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white @2xs:block @md:ml-1.5 @md:px-3",
+                                        className="ml-1 hidden shrink-0 cursor-pointer appearance-none rounded-full bg-white/10 px-2.5 py-1.5 text-xs font-medium tabular-nums text-white [text-align-last:center] transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white @3xs:block @md:ml-1.5 @md:px-3",
                                     ),
                                 ],
                             ),
