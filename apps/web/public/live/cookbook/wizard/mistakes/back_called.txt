@@ -1,0 +1,5 @@
+error: callback prop `on_click` takes a lambda or another callback prop, e.g. `on_click=lambda: set_count(count + 1)`
+  --> back_called.py:15:37
+   |
+15 |             Button("Back", on_click=go(step - 1), variant="ghost"),
+   |                                     ^

@@ -1,0 +1,5 @@
+error: `on_change` takes the function to run when it happens: a `def` of the component's, `on_change=save`; a lambda that calls a state setter, a callback prop or a function of the component's, `on_change=lambda: set_count(count + 1)`; or a setter, where the event gives a value (`on_input`, `on_change`): `on_input=set_text`. To do more than one thing, write a `def` and pass it
+  --> two_setters_in_a_lambda.py:11:41
+   |
+11 |         select(value=country, on_change=lambda picked: set_country(picked) and set_city(""), aria_label="Country",
+   |                                         ^
