@@ -8,7 +8,7 @@ page. Sign out and the private pages close again.
 
 from urllib.parse import urlencode
 
-from spidder import Router, a, button, component, div, form, h1, h2, header, li, location, main, nav, navigate, on_mount, p, span, state, ul
+from spidder import Router, a, button, component, div, focus, form, h1, h2, header, li, location, main, nav, navigate, on_mount, p, span, state, ul
 from spidder.ui import Alert, Avatar, Badge, Button, Icon, TextField
 
 PANEL = "rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] sm:p-8"
@@ -250,6 +250,13 @@ def Login():
         else:
             set_wrong(True)
 
+    def use_demo():
+        set_email(DEMO["email"])
+        set_password(DEMO["password"])
+        set_wrong(False)
+        # On to Sign in, so Enter or a click sends it.
+        focus("sign-in")
+
     return div(
         className="mx-auto w-full max-w-sm py-6",
         children=[
@@ -268,13 +275,19 @@ def Login():
                     TextField(email, on_input=set_email, label="Email", type="email", autocomplete="username"),
                     TextField(password, on_input=set_password, label="Password", type="password", autocomplete="current-password"),
                     Alert("Couldn't sign you in", "That email and password don't match.", tone="error") if wrong else None,
-                    Button("Sign in", type="submit", className="w-full"),
+                    Button("Sign in", type="submit", className="w-full", id="sign-in"),
                 ],
             ),
-            p(
-                className="mt-5 text-center text-xs text-zinc-500",
-                children=[span("Try "), span("ada@ledger.app", className="font-mono text-zinc-800"), span(" with "),
-                          span("ledger", className="font-mono text-zinc-800")],
+            div(
+                className="mt-5 flex flex-col items-center gap-3",
+                children=[
+                    p(
+                        className="text-center text-xs text-zinc-500",
+                        children=[span("Try "), span(DEMO["email"], className="font-mono text-zinc-800"), span(" with "),
+                                  span(DEMO["password"], className="font-mono text-zinc-800")],
+                    ),
+                    Button("Use demo account", on_click=use_demo, variant="secondary", size="sm", icon="user"),
+                ],
             ),
         ],
     )

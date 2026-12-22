@@ -608,6 +608,12 @@ function uniqueId(prefix=""){
 LAST_ID+=1;
 return prefix?`${prefix}-sp${LAST_ID}`:`sp${LAST_ID}`;
 }
+function focus(id){
+queueMicrotask(function focusNow(){
+if(flushing)return queueMicrotask(focusNow);
+document.getElementById(str(id))?.focus();
+});
+}
 function onMount(fn){
 const alive=lifetime();
 queueMicrotask(()=>{
@@ -1298,7 +1304,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{effect,attr,mergeClasses,str,pyGet,when,each,computed,pyUpper,pyJoin,pySlice,pySplit,pyItem,pyMod,pyFind,len,pyAt,uniqueId,value,signal,tuple,pyFormat,pyStartswith,urlPath,urlQuery,truthy,pyUrlencode,onMount,navigate,appUrl,pySum,contains,pyKey,eq,pyPosition,pyLower,pyStrip,router,mount};
+return{effect,attr,mergeClasses,str,pyGet,when,each,computed,pyUpper,pyJoin,pySlice,pySplit,pyItem,pyMod,pyFind,len,pyAt,uniqueId,value,signal,tuple,pyFormat,pyStartswith,urlPath,urlQuery,truthy,pyUrlencode,onMount,navigate,appUrl,pySum,contains,pyKey,eq,pyPosition,pyLower,pyStrip,focus,router,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -1910,6 +1916,13 @@ set_wrong(true);
 }
 return null;
 }
+function use_demo(){
+set_email(__rt.pyKey(DEMO,"email"));
+set_password(__rt.pyKey(DEMO,"password"));
+set_wrong(false);
+__rt.focus("sign-in");
+return null;
+}
 const __el1=document.createElement("div");
 __el1.className="mx-auto w-full max-w-sm py-6";
 const __el2=document.createElement("div");
@@ -1941,29 +1954,34 @@ return __txt12;
 return __c11;
 },null);
 __el7.appendChild(__show10);
-const __c13=Button({label:()=>"Sign in",type:()=>"submit",className:()=>"w-full"});
+const __c13=Button({label:()=>"Sign in",type:()=>"submit",className:()=>"w-full",id:()=>"sign-in"});
 __el7.appendChild(__c13);
 __el1.appendChild(__el7);
-const __el14=document.createElement("p");
-__el14.className="mt-5 text-center text-xs text-zinc-500";
-const __el15=document.createElement("span");
-const __txt16=document.createTextNode("Try ");
-__el15.appendChild(__txt16);
+const __el14=document.createElement("div");
+__el14.className="mt-5 flex flex-col items-center gap-3";
+const __el15=document.createElement("p");
+__el15.className="text-center text-xs text-zinc-500";
+const __el16=document.createElement("span");
+const __txt17=document.createTextNode("Try ");
+__el16.appendChild(__txt17);
+__el15.appendChild(__el16);
+const __el18=document.createElement("span");
+__el18.className="font-mono text-zinc-800";
+const __txt19=document.createTextNode(__rt.str(__rt.pyKey(DEMO,"email")));
+__el18.appendChild(__txt19);
+__el15.appendChild(__el18);
+const __el20=document.createElement("span");
+const __txt21=document.createTextNode(" with ");
+__el20.appendChild(__txt21);
+__el15.appendChild(__el20);
+const __el22=document.createElement("span");
+__el22.className="font-mono text-zinc-800";
+const __txt23=document.createTextNode(__rt.str(__rt.pyKey(DEMO,"password")));
+__el22.appendChild(__txt23);
+__el15.appendChild(__el22);
 __el14.appendChild(__el15);
-const __el17=document.createElement("span");
-__el17.className="font-mono text-zinc-800";
-const __txt18=document.createTextNode("ada@ledger.app");
-__el17.appendChild(__txt18);
-__el14.appendChild(__el17);
-const __el19=document.createElement("span");
-const __txt20=document.createTextNode(" with ");
-__el19.appendChild(__txt20);
-__el14.appendChild(__el19);
-const __el21=document.createElement("span");
-__el21.className="font-mono text-zinc-800";
-const __txt22=document.createTextNode("ledger");
-__el21.appendChild(__txt22);
-__el14.appendChild(__el21);
+const __c24=Button({label:()=>"Use demo account",on_click:use_demo,variant:()=>"secondary",size:()=>"sm",icon:()=>"user"});
+__el14.appendChild(__c24);
 __el1.appendChild(__el14);
 return __el1;
 }

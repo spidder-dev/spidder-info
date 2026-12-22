@@ -11,6 +11,9 @@ from typing import Callable
 from spidder import component, state, post, focus, unique_id, code, div, form, h1, h2, p, span
 from spidder.ui import Alert, Avatar, Button, Checkbox, Icon, TextField
 
+# The one account the server knows. The demo shows it under the card, with a button that fills it in.
+DEMO = {"email": "ada@example.com", "password": "analytical"}
+
 # The panel both views sit in.
 PANEL = "rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] sm:p-8"
 
@@ -78,15 +81,21 @@ def Dashboard(account: dict, heading: str, on_signed_out: Callable[[], None]):
 
 
 @component
-def Demo():
-    """The account to try, under the card."""
-    return p(
-        className="mt-6 text-center text-sm text-zinc-500",
+def Demo(on_use: Callable[[], None]):
+    """The account to try, under the card, and a button that fills it in."""
+    return div(
+        className="mt-6 flex flex-col items-center gap-3",
         children=[
-            span("Try "),
-            code("ada@example.com", className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10"),
-            span(" with "),
-            code("analytical", className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10"),
+            p(
+                className="text-center text-sm text-zinc-500",
+                children=[
+                    span("Try "),
+                    code(DEMO["email"], className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10"),
+                    span(" with "),
+                    code(DEMO["password"], className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10"),
+                ],
+            ),
+            Button("Use demo account", on_click=on_use, variant="secondary", size="sm", icon="user"),
         ],
     )
 
@@ -106,6 +115,13 @@ def Login():
         set_tried(False)
         set_account(answer)
         focus(f"{ids}-welcome")
+
+    def use_demo():
+        set_email(DEMO["email"])
+        set_password(DEMO["password"])
+        set_tried(False)
+        # On to Sign in, so Enter or a click sends it.
+        focus(f"{ids}-submit")
 
     def signed_out():
         set_account(None)
@@ -149,10 +165,10 @@ def Login():
                         ),
                         Checkbox(show, on_change=set_show, label="Show password"),
                         Alert("Couldn't sign you in", problem(error), tone="error") if error and not signing_in else None,
-                        Button("Signing in…" if signing_in else "Sign in", type="submit", loading=signing_in, className="w-full"),
+                        Button("Signing in…" if signing_in else "Sign in", type="submit", loading=signing_in, className="w-full", id=f"{ids}-submit"),
                     ],
                 ),
-                Demo(),
+                Demo(on_use=use_demo),
             ],
         )
     )

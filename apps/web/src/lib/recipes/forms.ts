@@ -132,7 +132,7 @@ TextField(confirm, on_input=set_confirm, label="Confirm password", type="passwor
     exportName: "Login",
     server: true,
     intro:
-      "A sign-in card that talks to a real login route. The button says **Signing in…** while the server checks, a wrong password comes back as a plain sentence, and five wrong tries in a minute get a polite \"wait\". Once the server says yes, the dashboard takes the card's place, and **Sign out** brings it back with the password emptied. The server keeps the session in a cookie that scripts can't read. Try ada@example.com with the password analytical, then take the server down under the preview.",
+      "A sign-in card that talks to a real login route. The button says **Signing in…** while the server checks, a wrong password comes back as a plain sentence, and five wrong tries in a minute get a polite \"wait\". Once the server says yes, the dashboard takes the card's place, and **Sign out** brings it back with the password emptied. The server keeps the session in a cookie that scripts can't read. Try ada@example.com with the password analytical, or press **Use demo account** under the card to fill them in, then take the server down under the preview.",
     uses: [
       { label: "post", href: "/docs/sending" },
       { label: "Forms", href: "/docs/forms" },
