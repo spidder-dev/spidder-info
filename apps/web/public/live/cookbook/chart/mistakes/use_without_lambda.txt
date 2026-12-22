@@ -1,0 +1,5 @@
+error: `use=` takes a lambda of one name, the element, that calls JavaScript: `use=lambda el: draw_chart(el, points)`
+  --> use_without_lambda.py:13:38
+   |
+13 |     return div(className="h-64", use=draw_chart)
+   |                                      ^

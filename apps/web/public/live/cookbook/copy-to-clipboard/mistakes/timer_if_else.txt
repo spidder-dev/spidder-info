@@ -1,0 +1,5 @@
+error: unsupported expression: non-list children
+  --> timer_if_else.py:24:17
+   |
+24 |             div(children=[CopiedFor(2, on_done=lambda: set_over(copies), key=copies)] if showing else []),
+   |                 ^
