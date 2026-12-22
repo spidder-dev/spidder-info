@@ -11,6 +11,7 @@ export function LiveExample({
   bundle = false,
   light = false,
   showWrites = true,
+  wide = false,
 }: {
   src: string;
   exportName: string;
@@ -21,6 +22,11 @@ export function LiveExample({
   light?: boolean;
   /** Show the running count of DOM writes. Off where the count isn't the point. */
   showWrites?: boolean;
+  /**
+   * Give the demo the frame's whole width, centred, rather than its own. For demos with no width of their own
+   * until something loads, such as a video or an image.
+   */
+  wide?: boolean;
 }) {
   const [writes, setWrites] = useState(0);
   const onWrite = useCallback(() => setWrites((w) => w + 1), []);
@@ -49,7 +55,7 @@ export function LiveExample({
             : "flex min-h-[220px] transform-gpu items-center justify-center bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:18px_18px] px-6 py-12"
         }
       >
-        <LiveSpidder src={src} bundle={bundle} exportName={exportName} onWrite={onWrite} />
+        <LiveSpidder src={src} bundle={bundle} exportName={exportName} onWrite={onWrite} className={wide ? "flex w-full justify-center" : undefined} />
       </div>
     </div>
   );

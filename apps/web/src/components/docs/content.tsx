@@ -43,7 +43,7 @@ const features = [
   ["Components across files", "`from ui import Button` is a plain Python import. Calls are checked against the other file's real signatures."],
   ["Small release builds", "`--release` ships one minified file with only the runtime your app uses."],
   ["Forms", "A handler receives what was typed, ticked, picked or pressed. Submitting never reloads the page."],
-  ["A component library", "`spidder.ui`: thirty-two accessible components, written in spidder, checked like your own."],
+  ["A component library", "`spidder.ui`: thirty-five accessible components, written in spidder, checked like your own."],
   ["Timers that clean up", "`every` and `after` belong to their component and stop when it leaves. There is no cleanup to forget."],
   ["Loading data", "`fetch(url)` gives data, loading and error, and fetches again when state its URL reads changes. No dependency list."],
   ["Sending data", "`post`, `put`, `patch` and `delete` give a function that sends, with no double submits, and `then=reload` to refresh."],
@@ -3953,7 +3953,7 @@ def Search():
     body: () => (
       <>
                 <P>
-                  <C>spidder.ui</C> is a library of thirty-two components that look good with no styling of your own. It is one
+                  <C>spidder.ui</C> is a library of thirty-five components that look good with no styling of your own. It is one
                   file of ordinary spidder components, shipped inside the compiler and compiled with your app, so every
                   call is checked like your own components&apos; and a release build keeps only the ones you use, and the helpers they call.
                 </P>
