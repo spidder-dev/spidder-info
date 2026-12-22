@@ -84,11 +84,24 @@ def test_escape_or_the_video_closes_the_list():
     press(chapters.find(role="button", name="A low tone, from 0:00"), "Escape")
     assert not screen.has(css="ol")
     assert screen.find(role="button", name="Chapters").focused
+    # From the Chapters button itself, as right after opening it.
+    open_chapters(screen)
+    press(screen.find(role="button", name="Chapters"), "Escape")
+    assert not screen.has(css="ol")
     open_chapters(screen)
     # A click on the video closes the list without playing.
     click(clip)
     assert not screen.has(css="ol")
     assert clip.paused
+
+
+def test_the_close_button_closes_the_list():
+    # On a phone there is no Escape key; the list has its own Close button.
+    screen, _ = loaded()
+    open_chapters(screen)
+    click(screen.find(role="button", name="Close chapters"))
+    assert not screen.has(css="ol")
+    assert screen.find(role="button", name="Chapters").focused
 
 
 def test_the_seek_bar_moves_it():
