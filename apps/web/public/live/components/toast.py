@@ -31,6 +31,6 @@ def ToastDemo():
                     ),
                 ],
             ),
-            Toast(message, on_close=lambda: set_message(""), seconds=3, tone=tone, title=title) if message else None,
+            Toast(message, on_close=lambda: set_message(""), tone=tone, title=title) if message else None,
         ],
     )

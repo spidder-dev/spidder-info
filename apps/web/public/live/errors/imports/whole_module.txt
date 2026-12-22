@@ -1,0 +1,5 @@
+error: `import widgets` imports the whole module, and spidder imports names, not whole modules: import what this file uses by name, `from widgets import ...`
+  --> app.py:2:8
+  |
+2 | import widgets
+  |        ^

@@ -9,21 +9,21 @@ export function Checklist() {
   __el1.className = "flex w-80 max-w-full flex-col gap-3";
   const __el2 = document.createElement("ul");
   __el2.className = "flex flex-col gap-1.5";
-  const __list3 = __rt.each(() => steps.get(), (s) => s["id"], (s) => {
+  const __list3 = __rt.each(() => steps.get(), (s) => __rt.pyKey(s, "id"), (s) => {
     const __el4 = document.createElement("li");
     __el4.className = "flex items-center justify-between rounded-lg border border-white/10 px-3 py-2 text-sm";
     const __el5 = document.createElement("span");
-    __rt.effect(() => __rt.attr(__el5, "class", (__rt.truthy(s.get()["done"]) ? "text-zinc-500 line-through" : "text-zinc-200")));
+    __rt.effect(() => __rt.attr(__el5, "class", (__rt.truthy(__rt.pyKey(s.get(), "done")) ? "text-zinc-500 line-through" : "text-zinc-200")));
     const __txt6 = document.createTextNode("");
-    __rt.effect(() => { __txt6.data = __rt.str(s.get()["text"]); });
+    __rt.effect(() => { __txt6.data = __rt.str(__rt.pyKey(s.get(), "text")); });
     __el5.appendChild(__txt6);
     __el4.appendChild(__el5);
     const __el7 = document.createElement("button");
     __el7.className = "text-xs text-zinc-400 underline";
-    __rt.effect(() => __rt.attr(__el7, "aria-label", (__rt.truthy(s.get()["done"]) ? "Mark not done" : "Mark done")));
-    __el7.addEventListener("click", () => set_steps(steps.get().map((x) => (__rt.eq(x["id"], s.get()["id"]) ? ({...x, "done": (!__rt.truthy(x["done"]))}) : x))));
+    __rt.effect(() => __rt.attr(__el7, "aria-label", (__rt.truthy(__rt.pyKey(s.get(), "done")) ? "Mark not done" : "Mark done")));
+    __el7.addEventListener("click", () => set_steps(steps.get().map((x) => (__rt.eq(__rt.pyKey(x, "id"), __rt.pyKey(s.get(), "id")) ? ({...x, "done": (!__rt.truthy(__rt.pyKey(x, "done")))}) : x))));
     const __txt8 = document.createTextNode("");
-    __rt.effect(() => { __txt8.data = __rt.str((__rt.truthy(s.get()["done"]) ? "undo" : "done")); });
+    __rt.effect(() => { __txt8.data = __rt.str((__rt.truthy(__rt.pyKey(s.get(), "done")) ? "undo" : "done")); });
     __el7.appendChild(__txt8);
     __el4.appendChild(__el7);
     return __el4;
@@ -32,8 +32,8 @@ export function Checklist() {
   __el1.appendChild(__el2);
   const __el9 = document.createElement("button");
   __el9.className = "rounded-lg bg-red-600 px-3 py-1.5 text-xs text-white disabled:cursor-not-allowed disabled:opacity-40";
-  __rt.effect(() => __rt.attr(__el9, "disabled", (!__rt.truthy(steps.get().filter((s) => __rt.truthy(s["done"]))))));
-  __el9.addEventListener("click", () => set_steps(steps.get().filter((s) => (!__rt.truthy(s["done"])))));
+  __rt.effect(() => __rt.attr(__el9, "disabled", (!__rt.truthy(steps.get().filter((s) => __rt.truthy(__rt.pyKey(s, "done")))))));
+  __el9.addEventListener("click", () => set_steps(steps.get().filter((s) => (!__rt.truthy(__rt.pyKey(s, "done"))))));
   const __txt10 = document.createTextNode("Clear finished");
   __el9.appendChild(__txt10);
   __el1.appendChild(__el9);

@@ -12,12 +12,11 @@ import { chapterMetadata } from "@/lib/metadata";
 export const metadata = chapterMetadata("standard-library");
 
 export default async function Page() {
-  const [journal, shuffleState, defaultdictLambda, notCompiled, deque] = await Promise.all([
+  const [journal, shuffleState, defaultdictLambda, notCompiled] = await Promise.all([
     readLearnDemo("journal"),
     readError("stdlib_shuffle_state"),
     readError("stdlib_defaultdict_lambda"),
     readError("stdlib_not_compiled"),
-    readError("stdlib_deque"),
   ]);
 
   return (
@@ -49,8 +48,7 @@ def next_week():
     return date.today() + timedelta(days=7)`}
         />
         <P>
-          All three kinds of import work, in components, helpers and constants. These modules compile, from spidder
-          0.17.0:
+          All three kinds of import work, in components, helpers and constants. These modules compile:
         </P>
         <Table
           head={["Module", "For"]}
@@ -62,11 +60,15 @@ def next_week():
             [<><C key="a">re</C>, <C key="b">string</C></>, "patterns in text; the sets of letters, digits and punctuation"],
             [<C key="a">json</C>, "turning data into text and back"],
             [<C key="a">random</C>, "dice, shuffles and picks"],
+            [<><C key="a">zoneinfo</C>, <C key="b">time</C></>, "a date and time in a named time zone; timing things (from 0.19.0)"],
+            [<C key="a">uuid</C>, "ids that no one else will pick (from 0.19.0)"],
+            [<><C key="a">collections.deque</C>, <C key="b">namedtuple</C>, <C key="c">typing.NamedTuple</C></>, "a queue with two ends; small tuples with named fields (from 0.19.0)"],
+            [<><C key="a">statistics.NormalDist</C>, <C key="b">functools.partial</C></>, "a bell curve; a function with some arguments filled in (from 0.19.0)"],
           ]}
         />
         <Definition term="CPython's answers">
           Each function gives what the same call gives in CPython, the Python you run in a terminal, and raises the same
-          error with the same message. spidder&apos;s tests run 957 calls in both and compare them, one by one.
+          error with the same message. spidder&apos;s tests run 1068 calls in both and compare them, one by one.
         </Definition>
         <P>
           An import costs nothing until you call something. An app that calls <C>randint</C> ships <C>randint</C> and
@@ -243,8 +245,8 @@ read("[1, 2")       # "That isn't JSON: Expecting ',' delimiter: line 1 column 6
               <Strong>
                 <C>statistics</C>:
               </Strong>{" "}
-              <C>lengths</C> gives the mean and median length. The median is formatted with <C>:.1f</C>, since a
-              whole-valued float shows as an int in spidder.
+              <C>lengths</C> gives the mean and median length. The median is formatted with <C>:.1f</C>, so it
+              always shows one decimal place, whether the middle length is a whole number or not.
             </li>
             <li>
               <Strong>
@@ -291,7 +293,6 @@ read("[1, 2")       # "That isn't JSON: Expecting ',' delimiter: line 1 column 6
               { id: "stdlib_shuffle_state", label: "Shuffling state", file: "stdlib_shuffle_state.py", output: shuffleState },
               { id: "stdlib_defaultdict_lambda", label: "A lambda for defaultdict", file: "stdlib_defaultdict_lambda.py", output: defaultdictLambda },
               { id: "stdlib_not_compiled", label: "A function not compiled yet", file: "stdlib_not_compiled.py", output: notCompiled },
-              { id: "stdlib_deque", label: "A class not compiled yet", file: "stdlib_deque.py", output: deque },
             ]}
           />
         </div>
@@ -307,9 +308,9 @@ read("[1, 2")       # "That isn't JSON: Expecting ',' delimiter: line 1 column 6
             Pass the type: <C>defaultdict(list)</C> does what <C>defaultdict(lambda: [])</C> does.
           </li>
           <li>
-            <Strong>A function or class that isn&apos;t compiled yet.</Strong> The error lists what the module does
-            have. <C>math.gamma</C>, <C>deque</C>, <C>namedtuple</C>, <C>zoneinfo</C> and <C>NormalDist</C> are among
-            those not compiled yet; a <C>@dataclass</C> does what a <C>namedtuple</C> does.
+            <Strong>A function that isn&apos;t compiled yet.</Strong> The error lists what the module does have.{" "}
+            <C>math.gamma</C> is one; <A href="/docs/stdlib">Standard library</A> lists every function that is
+            compiled, module by module.
           </li>
           <li>
             <Strong>A pattern JavaScript can&apos;t match.</Strong> Atomic groups <C>(?&gt;...)</C>, possessive repeats{" "}

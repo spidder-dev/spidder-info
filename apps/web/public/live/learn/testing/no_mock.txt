@@ -7,4 +7,4 @@ test_mistakes.py:29
     screen = render(Todos())
 RuntimeError: the app fetched GET /learn-api/todos, which no mock_fetch() answers: add mock_fetch("/learn-api/todos", json=...) before it is fetched
 
-1 failed, 0 passed in 0.32s
+1 failed, 0 passed in 0.40s

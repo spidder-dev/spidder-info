@@ -1,0 +1,5 @@
+error: `on_error` does not give a value, so its lambda takes no parameter: `on_error=lambda: ...`. A value comes with `on_input` and `on_change` (what was typed or picked), `on_keydown` and `on_keyup` (the key) and `on_drop` (the files dropped); on an image, `on_load` (its size)
+  --> image_error_reason.py:8:85
+  |
+8 |         img(src="/photos/dusk.jpg", alt="A gradient from indigo to pink.", on_error=lambda why: set_problem(why)),
+  |                                                                                     ^

@@ -1,0 +1,5 @@
+error: `verdict` is set on some paths through the block above but not all, so it may not exist here: give it a value before the block, or set it on every path
+  --> body_unset.py:9:26
+  |
+9 |     return p(f"{score}: {verdict}")
+  |                          ^

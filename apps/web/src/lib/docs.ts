@@ -22,6 +22,11 @@ export const docsToc = [
         description: "The one idea to hold on to: a component body runs once, builds real DOM nodes, and connects each reactive value to the nodes that show it.",
       },
       {
+        id: "how-it-works",
+        label: "How it works: live demo",
+        description: "Follow one counter from a Python file to one write on the page: how spidder's compiler parses, analyses and generates JavaScript at build time, and what runs in the browser when you click.",
+      },
+      {
         id: "comparison",
         label: "Compared with React",
         description: "If you have used React, most ideas map across directly: state, props, children, conditionals, lists and effects, side by side.",
@@ -92,6 +97,11 @@ export const docsToc = [
         description: "A keyword starting with on_ binds the DOM event of that name: on_click listens for click, on_submit for submit, and so on.",
       },
       {
+        id: "media",
+        label: "Images, video and audio",
+        description: "Show images with alt text and sizes, and play video and audio from state: paused=, current_time=, volume= and playback_rate=, with events that give the time, the length and what went wrong.",
+      },
+      {
         id: "forms",
         label: "Forms and input",
         description: "What a handler on a text field, select, checkbox, number input or file input receives: the control's value, never a browser event.",
@@ -115,6 +125,11 @@ export const docsToc = [
         id: "helpers",
         label: "Helpers and constants",
         description: "Constants and plain functions at the top of a file keep logic out of the view. They compile to a JavaScript const and function.",
+      },
+      {
+        id: "classes",
+        label: "Classes",
+        description: "Classes with __init__, methods, properties, one base class and dunder methods, dataclasses with methods, Enum, TypedDict and error classes, and why an object is changed only where no one else holds it.",
       },
     ],
   },
@@ -261,6 +276,16 @@ export const docsToc = [
 ] as const;
 
 export type DocsSectionId = (typeof docsToc)[number]["items"][number]["id"];
+
+/** Sections with a page of their own under app/docs/, instead of a body in docsContent. */
+export const docsOwnPages = ["how-it-works"] as const satisfies readonly DocsSectionId[];
+
+/** The sections docsContent writes, which the [section] route renders. */
+export type DocsContentId = Exclude<DocsSectionId, (typeof docsOwnPages)[number]>;
+
+export function isDocsContentId(id: DocsSectionId): id is DocsContentId {
+  return !(docsOwnPages as readonly DocsSectionId[]).includes(id);
+}
 
 /** Every section, flattened, for lookups by id. */
 export const docsSections: readonly { id: DocsSectionId; label: string; description: string }[] = docsToc.flatMap((g) => [...g.items]);

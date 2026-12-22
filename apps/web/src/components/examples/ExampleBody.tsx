@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/docs/CodeBlock";
 import { LiveExample } from "@/components/docs/LiveExample";
 import { A, C, List, P } from "@/components/docs/prose";
 import { StandInApi } from "@/components/learn/StandInApi";
+import { recipeHref, recipes } from "@/lib/cookbook";
 import { readDemo } from "@/lib/demos";
 import type { Example } from "@/lib/examples";
 import { chapterHref, chapterIndex, chapters } from "@/lib/learn";
@@ -18,6 +19,10 @@ function kb(bytes: number) {
 /** One example: what it puts together, the app running, its code, how it works, tasks to practise, and how to run it. */
 export async function ExampleBody({ example, size }: { example: Example; size: number }) {
   const file = `${example.id}.py`;
+  const recipe = example.recipe === undefined ? undefined : recipes.find((r) => r.id === example.recipe);
+  if (example.recipe !== undefined && recipe?.ready === undefined) {
+    throw new Error(`${example.id}: recipe "${example.recipe}" is not a ready recipe`);
+  }
   const dir = `spidder/${example.folder}`;
   const others = example.files ?? [];
   const [python, compiled, ...otherSources] = await Promise.all([
@@ -84,7 +89,7 @@ export async function ExampleBody({ example, size }: { example: Example; size: n
       <h3 className="mt-10 mb-1 text-[18px] font-semibold tracking-tight text-silk">Practise</h3>
       <P>
         Copy the code into <C>{file}</C>, run <C>spidder dev {file}</C>, and change it. Each task needs only what this
-        example already uses. Open a hint when you are stuck.
+        project already uses. Open a hint when you are stuck.
       </P>
       <ol className="my-5 flex flex-col gap-3">
         {example.practise.map((p, i) => (
@@ -151,6 +156,17 @@ export async function ExampleBody({ example, size }: { example: Example; size: n
             </A>
           ))}
         </span>
+        {recipe && (
+          <>
+            <span className="text-silk-3">For a real app</span>
+            <span>
+              <A href={recipeHref(recipe.id)}>
+                Recipe {String(recipe.number).padStart(2, "0")}: {recipe.title}
+              </A>
+              , the same kind of screen with its tests, ready to copy
+            </span>
+          </>
+        )}
       </div>
 
       <details className="mt-6 rounded-xl border border-white/[0.07] bg-white/[0.02] px-5 py-3">

@@ -4,6 +4,390 @@ What changed in each release of spidder on
 [PyPI](https://pypi.org/project/spidder/). Install or upgrade with
 `pip install -U spidder`.
 
+## 0.20.0
+
+Images, video and audio: state now plays, pauses and seeks a video or an
+audio, their events give the time, length and errors, `spidder test` can
+say what a video did, and two new warnings catch an image without `alt=`
+and a video that won't autoplay. Forty-one more HTML and SVG elements.
+`pip install -U spidder`.
+
+An app that doesn't use the new features builds to the same JavaScript as
+with 0.19.1, apart from the fixes below. **Changed** lists what a test or a
+build may now report differently.
+
+### Added
+
+- **Playback from state** (#211). `paused=`, `current_time=`, `volume=` and
+  `playback_rate=` on a `video` or an `audio` say what it is doing, as
+  `muted=` already did:
+
+  ```python
+  video(src="/talk.mp4", paused=not playing, current_time=at,
+        on_play=lambda: set_playing(True), on_pause=lambda: set_playing(False))
+  ```
+
+  - `current_time` seeks only when it is more than a quarter of a second
+    from where the media is, so `current_time=at` with
+    `on_timeupdate=set_at` doesn't stutter.
+  - When a browser refuses to start a video with sound before anyone has
+    clicked, `on_error` hears why and `on_pause` follows, so a Play button
+    goes back to Play.
+  - `paused=` on a `div`, `autoplay=` together with `paused=`, and
+    misspellings such as `current_tme=` are errors that say what to write.
+- **Media and image events give values** (#209), as `on_input` gives the
+  text:
+
+  | Event | Gives |
+  |---|---|
+  | `on_timeupdate`, `on_seeking`, `on_seeked` | where it is, in seconds |
+  | `on_loadedmetadata`, `on_durationchange` | its length: `None` while unknown, `inf` for a live stream |
+  | `on_volumechange` | the volume, 0 to 1 |
+  | `on_ratechange` | the speed |
+  | `on_progress` | how far it has loaded |
+  | `on_error` | what went wrong, in a sentence |
+  | `img(on_load=...)` | the image's own size: `{"width": ..., "height": ...}` |
+
+  A video with several `source`s reports an error only when the last one
+  fails. A handler that takes no parameter, `on_timeupdate=lambda: ...`,
+  still works.
+- **Testing media** (#215, #219, #222, #226):
+  - `fire(element, event, **values)` says what a video, an audio or an
+    image did: `fire(talk, "timeupdate", current_time=61.5)`,
+    `fire(photo, "load", width=800, height=600)`. `fire(video, "ended")`
+    sends `timeupdate`, `pause` and `ended`, in a browser's order.
+  - A found video or audio has `.paused`, `.current_time`, `.duration`,
+    `.volume`, `.muted` and `.playback_rate`.
+  - An app's own `paused=` and `current_time=` work in a test, so
+    `click()` on a Play button can be checked with `.paused`.
+- **Two warnings** (#217), printed by `spidder build`, `spidder dev` and
+  `spidder check` without stopping the build:
+  - `missing-alt`: an `img` without `alt=`, or an `area` link without one.
+    Write what it shows, or `alt=""` for decoration.
+  - `autoplay-with-sound`: a `video` or an `audio` with `autoplay=` and
+    no `muted=`, which browsers won't start.
+- **HTML and SVG elements** (#207):
+  - Text: `i`, `b`, `u`, `s`, `q`, `dfn`, `var`, `samp`, `bdi`, `bdo`,
+    `data`, `ruby`/`rt`/`rp`, `del_`, `hgroup`, `search`, `menu`.
+  - Image maps: `map_`, `area`, with `usemap`, `coords` and `shape`.
+  - SVG: `use`, `image`, `symbol`, `mask`, `pattern`, `marker`,
+    `text_path`, `foreign_object`, `filter_` and twelve filter effects
+    (`fe_gaussian_blur`, `fe_drop_shadow` and others).
+  - `crossorigin` and `fetchpriority` on images and media.
+  - `del`, `map` and `filter` belong to Python, so they take a trailing
+    `_`, as `for_` does. A new name gives way to one the app already uses.
+  - `embed` and `object` are left out on purpose; SECURITY.md says why.
+
+### Changed
+
+- **New warnings** (#217). An app with an `img` that has no `alt=` now
+  prints a `missing-alt` warning. The build still succeeds, and
+  `spidder check` still exits 0.
+- **A test's page ignores the browser's own media and image events**
+  (#215). In `spidder test`, a video, an audio or an image only does what
+  the test says with `fire()`, so a file that loads in some runs can't make
+  a test pass one run and fail the next. A test that waited for a real
+  image to load should `fire()` its `load`.
+- **`find()` matches an `audio` with no `controls`** (#226) while its
+  parent is visible. A person never sees it, but an app's own buttons play
+  it, so a test needs it. Its `visible` is still `False`.
+
+### Fixed
+
+- A key pressed on a `video`, an `audio` or a file input reached
+  `on_keydown` as the media's time or the picked files. It now gets the
+  key, as on any other element (#224).
+- The class-name warning reported whole names spaced inside a conditional,
+  such as `"flex" + ("" if ok else " border-b")` (#229).
+- `spidder dev` missed a file saved while it was starting or rebuilding,
+  until the next save (#180).
+
+## 0.19.1
+
+Name the browser tab with `page_title()`, see what the server said when a
+request fails, pass a `def` to `then=`, and ship less of `datetime`.
+Clearer errors for a request or a call in a handler, and the built-in
+`spidder.ui` from spidder-ui 0.8.0. `pip install -U spidder`.
+
+Two kinds of code that never worked are now errors when the app compiles:
+a top-level line that would never run, and a dict's key read as an
+attribute. **Fixed** and **Changed** below say what to write instead.
+
+### Added
+
+- `page_title(text)`, on a line of a component's body, names the browser
+  tab while the component is on the page, and follows the state `text`
+  reads: `page_title(f"{user['name']} · Orbit")`. When the component
+  leaves, the title goes back to what it was. It is `page_title`, not
+  `title`, because `title` is SVG's element. In `spidder test`,
+  `screen.title` reads it (#170).
+- `then=` and `optimistic=` take a `def` of the component's by name, as
+  event handlers do: `then=saved` instead of
+  `then=lambda answer: saved(answer)`. It gets the answer (or the body
+  sent) and takes at most one parameter (#174).
+
+### Changed
+
+- A failed request's error keeps what the server said after its status:
+  `"422 Unprocessable Content: name is required"` instead of
+  `"422 Unprocessable Content"`, so `error.startswith("422")` still
+  works. It is read from a JSON body's `detail` (FastAPI's, including its
+  list of errors), `message` or `error`, or from a text/plain body, up to
+  300 characters; HTML error pages are left out, and so is a message that
+  only repeats the status. `fetch`, `post`, `put`, `patch`, `delete` and
+  uploads all do this (#169).
+- Reading a key of a dict as an attribute, `ACCOUNT.name`, is an error
+  when the app compiles, so `spidder check` reports it. It raised
+  `AttributeError` when the page ran. Write `ACCOUNT["name"]`, or
+  `ACCOUNT.get("name")` for a key that may be missing. This applies when
+  the value is surely a dict: a dict literal, a constant or a prop
+  annotated `dict`, or a call such as `dict(...)` or `Counter(...)`. A
+  state is not checked, and a dict's own methods (`ACCOUNT.items`) are
+  fine (#175).
+- Errors say more:
+  - A request made in a handler (`put(...)` inside `def save():`) says it
+    goes on a line of the component's body and shows the line to write. It
+    used to call `put()` unsupported (#173).
+  - A handler that was called instead of passed, `on_click=save()`, says
+    to pass the function, or for a setter with a value event, the setter
+    itself. The message that lists what a handler can be names a `def`
+    first (#172).
+  - A call spidder doesn't know no longer lists builtins, a list that was
+    out of date; it points to "Everyday Python" in the README (#173).
+- A release build ships less of `datetime` when an app uses little of it:
+  `datetime.now().strftime("%H:%M")` is 5.7 KB gzipped instead of 8.0 KB.
+  The arithmetic, ordering and `==` of dates, times, timedeltas,
+  `Counter`s, `NormalDist`, UUIDs and `re` patterns ship only with an app
+  that adds, orders or compares values (#176).
+- The built-in `spidder.ui` is taken from components v0.8.0 (7444ac4),
+  spidder-ui 0.8.0: `Button` takes an `id`, so `focus()` can move to it,
+  and `Icon` has ten more icons for app shells, from spidder-ui 0.7.0.
+  `pip install spidder` needs `spidder-ui>=0.8.0` (#159, #177).
+- `spidder new`'s starter page links to the practice projects on
+  spidder.in, and the README's links name the Cookbook (#160).
+
+### Fixed
+
+- A top-level line that is not a definition, such as `PEOPLE.sort()`, a
+  `for` loop or a bare call, was left out of the build without a word,
+  where Python runs it when the file loads. It is now an error that says
+  what to write instead, such as sorting it where it is made:
+  `PEOPLE = sorted([...])`. `if __name__ == "__main__":` and
+  `if TYPE_CHECKING:` blocks are still allowed. A component's body that
+  changes a constant in place, `PEOPLE.sort()`, says to make a sorted copy,
+  `people = sorted(PEOPLE)` (#171).
+
+### Size
+
+Gzipped release builds of the 42 examples and fixtures of 0.19.0 and
+three one-component apps, against 0.19.0 with spidder-ui 0.7.0: 33 are
+the same size. An app that makes requests is 270 to 293 B larger, for the
+server's message, and one with a `Button` 5 to 23 B, for its `id`. The
+records and standard-library fixtures, which use dates, are 205 and 258 B
+smaller. In all, +1.3 KB (+0.36%) over the 45 apps.
+
+## 0.19.0
+
+Much more of Python compiles: classes, `match`, generators,
+comprehensions of every kind, dict keys that are not strs, blocks and
+functions in a component's body, and seven more standard-library modules.
+There is a new `spidder deploy` command, and the built-in `spidder.ui` comes
+from spidder-ui 0.6.0.
+
+Three changes can make an app that works today behave differently, as
+Python would: a missing literal key or position now raises, a whole float
+shows its `.0`, and dict keys keep their type. **Changed** below says what
+to write instead. Release bundles grow by 55 B to 0.9 KB gzipped.
+
+### Added
+
+- **HTML and SVG** (#134):
+  - Elements: `details`, `summary`, `figure`, `blockquote`, `dl`/`dt`/`dd`,
+    `br`, `mark`, `time`, `progress`, `meter`, `picture` and more.
+  - SVG shapes for charts: `g`, `rect`, `line`, `polyline`, `polygon`,
+    `ellipse`, `text`, gradients and `clip_path`.
+  - Attributes for forms on phones (`inputmode`, `enterkeyhint`, `pattern`),
+    media (`controls`, `muted`, `playsinline`), images (`srcset`,
+    `loading`), frames (`sandbox`, `allow`) and any element (`hidden`,
+    `draggable`, `contenteditable`, `lang`).
+  - A new element name such as `text` or `title` gives way to a helper,
+    constant or import the app already has by that name.
+- **Expressions** (#138): generator expressions (made into a list at once),
+  dict comprehensions, several `for` clauses, nested and starred unpacking
+  (`first, *rest = xs`), spreads (`[*a, *b]`), `:=` in a helper, and a list
+  of children joined with `+`.
+- **Builtins and methods** (#140):
+  - `divmod`, `pow` (with a modulus), `chr`, `ord`, `hex`, `oct`, `bin`,
+    `repr`, `format`, `dict` and `print`, which writes to the console.
+  - `key=` and `default=` on `min`, `max` and `sorted`, and keyword
+    arguments on `round`, `sum`, `enumerate` and `split`.
+  - 23 more `str` methods, `str.format()`, and `index`, `count`, `copy`,
+    `sort`, `reverse`, `setdefault` and `popitem` on lists and dicts.
+- **Statements in helper functions** (#142): a loop's `else`, `assert`,
+  `match` (values, sequences, mappings, class patterns, `|`, guards),
+  `*args`/`**kwargs`/`/`, generators with `yield`, `iter()` and `next()`,
+  nested functions with `nonlocal`, `global`, `with suppress(...)`, and
+  `try` with `else` and `finally`.
+- **Classes** (#144): methods, `@property`, `@staticmethod`,
+  `@classmethod`, one base class with `super()`, `ABC`, dunder methods,
+  dataclasses with methods, `order=True` and `frozen=True`, `Enum`,
+  `TypedDict`, and error classes that `except` catches by their base.
+- **Dict keys that are not strs** (#146): ints, floats, bools, `None`,
+  tuples, dates, enum members and frozen records, with Python's rules
+  (`1`, `1.0` and `True` are one key), in every dict operation, `Counter`,
+  `defaultdict`, `json.dumps()` and `dict.fromkeys()`.
+- **A component's body** (#148) can set a name again, use `+=`, run `if`,
+  `for`, `while`, `try` and `match` blocks, and define its own functions
+  with `def`. A function that changes state is a handler; the others can
+  be called in the view.
+- **Standard library** (#150): `time`, `uuid`, `zoneinfo`,
+  `collections.deque`, `namedtuple` and `typing.NamedTuple`,
+  `statistics.NormalDist`, and `functools.partial`. `datetime` gains
+  `fold` and `dst()`.
+- **`spidder deploy`** (#152) builds the app and puts it online: on GitHub
+  Pages, by pushing the `gh-pages` branch with git, or on Netlify, Vercel,
+  Cloudflare Pages or Surge through their own tools. spidder holds no
+  sign-in.
+- **Packages** (#152): `from widgets import Stat` reads
+  `widgets/__init__.py`, and a name can be imported through any number of
+  files.
+- **`read_text(file)`** (#152) reads a picked file's text, as
+  `text, reading, error = read_text(file)`, with Python's decoding rules.
+- **`retries=` and `optimistic=`** (#152) on `fetch`, `post`, `put`,
+  `patch` and `delete`: retry network failures and busy servers with a
+  growing wait, and show a change before the server answers, putting it
+  back if the request fails.
+- **`spidder.ui` from spidder-ui 0.6.0** (#155): `TextField` takes `id=`,
+  so `focus()` can reach it, plus `autocomplete=` and `on_blur=`. Its
+  [changelog](https://github.com/spidder-dev/components/blob/main/CHANGELOG.md#060)
+  has the details.
+
+### Changed
+
+- **`d["missing"]` raises `KeyError`** when the key is written as a literal.
+  It used to give `None`. Write `d.get("missing")` for a key that may not
+  be there. `d["constructor"]` and `d["toString"]` raise too; they used to
+  give JavaScript's own functions (#154).
+- **`xs[5]` raises `IndexError`** when the position is written as a literal
+  and the list is shorter. It used to give `None`. Write
+  `xs[5] if len(xs) > 5 else None` where the list may be short (#154).
+- **A whole float shows its `.0`** wherever the compiler can tell the value
+  is a float: `8 / 2` shows `4.0`, as in Python. It used to show `4`.
+  Write `8 // 2` or `int(...)` for an int. A parameter, a fetched value or
+  a float inside a list still shows as an int, as before; the README's
+  known gaps list where (#154).
+- **Dict keys keep their type.** `Counter([3, 1, 3])` counts `3` and `1`,
+  not `"3"` and `"1"`, and `1 in {"1": x}` is `False`. Write `str(key)`
+  where the code relied on keys becoming strs (#146).
+- **`spidder build` removes the files it wrote last time** before it
+  writes new ones, once the app has compiled. It never removes a file it
+  didn't write, such as a `CNAME` (#152).
+- **`import widgets`, `from widgets import stat` and `from . import stat`**
+  are errors that name the import to write. They used to compile and fail
+  at the first use (#152).
+- **Error messages:** a misspelled attribute is named, with a suggestion
+  (#134); a void element given children says so (#134); a wrong keyword
+  argument lists the ones there are (#140); and an unknown name in a helper
+  says "not defined in this function" (#140).
+- **Release bundles are larger.** Measured on 63 example, fixture and
+  one-component apps, gzipped:
+  - every app grows by about 60 B, for telling a generator from a dict
+    (#142);
+  - an app that reads a literal key or position grows by about 0.3 KB
+    more, for the `KeyError` and `IndexError` checks and their messages
+    (#154);
+  - the largest growth is 914 B (+5.1%), for the records fixture.
+- `pip install spidder` now needs spidder-ui 0.6.0 or newer.
+
+### Fixed
+
+- A `tuple` position out of range raised `list index out of range`, and a
+  list or tuple read with a str said `list indices must be integers, not
+  'str'`. They now give CPython 3.14's messages: `tuple index out of
+  range` and `list indices must be integers or slices, not str` (#154).
+
+## 0.18.3
+
+Smaller release builds for apps that use dates, five fixes, and the
+built-in `spidder.ui` from spidder-ui 0.5.3. No app code needs to change:
+`pip install -U spidder`.
+
+### Changed
+
+- A release build ships only the parts of `datetime`, `collections.Counter`
+  and `re` an app uses: a method only when the app calls it, and no
+  `datetime`, `time` or `timezone` in an app that only uses dates. An app
+  with a `DatePicker` is 3.1 KB smaller, gzipped, and one that only works
+  with dates 3.8 KB. Other apps compile to the same code (#126).
+- The built-in `spidder.ui` is taken from components v0.5.3 (2509e8f),
+  spidder-ui 0.5.3: in Windows High Contrast mode, cards, tables, alerts,
+  fields, filled buttons, dialogs, menus and toasts have a border, as
+  the mode drops the rings and shadows that drew their edges. Outside
+  High Contrast they look the same. Its
+  [changelog](https://github.com/spidder-dev/components/blob/main/CHANGELOG.md#053)
+  has the details.
+- `pip install spidder` now needs spidder-ui 0.5.3 or newer, so upgrading
+  spidder brings the fix too.
+
+### Fixed
+
+- Comparing the result of `+`, `abs()` or `sum(..., start)` with `<`,
+  `>`, `<=` or `>=` compared them as JavaScript does, not as Python does:
+  `day + timedelta(days=1) < other_day` was always `False`. And
+  `sum(deltas, timedelta())` raised a `TypeError` (#127).
+- A range input written as `input(type="range", value=..., min=..., max=...)`,
+  with `value` before its bounds, showed the value clamped to the default
+  0 to 100 first: a value of 250 with `min=100, max=500` showed as 100
+  (#128).
+- A `state()` named `v` had a setter that raised
+  `v.set is not a function` (#129).
+- Picking an item of a `spidder.ui` `Menu` with Enter opened the menu
+  again at once: Enter went on to click its button, which had the focus
+  back. Enter on a custom widget (a `keydown` handler on an element that
+  isn't a control, button or link) now does only what the handler does,
+  as the arrow keys and Space already did (#130).
+
+## 0.18.2
+
+The built-in `spidder.ui` from spidder-ui 0.5.2, which makes an app with a
+file picker 1.8 to 2.0 KB smaller, gzipped. No change to the compiler
+itself. Other apps compile to the same code.
+
+### Changed
+
+- The built-in `spidder.ui` is taken from components v0.5.2 (d92118b),
+  spidder-ui 0.5.2: an app with a `FilePicker`, `MultiFilePicker` or
+  `FileThumbnail` is 1.8 to 2.0 KB smaller, gzipped, as they no longer
+  make it ship class merging. Its
+  [changelog](https://github.com/spidder-dev/components/blob/main/CHANGELOG.md#052)
+  has the details.
+- `pip install spidder` now needs spidder-ui 0.5.2 or newer, so upgrading
+  spidder brings the fix too.
+
+## 0.18.1
+
+Ten new components in the built-in `spidder.ui`, from spidder-ui 0.5.1, and
+`pip install -U spidder` brings them. No change to the compiler itself.
+
+An app compiles to the same code unless it uses `spidder.ui`. One that
+uses `Tabs`, `Toast` or `Table` grows by 1.2 to 2.0 KB, gzipped, for the
+keyboard and screen-reader fixes and `page_size=`. The other components
+change by 0.3 KB or less.
+
+### Changed
+
+- The built-in `spidder.ui` is taken from components v0.5.1 (54a48bf),
+  spidder-ui 0.5.1: ten new components, each in two looks picked with
+  `variant=`: `Textarea`, `RadioGroup`, `Slider`, `Tooltip`, `Accordion`,
+  `Pagination`, `Combobox`, `Drawer` and `DrawerFooter`, and
+  `DatePicker`; `Table(page_size=)`; and an accessibility pass over the
+  rest, which uses `unique_id()` and `focus()` from 0.18.0. Its
+  [changelog](https://github.com/spidder-dev/components/blob/main/CHANGELOG.md#051),
+  under 0.5.0 and 0.5.1, has the details.
+- `pip install spidder` now needs spidder-ui 0.5.1 or newer, the
+  components this compiler ships a copy of, so upgrading spidder brings
+  them too.
+
 ## 0.18.0
 
 Ids and keyboard focus, for components that screen readers and keyboards

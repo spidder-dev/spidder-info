@@ -1,0 +1,5 @@
+error: `li(...)` makes an element, so it cannot be used as a value here. Put it in the view: as a child, `div(li(...))`, in a list of children, `ul([li("a"), li("b")])`, or as a branch, `li(...) if ok else None`
+  --> body_for_elements.py:9:21
+  |
+9 |         rows.append(li(name))
+  |                     ^

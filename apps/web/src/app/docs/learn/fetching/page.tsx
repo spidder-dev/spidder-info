@@ -224,8 +224,9 @@ AsyncView(loading, error, children=ul([li(p["name"], key=p["id"]) for p in team]
         </List>
         <Callout kind="note" title="What isn't covered yet">
           <C>fetch</C> only reads (HTTP GET). Sending data (POST, PUT, PATCH, DELETE) and headers, such as a sign-in
-          token, are the <A href={chapterHref("sending")}>next chapter</A>. There is no caching or retrying: two components fetching the same URL make two requests, and{" "}
-          <C>reload</C> is the way to try again.
+          token, are the <A href={chapterHref("sending")}>next chapter</A>. There is no caching: two components fetching the same URL make two requests.{" "}
+          <C>reload</C> tries again by hand, and from spidder 0.19.0 <C>fetch(url, retries=3)</C> tries again by itself
+          when the network fails or the server is busy (see <A href="/docs/fetching">Loading data</A>).
         </Callout>
       </Part>
 

@@ -29,7 +29,7 @@ export function Details(__props = {}) {
       const __el8 = document.createElement("p");
       __el8.className = "text-zinc-200";
       const __txt9 = document.createTextNode("");
-      __rt.effect(() => { __txt9.data = __rt.str((__rt.truthy(person.get()) ? person.get()["bio"] : "")); });
+      __rt.effect(() => { __txt9.data = __rt.str((__rt.truthy(person.get()) ? __rt.pyKey(person.get(), "bio") : "")); });
       __el8.appendChild(__txt9);
       return __el8;
     });
@@ -72,21 +72,21 @@ export function People() {
     }, () => {
       const __el8 = document.createElement("ul");
       __el8.className = "flex flex-col gap-1";
-      const __list9 = __rt.each(() => people.get(), (person) => person["id"], (person) => {
+      const __list9 = __rt.each(() => people.get(), (person) => __rt.pyKey(person, "id"), (person) => {
         const __el10 = document.createElement("li");
         const __el11 = document.createElement("button");
         __el11.className = "flex w-full items-center justify-between rounded-lg border border-white/10 px-3 py-2 text-left text-sm";
-        __el11.addEventListener("click", () => set_picked(person.get()["id"]));
+        __el11.addEventListener("click", () => set_picked(__rt.pyKey(person.get(), "id")));
         const __el12 = document.createElement("span");
         __el12.className = "text-white";
         const __txt13 = document.createTextNode("");
-        __rt.effect(() => { __txt13.data = __rt.str(person.get()["name"]); });
+        __rt.effect(() => { __txt13.data = __rt.str(__rt.pyKey(person.get(), "name")); });
         __el12.appendChild(__txt13);
         __el11.appendChild(__el12);
         const __el14 = document.createElement("span");
         __el14.className = "text-xs text-zinc-500";
         const __txt15 = document.createTextNode("");
-        __rt.effect(() => { __txt15.data = __rt.str(person.get()["role"]); });
+        __rt.effect(() => { __txt15.data = __rt.str(__rt.pyKey(person.get(), "role")); });
         __el14.appendChild(__txt15);
         __el11.appendChild(__el14);
         __el10.appendChild(__el11);

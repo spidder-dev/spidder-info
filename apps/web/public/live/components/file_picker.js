@@ -57,7 +57,7 @@ export function FilePickerDemo() {
   const __show14 = __rt.when(() => __rt.truthy(__rt.or(attachments.get(), () => photos.get())), () => {
     const __el15 = document.createElement("div");
     __el15.className = "flex flex-wrap gap-2";
-    const __list16 = __rt.each(() => [...attachments.get(), ...photos.get()], (f) => __rt.pyAdd(f["name"], __rt.str(f["size"])), (f) => {
+    const __list16 = __rt.each(() => [...attachments.get(), ...photos.get()], (f) => __rt.pyAdd(__rt.pyKey(f, "name"), __rt.str(__rt.pyKey(f, "size"))), (f) => {
       const __c17 = FileThumbnail({ file: () => f.get() });
       return __c17;
     });

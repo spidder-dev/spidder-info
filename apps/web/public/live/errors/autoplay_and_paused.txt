@@ -1,0 +1,5 @@
+error: `autoplay` and `paused` both say whether it plays, and `autoplay` would win once it loads. Keep `paused`, which state can change: `paused=not playing`, with `playing` starting as `True` to play at once
+  --> autoplay_and_paused.py:7:12
+  |
+7 |     return video(src="/media/clock.mp4", autoplay=True, paused=not playing)
+  |            ^

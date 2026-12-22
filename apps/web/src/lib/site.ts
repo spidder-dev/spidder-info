@@ -8,17 +8,17 @@ export const site = {
   /** Where the site is served. Links shared elsewhere, the sitemap and robots.txt are made from it. */
   url: "https://spidder.in",
   /** The version on PyPI. */
-  version: "0.18.0",
+  version: "0.20.0",
   /** The next release: what is on the compiler's main line but not on PyPI yet. */
-  nextVersion: "0.18.0",
+  nextVersion: "0.20.0",
   /**
    * The chip above the landing page's headline: what the version above
    * shipped. Change it with the version, or it goes on naming an old one.
    */
   latest: {
-    short: "Ids and keyboard focus",
-    long: "Ids and keyboard focus, for screen reader users",
-    href: "/docs/accessibility",
+    short: "Images, video and audio",
+    long: "Images, video and audio: playback from state, media events and tests",
+    href: "/changelog/0.20.0",
   },
   install: "pip install spidder",
   pypi: "https://pypi.org/project/spidder/",
@@ -51,10 +51,9 @@ export const socials = [
 ] as const;
 
 export const nav = [
-  { href: "/how-it-works", label: "How it works" },
   { href: "/docs/learn", label: "Learn" },
   { href: "/docs", label: "Docs" },
   { href: "/components", label: "Components" },
-  { href: "/examples", label: "Examples" },
+  { href: "/cookbook", label: "Cookbook" },
   { href: "/changelog", label: "Changelog" },
 ];

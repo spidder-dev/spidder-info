@@ -1,0 +1,5 @@
+error: `on_input=set_query(...)` calls `set_query` once, while the page is being built, not when the event happens. Pass the setter itself, which gets the event's value: `on_input=set_query`, or `on_input=lambda value: set_query(...)`
+  --> setter_called.py:10:52
+   |
+10 |         input(type="search", value=query, on_input=set_query(query), aria_label="Search people"),
+   |                                                    ^

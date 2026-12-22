@@ -152,7 +152,19 @@ const milestones: { phase: string; title: string; body: string; status: Status }
   {
     phase: "0.18",
     title: "Ids and keyboard focus",
-    body: "unique_id() gives each copy of a component ids of its own, so a field can point at its error and a tab at its panel, and focus() moves the keyboard focus from a handler, as arrow keys between tabs need. An app that uses neither ships the same bytes as before. Released as 0.18.0. An accessibility audit of spidder.ui found what its components need; the fixes come in the next spidder-ui release.",
+    body: "unique_id() gives each copy of a component ids of its own, so a field can point at its error and a tab at its panel, and focus() moves the keyboard focus from a handler, as arrow keys between tabs need. An app that uses neither ships the same bytes as before. Released as 0.18.0. 0.18.1 brings spidder-ui 0.5.1: the accessibility fixes they made possible, and ten new components from Textarea to DatePicker, each in two looks. 0.18.2 makes apps with a file picker about 2 KB smaller, and 0.18.3 apps that use dates up to about 4 KB smaller.",
+    status: "done",
+  },
+  {
+    phase: "0.19",
+    title: "Much more of Python",
+    body: "Classes with methods, properties, inheritance and dunder methods, Enum, match, generators, comprehensions of every kind, unpacking, dict keys that are not strings, and if, for and def in a component's body. time, uuid, zoneinfo, deque, named tuples, NormalDist and partial join the standard library. spidder deploy puts an app online, read_text() reads a picked file, and requests can retry and show a change before the server answers. Released as 0.19.0, with spidder-ui 0.6.0. 0.19.1 adds page_title() for the browser tab, keeps what the server said in a failed request's error, lets then= take a def, and ships with spidder-ui 0.8.0.",
+    status: "done",
+  },
+  {
+    phase: "0.20",
+    title: "Images, video and audio",
+    body: "State plays, pauses and seeks a video or an audio, and their events give the time, the length and what went wrong. spidder test can say what a video, an audio or an image did, and two warnings catch an image without alt and a video that won't autoplay. Forty-one more HTML and SVG elements. Released as 0.20.0, with spidder-ui 0.9.0's Image, AudioPlayer and VideoPlayer.",
     status: "done",
   },
   {

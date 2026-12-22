@@ -110,18 +110,16 @@ export default async function Page() {
         <Table
           head={["Missing", "What happens today"]}
           rows={[
-            [<>Unpacking in a component, such as <C key="a">first, last = name.split()</C></>, <>Rejected. Index instead: <C key="b">first = name.split()[0]</C>.</>],
-            [<>Classes, other than a <C key="a">@dataclass</C> of fields</>, <>Rejected. Keep data in a <C key="b">@dataclass</C> and behaviour in helpers (<Ch key="c" slug="helpers">Helpers that are plain Python</Ch>).</>],
-            [<><C key="a">str.format</C> and some other methods</>, <>Rejected, with the list of what is supported. Use an f-string instead of <C key="b">format</C>.</>],
-            ["Importing packages", <><C key="a">from widgets import X</C> with a <C key="b">widgets/__init__.py</C> isn&apos;t understood. Import the module inside the folder.</>],
-            ["Tooltips, pagination", <>The <C key="a">spidder.ui</C> library has twenty-three components. A <C key="b">Table</C> shows every row at once, though its cells can hold your own elements (<Ch key="c" slug="builders">Props that build elements</Ch>).</>],
-            [<>Some of the standard library, such as <C key="a">zoneinfo</C>, <C key="b">deque</C> and <C key="c">namedtuple</C></>, <>Rejected, with the list of what the module has. Ten modules compile, from <C key="d">datetime</C> to <C key="e">re</C> (<Ch key="f" slug="standard-library">Python&apos;s standard library</Ch>).</>],
-            ["Retries, caching, resumable uploads", "A failed request stays failed, two components fetching one URL make two requests, and an upload goes in one request that starts again from the beginning."],
+            [<>Some of a class&apos;s rarer features: <C key="a">__call__</C>, <C key="b">__setitem__</C>, <C key="c">__getattr__</C>, <C key="d">IntEnum</C>, <C key="e">StrEnum</C></>, <>Rejected, naming the feature. Methods, properties, inheritance and the common dunder methods compile (<A key="f" href="/docs/expressions">Supported Python</A>).</>],
+            ["Some string methods", <>Rejected, with the list of what is supported: <C key="a">expandtabs</C>, <C key="b">translate</C> and <C key="c">encode</C> aren&apos;t, while <C key="d">format</C>, <C key="e">casefold</C>, <C key="f">partition</C> and about forty others are.</>],
+            ["Selecting rows in a table", <><C key="a">Table</C> sorts and shows its rows a page at a time, but has no row selection. A cell can hold your own <C key="b">Checkbox</C> (<Ch key="c" slug="builders">Props that build elements</Ch>).</>],
+            [<>Modules beyond the ones that compile, such as <C key="a">decimal</C>, <C key="b">fractions</C> or <C key="c">csv</C></>, <>Rejected where you use one, at its line. <C key="d">math</C>, <C key="e">datetime</C>, <C key="f">zoneinfo</C>, <C key="g">re</C>, <C key="h">json</C>, <C key="i">collections</C> and the rest of the list compile (<Ch key="j" slug="standard-library">Python&apos;s standard library</Ch>).</>],
+            ["Caching, resumable uploads", "Two components fetching one URL make two requests, and an upload goes in one request that starts again from the beginning if it fails. A failed request can be retried, with retries=."],
             ["Mouse position, dragging elements to reorder them", <>Event values cover forms and files: text, ticks, picks, numbers, keys, and files picked or dropped (<Ch key="a" slug="uploads">Files and uploads</Ch>).</>],
             ["WebAssembly output", "spidder compiles to JavaScript only."],
           ]}
         />
-        <P>For example, this handler is rejected, because it calls a string method spidder doesn&apos;t support:</P>
+        <P>For example, this handler is rejected, because it calls a string method spidder doesn&apos;t support yet:</P>
         <CodeBlock
           lang="bash"
           code={stringMethod}
@@ -171,13 +169,13 @@ export default async function Page() {
               explanation: "Live values are state, props and list row items: things that can change after the build. Literals never change.",
             },
             {
-              question: "You write `on_input=lambda t: set_name(t.upper())`. What happens?",
+              question: "You write `on_input=lambda t: set_text(t.expandtabs(4))`. What happens?",
               options: [
-                { text: "It compiles, and the name is stored in capitals" },
-                { text: "It compiles, but `.upper()` is ignored" },
-                { text: "It is a compile error: string methods aren't supported yet", correct: true },
+                { text: "It compiles, and tabs become spaces" },
+                { text: "It compiles, but `.expandtabs()` is ignored" },
+                { text: "It is a compile error that lists the string methods spidder supports", correct: true },
               ],
-              explanation: "spidder rejects what it can't compile correctly, rather than guessing. Store the text as typed.",
+              explanation: "spidder rejects what it can't compile correctly, rather than guessing. `expandtabs` isn't supported yet; the error lists the methods that are.",
             },
           ]}
         />

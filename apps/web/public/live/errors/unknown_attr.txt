@@ -1,4 +1,4 @@
-error: unsupported expression in a view: unknown attribute
+error: `tooltip` is not an attribute spidder knows for `div(...)`: write `aria_...` or `data_...` for others, or name the attribute in an issue
   --> unknown_attr.py:6:22
   |
 6 |     return div("Hi", tooltip="Greeting")

@@ -2,7 +2,7 @@
 import * as __rt from "./runtime.js";
 
 export function is_new_image(file, files) {
-  return (__rt.pyStartswith(file["type"], "image/") && (!__rt.contains(__rt.list(files).map((f) => f["name"]), file["name"])));
+  return (__rt.pyStartswith(__rt.pyKey(file, "type"), "image/") && (!__rt.contains(__rt.list(files).map((f) => __rt.pyKey(f, "name")), __rt.pyKey(file, "name"))));
 }
 
 export function Photos() {
@@ -46,7 +46,7 @@ export function Photos() {
   const __show8 = __rt.when(() => __rt.truthy(files.get()), () => {
     const __el9 = document.createElement("ul");
     __el9.className = "grid grid-cols-3 gap-2";
-    const __list10 = __rt.each(() => files.get(), (f) => f["name"], (f) => {
+    const __list10 = __rt.each(() => files.get(), (f) => __rt.pyKey(f, "name"), (f) => {
       const __el11 = document.createElement("li");
       __el11.className = "flex flex-col gap-1 text-xs text-zinc-400";
       const __el12 = document.createElement("img");
@@ -57,13 +57,13 @@ export function Photos() {
       const __el13 = document.createElement("span");
       __el13.className = "truncate";
       const __txt14 = document.createTextNode("");
-      __rt.effect(() => { __txt14.data = (__rt.str(f.get()["name"]) + " · " + __rt.pyFormat(__rt.pyDiv(f.get()["size"], 1000), ".0f", false) + " KB"); });
+      __rt.effect(() => { __txt14.data = (__rt.str(__rt.pyKey(f.get(), "name")) + " · " + __rt.pyFormat(__rt.pyDiv(__rt.pyKey(f.get(), "size"), 1000), ".0f", false, true) + " KB"); });
       __el13.appendChild(__txt14);
       __el11.appendChild(__el13);
       const __el15 = document.createElement("button");
       __el15.className = "self-start text-zinc-300 underline disabled:opacity-40";
       __rt.effect(() => __rt.attr(__el15, "disabled", uploading.get()));
-      __el15.addEventListener("click", () => set_files(files.get().filter((g) => (!__rt.eq(g["name"], f.get()["name"])))));
+      __el15.addEventListener("click", () => set_files(files.get().filter((g) => (!__rt.eq(__rt.pyKey(g, "name"), __rt.pyKey(f.get(), "name"))))));
       const __txt16 = document.createTextNode("Remove");
       __el15.appendChild(__txt16);
       __el11.appendChild(__el15);
@@ -126,7 +126,7 @@ export function Photos() {
     const __el32 = document.createElement("p");
     __el32.className = "text-sm text-emerald-300";
     const __txt33 = document.createTextNode("");
-    __rt.effect(() => { __txt33.data = ("Saved " + __rt.str(__rt.len(answer.get()["saved"])) + " to " + __rt.str(answer.get()["album"]) + "."); });
+    __rt.effect(() => { __txt33.data = ("Saved " + __rt.str(__rt.len(__rt.pyKey(answer.get(), "saved"))) + " to " + __rt.str(__rt.pyKey(answer.get(), "album")) + "."); });
     __el32.appendChild(__txt33);
     return __el32;
   }, null);

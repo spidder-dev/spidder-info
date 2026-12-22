@@ -1,0 +1,5 @@
+error: a component returns its view once, at the end: choose in the view instead, `return p("Loading...") if loading else ul(...)`
+  --> early_return.py:9:9
+  |
+9 |         return p("Welcome aboard!")
+  |         ^

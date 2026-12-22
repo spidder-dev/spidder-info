@@ -135,7 +135,8 @@ function devJson(value) {
     typeof v === "boolean" ||
     (typeof v === "number" && Number.isFinite(v)) ||
     (Array.isArray(v) && !isTuple(v) && v.every(plain)) ||
-    (typeof v === "object" && Object.getPrototypeOf(v) === Object.prototype && Object.values(v).every(plain));
+    // A dict with keys that are not strs keeps them in a table JSON would lose.
+    (typeof v === "object" && Object.getPrototypeOf(v) === Object.prototype && !v[KEYS] && Object.values(v).every(plain));
   return plain(value) ? JSON.stringify(value) : undefined;
 }
 
@@ -1157,10 +1158,15 @@ function giveFocusBack(previous, el) {
 }
 
 const NAV_KEYS = new Set([
-  "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown", " ",
+  "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown", " ", "Enter",
 ]);
 
-/** Keep navigation keys pressed on a custom widget from scrolling the page. */
+/**
+ * Keep navigation keys pressed on a custom widget from scrolling the page,
+ * and Enter from going on to click what has the focus once the handler is
+ * done: a menu that Enter closes gives the focus back to its button, which
+ * would otherwise open it again.
+ */
 export function widgetKeys(event) {
   if (event.target === event.currentTarget && NAV_KEYS.has(event.key)) event.preventDefault();
 }
@@ -1239,6 +1245,36 @@ export function after(seconds, fn) {
 }
 
 /**
+ * The titles `page_title()` has set that are still on the page, oldest
+ * first. The tab shows the newest: a page a Router shows names itself over
+ * the layout around it. When the last leaves, the title the page had before
+ * any comes back. A stack, not "put back the one before", because a Router
+ * builds the new page before the old one leaves.
+ */
+const TITLES = [];
+let TITLE_BEFORE = "";
+
+/** `page_title(text)`: the tab's title while this component is on the page, following what `text` reads. */
+export function pageTitle(text) {
+  const entry = { text: "" };
+  if (TITLES.length === 0) TITLE_BEFORE = document.title;
+  TITLES.push(entry);
+  effect(() => {
+    entry.text = str(text());
+    showTitle();
+  });
+  lifetime(() => {
+    TITLES.splice(TITLES.indexOf(entry), 1);
+    showTitle();
+  });
+}
+
+function showTitle() {
+  const title = TITLES.length > 0 ? TITLES[TITLES.length - 1].text : TITLE_BEFORE;
+  if (document.title !== title) document.title = title;
+}
+
+/**
  * Whether the component being built is still on the page, as a function;
  * `stop` runs when it leaves.
  */
@@ -1281,7 +1317,9 @@ export function fetchJson(url, data, loading, error, options) {
     controller = new AbortController();
     loading.set(true);
     error.set(null);
-    fetch(target, requestInit(null, options, controller.signal))
+    const init = requestInit(null, options, controller.signal);
+    const attempt = () => fetch(target, init);
+    (options && options.retrying ? options.retrying(attempt, options, init.signal) : attempt())
       .then(readResponse)
       .then((value) => {
         if (request !== latest) return;
@@ -1332,22 +1370,31 @@ export function send(method, url, pending, error, result, then, options, progres
   // Which request is the current one: an answer that arrives after its
   // request was cancelled is ignored.
   let latest = 0;
+  // Puts back what `optimistic=` set for the request still out, if it
+  // does not succeed: it fails, is cancelled, or the component leaves.
+  let undo = null;
   const alive = lifetime(() => {
     if (controller) controller.abort();
+    if (undo) undo();
   });
   const fn = (body) => {
     if (!alive() || untrack(() => pending.get())) return;
+    // Shown before the request goes; an error in it sends nothing.
+    undo = options && options.recording ? options.recording(() => options.optimistic(body)) : null;
     const request = ++latest;
     controller = new AbortController();
     pending.set(true);
     error.set(null);
     if (progress) progress.set(0);
     const init = requestInit({ method, body }, options, controller.signal);
-    (transport ? transport(untrack(url), init, progress) : fetch(untrack(url), init))
+    const address = untrack(url);
+    const attempt = () => (transport ? transport(address, init, progress) : fetch(address, init));
+    (options && options.retrying ? options.retrying(attempt, options, init.signal) : attempt())
       .then(readResponse)
       .then((value) => {
         if (!alive() || request !== latest) return;
         controller = null;
+        undo = null;
         if (result) result.set(value);
         if (progress) progress.set(100);
         pending.set(false);
@@ -1356,6 +1403,7 @@ export function send(method, url, pending, error, result, then, options, progres
       .catch((failure) => {
         if (!alive() || request !== latest || failure.name === "AbortError") return;
         controller = null;
+        if (undo) undo();
         error.set(String(failure.message || failure));
         pending.set(false);
       });
@@ -1365,10 +1413,49 @@ export function send(method, url, pending, error, result, then, options, progres
     latest++;
     controller.abort();
     controller = null;
+    if (undo) undo();
     if (progress) progress.set(0);
     pending.set(false);
   };
   return fn;
+}
+
+/**
+ * Run `fn`, a sending function's `optimistic=`, and return a function that
+ * puts back each value it set. Each goes back only while it still holds
+ * what `fn` gave it, so a newer change, such as a reload's answer, stays.
+ * `fn` sets values with setters, which call `Signal.set`: it is watched for
+ * as long as `fn` runs, and effects run later, so only what `fn` itself
+ * sets is recorded. If `fn` raises, what it set goes back at once.
+ */
+export function recordSets(fn) {
+  const before = new Map();
+  const set = Signal.prototype.set;
+  Signal.prototype.set = function (next) {
+    if (!before.has(this)) before.set(this, this.value);
+    set.call(this, next);
+  };
+  const putBack = (after) => {
+    for (const [signal, value] of before) {
+      if (!after || Object.is(signal.value, after.get(signal))) signal.set(value);
+    }
+  };
+  try {
+    untrack(fn);
+  } catch (failure) {
+    Signal.prototype.set = set;
+    putBack(null);
+    throw failure;
+  } finally {
+    Signal.prototype.set = set;
+  }
+  const after = new Map([...before.keys()].map((signal) => [signal, signal.value]));
+  // Once: a request that fails as its component leaves puts back once.
+  let done = false;
+  return () => {
+    if (!done) putBack(after);
+    done = true;
+  };
 }
 
 /**
@@ -1393,6 +1480,46 @@ function requestInit(sending, options, signal) {
   }
   return init;
 }
+
+/**
+ * `retries=`: make the request with `attempt()`, and again, up to
+ * `options.retries()` more times, when the network fails or the server
+ * answers 408, 429, 500, 502, 503 or 504, which say to try later. It waits
+ * 0.5 seconds, then 1, 2, 4..., or what a `Retry-After` header in seconds
+ * asks, up to 30. Any other answer, an error status included, is the
+ * answer. `signal` aborting stops it, waiting or not.
+ */
+export function retrying(attempt, options, signal) {
+  const times = Math.max(0, Math.floor(Number(untrack(options.retries)) || 0));
+  const again = (tried, response) => {
+    const asked = response && response.headers.get("retry-after");
+    const seconds = asked && /^\d+$/.test(asked.trim()) ? Math.min(Number(asked), 30) : 0.5 * 2 ** tried;
+    return new Promise((resolve, reject) => {
+      const stop = () => {
+        clearTimeout(id);
+        reject(new DOMException("Aborted", "AbortError"));
+      };
+      const id = setTimeout(() => {
+        signal.removeEventListener("abort", stop);
+        resolve();
+      }, seconds * 1000);
+      if (signal.aborted) stop();
+      else signal.addEventListener("abort", stop, { once: true });
+    }).then(() => go(tried + 1));
+  };
+  const go = (tried) =>
+    attempt().then(
+      (response) => (tried < times && RETRY_STATUSES.includes(response.status) ? again(tried, response) : response),
+      (failure) => {
+        if (tried >= times || failure.name === "AbortError") throw failure;
+        return again(tried, null);
+      },
+    );
+  return go(0);
+}
+
+/** The statuses that say to try again later. */
+const RETRY_STATUSES = [408, 429, 500, 502, 503, 504];
 
 /**
  * How a body holding picked files is sent, once one has been picked: set by
@@ -1476,18 +1603,66 @@ export function xhrFetch(url, init, progress) {
 
 /**
  * A response's answer: parsed JSON, or text, or None for an empty answer
- * (such as 204 No Content). An HTTP error status becomes an Error with
- * a message like "404 Not Found".
+ * (such as 204 No Content). An HTTP error status becomes an Error whose
+ * message starts with the status, "404 Not Found", so `error.startswith("404")`
+ * tells them apart, and goes on with what the server said, when it said
+ * something short a person can read: "413 Content Too Large: Pictures can
+ * be up to 5 MB." (see `serverMessage`).
  */
 function readResponse(response) {
-  if (!response.ok) {
-    throw new Error(`${response.status} ${response.statusText}`.trim());
-  }
   const type = response.headers.get("content-type") || "";
+  if (!response.ok) {
+    const status = `${response.status} ${response.statusText}`.trim();
+    return response.text().then(
+      (text) => {
+        const said = serverMessage(text, type);
+        // Many servers only say the status again: {"detail": "Not Found"}.
+        const again = [response.statusText, status].some((words) => words && said.toLowerCase() === words.toLowerCase());
+        throw new Error(said && !again ? `${status}: ${said}` : status);
+      },
+      () => {
+        throw new Error(status);
+      },
+    );
+  }
   return response.text().then((text) => {
     if (text === "") return null;
     return type.includes("json") ? JSON.parse(text) : text;
   });
+}
+
+/** The longest message from a server that an error keeps; past it, the answer is likely a page, not a sentence. */
+const SERVER_MESSAGE_LIMIT = 300;
+
+/**
+ * What a server said in a failed answer, or "" when it said nothing an app
+ * could show: in JSON, a string `detail` (FastAPI's HTTPException), the
+ * `msg` of the first item of a `detail` list (FastAPI's validation errors),
+ * or a string `message` or `error`; in plain text, the text itself. HTML
+ * error pages, and messages longer than SERVER_MESSAGE_LIMIT, are left out.
+ */
+function serverMessage(text, type) {
+  let said = "";
+  if (type.includes("json")) {
+    let body;
+    try {
+      body = JSON.parse(text);
+    } catch {
+      return "";
+    }
+    if (typeof body === "string") said = body;
+    else if (body && typeof body === "object" && !Array.isArray(body)) {
+      const detail = body.detail;
+      if (typeof detail === "string") said = detail;
+      else if (Array.isArray(detail) && detail[0] && typeof detail[0].msg === "string") said = detail[0].msg;
+      else if (typeof body.message === "string") said = body.message;
+      else if (typeof body.error === "string") said = body.error;
+    }
+  } else if (type.startsWith("text/plain")) {
+    said = text;
+  }
+  said = said.trim();
+  return said.length <= SERVER_MESSAGE_LIMIT ? said : "";
 }
 
 /**
@@ -1503,6 +1678,132 @@ export function value(event) {
   if (el.type === "checkbox" || el.type === "radio") return el.checked;
   if (el.type === "number" || el.type === "range") return el.value === "" ? null : Number(el.value);
   return el.value;
+}
+
+/**
+ * Pause or play a video or an audio, as `paused=` says. A browser may refuse
+ * to start one with sound before someone has clicked on the page: it stays
+ * paused, and the element hears `error`, with what happened, and `pause`, so
+ * state that follows `on_pause` turns back. Pausing while it was starting is
+ * no error.
+ */
+export function mediaPaused(el, paused) {
+  if (truthy(paused) === el.paused) return;
+  if (truthy(paused)) {
+    el.pause();
+    return;
+  }
+  const started = el.play();
+  if (!started) return;
+  started.catch((reason) => {
+    if (reason.name !== "NotAllowedError") return;
+    console.warn(`spidder: the browser wouldn't start this ${el.tagName.toLowerCase()} before someone clicks on the page: start it from a button, or mute it`);
+    el.dispatchEvent(new CustomEvent("error", { detail: { blocked: true } }));
+    el.dispatchEvent(new Event("pause"));
+  });
+}
+
+/**
+ * Seek a video or an audio to `seconds`, as `current_time=` says. A time
+ * within a quarter of a second of where it is changes nothing: state that
+ * follows `on_timeupdate` is always a little behind, and seeking to it
+ * would stutter.
+ */
+export function mediaSeek(el, seconds) {
+  if (seconds === null || seconds === undefined || Number.isNaN(Number(seconds))) return;
+  if (Math.abs(el.currentTime - seconds) > 0.25) el.currentTime = seconds;
+}
+
+/** Set a video's or an audio's volume, as `volume=` says: from 0 to 1, a value outside kept within. */
+export function mediaVolume(el, volume) {
+  el.volume = Math.min(1, Math.max(0, Number(volume)));
+}
+
+/**
+ * Set a video's or an audio's speed, as `playback_rate=` says, 1 being as
+ * recorded. Loading a new source resets the speed to the default, so both
+ * are set.
+ */
+export function mediaSpeed(el, rate) {
+  el.defaultPlaybackRate = rate;
+  el.playbackRate = rate;
+}
+
+/**
+ * What a video's or an audio's event gives, in seconds where it is a time:
+ * where it is (`timeupdate`, `seeking`, `seeked`), how long it is
+ * (`durationchange`, `loadedmetadata`: `None` while unknown, `inf` for a
+ * live stream), its volume from 0 to 1 (`volumechange`), its speed
+ * (`ratechange`), and how far it has loaded from where it is (`progress`).
+ */
+export function media(event) {
+  const el = event.currentTarget;
+  switch (event.type) {
+    case "durationchange":
+    case "loadedmetadata":
+      return Number.isNaN(el.duration) ? null : el.duration;
+    case "volumechange":
+      return el.volume;
+    case "ratechange":
+      return el.playbackRate;
+    case "progress":
+      return loadedTo(el);
+    default:
+      return el.currentTime;
+  }
+}
+
+/**
+ * The end of what has loaded around where a video or an audio is, in
+ * seconds: the stretch it would play without waiting. 0 if nothing has.
+ */
+function loadedTo(el) {
+  const ranges = el.buffered;
+  for (let i = 0; i < ranges.length; i++) {
+    if (ranges.start(i) <= el.currentTime + 0.5 && el.currentTime <= ranges.end(i)) return ranges.end(i);
+  }
+  return ranges.length ? ranges.end(ranges.length - 1) : 0;
+}
+
+/**
+ * Whether an error heard on a video or an audio means it can't play: its own
+ * (`src=`), or its last `source`'s. The browser tries each source in turn,
+ * so one that fails while another is left is no error to the app.
+ */
+export function mediaFailed(event) {
+  const el = event.target;
+  if (el === event.currentTarget) return true;
+  if (el.tagName !== "SOURCE") return false;
+  const sources = event.currentTarget.querySelectorAll(":scope > source");
+  return sources[sources.length - 1] === el;
+}
+
+/** What went wrong, in a sentence, for a video's or an audio's `on_error`. */
+export function mediaError(event) {
+  const el = event.currentTarget;
+  const what = el.tagName === "VIDEO" ? "video" : "audio";
+  // A play the browser refused (see `mediaPaused`).
+  if (event.detail && event.detail.blocked) {
+    return `The browser wouldn't start the ${what} before someone clicked on the page: start it from a button, or mute it.`;
+  }
+  // A source that failed sets no code on the element: its file or type was
+  // refused, as the fourth code says.
+  const code = event.target === el && el.error ? el.error.code : 4;
+  switch (code) {
+    case 1:
+      return `Loading the ${what} was stopped.`;
+    case 2:
+      return `The ${what} stopped loading: the network failed.`;
+    case 3:
+      return `The ${what}'s file is damaged or can't be decoded.`;
+    default:
+      return `The ${what} can't be played: its file wasn't found, or its format isn't supported.`;
+  }
+}
+
+/** What a loaded image's `on_load` gives: its own size, before any styling. */
+export function imageSize(event) {
+  return { width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight };
 }
 
 /**
@@ -1608,6 +1909,66 @@ export function preview(file) {
 }
 
 /**
+ * `text, reading, error = read_text(file)`: read the picked file `file()`
+ * as text, into `data`, with `loading` True while it reads and `error` a
+ * message if it cannot be read. `file()` is read in an effect, so picking
+ * another file reads that one, and an answer for a file no longer picked
+ * is dropped. The text is None while a file is read, when it cannot be,
+ * and for a file of None. The bytes are decoded as Python
+ * does, with `encoding`: text that is not valid in it is an error, and
+ * `utf-8` keeps a byte-order mark, which `utf-8-sig` drops.
+ */
+export function readText(file, data, loading, error, encoding) {
+  let latest = 0;
+  const label = encoding.toLowerCase().replace(/_/g, "-");
+  const sig = label === "utf-8-sig" || label === "utf8-sig";
+  effect(() => {
+    const picked = file();
+    const request = ++latest;
+    untrack(() => {
+      const blob = picked ? picked[FILE] : null;
+      if (picked && !blob) throw new TypeError("read_text() takes a picked file, from a file input's on_change or an on_drop");
+      error.set(null);
+      if (!blob) {
+        data.set(null);
+        loading.set(false);
+        return;
+      }
+      // The text is the picked file's, or None: never an earlier file's.
+      data.set(null);
+      loading.set(true);
+      blob.arrayBuffer().then(
+        (bytes) => {
+          if (request !== latest) return;
+          let text;
+          try {
+            const name = sig ? "utf-8" : TEXT_ENCODINGS[label] || label;
+            // Python's utf-8 keeps a byte-order mark; utf-16 drops it.
+            const decoder = new TextDecoder(name, { fatal: true, ignoreBOM: !sig && name === "utf-8" });
+            text = decoder.decode(bytes);
+          } catch (failure) {
+            error.set(failure instanceof RangeError ? `unknown encoding: ${encoding}` : `${picked.name} is not ${encoding} text`);
+            loading.set(false);
+            return;
+          }
+          data.set(text);
+          loading.set(false);
+        },
+        (failure) => {
+          if (request !== latest) return;
+          error.set(String(failure.message || failure));
+          loading.set(false);
+        },
+      );
+    });
+  });
+  lifetime(() => latest++);
+}
+
+/** Python's names for encodings the browser names otherwise. */
+const TEXT_ENCODINGS = { "latin-1": "latin1", "latin": "latin1", "utf8": "utf-8", "utf-16-le": "utf-16le", "utf-16-be": "utf-16be" };
+
+/**
  * Mark the positions forming a longest strictly increasing subsequence of
  * `values`, ignoring negative entries (new rows). O(n log n).
  */
@@ -1636,8 +1997,23 @@ function longestIncreasing(values) {
 
 // --- Python semantics ---------------------------------------------------
 
+/**
+ * On the prototype of each object spidder makes that is not a dict: "set",
+ * "record" or "iterator". A dict is checked often, so one lookup tells.
+ */
+const NOT_DICT = Symbol("not a dict");
+
 const isDict = (value) =>
-  value !== null && typeof value === "object" && !Array.isArray(value) && !(value instanceof PySet) && !isRecord(value);
+  value !== null && typeof value === "object" && !Array.isArray(value) && value[NOT_DICT] === undefined;
+
+/** A generator, or what `iter()` gives: walked once, item by item. */
+const isIterator = (value) => value != null && value[NOT_DICT] === "iterator";
+
+/** Mark a compiled generator function: what it makes is an iterator, never a dict. */
+export function generating(fn) {
+  fn.prototype[NOT_DICT] = "iterator";
+  return fn;
+}
 
 // --- @dataclass records -------------------------------------------------------
 //
@@ -1659,6 +2035,7 @@ const isRecord = (value) => value !== null && typeof value === "object" && value
 export function record(name, fields, defaults) {
   const made = { [name]: class {} }[name];
   made.prototype[RECORD] = { fields, defaults };
+  made.prototype[NOT_DICT] = "record";
   return made;
 }
 
@@ -1679,18 +2056,23 @@ export function make(cls, values) {
     }
     instance[field] = given[field];
   }
+  if (cls.prototype[RECORD].post) instance.__post_init__(); // class hook
   return instance;
 }
 
 /** `value.name`: a field of a record; Python's AttributeError for anything else. */
 export function pyAttr(value, name) {
   if (isRecord(value) && value[RECORD].fields.includes(name)) return value[name];
+  if (value instanceof PyDeque && name === "maxlen") return value.maxlen; // hook for pyColDeque
+  if (isRecord(value) && value[RECORD].object && name in value && !(name in Object.prototype)) return attrOf(value, name); // class hook
+  if (typeof value === "function" && name === "__name__") return value.name; // class hook
   throw pyError("AttributeError", `'${typeOf(value)}' object has no attribute '${name}'`);
 }
 
 /** `dataclasses.replace(record, **changes)`: a new record, with these fields changed. */
 export function pyDataclassReplace(value, changes) {
   if (!isRecord(value) || value[RECORD].short) throw pyError("TypeError", "replace() should be called on dataclass instances");
+  if (value[RECORD].plain) throw pyError("TypeError", "replace() should be called on dataclass instances"); // class hook
   const fields = Object.fromEntries(value[RECORD].fields.map((field) => [field, value[field]]));
   return make(Object.getPrototypeOf(value).constructor, { ...fields, ...changes });
 }
@@ -1698,8 +2080,10 @@ export function pyDataclassReplace(value, changes) {
 /** `dataclasses.asdict(record)`: its fields as a dict, records inside it too. */
 export function pyAsdict(value) {
   if (!isRecord(value) || value[RECORD].short) throw pyError("TypeError", "asdict() should be called on dataclass instances");
-  const plain = (item) =>
-    isRecord(item)
+  if (value[RECORD].plain) throw pyError("TypeError", "asdict() should be called on dataclass instances"); // class hook
+  const plain = (item) => {
+    if (isDict(item) && item[KEYS]) return mapDict(item, plain); // hook for putItem
+    return isRecord(item)
       ? Object.fromEntries(item[RECORD].fields.map((field) => [field, plain(item[field])]))
       : isTuple(item)
         ? tuple(item.map(plain))
@@ -1708,7 +2092,306 @@ export function pyAsdict(value) {
           : isDict(item)
             ? Object.fromEntries(Object.entries(item).map(([key, inner]) => [key, plain(inner)]))
             : item;
+  };
   return plain(value);
+}
+
+// --- classes ------------------------------------------------------------------
+//
+// A class of the app's compiles to a JavaScript class that extends
+// `PyObject`, Python's `object`, and is handed to `pyClass` with what Python
+// knows beside its methods: a record's fields, class attributes, an Enum's
+// members. `pyClass` gives it the hooks a library record has, from its
+// dunder methods: `__str__` and `__repr__` for `text`, `__eq__`, `__hash__`,
+// `__lt__`, `__add__` and the rest for `operate`, `__len__`, `__contains__`,
+// `__iter__`, `__getitem__`. A plain object prints as `<Stack object>`, is
+// equal only to itself, and is hashable by identity, as in Python.
+
+/** Python's `object`: what every class of the app's extends. */
+export class PyObject {
+  constructor(...args) {
+    this.__init__(...args);
+  }
+  __init__() {
+    return null;
+  }
+  /** `obj[0]`, which compiles to `.at(0)`: the object's `__getitem__`. */
+  at(index) {
+    return pyAt(this, index);
+  }
+}
+PyObject.prototype[NOT_DICT] = "record";
+
+/** An Enum's members, in order, on the class. */
+const MEMBERS = Symbol("members");
+
+// Each object's identity, for the hash of one with no `__eq__` of its own.
+const objectIds = new WeakMap();
+let lastObjectId = 0;
+const objectId = (value) => {
+  let id = objectIds.get(value);
+  if (id === undefined) objectIds.set(value, (id = ++lastObjectId));
+  return id;
+};
+
+/**
+ * A named tuple's class: a frozen record (`Point(x=1, y=2)`) that is a tuple
+ * of its fields too. It has a tuple's length, indexing, unpacking, `in`,
+ * order, and `==` with a tuple of the same items; and `_replace(**changes)`,
+ * `_asdict()`, `_make(iterable)` and `_fields`, as Python's has.
+ */
+export function pyNamedTuple(cls) {
+  const hooks = cls.prototype[RECORD];
+  const fields = hooks.fields;
+  const items = (value) => tuple(fields.map((field) => value[field]));
+  // Another named tuple, or a tuple: its items.
+  const other = (value) => (value?.[RECORD]?.named ? items(value) : isTuple(value) ? value : null);
+  Object.assign(hooks, {
+    named: true,
+    len: () => fields.length,
+    bool: () => fields.length > 0,
+    iter: items,
+    item: (value, index) => pyItem(items(value), index),
+    contains: (value, item) => items(value).some((x) => eq(x, item)),
+    eq: (a, b) => other(b) !== null && eq(items(a), other(b)),
+    hash: (value) => hashKey(items(value)),
+    compare: (a, b) => (other(b) === null ? undefined : compare(items(a), other(b))),
+  });
+  cls.prototype._replace = function (...changes) {
+    const values = Object.fromEntries(fields.map((field, i) => [field, changes[i] === undefined ? this[field] : changes[i]]));
+    return make(cls, values);
+  };
+  cls.prototype._asdict = function () {
+    return Object.fromEntries(fields.map((field) => [field, this[field]]));
+  };
+  cls._make = (iterable) => {
+    const values = [...toList(iterable)];
+    if (values.length !== fields.length) throw pyError("TypeError", `Expected ${fields.length} arguments, got ${values.length}`);
+    return make(cls, Object.fromEntries(fields.map((field, i) => [field, values[i]])));
+  };
+  cls._fields = tuple([...fields]);
+  return cls;
+}
+
+/** The dunder method for each operator `operate` is asked for. */
+const DUNDERS = {
+  "+": "add", "-": "sub", "*": "mul", "/": "truediv", "//": "floordiv", "%": "mod", "|": "or", "&": "and",
+  neg: "neg", pos: "pos", abs: "abs",
+};
+
+/** A class of the app's, given what Python's class knows beside its methods: see above. */
+export function pyClass(cls, info) {
+  const proto = cls.prototype;
+  const has = (name) => typeof proto[name] === "function";
+  const kind = info.kind;
+  const base = Object.getPrototypeOf(proto)[RECORD];
+  const own = info.defaults;
+  const inherited = base?.defaults;
+  const fields = info.fields ?? [];
+  const hooks = {
+    fields,
+    defaults: own && inherited ? () => ({ ...inherited(), ...own() }) : own ?? inherited,
+    object: true,
+    plain: kind !== "record",
+    post: has("__post_init__"),
+  };
+  const [str, repr] = [has("__str__"), has("__repr__")];
+  if (str || repr || kind !== "record") {
+    hooks.text = (value, isStr) =>
+      isStr && str ? value.__str__() : repr ? value.__repr__() : objectText(value, kind, isStr);
+  }
+  if (has("__eq__")) hooks.eq = (a, b) => truthy(a.__eq__(b));
+  else if (kind !== "record") hooks.eq = (a, b) => a === b;
+  if (has("__hash__")) hooks.hash = (value) => "h" + pyHash(value.__hash__());
+  else if (kind === "record" ? info.frozen : !has("__eq__")) {
+    hooks.hash = kind === "record" ? (value) => "f" + JSON.stringify(fields.map((field) => hashKey(value[field]))) : (value) => "#" + objectId(value);
+  }
+  if (has("__bool__")) hooks.bool = (value) => truthy(value.__bool__());
+  else if (has("__len__")) hooks.bool = (value) => value.__len__() != 0;
+  if (info.order) {
+    hooks.compare = (a, b) => {
+      if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return undefined;
+      for (const field of fields) if (!eq(a[field], b[field])) return compare(a[field], b[field]);
+      return 0;
+    };
+  } else if (has("__lt__")) {
+    hooks.compare = (a, b) => (truthy(a.__lt__(b)) ? -1 : typeof b?.__lt__ === "function" && truthy(b.__lt__(a)) ? 1 : 0);
+  } else if (has("__gt__")) {
+    hooks.compare = (a, b) => (truthy(a.__gt__(b)) ? 1 : typeof b?.__gt__ === "function" && truthy(b.__gt__(a)) ? -1 : 0);
+  }
+  if (Object.values(DUNDERS).some((name) => has(`__${name}__`) || has(`__r${name}__`))) {
+    hooks.operate = (symbol, a, b, reflected) => {
+      const name = DUNDERS[symbol];
+      const method = name && a[reflected ? `__r${name}__` : `__${name}__`];
+      return typeof method === "function" ? method.call(a, b) : undefined;
+    };
+  }
+  if (has("__getitem__")) hooks.item = (value, index) => value.__getitem__(index);
+  if (has("__len__")) hooks.len = (value) => value.__len__();
+  if (has("__contains__")) hooks.contains = (value, item) => truthy(value.__contains__(item));
+  if (has("__iter__")) {
+    hooks.iter = (value) => {
+      const iterator = value.__iter__();
+      return isRecord(iterator) && typeof iterator.__next__ === "function" ? objectSteps(iterator) : iterator;
+    };
+  }
+  if (has("__next__")) hooks.next = true;
+  proto[RECORD] = hooks;
+  for (const name of info.generators ?? []) generating(Object.hasOwn(proto, name) ? proto[name] : cls[name]);
+  // A static or class method, called on an object too.
+  for (const name of info.statics ?? []) {
+    proto[name] = function (...args) {
+      return this.constructor[name](...args);
+    };
+  }
+  for (const [name, value] of Object.entries(info.attrs ?? {})) cls[name] = proto[name] = value;
+  if (info.members) {
+    const members = [];
+    for (const [name, value] of info.members) {
+      // A second name for a value is the first member's alias, as in Python.
+      const alias = members.find((member) => eq(member.value, value));
+      if (alias) {
+        cls[name] = alias;
+        continue;
+      }
+      const member = Object.create(proto);
+      member.name = name;
+      member.value = value;
+      members.push((cls[name] = Object.freeze(member)));
+    }
+    cls[MEMBERS] = members;
+  }
+  return cls;
+}
+
+/** How an object prints when its class says nothing: a record's fields, an Enum's member, or `<Stack object>`. */
+function objectText(value, kind, isStr) {
+  const name = typeOf(value);
+  if (kind === "enum") return isStr ? `${name}.${value.name}` : `<${name}.${value.name}: ${repr(value.value)}>`;
+  if (kind === "record") return `${name}(${value[RECORD].fields.map((field) => `${field}=${repr(value[field])}`).join(", ")})`;
+  return `<${name} object>`;
+}
+
+/** `obj.name`: an attribute, a property's value, or a method bound to the object. */
+function attrOf(value, name) {
+  const found = value[name];
+  return typeof found === "function" && !Object.hasOwn(value, name) ? found.bind(value) : found;
+}
+
+/** What `__iter__` gives when it is an object with `__next__`: its items, until StopIteration. */
+const objectSteps = generating(function* objectSteps(iterator) {
+  for (;;) {
+    let item;
+    try {
+      item = iterator.__next__();
+    } catch (error) {
+      if (error?.name === "StopIteration") return;
+      throw error;
+    }
+    yield item;
+  }
+});
+
+/** `next(obj)` on an object with `__next__`, or the default once it raises StopIteration. */
+function objectNext(iterator, fallback) {
+  try {
+    return iterator.__next__();
+  } catch (error) {
+    if (error?.name === "StopIteration" && fallback.length) return fallback[0];
+    throw error;
+  }
+}
+
+/** Whether `value` is an object of the app's with a method `name`, which a call by that name reaches. */
+export function hasMethod(value, name) {
+  return isRecord(value) && typeof value[name] === "function";
+}
+
+/** `Color("red")`: the member with that value. */
+export function pyEnumValue(cls, value) {
+  const found = cls[MEMBERS].find((member) => eq(member.value, value));
+  if (found === undefined) throw pyError("ValueError", `${repr(value)} is not a valid ${cls.name}`);
+  return found;
+}
+
+/** `Color["RED"]`: the member with that name. */
+export function pyEnumName(cls, name) {
+  const found = typeof name === "string" && Object.hasOwn(cls, name) ? cls[name] : undefined;
+  if (!cls[MEMBERS].includes(found)) throw pyError("KeyError", repr(name));
+  return found;
+}
+
+/** `class NotFound(LookupError): pass`: an error `except LookupError` catches too. */
+export function pyErrorClass(name, parent) {
+  PARENT_ERRORS[name] = parent;
+  return name;
+}
+
+/** For `__exit__`: the name of the error a `with` block raised. */
+export function pyErrorName(error) {
+  return error instanceof Error ? error.name : "Exception";
+}
+
+/** A builtin type, as `type()` gives it: `type(1).__name__` is `"int"`. */
+class PyType {
+  constructor(name) {
+    this.__name__ = name;
+  }
+}
+PyType.prototype[NOT_DICT] = "record";
+PyType.prototype[RECORD] = { fields: ["__name__"], text: (type) => `<class '${type.__name__}'>`, eq: (a, b) => a === b, hash: (type) => "t" + type.__name__ };
+const builtinTypes = {};
+
+/** A plain `@dataclass` read as a value: itself. Its name keeps the class
+ * hooks in a release, which `str()` of a class needs. */
+export function pyClassValue(cls) {
+  return cls;
+}
+
+/** Python `type(x)`: the class of an object of the app's; a builtin type, by its name, for anything else. */
+export function pyType(value) {
+  if (isRecord(value)) return Object.getPrototypeOf(value).constructor;
+  const name = typeOf(value);
+  return (builtinTypes[name] ??= new PyType(name));
+}
+
+/** Python `getattr(obj, name)`, or `getattr(obj, name, default)`. */
+export function pyGetattr(value, name, ...fallback) {
+  if (typeof name !== "string") throw pyError("TypeError", `attribute name must be string, not '${typeOf(name)}'`);
+  if (!fallback.length) return pyAttr(value, name);
+  try {
+    return pyAttr(value, name);
+  } catch (error) {
+    if (error?.name === "AttributeError") return fallback[0];
+    throw error;
+  }
+}
+
+/** Python `hasattr(obj, name)`. */
+export function pyHasattr(value, name) {
+  return pyGetattr(value, name, pyHasattr) !== pyHasattr;
+}
+
+/** `setattr(obj, name, value)`, on an object the function may change. */
+export function pySetattr(value, name, item) {
+  if (typeof name !== "string") throw pyError("TypeError", `attribute name must be string, not '${typeOf(name)}'`);
+  value[name] = item;
+  return null;
+}
+
+/** Python `issubclass(cls, classes)`. */
+export function pyIssubclass(cls, classes) {
+  if (typeof cls !== "function") throw pyError("TypeError", "issubclass() arg 1 must be a class");
+  return (Array.isArray(classes) ? classes : [classes]).some((other) => cls === other || cls.prototype instanceof other);
+}
+
+/** Python `hash(x)`: an int's own value; for anything else, a number from what a set keys it by. */
+export function pyHash(value) {
+  if (isInt(value)) return Number(value);
+  const key = hashKey(value);
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) hash = (Math.imul(hash, 31) + key.charCodeAt(i)) | 0;
+  return hash;
 }
 
 /**
@@ -1739,6 +2422,7 @@ class PySet {
     return [...this.items.values()];
   }
 }
+PySet.prototype[NOT_DICT] = "set";
 
 /** The key a set keeps `value` under; what Python would hash. */
 function hashKey(value) {
@@ -1748,6 +2432,87 @@ function hashKey(value) {
   if (isTuple(value)) return "t:" + JSON.stringify(value.map(hashKey));
   if (isRecord(value) && value[RECORD].hash) return "r:" + value[RECORD].hash(value); // record hook
   throw pyError("TypeError", `unhashable type: '${typeOf(value)}'`);
+}
+
+// --- Dict keys ---------------------------------------------------------------
+//
+// A dict is a plain object, so JSON, props and `@js` functions take it as it
+// is. A str key is its property name. Any other key (an int, a float, a bool,
+// None, a tuple, a frozen record) is kept under "\0" and what Python would
+// hash, so `1`, `1.0` and `True` are one key and `1` and `"1"` are two; such a
+// name is never an integer-like one, so it keeps its place in the order too.
+// The key itself is kept in the dict's `KEYS` table, name to key, which only
+// a dict with such a key has. `{**d}` copies the table with the names, so two
+// dicts may share one: a table is copied before an entry another dict may
+// read changes. Only `putItem` makes a table, so a release without it keeps
+// none of the lines that read one, marked as hooks for it.
+
+/** A dict's table of its keys that are not strs: property name to key. */
+const KEYS = Symbol("keys");
+
+/** The property a dict keeps `key` under. */
+function keyName(key) {
+  if (typeof key === "string") return key;
+  return "\0" + hashKey(key); // hook for putItem
+  return "\0"; // With no `putItem`, no dict has a key that is not a str.
+}
+
+/** The key a dict keeps under the property `name`. */
+function keyUnder(dict, name) {
+  if (name.charCodeAt(0) !== 0) return name;
+  const table = dict[KEYS];
+  return table?.has(name) ? table.get(name) : unhash(name.slice(1));
+}
+
+/** A key from what `hashKey` made of it: for a name whose table is lost (JSON). */
+function unhash(code) {
+  if (code === "N") return null;
+  if (code.startsWith("n:")) return Number(code.slice(2));
+  if (code.startsWith("s:")) return code.slice(2);
+  if (code.startsWith("t:")) return tuple(JSON.parse(code.slice(2)).map(unhash));
+  return code;
+}
+
+/** Set the property `name` of `dict`, whose key is `key`, to `value`. */
+function putItem(dict, name, key, value) {
+  if (name.charCodeAt(0) === 0 && !Object.hasOwn(dict, name)) {
+    let table = dict[KEYS];
+    if (!table) dict[KEYS] = table = new Map();
+    else if (table.has(name) && table.get(name) !== key) dict[KEYS] = table = new Map(table);
+    table.set(name, key);
+  }
+  dict[name] = value;
+}
+
+/** Python `dict[key] = value`. */
+function setItem(dict, key, value) {
+  if (typeof key === "string") dict[key] = value;
+  else putItem(dict, "\0" + hashKey(key), key, value);
+}
+
+/** A dict's keys, in the order they were added. */
+function dictKeys(dict) {
+  if (dict[KEYS]) return Object.keys(dict).map((name) => keyUnder(dict, name)); // hook for putItem
+  return Object.keys(dict);
+}
+
+/** A dict's `[key, value]` pairs, in order. */
+function dictEntries(dict) {
+  if (dict[KEYS]) return Object.keys(dict).map((name) => [keyUnder(dict, name), dict[name]]); // hook for putItem
+  return Object.entries(dict);
+}
+
+/** Every item of `source` set in `target`, as `target.update(source)` does. */
+function mergeDict(target, source) {
+  if (source[KEYS]) return Object.keys(source).reduce((dict, name) => (putItem(dict, name, keyUnder(source, name), source[name]), dict), target); // hook for putItem
+  return Object.assign(target, source);
+}
+
+/** A new dict of `dict`'s keys, each with its value given to `fn`. */
+function mapDict(dict, fn) {
+  const out = {};
+  for (const name of Object.keys(dict)) putItem(out, name, keyUnder(dict, name), fn(dict[name]));
+  return out;
 }
 
 const isSet = (value) => value instanceof PySet;
@@ -1781,12 +2546,15 @@ export function pyTuple(value = []) {
 const typeName = (value) =>
   value === null || value === undefined
     ? "NoneType"
+    : value instanceof PyDeque ? "collections.deque" // hook for pyColDeque
     : Array.isArray(value)
       ? isTuple(value) ? "tuple" : "list"
       : value instanceof PySet
       ? "set"
       : isRecord(value)
       ? Object.getPrototypeOf(value).constructor.name
+      : isIterator(value)
+      ? "generator"
       : value[COLLECTION] ? value[COLLECTION].name // record hook
       : isDict(value)
         ? "dict"
@@ -1816,6 +2584,7 @@ export function or(value, rest) {
 export function eq(a, b) {
   if (a === b) return true;
   if (Array.isArray(a)) {
+    if (a instanceof PyDeque !== b instanceof PyDeque) return false; // hook for pyColDeque
     return Array.isArray(b) && isTuple(a) === isTuple(b) && a.length === b.length && a.every((x, i) => eq(x, b[i]));
   }
   // Records are equal when they are of one class with equal fields.
@@ -1841,6 +2610,8 @@ export function len(value) {
   if (Array.isArray(value) || typeof value === "string") return value.length;
   if (isSet(value)) return value.size;
   if (isDict(value)) return Object.keys(value).length;
+  if (isRecord(value) && value[RECORD].len) return value[RECORD].len(value); // class hook
+  if (value?.[MEMBERS]) return value[MEMBERS].length; // class hook
   throw new TypeError(`object of type '${typeName(value)}' has no len()`);
 }
 
@@ -1849,13 +2620,58 @@ export function contains(container, item) {
   if (typeof container === "string") return container.includes(item);
   if (Array.isArray(container)) return container.some((x) => eq(x, item));
   if (isSet(container)) return container.has(item);
-  if (isDict(container)) return Object.hasOwn(container, item);
+  if (isDict(container)) return Object.hasOwn(container, keyName(item));
+  if (isIterator(container)) return seek(container, (x) => eq(x, item));
+  if (isRecord(container) && container[RECORD].contains) return container[RECORD].contains(container, item); // class hook
+  if (isRecord(container) && container[RECORD].iter) return toList(container).some((x) => eq(x, item)); // class hook
+  if (container?.[MEMBERS]) return container[MEMBERS].includes(item); // class hook
   throw new TypeError(`argument of type '${typeName(container)}' is not iterable`);
 }
 
 /** Python `list(x)`: a shallow copy, iterating strings and dicts like Python. */
 export function list(value) {
   return [...toList(value)];
+}
+
+/**
+ * What a `for` loop walks when the compiler cannot tell the kind: a list as
+ * it is; a generator item by item, as it makes them, and left open when the
+ * loop breaks, so a later loop or `next()` goes on from there, as in
+ * Python; anything else as `list()` reads it.
+ */
+export function iterate(value) {
+  if (Array.isArray(value)) return value;
+  return isIterator(value) ? { [Symbol.iterator]: () => ({ next: () => value.next() }) } : toList(value);
+}
+
+/** Read an iterator until `test` passes on an item: whether one did. */
+function seek(iterator, test) {
+  for (let step = iterator.next(); !step.done; step = iterator.next()) {
+    if (test(step.value)) return true;
+  }
+  return false;
+}
+
+/** Python `iter(x)`: an iterator over it, or the iterator itself. */
+export function pyIter(value) {
+  return isIterator(value) ? value : walk(toList(value));
+}
+
+/** An iterator over `items`, marked as one. */
+const walk = generating(function* walk(items) {
+  yield* items;
+});
+
+/** Python `next(it)`, or `next(it, default)` when it is used up. */
+export function pyNext(iterator, ...fallback) {
+  if (!isIterator(iterator)) {
+    if (isRecord(iterator) && iterator[RECORD].next) return objectNext(iterator, fallback); // class hook
+    throw pyError("TypeError", `'${typeName(iterator)}' object is not an iterator`);
+  }
+  const step = iterator.next();
+  if (!step.done) return step.value;
+  if (fallback.length) return fallback[0];
+  throw pyError("StopIteration", "");
 }
 
 /** Python `reversed(x)`, as a list. */
@@ -1883,7 +2699,11 @@ function toList(value) {
   if (Array.isArray(value)) return value;
   if (isSet(value)) return value.values();
   if (typeof value === "string") return [...value];
+  if (isDict(value) && value[KEYS]) return dictKeys(value); // hook for putItem
   if (isDict(value)) return Object.keys(value);
+  if (isIterator(value)) return [...value];
+  if (isRecord(value) && value[RECORD].iter) return toList(value[RECORD].iter(value)); // class hook
+  if (value?.[MEMBERS]) return value[MEMBERS]; // class hook
   throw new TypeError(`'${typeName(value)}' object is not iterable`);
 }
 
@@ -1896,6 +2716,7 @@ export function str(value) {
   if (value === false) return "False";
   if (value === null || value === undefined) return "None";
   if (isRecord(value) && value[RECORD].text) return value[RECORD].text(value, true); // record hook
+  if (typeof value === "function" && value.prototype?.[RECORD]) return `<class '${value.name}'>`; // class hook
   if (Array.isArray(value) || isDict(value) || isSet(value) || isRecord(value)) return repr(value);
   if (typeof value === "number") {
     // `inf` and `nan`, as Python writes them, not `Infinity` and `NaN`.
@@ -1904,6 +2725,17 @@ export function str(value) {
     if (value % 1 && Math.abs(value) < 1e-4) return value.toExponential().replace(/e-(\d)$/, "e-0$1");
   }
   return String(value);
+}
+
+/**
+ * `str()` of a value the compiler knows is a float: a whole one keeps its
+ * `.0` (`2.0`, `-0.0`, `1e+16`), as Python writes it. Anything else, `str`.
+ */
+export function floatStr(value) {
+  if (typeof value !== "number" || !Number.isInteger(value)) return str(value);
+  // From 1e16 Python writes an exponent, always two digits or more here.
+  if (Math.abs(value) >= 1e16) return value.toExponential();
+  return Object.is(value, -0) ? "-0.0" : value + ".0";
 }
 
 /** Python `repr()`, used for the contents of lists and dicts. */
@@ -1930,9 +2762,11 @@ function repr(value) {
   }
   // `{1, 2}`, and `set()` when empty: `{}` is a dict.
   if (isSet(value)) return value.size === 0 ? "set()" : "{" + value.values().map(repr).join(", ") + "}";
+  if (value instanceof PyDeque) return dequeText(value); // hook for pyColDeque
   if (Array.isArray(value)) return "[" + value.map(repr).join(", ") + "]";
   if (isDict(value)) {
     if (value[COLLECTION]) return value[COLLECTION].text(value); // record hook
+    if (value[KEYS]) return "{" + dictEntries(value).map(([k, v]) => `${repr(k)}: ${repr(v)}`).join(", ") + "}"; // hook for putItem
     return "{" + Object.entries(value).map(([k, v]) => `${repr(k)}: ${repr(v)}`).join(", ") + "}";
   }
   return str(value);
@@ -1974,6 +2808,7 @@ function operands(symbol, a, b) {
 export function pyAdd(a, b) {
   if (isNum(a) && isNum(b)) return Number(a) + Number(b);
   if (typeof a === "string" && typeof b === "string") return a + b;
+  if (a instanceof PyDeque || b instanceof PyDeque) return dequeAdd(a, b); // hook for pyColDeque
   if (Array.isArray(a) && Array.isArray(b) && isTuple(a) === isTuple(b)) {
     return isTuple(a) ? tuple([...a, ...b]) : [...a, ...b];
   }
@@ -2248,6 +3083,37 @@ function extreme(name, args, better) {
   return items.reduce((best, item) => (better(compare(item, best)) ? item : best));
 }
 
+/**
+ * `min()` and `max()` with `key=` or `default=`: `args` are the positional
+ * arguments, and `fallback` the default, when `hasDefault`.
+ */
+function pyExtremeBy(name, args, key, hasDefault, fallback, better) {
+  if (hasDefault && args.length !== 1) {
+    throw pyError("TypeError", `Cannot specify a default for ${name}() with multiple positional arguments`);
+  }
+  const items = args.length === 1 ? toList(args[0]) : args;
+  if (items.length === 0) {
+    if (hasDefault) return fallback;
+    throw pyError("ValueError", `${name}() iterable argument is empty`);
+  }
+  if (key === null || key === undefined) return items.reduce((best, item) => (better(compare(item, best)) ? item : best));
+  let best = items[0];
+  let bestKey = key(best);
+  for (const item of items.slice(1)) {
+    const itemKey = key(item);
+    if (better(compare(itemKey, bestKey))) [best, bestKey] = [item, itemKey];
+  }
+  return best;
+}
+
+export function pyMinBy(args, key, hasDefault, fallback) {
+  return pyExtremeBy("min", args, key, hasDefault, fallback, (order) => order < 0);
+}
+
+export function pyMaxBy(args, key, hasDefault, fallback) {
+  return pyExtremeBy("max", args, key, hasDefault, fallback, (order) => order > 0);
+}
+
 /** Python `min()`: of one iterable, or of several arguments. */
 export function pyMin(...args) {
   return extreme("min", args, (order) => order < 0);
@@ -2258,6 +3124,116 @@ export function pyMax(...args) {
   return extreme("max", args, (order) => order > 0);
 }
 
+/** Python `divmod()`: `(a // b, a % b)`. */
+export function pyDivmod(a, b) {
+  return tuple([pyFloordiv(a, b), pyMod(a, b)]);
+}
+
+/** Python `chr()`: the character with this code point. */
+export function pyChr(code) {
+  code = integer(code);
+  if (code < 0 || code > 0x10ffff) throw pyError("ValueError", "chr() arg not in range(0x110000)");
+  return String.fromCodePoint(code);
+}
+
+/** Python `ord()`: the code point of one character. */
+export function pyOrd(text) {
+  if (typeof text !== "string") {
+    throw pyError("TypeError", `ord() expected string of length 1, but ${typeOf(text)} found`);
+  }
+  const units = [...text];
+  if (units.length !== 1) {
+    throw pyError("TypeError", `ord() expected a character, but string of length ${units.length} found`);
+  }
+  return units[0].codePointAt(0);
+}
+
+function intRadix(value, base, prefix) {
+  const n = BigInt(typeof value === "bigint" ? value : integer(value));
+  return (n < 0n ? "-" : "") + prefix + (n < 0n ? -n : n).toString(base);
+}
+
+/** Python `hex()`, `oct()` and `bin()`. */
+export const pyHex = (value) => intRadix(value, 16, "0x");
+export const pyOct = (value) => intRadix(value, 8, "0o");
+export const pyBin = (value) => intRadix(value, 2, "0b");
+
+/** Python `pow(base, exp)`, and `pow(base, exp, mod)` of integers. */
+export function pyPowMod(base, exp, mod) {
+  if (mod === undefined || mod === null) return pyPow(base, exp);
+  if (![base, exp, mod].every(isInt)) {
+    throw pyError("TypeError", "pow() 3rd argument not allowed unless all arguments are integers");
+  }
+  let [b, e, m] = [base, exp, mod].map((n) => BigInt(n));
+  if (m === 0n) throw pyError("ValueError", "pow() 3rd argument cannot be 0");
+  // Worked out modulo |mod|; the result then takes the modulus's sign.
+  const size = m < 0n ? -m : m;
+  const wrap = (n) => ((n % size) + size) % size;
+  if (e < 0n) {
+    // The inverse of `base`, raised to `-exp`: Python's modular inverse.
+    let [r0, r1, s0, s1] = [wrap(b), size, 1n, 0n];
+    while (r1 !== 0n) {
+      const q = r0 / r1;
+      [r0, r1, s0, s1] = [r1, r0 - q * r1, s1, s0 - q * s1];
+    }
+    if (r0 !== 1n) throw pyError("ValueError", "base is not invertible for the given modulus");
+    [b, e] = [s0, -e];
+  }
+  let result = 1n;
+  b = wrap(b);
+  while (e > 0n) {
+    if (e & 1n) result = (result * b) % size;
+    b = (b * b) % size;
+    e >>= 1n;
+  }
+  result = wrap(result);
+  if (m < 0n && result !== 0n) result -= size;
+  return Number(result);
+}
+
+/** Python `repr()`. */
+export function pyRepr(value) {
+  return repr(value);
+}
+
+/** Python `format(value, spec)`. */
+export function pyFormatBuiltin(value, spec = "") {
+  if (typeof spec !== "string") throw pyError("TypeError", `format() argument 2 must be str, not ${typeOf(spec)}`);
+  return pyFormat(value, spec, false);
+}
+
+/** Python `dict()`: of another dict, or of key and value pairs, then the keywords. */
+export function pyDict(source, keywords = {}) {
+  const dict = {};
+  if (source !== undefined) {
+    if (isDict(source)) {
+      mergeDict(dict, source);
+    } else {
+      if (!(Array.isArray(source) || typeof source === "string" || isSet(source) || isIterator(source))) {
+        throw pyError("TypeError", `'${typeOf(source)}' object is not iterable`);
+      }
+      toList(source).forEach((pair, i) => {
+        if (!(Array.isArray(pair) || typeof pair === "string")) {
+          throw pyError("TypeError", `cannot convert dictionary update sequence element #${i} to a sequence`);
+        }
+        const parts = [...pair];
+        if (parts.length !== 2) {
+          throw pyError("ValueError", `dictionary update sequence element #${i} has length ${parts.length}; 2 is required`);
+        }
+        setItem(dict, parts[0], parts[1]);
+      });
+    }
+  }
+  return Object.assign(dict, keywords);
+}
+
+/** Python `print()`, to the browser's console. */
+export function pyPrint(args, sep = " ", end = "\n") {
+  const text = args.map(str).join(sep === null ? " " : sep);
+  console.log(end === "\n" || end === null ? text : text + end);
+  return null;
+}
+
 /** Python `sum()`: numbers, or lists when `start` is a list. */
 export function pySum(iterable, start = 0) {
   if (typeof start === "string") {
@@ -2265,6 +3241,7 @@ export function pySum(iterable, start = 0) {
   }
   return toList(iterable).reduce((total, item) => {
     if (Array.isArray(total) && Array.isArray(item)) return [...total, ...item];
+    if (hooked(total) || hooked(item)) return operate("+", total, item); // record hook
     const [x, y] = operands("+", total, item);
     return x + y;
   }, start);
@@ -2368,13 +3345,15 @@ export function pyFloat(value = 0) {
   );
 }
 
-/** Python `any()`. */
+/** Python `any()`. A generator is read only until the answer is known. */
 export function pyAny(iterable) {
+  if (isIterator(iterable)) return seek(iterable, truthy);
   return toList(iterable).some(truthy);
 }
 
 /** Python `all()`. */
 export function pyAll(iterable) {
+  if (isIterator(iterable)) return !seek(iterable, (item) => !truthy(item));
   return toList(iterable).every(truthy);
 }
 
@@ -2543,9 +3522,13 @@ export function pyEndswith(text, suffix) {
 }
 
 /** `str.find()`: the position, or -1. */
-export function pyFind(text, part) {
+export function pyFind(text, part, start, end) {
   receiver(text, "str", "find");
-  return text.indexOf(strArg(part, "find"));
+  strArg(part, "find");
+  if (start === undefined && end === undefined) return text.indexOf(part);
+  const area = strArea(text, start, end, part);
+  const at = area ? area.part.indexOf(part) : -1;
+  return at < 0 ? -1 : area.from + at;
 }
 
 /** `str.zfill()`: pads with zeros after any sign. */
@@ -2562,15 +3545,301 @@ export function pyIsdigit(text) {
   return /^\p{Nd}+$/u.test(receiver(text, "str", "isdigit"));
 }
 
+// More of str's methods. Positions count UTF-16 units, as `len()` and
+// slicing do, so `text[:text.find(x)]` holds for any text; widths count
+// characters, as `format()`'s do.
+
+/** Python's bounds for `start` and `end`: negative counts from the end. */
+function strBounds(length, start, end) {
+  const at = (value, fallback) => {
+    if (value === undefined || value === null) return fallback;
+    const n = integer(value);
+    return n < 0 ? Math.max(0, length + n) : n;
+  };
+  return [at(start, 0), Math.min(at(end, length), length)];
+}
+
+/** `text[start:end]` and where it begins, to look for `sub` in; null when `sub` can't fit, as in CPython. */
+function strArea(text, start, end, sub) {
+  const [from, to] = strBounds(text.length, start, end);
+  return to - from < sub.length ? null : { from, part: text.slice(from, to) };
+}
+
+/** `str.rfind()`: the last position, or -1. */
+export function pyRfind(text, sub, start, end) {
+  receiver(text, "str", "rfind");
+  const area = strArea(text, start, end, strArg(sub, "rfind"));
+  const at = area ? area.part.lastIndexOf(sub) : -1;
+  return at < 0 ? -1 : area.from + at;
+}
+
+/** `str.index()` and `list.index()`: the first position, or ValueError. */
+export function pyIndex(value, item, start, end) {
+  if (Array.isArray(value)) {
+    const [from, to] = strBounds(value.length, start, end);
+    for (let i = from; i < to; i++) if (eq(value[i], item)) return i;
+    const kind = isTuple(value) ? "tuple" : "list";
+    throw pyError("ValueError", `${kind}.index(x): x not in ${kind}`);
+  }
+  receiver(value, "str", "index");
+  const area = strArea(value, start, end, strArg(item, "index"));
+  const at = area ? area.part.indexOf(item) : -1;
+  if (at < 0) throw pyError("ValueError", "substring not found");
+  return area.from + at;
+}
+
+/** `str.rindex()`: the last position, or ValueError. */
+export function pyRindex(text, sub, start, end) {
+  const at = pyRfind(text, sub, start, end);
+  if (at < 0) throw pyError("ValueError", "substring not found");
+  return at;
+}
+
+/** `str.count()` of a part, not overlapping, and `list.count()` of an item. */
+export function pyCount(value, item, start, end) {
+  if (Array.isArray(value)) return value.filter((x) => eq(x, item)).length;
+  receiver(value, "str", "count");
+  const area = strArea(value, start, end, strArg(item, "count"));
+  if (!area) return 0;
+  if (item === "") return [...area.part].length + 1;
+  return area.part.split(item).length - 1;
+}
+
+/** `str.partition()`: before, the separator, after; or the text and two empties. */
+export function pyPartition(text, sep) {
+  receiver(text, "str", "partition");
+  if (typeof sep !== "string") throw pyError("TypeError", `must be str, not ${typeOf(sep)}`);
+  if (sep === "") throw pyError("ValueError", "empty separator");
+  const at = text.indexOf(sep);
+  return at < 0 ? tuple([text, "", ""]) : tuple([text.slice(0, at), sep, text.slice(at + sep.length)]);
+}
+
+/** `str.rpartition()`: at the last separator; or two empties and the text. */
+export function pyRpartition(text, sep) {
+  receiver(text, "str", "rpartition");
+  if (typeof sep !== "string") throw pyError("TypeError", `must be str, not ${typeOf(sep)}`);
+  if (sep === "") throw pyError("ValueError", "empty separator");
+  const at = text.lastIndexOf(sep);
+  return at < 0 ? tuple(["", "", text]) : tuple([text.slice(0, at), sep, text.slice(at + sep.length)]);
+}
+
+/** `str.rsplit()`: as `split()`, with the most splits taken from the right. */
+export function pyRsplit(text, separator = null, limit = -1) {
+  receiver(text, "str", "rsplit");
+  limit = integer(limit);
+  if (separator === null || separator === undefined) {
+    const parts = [];
+    let rest = text.replace(/\s+$/, "");
+    while (rest !== "") {
+      // Past the limit, the rest is one part, its leading space kept.
+      if (limit >= 0 && parts.length === limit) {
+        parts.push(rest);
+        break;
+      }
+      const gap = /\s+(?=\S*$)/.exec(rest);
+      if (!gap) {
+        parts.push(rest);
+        break;
+      }
+      parts.push(rest.slice(gap.index + gap[0].length));
+      rest = rest.slice(0, gap.index);
+    }
+    return parts.reverse();
+  }
+  separator = strArg(separator, "rsplit");
+  if (separator === "") throw pyError("ValueError", "empty separator");
+  const parts = text.split(separator);
+  if (limit < 0 || parts.length <= limit + 1) return parts;
+  const kept = parts.length - limit;
+  return [parts.slice(0, kept).join(separator), ...parts.slice(kept)];
+}
+
+/** `str.splitlines()`, at every line boundary Python knows. */
+export function pySplitlines(text, keepends = false) {
+  receiver(text, "str", "splitlines");
+  const keep = truthy(keepends);
+  const lines = [];
+  let last = 0;
+  for (const end of text.matchAll(/\r\n|[\n\r\x0b\x0c\x1c\x1d\x1e\x85\u2028\u2029]/g)) {
+    lines.push(text.slice(last, end.index + (keep ? end[0].length : 0)));
+    last = end.index + end[0].length;
+  }
+  if (last < text.length) lines.push(text.slice(last));
+  return lines;
+}
+
+/** `str.removeprefix()`. */
+export function pyRemoveprefix(text, prefix) {
+  receiver(text, "str", "removeprefix");
+  if (typeof prefix !== "string") {
+    throw pyError("TypeError", `removeprefix() argument must be str, not ${typeOf(prefix)}`);
+  }
+  return prefix !== "" && text.startsWith(prefix) ? text.slice(prefix.length) : text;
+}
+
+/** `str.removesuffix()`. */
+export function pyRemovesuffix(text, suffix) {
+  receiver(text, "str", "removesuffix");
+  if (typeof suffix !== "string") {
+    throw pyError("TypeError", `removesuffix() argument must be str, not ${typeOf(suffix)}`);
+  }
+  return suffix !== "" && text.endsWith(suffix) ? text.slice(0, -suffix.length) : text;
+}
+
+const strCharacters = (pattern) => (text, method) => pattern.test(receiver(text, "str", method));
+
+/** `str.isalpha()`, `isalnum()`, `isdecimal()`, `isspace()`. `isnumeric()`
+ * takes Unicode's numbers; Python also counts some CJK ideographs, as `一`. */
+const strIsAlpha = strCharacters(/^\p{L}+$/u);
+const strIsAlnum = strCharacters(/^[\p{L}\p{N}]+$/u);
+const strIsDecimal = strCharacters(/^\p{Nd}+$/u);
+const strIsNumeric = strCharacters(/^\p{N}+$/u);
+export const pyIsalpha = (text) => strIsAlpha(text, "isalpha");
+export const pyIsalnum = (text) => strIsAlnum(text, "isalnum");
+export const pyIsdecimal = (text) => strIsDecimal(text, "isdecimal");
+export const pyIsnumeric = (text) => strIsNumeric(text, "isnumeric");
+export function pyIsspace(text) {
+  receiver(text, "str", "isspace");
+  return text !== "" && [...text].every((c) => WHITESPACE.includes(c));
+}
+
+const CASED_UPPER = /\p{Uppercase}/u;
+const CASED_LOWER = /\p{Lowercase}/u;
+const CASED_TITLE = /\p{Lt}/u;
+
+/** `str.isupper()`: a cased character, and none lower case. */
+export function pyIsupper(text) {
+  receiver(text, "str", "isupper");
+  return CASED_UPPER.test(text) && !CASED_LOWER.test(text) && !CASED_TITLE.test(text);
+}
+
+/** `str.islower()`: a cased character, and none upper case. */
+export function pyIslower(text) {
+  receiver(text, "str", "islower");
+  return CASED_LOWER.test(text) && !CASED_UPPER.test(text) && !CASED_TITLE.test(text);
+}
+
+/** `str.istitle()`: each word starts upper case, and goes on lower case. */
+export function pyIstitle(text) {
+  receiver(text, "str", "istitle");
+  let cased = false;
+  let previous = false;
+  for (const c of text) {
+    if (CASED_UPPER.test(c) || CASED_TITLE.test(c)) {
+      if (previous) return false;
+      previous = cased = true;
+    } else if (CASED_LOWER.test(c)) {
+      if (!previous) return false;
+      previous = cased = true;
+    } else {
+      previous = false;
+    }
+  }
+  return cased;
+}
+
+/** `str.swapcase()`: upper case to lower, lower to upper. */
+export function pySwapcase(text) {
+  receiver(text, "str", "swapcase");
+  let out = "";
+  for (const c of text) out += CASED_UPPER.test(c) ? c.toLowerCase() : CASED_LOWER.test(c) ? c.toUpperCase() : c;
+  return out;
+}
+
+/** `str.casefold()`: lower case for comparing, `ß` as `ss`. */
+export function pyCasefold(text) {
+  receiver(text, "str", "casefold");
+  let out = "";
+  for (const c of text) out += c.toUpperCase().toLowerCase();
+  return out;
+}
+
+function strPadded(text, width, fill, method, side) {
+  receiver(text, "str", method);
+  if (typeof fill !== "string") {
+    throw pyError("TypeError", `The fill character must be a unicode character, not ${typeOf(fill)}`);
+  }
+  if ([...fill].length !== 1) throw pyError("TypeError", "The fill character must be exactly one character long");
+  width = integer(width);
+  const room = width - [...text].length;
+  if (room <= 0) return text;
+  // Python's centring: the odd space goes left when the width is odd.
+  const left = side === "left" ? 0 : side === "right" ? room : Math.floor(room / 2) + (room & width & 1);
+  return fill.repeat(left) + text + fill.repeat(room - left);
+}
+
+/** `str.center()`, `ljust()` and `rjust()`, with an optional fill character. */
+export const pyCenter = (text, width, fill = " ") => strPadded(text, width, fill, "center", "center");
+export const pyLjust = (text, width, fill = " ") => strPadded(text, width, fill, "ljust", "left");
+export const pyRjust = (text, width, fill = " ") => strPadded(text, width, fill, "rjust", "right");
+
+/** `str.format()`: `{}`, `{0}`, `{name}`, `{0[key]}`, `{x.field}`, `!r`, `:spec`. */
+export function pyStrFormat(template, args, kwargs) {
+  receiver(template, "str", "format");
+  let next = 0;
+  let numbering = null;
+  const field = (name) => {
+    const [, first, rest] = /^([^.[]*)(.*)$/s.exec(name);
+    let value;
+    if (first === "" || /^\d+$/.test(first)) {
+      const mode = first === "" ? "automatic" : "manual";
+      if (numbering && numbering !== mode) {
+        throw pyError(
+          "ValueError",
+          mode === "automatic"
+            ? "cannot switch from manual field specification to automatic field numbering"
+            : "cannot switch from automatic field numbering to manual field specification",
+        );
+      }
+      numbering = mode;
+      const at = first === "" ? next++ : Number(first);
+      if (at >= args.length) {
+        throw pyError("IndexError", `Replacement index ${at} out of range for positional args tuple`);
+      }
+      value = args[at];
+    } else {
+      if (!Object.hasOwn(kwargs, first)) throw pyError("KeyError", repr(first));
+      value = kwargs[first];
+    }
+    for (const [, member, key] of rest.matchAll(/\.([^.[]+)|\[([^\]]*)\]/g)) {
+      value = member !== undefined ? pyAttr(value, member) : pyAt(value, /^\d+$/.test(key) ? Number(key) : key);
+    }
+    return value;
+  };
+  return template.replace(/\{\{|\}\}|\{((?:[^{}]|\{[^{}]*\})*)\}|[{}]/g, (whole, inside) => {
+    if (whole === "{{") return "{";
+    if (whole === "}}") return "}";
+    if (inside === undefined) throw pyError("ValueError", `Single '${whole}' encountered in format string`);
+    const [, name, conversion, spec = ""] = /^([^!:]*)(?:!(.))?(?::(.*))?$/s.exec(inside);
+    if (conversion !== undefined && !"rsa".includes(conversion)) {
+      throw pyError("ValueError", `Unknown conversion specifier ${conversion}`);
+    }
+    const value = field(name);
+    // `{:{width}}`: a spec may take its parts from the arguments too.
+    const fullSpec = spec.replace(/\{([^{}]*)\}/g, (_, inner) => str(field(inner)));
+    return pyFormat(conversion === "s" ? str(value) : value, fullSpec, conversion === "r" || conversion === "a");
+  });
+}
+
+/** `list.copy()` and `dict.copy()`: a new one, holding the same items. */
+export function pyCopy(value) {
+  if (value instanceof PyDeque) return dequeOf(value, value.maxlen); // hook for pyColDeque
+  if (Array.isArray(value) && !isTuple(value)) return [...value];
+  if (isDict(value)) return { ...value };
+  if (isSet(value)) return pySetOf(value.values());
+  throw pyError("AttributeError", `'${typeOf(value)}' object has no attribute 'copy'`);
+}
+
 /** `dict.get()`: the value, or `default` (None) when the key is missing. */
 export function pyGet(dict, key, fallback = null) {
   receiver(dict, "dict", "get");
-  return Object.hasOwn(dict, key) ? dict[key] : fallback;
+  const name = keyName(key);
+  return Object.hasOwn(dict, name) ? dict[name] : fallback;
 }
 
 /** `dict.keys()`, as a list. */
 export function pyKeys(dict) {
-  return Object.keys(receiver(dict, "dict", "keys"));
+  return dictKeys(receiver(dict, "dict", "keys"));
 }
 
 /** `dict.values()`, as a list. */
@@ -2580,7 +3849,7 @@ export function pyValues(dict) {
 
 /** `dict.items()`, as a list of `[key, value]` pairs. */
 export function pyItems(dict) {
-  return Object.entries(receiver(dict, "dict", "items")).map(tuple);
+  return dictEntries(receiver(dict, "dict", "items")).map(tuple);
 }
 
 // --- urllib.parse ------------------------------------------------------------
@@ -2631,7 +3900,7 @@ export function pyQuotePlus(text, safe = "") {
 export function pyUrlencode(query, doseq = false, safe = "") {
   let pairs;
   if (isDict(query)) {
-    pairs = Object.entries(query);
+    pairs = dictEntries(query);
   } else {
     // Python takes any sequence whose first item is a tuple; a tuple arrives here as a list.
     let valid;
@@ -3258,6 +4527,14 @@ function jsonString(text, ascii) {
 }
 
 /** A number as CPython's json writes it: an int's digits, or a float's `repr()`. */
+/** A dict key as JSON has it: a str; an int, float, bool or None as JSON writes it. Else undefined. */
+function jsonKey(key, allowNan) {
+  if (typeof key === "string") return key;
+  if (key === true || key === false || key === null) return String(key);
+  if (typeof key === "number") return jsonNumber(key, allowNan);
+  return undefined;
+}
+
 function jsonNumber(x, allowNan) {
   if (!Number.isFinite(x)) {
     if (!allowNan) {
@@ -3294,11 +4571,21 @@ export function pyJsonDumps(obj, skipkeys = false, ensureAscii = true, allowNan 
     if (!list && !isDict(value)) {
       throw pyError("TypeError", `Object of type ${isRecord(value) ? value[RECORD].short ?? typeOf(value) : typeOf(value)} is not JSON serializable`);
     }
-    let entries = list ? value : Object.entries(value);
+    let entries = list ? value : dictEntries(value);
     if (!entries.length) return list ? "[]" : "{}";
     if (open.has(value)) throw pyError("ValueError", "Circular reference detected");
     open.add(value);
     if (!list && truthy(sortKeys)) entries = sorted(entries, (entry) => entry[0]);
+    if (!list) {
+      // An int, float, bool or None key is written as JSON writes it, as a str.
+      entries = entries.flatMap(([key, item]) => {
+        const text = jsonKey(key, nan);
+        if (text !== undefined) return [[text, item]];
+        if (truthy(skipkeys)) return [];
+        throw pyError("TypeError", `keys must be str, int, float, bool or None, not ${typeOf(key)}`);
+      });
+      if (!entries.length) return "{}";
+    }
     const inner = step === null ? "" : "\n" + step.repeat(level + 1);
     const parts = entries.map((entry) =>
       list ? write(entry, level + 1) : jsonString(entry[0], ascii) + keySeparator + write(entry[1], level + 1),
@@ -3307,8 +4594,6 @@ export function pyJsonDumps(obj, skipkeys = false, ensureAscii = true, allowNan 
     const close = step === null ? "" : "\n" + step.repeat(level);
     return (list ? "[" : "{") + inner + parts.join(itemSeparator + inner) + close + (list ? "]" : "}");
   };
-  // `skipkeys`: every dict key is already a str in spidder, so there is never one to skip.
-  void skipkeys;
   return write(obj, 0);
 }
 
@@ -3525,7 +4810,7 @@ function dtCheckTime(hour, minute, second, microsecond, tzinfo) {
     if (value < 0 || value > most) throw pyError("ValueError", `${name} must be in 0..${most}, not ${value}`);
     return value;
   });
-  if (tzinfo !== null && !(tzinfo instanceof DtTimezone)) {
+  if (tzinfo !== null && !isTzinfo(tzinfo)) {
     throw pyError("TypeError", `tzinfo argument must be None or of a tzinfo subclass, not type '${typeOf(tzinfo)}'`);
   }
   return values;
@@ -3536,6 +4821,7 @@ function dtClass(name, fields, hooks) {
   const made = class {};
   Object.defineProperty(made, "name", { value: `datetime.${name}` });
   made.prototype[RECORD] = { fields, short: name, ...hooks };
+  made.prototype[NOT_DICT] = "record";
   return made;
 }
 
@@ -3644,16 +4930,23 @@ function dtDeltaOperate(symbol, delta, other, reflected) {
 const DtTimedelta = dtClass("timedelta", ["days", "seconds", "microseconds"], {
   text: dtDeltaText,
   bool: (delta) => Boolean(delta.days || delta.seconds || delta.microseconds),
-  compare: (a, b) => (isDtDelta(b) ? Number(dtMicros(a) - dtMicros(b)) : undefined),
+  compare: (a, b) => (isDtDelta(b) ? Number(dtMicros(a) - dtMicros(b)) : undefined), // hook for compare
   hash: (delta) => String(dtMicros(delta)),
-  operate: dtDeltaOperate,
-  format: (delta, spec) => (spec === "" ? dtDeltaText(delta, true) : undefined),
+  operate: dtDeltaOperate, // hook for operate
+  format: (delta, spec) => (spec === "" ? dtDeltaText(delta, true) : undefined), // hook for pyFormat
   methods: {
-    total_seconds: (delta) => dtQuotient(dtMicros(delta), 1000000n),
+    total_seconds: (delta) => dtQuotient(dtMicros(delta), 1000000n), // method
   },
 });
 
 // --- timezone: a fixed offset from UTC, in microseconds.
+//
+// A tzinfo is a record whose hooks say its offset: `fixed` for a timezone,
+// whose `offset` is its own; else `zoneOffset(zone, wall, fold)` for a wall
+// time (microseconds since 1970, as if it were UTC), `zoneAt(zone, instant)`
+// for the [offset, fold] at a moment, and `zoneName(zone, instant)`.
+
+const isTzinfo = (value) => isRecord(value) && Boolean(value[RECORD].zoneOffset);
 
 function dtZone(offset, name) {
   return dtNew(DtTimezone, { offset, name });
@@ -3683,12 +4976,14 @@ const DtTimezone = dtClass("timezone", [], {
     const delta = dtDeltaText(dtDelta(BigInt(zone.offset)), false);
     return `datetime.timezone(${delta}${zone.name === null ? "" : ", " + repr(zone.name)})`;
   },
-  eq: (a, b) => b instanceof DtTimezone && a.offset === b.offset,
+  eq: (a, b) => b instanceof DtTimezone && a.offset === b.offset, // hook for eq
   hash: (zone) => String(zone.offset),
+  fixed: true,
+  zoneOffset: (zone) => zone.offset,
   methods: {
-    utcoffset: (zone) => dtDelta(BigInt(zone.offset)),
-    tzname: (zone) => zone.name ?? dtOffsetText(zone.offset, ":", true),
-    dst: () => null,
+    utcoffset: (zone) => dtDelta(BigInt(zone.offset)), // method
+    tzname: (zone) => zone.name ?? dtOffsetText(zone.offset, ":", true), // method
+    dst: () => null, // method
   },
 });
 
@@ -3717,6 +5012,200 @@ export function pyDtTimezone(offset, name = null) {
   return micros === 0 && name === null ? DT_UTC : dtZone(micros, name);
 }
 
+// --- zoneinfo: a zone of the IANA database, as the browser has its offsets.
+//
+// `ZoneInfo(key)` is one record per key, as CPython's cache makes it. Its
+// offset at a moment is the browser's (`Intl.DateTimeFormat`); a wall time
+// in an hour the clocks skip or repeat takes the offset `fold` picks, as
+// PEP 495 says. Its names are tzdata's, from the table below.
+
+/** The offset of `zone` at `instant` (microseconds since 1970 in UTC), to the second. */
+function zoneOffsetAt(zone, instant) {
+  const seconds = Math.floor(instant / 1e6);
+  const parts = {};
+  for (const { type, value } of zone.format.formatToParts(new Date(seconds * 1000))) parts[type] = value;
+  const wall = new Date(0);
+  wall.setUTCFullYear(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+  wall.setUTCHours(Number(parts.hour) % 24, Number(parts.minute), Number(parts.second));
+  return (wall.getTime() / 1000 - seconds) * 1e6;
+}
+
+/** The offset of `zone` at a wall time: of the two a skipped or repeated hour has, `fold` picks. */
+function zoneOffsetFor(zone, wall, fold) {
+  const before = zoneOffsetAt(zone, wall - DT_DAY);
+  const after = zoneOffsetAt(zone, wall + DT_DAY);
+  if (before === after) return before;
+  const fits = (offset) => zoneOffsetAt(zone, wall - offset) === offset;
+  const [early, late] = [fits(before), fits(after)];
+  if (early !== late) return early ? before : after;
+  return fold ? after : before;
+}
+
+// zone names: begin (tools/zone-names.py writes these lines)
+const ZONE_NAMES = {
+  "ACDT 630 ACST 570": "Australia/Adelaide Broken_Hill Yancowinna",
+  "ACST 570": "Australia/Darwin",
+  "AEDT 660 AEST 600": "Antarctica/Macquarie Australia/Canberra Currie Hobart Melbourne Sydney",
+  "AEST 600": "Australia/Brisbane Lindeman",
+  "AKST -540 AKDT -480": "America/Anchorage Juneau Metlakatla Nome Sitka Yakutat",
+  "AST -240": "America/Anguilla Antigua Aruba Barbados Blanc-Sablon Curacao Dominica Grenada Guadeloupe Kralendijk Lower_Princes Marigot Martinique Montserrat Port_of_Spain Puerto_Rico Santo_Domingo St_Barthelemy St_Kitts St_Lucia St_Thomas St_Vincent Tortola Virgin",
+  "AST -240 ADT -180": "America/Glace_Bay Goose_Bay Halifax Moncton Thule Atlantic/Bermuda",
+  "AWST 480": "Australia/Perth",
+  "CAT 120": "Africa/Blantyre Bujumbura Gaborone Harare Juba Khartoum Kigali Lubumbashi Lusaka Maputo Windhoek",
+  "CET 60": "Africa/Algiers Tunis",
+  "CET 60 CEST 120": "Africa/Ceuta Arctic/Longyearbyen Atlantic/Jan_Mayen Europe/Amsterdam Andorra Belgrade Berlin Bratislava Brussels Budapest Busingen Copenhagen Gibraltar Ljubljana Luxembourg Madrid Malta Monaco Oslo Paris Podgorica Prague Rome San_Marino Sarajevo Skopje Stockholm Tirane Vaduz Vatican Vienna Warsaw Zagreb Zurich",
+  "CST -300 CDT -240": "America/Havana",
+  "CST -360": "America/Bahia_Banderas Belize Chihuahua Costa_Rica El_Salvador Guatemala Managua Merida Mexico_City Monterrey Regina Swift_Current Tegucigalpa",
+  "CST -360 CDT -300": "America/Chicago America/Indiana/Knox Tell_City America/Matamoros Menominee America/North_Dakota/Beulah Center New_Salem America/Ojinaga Rainy_River Rankin_Inlet Resolute Winnipeg",
+  "CST 480": "Asia/Chongqing Harbin Macau Shanghai Taipei",
+  "ChST 600": "Pacific/Guam Saipan",
+  "EAT 180": "Africa/Addis_Ababa Asmara Dar_es_Salaam Djibouti Kampala Mogadishu Nairobi Indian/Antananarivo Comoro Mayotte",
+  "EET 120": "Africa/Tripoli Europe/Kaliningrad",
+  "EET 120 EEST 180": "Africa/Cairo Asia/Beirut Famagusta Gaza Hebron Nicosia Europe/Athens Bucharest Chisinau Helsinki Kyiv Mariehamn Nicosia Riga Sofia Tallinn Tiraspol Vilnius",
+  "EST -300": "America/Atikokan Cancun Cayman Coral_Harbour Jamaica Panama",
+  "EST -300 EDT -240": "America/Detroit Grand_Turk America/Indiana/Indianapolis Marengo Petersburg Vevay Vincennes Winamac America/Iqaluit America/Kentucky/Louisville Monticello America/Montreal Nassau New_York Nipigon Pangnirtung Port-au-Prince Thunder_Bay Toronto",
+  "GMT 0": "Africa/Abidjan Accra Bamako Banjul Bissau Conakry Dakar Freetown Lome Monrovia Nouakchott Ouagadougou Sao_Tome Timbuktu America/Danmarkshavn Atlantic/Reykjavik St_Helena Etc/GMT GMT+0 GMT-0 GMT0 Greenwich /GMT",
+  "GMT 0 BST 60": "Europe/Belfast Guernsey Isle_of_Man Jersey London",
+  "GMT 0 IST 60": "Europe/Dublin",
+  "HKT 480": "Asia/Hong_Kong",
+  "HST -600": "Pacific/Honolulu Johnston",
+  "HST -600 HDT -540": "America/Adak Atka",
+  "IST 120 IDT 180": "Asia/Jerusalem Tel_Aviv",
+  "IST 330": "Asia/Kolkata /localtime",
+  "JST 540": "Asia/Tokyo",
+  "KST 540": "Asia/Pyongyang Seoul",
+  "MSK 180": "Europe/Kirov Moscow Simferopol Volgograd",
+  "MST -420": "America/Creston Dawson Dawson_Creek Fort_Nelson Hermosillo Mazatlan Phoenix Whitehorse",
+  "MST -420 MDT -360": "America/Boise Cambridge_Bay Ciudad_Juarez Denver Edmonton Inuvik Shiprock Yellowknife",
+  "NST -210 NDT -150": "America/St_Johns",
+  "NZDT 780 NZST 720": "Antarctica/McMurdo Pacific/Auckland",
+  "PKT 300": "Asia/Karachi",
+  "PST -480 PDT -420": "America/Ensenada Los_Angeles Santa_Isabel Tijuana Vancouver",
+  "PST 480": "Asia/Manila",
+  "SAST 120": "Africa/Johannesburg Maseru Mbabane",
+  "SST -660": "Pacific/Midway Pago_Pago Samoa",
+  "UTC 0": "Etc/UCT UTC Universal Zulu /UTC",
+  "WAT 60": "Africa/Bangui Brazzaville Douala Kinshasa Lagos Libreville Luanda Malabo Ndjamena Niamey Porto-Novo",
+  "WET 0 WEST 60": "Atlantic/Canary Faroe Madeira Europe/Lisbon",
+  "WIB 420": "Asia/Jakarta Pontianak",
+  "WIT 540": "Asia/Jayapura",
+  "WITA 480": "Asia/Makassar",
+};
+// zone names: end
+
+let zoneNames = null;
+
+/** tzdata's name for `zone` at `instant`, with `offset`: `EST`, or `+0530` for an offset with no name. */
+function zoneName(zone, instant, offset = zoneOffsetAt(zone, instant)) {
+  if (zoneNames === null) {
+    zoneNames = new Map();
+    for (const [names, keys] of Object.entries(ZONE_NAMES)) {
+      const pairs = names.split(" ");
+      const byOffset = new Map();
+      for (let i = 0; i < pairs.length; i += 2) byOffset.set(Number(pairs[i + 1]) * 60e6, pairs[i]);
+      // `Europe/Paris Berlin` is Europe/Paris and Europe/Berlin; `/UTC` is UTC.
+      let region = "";
+      for (const key of keys.split(" ")) {
+        if (key.includes("/")) region = key.slice(0, key.lastIndexOf("/") + 1);
+        zoneNames.set(key.startsWith("/") ? key.slice(1) : key.includes("/") ? key : region + key, byOffset);
+      }
+    }
+  }
+  const named = (zoneNames.get(zone.key) ?? zoneNames.get(zone.format.resolvedOptions().timeZone))?.get(offset);
+  if (named) return named;
+  // Only local mean time, before a zone's first standard time, is to the second.
+  if (offset % 60e6 !== 0) return "LMT";
+  const text = dtOffsetText(offset, "");
+  return text.endsWith("00") && text.length === 5 ? text.slice(0, 3) : text;
+}
+
+/** The smaller of a zone's offsets in the year of `instant`: its standard time, for `dst()`. */
+function zoneStandard(zone, instant) {
+  const year = new Date(Math.floor(instant / 1000)).getUTCFullYear();
+  const at = (month) => {
+    const date = new Date(0);
+    date.setUTCFullYear(year, month, 1);
+    return zoneOffsetAt(zone, date.getTime() * 1000);
+  };
+  return Math.min(at(0), at(6));
+}
+
+/** A datetime's wall time, as microseconds since 1970 as if it were UTC. */
+const dtWall = (value) => (dtDayOf(value) - 719163) * DT_DAY + dtClockOf(value);
+
+/** A zone with one offset, ever: UTC, or `Etc/GMT+5`. */
+const ZONE_FIXED = /^(Etc\/)?(UTC|UCT|Universal|Zulu|Greenwich|GMT(0|[+-]\d{1,2})?)$/;
+
+/**
+ * `ZoneInfo.utcoffset(dt)` and the like: what `get` gives for `dt`'s wall
+ * time. For None, a zone with one offset gives it, and any other None.
+ */
+function zoneMethod(name, zone, args, named, get) {
+  const [value] = dtArgs(name, args, named, [["dt"]]);
+  if (value === null) return ZONE_FIXED.test(zone.key) ? get(zoneOffsetAt(zone, 0), 0) : null;
+  if (!isDtDatetime(value)) throw pyError("TypeError", `${name}() argument 1 must be datetime.datetime or None, not ${typeOf(value)}`);
+  const offset = zoneOffsetFor(zone, dtWall(value), value.fold);
+  return get(offset, dtWall(value) - offset);
+}
+
+const DtZoneInfo = class {};
+Object.defineProperty(DtZoneInfo, "name", { value: "ZoneInfo" });
+
+DtZoneInfo.prototype[RECORD] = {
+  fields: ["key"],
+  short: "ZoneInfo",
+  text: (zone, forStr) => (forStr ? zone.key : `zoneinfo.ZoneInfo(key=${repr(zone.key)})`),
+  eq: (a, b) => a === b, // hook for eq
+  hash: (zone) => "z" + zone.key,
+  zoneOffset: zoneOffsetFor,
+  zoneAt: (zone, instant) => {
+    const offset = zoneOffsetAt(zone, instant);
+    return [offset, zoneOffsetFor(zone, instant + offset, 0) === offset ? 0 : 1];
+  },
+  zoneName, // hook for dtTzname
+  timeName: (zone, offset) => zoneName(zone, 0, offset), // hook for dtTimeTzname
+  // A time has no date: only a zone with one offset has an offset for it.
+  zoneNone: (zone) => (ZONE_FIXED.test(zone.key) ? zoneOffsetAt(zone, 0) : null),
+  methods: {
+    utcoffset: (zone, args, named) => zoneMethod("utcoffset", zone, args, named, (offset) => dtDelta(BigInt(offset))), // method
+    tzname: (zone, args, named) => zoneMethod("tzname", zone, args, named, (offset, instant) => zoneName(zone, instant, offset)), // method
+    dst: (zone, args, named) => zoneMethod("dst", zone, args, named, (offset, instant) => dtDelta(BigInt(offset - zoneStandard(zone, instant)))), // method
+  },
+};
+DtZoneInfo.prototype[NOT_DICT] = "record";
+
+const ZONES = new Map();
+
+/** `ZoneInfo(key)`: the zone of the IANA database named `key`, as `"Europe/Paris"`. */
+export function pyZoneInfo(key) {
+  if (typeof key !== "string") throw pyError("TypeError", `expected str, bytes or os.PathLike object, not ${typeOf(key)}`);
+  const known = ZONES.get(key);
+  if (known) return known;
+  if (key.startsWith("/")) throw pyError("ValueError", `ZoneInfo keys may not be absolute paths, got: ${key}`);
+  const steps = key.split("/");
+  if (steps.includes("..")) throw pyError("ValueError", `ZoneInfo keys must refer to subdirectories of TZPATH, got: ${key}`);
+  if (steps.some((step) => step === "" || step === ".")) throw pyError("ValueError", `ZoneInfo keys must be normalized relative paths, got: ${key}`);
+  let format = null;
+  try {
+    // An offset such as `+05:30` is a zone to the browser, not to tzdata.
+    if (/^[A-Za-z]/.test(key)) {
+      format = new Intl.DateTimeFormat("en-US", {
+        timeZone: key, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric",
+      });
+    }
+  } catch {
+    // Not a zone the browser knows.
+  }
+  // The browser reads keys whatever their case; tzdata's files do not.
+  const resolved = format?.resolvedOptions().timeZone;
+  if (format === null || (resolved !== key && resolved.toLowerCase() === key.toLowerCase())) {
+    throw pyError("ZoneInfoNotFoundError", repr(`No time zone found with key ${key}`));
+  }
+  const zone = Object.freeze(Object.assign(new DtZoneInfo(), { key, format }));
+  ZONES.set(key, zone);
+  return zone;
+}
+
 // --- date, datetime and time.
 
 const isDtDate = (value) => value instanceof DtDate;
@@ -3734,7 +5223,7 @@ function dtDateFrom(ordinal) {
 }
 
 /** A datetime `micros` after the start of day `ordinal`, carried into whole days. */
-function dtMoment(ordinal, micros, tzinfo) {
+function dtMoment(ordinal, micros, tzinfo, fold = 0) {
   const days = Math.floor(micros / DT_DAY);
   ordinal += days;
   micros -= days * DT_DAY;
@@ -3744,13 +5233,59 @@ function dtMoment(ordinal, micros, tzinfo) {
   return dtNew(DtDatetime, {
     year, month, day,
     hour: Math.floor(second / 3600), minute: Math.floor(second / 60) % 60, second: second % 60,
-    microsecond: micros % 1e6, tzinfo,
+    microsecond: micros % 1e6, tzinfo, fold,
   });
 }
 
+/** A datetime's offset from UTC, in microseconds, or null for a naive one. */
+function dtOffsetOf(value, fold = value.fold ?? 0) {
+  const zone = value.tzinfo;
+  if (!zone) return null;
+  if (zone[RECORD].fixed) return zone.offset;
+  return zone[RECORD].zoneOffset(zone, dtWall(value), fold);
+}
+
+/** A datetime's `tzname()`. */
+function dtTzname(value) {
+  const zone = value.tzinfo;
+  if (!zone) return null;
+  if (zone[RECORD].fixed) return zone.name ?? dtOffsetText(zone.offset, ":", true);
+  const offset = dtOffsetOf(value);
+  return zone[RECORD].zoneName(zone, dtWall(value) - offset, offset);
+}
+
+/**
+ * A time's offset: a time has no date, so of the zones whose offset changes
+ * none gives it one. Apart from a datetime's, so that an app of dates and
+ * times ships none of a datetime's.
+ */
+function dtTimeOffset(value) {
+  const zone = value.tzinfo;
+  if (!zone) return null;
+  return zone[RECORD].fixed ? zone.offset : zone[RECORD].zoneNone(zone);
+}
+
+/** A time's `tzname()`. */
+function dtTimeTzname(value) {
+  const zone = value.tzinfo;
+  if (!zone) return null;
+  if (zone[RECORD].fixed) return zone.name ?? dtOffsetText(zone.offset, ":", true);
+  const offset = zone[RECORD].zoneNone(zone);
+  return offset === null ? null : zone[RECORD].timeName(zone, offset);
+}
+
+/** A datetime's or time's `utcoffset()`, through its own hooks. */
+const dtOffsetDelta = (value) => {
+  const offset = value[RECORD].offsetOf(value);
+  return offset === null ? null : dtDelta(BigInt(offset));
+};
+
+/** Whether a datetime's offset is one of two, as a skipped or repeated hour's is. */
+const dtFoldMatters = (value) => !value.tzinfo[RECORD].fixed && dtOffsetOf(value, 0) !== dtOffsetOf(value, 1);
+
 /** An aware datetime's moment in UTC, as [day, microsecond of day]; a naive one's as written. */
-function dtUtc(value) {
-  const micros = dtClockOf(value) - (value.tzinfo ? value.tzinfo.offset : 0);
+function dtUtc(value, fold = value.fold) {
+  const micros = dtClockOf(value) - (dtOffsetOf(value, fold) ?? 0);
   const days = Math.floor(micros / DT_DAY);
   return [dtDayOf(value) + days, micros - days * DT_DAY];
 }
@@ -3758,14 +5293,18 @@ function dtUtc(value) {
 function dtDatetimeCompare(a, b) {
   if (!isDtDatetime(b)) return undefined;
   if (!a.tzinfo !== !b.tzinfo) throw pyError("TypeError", "can't compare offset-naive and offset-aware datetimes");
-  const [x, y] = [dtUtc(a), dtUtc(b)];
+  // In the same zone, by their clocks, as CPython compares them.
+  const same = a.tzinfo === b.tzinfo;
+  const [x, y] = same ? [[dtDayOf(a), dtClockOf(a)], [dtDayOf(b), dtClockOf(b)]] : [dtUtc(a), dtUtc(b)];
   return x[0] - y[0] || x[1] - y[1];
 }
 
 function dtTimeCompare(a, b) {
   if (!isDtTime(b)) return undefined;
-  if (!a.tzinfo !== !b.tzinfo) throw pyError("TypeError", "can't compare offset-naive and offset-aware times");
-  return dtClockOf(a) - (a.tzinfo?.offset ?? 0) - (dtClockOf(b) - (b.tzinfo?.offset ?? 0));
+  if (a.tzinfo === b.tzinfo) return dtClockOf(a) - dtClockOf(b);
+  const [x, y] = [dtTimeOffset(a), dtTimeOffset(b)];
+  if ((x === null) !== (y === null)) throw pyError("TypeError", "can't compare offset-naive and offset-aware times");
+  return dtClockOf(a) - (x ?? 0) - (dtClockOf(b) - (y ?? 0));
 }
 
 /** `HH:MM:SS.ffffff+05:30`, cut to `timespec`, as CPython's isoformat writes a time. */
@@ -3779,7 +5318,8 @@ function dtClockText(value, timespec = "auto") {
   if (parts > 2) text += ":" + dtPad(value.second);
   if (parts === 4) text += "." + dtPad(Math.floor(value.microsecond / 1000), 3);
   if (parts === 5) text += "." + dtPad(value.microsecond, 6);
-  return text + (value.tzinfo ? dtOffsetText(value.tzinfo.offset) : "");
+  const offset = value[RECORD].offsetOf(value);
+  return text + (offset === null ? "" : dtOffsetText(offset));
 }
 
 const dtDateText = (value) => `${dtPad(value.year, 4)}-${dtPad(value.month)}-${dtPad(value.day)}`;
@@ -3789,6 +5329,7 @@ function dtReprTail(value, head) {
   const parts = [...head, value.hour, value.minute, value.second, value.microsecond];
   if (parts.at(-1) === 0) parts.pop();
   if (parts.at(-1) === 0) parts.pop();
+  if (value.fold) parts.push("fold=1");
   return parts.join(", ") + (value.tzinfo ? `, tzinfo=${repr(value.tzinfo)}` : "");
 }
 
@@ -3819,14 +5360,17 @@ function dtIso(value) {
 /** `strftime(format)`, as glibc's in the C locale, with CPython's %f, %z, %:z and %Z. */
 function dtStrftime(value, format) {
   if (typeof format !== "string") throw pyError("TypeError", `strftime() argument 1 must be str, not ${typeOf(format)}`);
-  const date = isDtTime(value) ? { year: 1900, month: 1, day: 1 } : value;
-  const clock = isDtDate(value) ? { hour: 0, minute: 0, second: 0, microsecond: 0, tzinfo: null } : value;
+  // By the type's name, not `isDtTime`: an app that formats only datetimes ships no `time` type.
+  const type = value[RECORD].short;
+  const date = type === "time" ? { year: 1900, month: 1, day: 1 } : value;
+  const clock = type === "date" ? { hour: 0, minute: 0, second: 0, microsecond: 0, tzinfo: null } : value;
   const ordinal = dtOrdinal(date.year, date.month, date.day);
   const weekday = (ordinal + 6) % 7;
   const yday = ordinal - dtOrdinal(date.year, 1, 1);
   const hour12 = clock.hour % 12 || 12;
   const iso = () => dtIso(date);
-  const zone = clock.tzinfo;
+  // Through the value's hooks: a date has no zone, and an app of dates ships none of this.
+  const offset = clock.tzinfo ? clock[RECORD].offsetOf(clock) : null;
   const codes = {
     a: () => DT_DAY_NAMES[weekday].slice(0, 3),
     A: () => DT_DAY_NAMES[weekday],
@@ -3855,8 +5399,8 @@ function dtStrftime(value, format) {
     M: () => dtPad(clock.minute),
     S: () => dtPad(clock.second),
     f: () => dtPad(clock.microsecond, 6),
-    z: () => (zone ? dtOffsetText(zone.offset, "") : ""),
-    Z: () => (zone ? zone.name ?? dtOffsetText(zone.offset, ":", true) : ""),
+    z: () => (offset === null ? "" : dtOffsetText(offset, "")),
+    Z: () => (clock.tzinfo ? clock[RECORD].nameOf(clock) ?? "" : ""),
     // glibc writes the year in %c as it is; CPython pads only its own %Y.
     c: () => run("%a %b %e %H:%M:%S ") + date.year,
     x: () => run("%m/%d/%y"),
@@ -3872,7 +5416,7 @@ function dtStrftime(value, format) {
   };
   const run = (text) =>
     text.replace(/%(:z|.)/gs, (whole, code) =>
-      code === ":z" ? (zone ? dtOffsetText(zone.offset) : "") : Object.hasOwn(codes, code) ? codes[code]() : whole,
+      code === ":z" ? (offset === null ? "" : dtOffsetText(offset)) : Object.hasOwn(codes, code) ? codes[code]() : whole,
     );
   return run(format);
 }
@@ -3973,17 +5517,26 @@ function dtStrptime(text, format) {
 /** The local time the browser keeps, at `millis` since 1970, as a naive datetime. */
 function dtLocal(millis, micros = 0) {
   const at = new Date(millis);
-  const date = dtCheckDate(at.getFullYear(), at.getMonth() + 1, at.getDate());
-  return pyDtDatetime(...date, at.getHours(), at.getMinutes(), at.getSeconds(), at.getMilliseconds() * 1000 + micros, null);
+  // A Date's fields are in range, all but its year: so not `pyDtDatetime`,
+  // whose checks an app that only asks for `now()` need not ship.
+  const year = dtInt(at.getFullYear());
+  if (year < 1 || year > 9999) throw pyError("ValueError", `year must be in 1..9999, not ${year}`);
+  return dtNew(DtDatetime, {
+    year, month: at.getMonth() + 1, day: at.getDate(),
+    hour: at.getHours(), minute: at.getMinutes(), second: at.getSeconds(),
+    microsecond: at.getMilliseconds() * 1000 + micros, tzinfo: null, fold: 0,
+  });
 }
 
 /** A moment `micros` after 1970 in UTC, in `zone`, or in local time when there is none. */
 function dtAt(micros, zone) {
   if (zone === null) return dtLocal(Math.floor(micros / 1000), ((micros % 1000) + 1000) % 1000);
-  if (!(zone instanceof DtTimezone)) {
+  if (!isTzinfo(zone)) {
     throw pyError("TypeError", `tzinfo argument must be None or of a tzinfo subclass, not type '${typeOf(zone)}'`);
   }
-  return dtMoment(719163, micros + zone.offset, zone);
+  if (zone[RECORD].fixed) return dtMoment(719163, micros + zone.offset, zone);
+  const [offset, fold] = zone[RECORD].zoneAt(zone, micros);
+  return dtMoment(719163, micros + offset, zone, fold);
 }
 
 /** Microseconds since 1970 in UTC, for a datetime: a naive one is taken as local time. */
@@ -4033,91 +5586,108 @@ function dtArgs(name, args, named, params) {
 
 const DT_DATE_FIELDS = ["year", "month", "day"];
 const DT_TIME_FIELDS = ["hour", "minute", "second", "microsecond", "tzinfo"];
+const DT_DATETIME_FIELDS = [...DT_DATE_FIELDS, ...DT_TIME_FIELDS, "fold"];
 
 const DtDate = dtClass("date", DT_DATE_FIELDS, {
   text: (value, forStr) => (forStr ? dtDateText(value) : `datetime.date(${value.year}, ${value.month}, ${value.day})`),
-  compare: (a, b) => (isDtDate(b) ? dtDayOf(a) - dtDayOf(b) : undefined),
+  compare: (a, b) => (isDtDate(b) ? dtDayOf(a) - dtDayOf(b) : undefined), // hook for compare
   hash: (value) => "d" + dtDayOf(value),
-  operate: (symbol, value, other, reflected) => {
+  operate: (symbol, value, other, reflected) => { // hook for operate
     if (isDtDelta(other) && (symbol === "+" || (symbol === "-" && !reflected))) {
       return dtDateFrom(dtDayOf(value) + (symbol === "+" ? other.days : -other.days));
     }
     if (symbol === "-" && isDtDate(other) && !reflected) return pyDtTimedelta(dtDayOf(value) - dtDayOf(other));
     return undefined;
   },
-  format: (value, spec) => (spec === "" ? dtDateText(value) : dtStrftime(value, spec)),
+  format: (value, spec) => (spec === "" ? dtDateText(value) : dtStrftime(value, spec)), // hook for pyFormat
   methods: {
-    isoformat: (value, args, named) => (dtArgs("isoformat", args, named, []), dtDateText(value)),
-    strftime: (value, args, named) => dtStrftime(value, ...dtArgs("strftime", args, named, [["format"]])),
-    weekday: (value) => (dtDayOf(value) + 6) % 7,
-    isoweekday: (value) => ((dtDayOf(value) + 6) % 7) + 1,
-    toordinal: (value) => dtDayOf(value),
-    ctime: (value) => dtStrftime(value, "%a %b %e %H:%M:%S %Y"),
-    replace: (value, args, named) => dtReplace(value, args, named, DT_DATE_FIELDS, pyDtDate),
+    isoformat: (value, args, named) => (dtArgs("isoformat", args, named, []), dtDateText(value)), // method
+    strftime: (value, args, named) => dtStrftime(value, ...dtArgs("strftime", args, named, [["format"]])), // method
+    weekday: (value) => (dtDayOf(value) + 6) % 7, // method
+    isoweekday: (value) => ((dtDayOf(value) + 6) % 7) + 1, // method
+    toordinal: (value) => dtDayOf(value), // method
+    ctime: (value) => dtStrftime(value, "%a %b %e %H:%M:%S %Y"), // method
+    replace: (value, args, named) => dtReplace(value, args, named, DT_DATE_FIELDS, pyDtDate), // method
   },
 });
 
-const DtDatetime = dtClass("datetime", [...DT_DATE_FIELDS, ...DT_TIME_FIELDS], {
+const DtDatetime = dtClass("datetime", DT_DATETIME_FIELDS, {
+  offsetOf: dtOffsetOf,
+  nameOf: dtTzname,
   text: (value, forStr) =>
     forStr
       ? `${dtDateText(value)} ${dtClockText(value)}`
       : `datetime.datetime(${dtReprTail(value, [value.year, value.month, value.day])})`,
-  compare: dtDatetimeCompare,
-  eq: (a, b) => isDtDatetime(b) && !a.tzinfo === !b.tzinfo && dtDatetimeCompare(a, b) === 0,
-  hash: (value) => "t" + dtUtc(value).join(":"),
-  operate: (symbol, value, other, reflected) => {
+  compare: dtDatetimeCompare, // hook for compare
+  eq: (a, b) => { // hook for eq
+    if (!isDtDatetime(b) || !a.tzinfo !== !b.tzinfo) return false;
+    // Across zones, a time whose offset is one of two equals nothing, as PEP 495 says.
+    if (a.tzinfo !== b.tzinfo && a.tzinfo && (dtFoldMatters(a) || dtFoldMatters(b))) return false;
+    return dtDatetimeCompare(a, b) === 0;
+  },
+  hash: (value) => "t" + dtUtc(value, 0).join(":"),
+  operate: (symbol, value, other, reflected) => { // hook for operate
     if (isDtDelta(other) && (symbol === "+" || (symbol === "-" && !reflected))) {
       const micros = Number(dtMicros(other)) * (symbol === "+" ? 1 : -1);
       return dtMoment(dtDayOf(value), dtClockOf(value) + micros, value.tzinfo);
     }
     if (symbol === "-" && isDtDatetime(other) && !reflected) {
       if (!value.tzinfo !== !other.tzinfo) throw pyError("TypeError", "can't subtract offset-naive and offset-aware datetimes");
-      const [a, b] = [dtUtc(value), dtUtc(other)];
+      // In the same zone, by their clocks, as CPython subtracts them.
+      const same = value.tzinfo === other.tzinfo;
+      const [a, b] = same ? [[dtDayOf(value), dtClockOf(value)], [dtDayOf(other), dtClockOf(other)]] : [dtUtc(value), dtUtc(other)];
       return dtDelta(BigInt(a[0] - b[0]) * 86400000000n + BigInt(a[1] - b[1]));
     }
     return undefined;
   },
-  format: (value, spec) => (spec === "" ? `${dtDateText(value)} ${dtClockText(value)}` : dtStrftime(value, spec)),
+  format: (value, spec) => (spec === "" ? `${dtDateText(value)} ${dtClockText(value)}` : dtStrftime(value, spec)), // hook for pyFormat
   methods: {
-    isoformat: (value, args, named) => {
+    isoformat: (value, args, named) => { // method
       const [sep, timespec] = dtArgs("isoformat", args, named, [["sep", "T"], ["timespec", "auto"]]);
       if (typeof sep !== "string" || [...sep].length !== 1) {
         throw pyError("TypeError", `isoformat() argument 1 must be a unicode character, not ${typeOf(sep)}`);
       }
       return dtDateText(value) + sep + dtClockText(value, timespec);
     },
-    strftime: (value, args, named) => dtStrftime(value, ...dtArgs("strftime", args, named, [["format"]])),
-    date: (value) => dtNew(DtDate, { year: value.year, month: value.month, day: value.day }),
-    time: (value) => pyDtTime(value.hour, value.minute, value.second, value.microsecond, null),
-    timetz: (value) => pyDtTime(value.hour, value.minute, value.second, value.microsecond, value.tzinfo),
-    weekday: (value) => (dtDayOf(value) + 6) % 7,
-    isoweekday: (value) => ((dtDayOf(value) + 6) % 7) + 1,
-    toordinal: (value) => dtDayOf(value),
-    timestamp: (value) => dtEpoch(value) / 1e6,
-    utcoffset: (value) => (value.tzinfo ? dtDelta(BigInt(value.tzinfo.offset)) : null),
-    tzname: (value) => (value.tzinfo ? value.tzinfo.name ?? dtOffsetText(value.tzinfo.offset, ":", true) : null),
-    ctime: (value) => dtStrftime(value, "%a %b %e %H:%M:%S %Y"),
-    astimezone: (value, args, named) => {
+    strftime: (value, args, named) => dtStrftime(value, ...dtArgs("strftime", args, named, [["format"]])), // method
+    date: (value) => dtNew(DtDate, { year: value.year, month: value.month, day: value.day }), // method
+    time: (value) => pyDtTime(value.hour, value.minute, value.second, value.microsecond, null), // method
+    timetz: (value) => pyDtTime(value.hour, value.minute, value.second, value.microsecond, value.tzinfo), // method
+    weekday: (value) => (dtDayOf(value) + 6) % 7, // method
+    isoweekday: (value) => ((dtDayOf(value) + 6) % 7) + 1, // method
+    toordinal: (value) => dtDayOf(value), // method
+    timestamp: (value) => dtEpoch(value) / 1e6, // method
+    utcoffset: dtOffsetDelta, // method
+    tzname: dtTzname, // method
+    dst: (value) => { // method
+      const zone = value.tzinfo;
+      if (!zone || zone[RECORD].fixed) return null;
+      return zone[RECORD].methods.dst(zone, [value], {});
+    },
+    ctime: (value) => dtStrftime(value, "%a %b %e %H:%M:%S %Y"), // method
+    astimezone: (value, args, named) => { // method
       const [zone] = dtArgs("astimezone", args, named, [["tz", null]]);
       const micros = dtEpoch(value);
       return dtAt(micros, zone ?? dtLocalZone(Math.floor(micros / 1000)));
     },
-    replace: (value, args, named) => dtReplace(value, args, named, [...DT_DATE_FIELDS, ...DT_TIME_FIELDS], pyDtDatetime),
+    replace: (value, args, named) => dtReplace(value, args, named, DT_DATETIME_FIELDS, pyDtDatetime), // method
   },
 });
 
 const DtTime = dtClass("time", DT_TIME_FIELDS, {
+  offsetOf: dtTimeOffset,
+  nameOf: dtTimeTzname,
   text: (value, forStr) => (forStr ? dtClockText(value) : `datetime.time(${dtReprTail(value, [])})`),
-  compare: dtTimeCompare,
-  eq: (a, b) => isDtTime(b) && !a.tzinfo === !b.tzinfo && dtTimeCompare(a, b) === 0,
-  hash: (value) => "c" + (dtClockOf(value) - (value.tzinfo?.offset ?? 0)),
-  format: (value, spec) => (spec === "" ? dtClockText(value) : dtStrftime(value, spec)),
+  compare: dtTimeCompare, // hook for compare
+  eq: (a, b) => isDtTime(b) && !a.tzinfo === !b.tzinfo && dtTimeCompare(a, b) === 0, // hook for eq
+  hash: (value) => "c" + (dtClockOf(value) - (dtTimeOffset(value) ?? 0)),
+  format: (value, spec) => (spec === "" ? dtClockText(value) : dtStrftime(value, spec)), // hook for pyFormat
   methods: {
-    isoformat: (value, args, named) => dtClockText(value, ...dtArgs("isoformat", args, named, [["timespec", "auto"]])),
-    strftime: (value, args, named) => dtStrftime(value, ...dtArgs("strftime", args, named, [["format"]])),
-    utcoffset: (value) => (value.tzinfo ? dtDelta(BigInt(value.tzinfo.offset)) : null),
-    tzname: (value) => (value.tzinfo ? value.tzinfo.name ?? dtOffsetText(value.tzinfo.offset, ":", true) : null),
-    replace: (value, args, named) => dtReplace(value, args, named, DT_TIME_FIELDS, pyDtTime),
+    isoformat: (value, args, named) => dtClockText(value, ...dtArgs("isoformat", args, named, [["timespec", "auto"]])), // method
+    strftime: (value, args, named) => dtStrftime(value, ...dtArgs("strftime", args, named, [["format"]])), // method
+    utcoffset: dtOffsetDelta, // method
+    tzname: dtTimeTzname, // method
+    replace: (value, args, named) => dtReplace(value, args, named, DT_TIME_FIELDS, pyDtTime), // method
   },
 });
 
@@ -4127,11 +5697,13 @@ export function pyDtDate(year, month, day) {
   return dtNew(DtDate, { year, month, day });
 }
 
-/** `datetime(year, month, day, hour=0, minute=0, second=0, microsecond=0, tzinfo=None)`. */
-export function pyDtDatetime(year, month, day, hour = 0, minute = 0, second = 0, microsecond = 0, tzinfo = null) {
+/** `datetime(year, month, day, hour=0, minute=0, second=0, microsecond=0, tzinfo=None, *, fold=0)`. */
+export function pyDtDatetime(year, month, day, hour = 0, minute = 0, second = 0, microsecond = 0, tzinfo = null, fold = 0) {
   [year, month, day] = dtCheckDate(year, month, day);
   [hour, minute, second, microsecond] = dtCheckTime(hour, minute, second, microsecond, tzinfo);
-  return dtNew(DtDatetime, { year, month, day, hour, minute, second, microsecond, tzinfo });
+  fold = dtInt(fold);
+  if (fold !== 0 && fold !== 1) throw pyError("ValueError", `fold must be either 0 or 1, not ${fold}`);
+  return dtNew(DtDatetime, { year, month, day, hour, minute, second, microsecond, tzinfo, fold });
 }
 
 /** `time(hour=0, minute=0, second=0, microsecond=0, tzinfo=None)`. */
@@ -4142,7 +5714,10 @@ export function pyDtTime(hour = 0, minute = 0, second = 0, microsecond = 0, tzin
 
 /** `date.today()`: the browser's local date. */
 export function pyDtToday() {
-  return pyDtDateOf(dtLocal(Date.now()));
+  // As the date of a local datetime, but without making one: an app that
+  // only uses dates then ships no datetime.
+  const at = new Date(Date.now());
+  return pyDtDate(at.getFullYear(), at.getMonth() + 1, at.getDate());
 }
 
 /** `datetime.now(tz=None)`: the browser's local time, or the time in `tz`. */
@@ -4300,26 +5875,29 @@ const hooked = (value) => libraryHooks(value) !== undefined;
 function counterAdd(counter, from, sign) {
   if (from === null || from === undefined) return null;
   if (isDict(from)) {
-    for (const [key, count] of Object.entries(from)) counter[key] = sign > 0 ? pyAdd(counter[key], count) : pySub(counter[key], count);
+    for (const name of Object.keys(from)) {
+      const count = from[name];
+      putItem(counter, name, keyUnder(from, name), sign > 0 ? pyAdd(counter[name], count) : pySub(counter[name], count));
+    }
   } else {
     for (const item of toList(from)) {
-      hashKey(item);
-      counter[item] = pyAdd(counter[item], sign);
+      const name = keyName(item);
+      putItem(counter, name, item, pyAdd(counter[name], sign));
     }
   }
   return null;
 }
 
 /** `most_common()`'s order: by count, highest first, ties in the order first counted. */
-const counterOrder = (counter) => sorted(Object.entries(counter), (entry) => entry[1], true).map(tuple);
+const counterOrder = (counter) => sorted(dictEntries(counter), (entry) => entry[1], true).map(tuple);
 
 /** A Counter's operator, as CPython's Counter keeps only the counts above zero. */
 function counterOperate(symbol, counter, other, reflected) {
   const result = pyColCounter();
   if (symbol === "pos" || symbol === "neg") {
-    for (const [key, count] of Object.entries(counter)) {
-      const value = symbol === "pos" ? count : pySub(0, count);
-      if (pyGt(value, 0)) result[key] = value;
+    for (const name of Object.keys(counter)) {
+      const value = symbol === "pos" ? counter[name] : pySub(0, counter[name]);
+      if (pyGt(value, 0)) putItem(result, name, keyUnder(counter, name), value);
     }
     return result;
   }
@@ -4328,9 +5906,9 @@ function counterOperate(symbol, counter, other, reflected) {
   const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])];
   const pick = { "+": (x, y) => pyAdd(x, y), "-": (x, y) => pySub(x, y), "|": (x, y) => (pyLt(x, y) ? y : x), "&": (x, y) => (pyLt(x, y) ? x : y) }[symbol];
   if (!pick) return undefined;
-  for (const key of keys) {
-    const value = pick(a[key], b[key]);
-    if (pyGt(value, 0)) result[key] = value;
+  for (const name of keys) {
+    const value = pick(a[name], b[name]);
+    if (pyGt(value, 0)) putItem(result, name, keyUnder(Object.hasOwn(a, name) ? a : b, name), value);
   }
   return result;
 }
@@ -4344,27 +5922,32 @@ const COUNTER = {
     const pairs = counterOrder(counter).map(([key, count]) => `${repr(key)}: ${repr(count)}`);
     return pairs.length ? `Counter({${pairs.join(", ")}})` : "Counter()";
   },
-  eq: (a, b) =>
-    b?.[COLLECTION]?.counter ? [...Object.keys(a), ...Object.keys(b)].every((key) => eq(a[key], b[key])) : undefined,
+  eq: (a, b) => { // hook for eq
+    if (!b?.[COLLECTION]?.counter) return undefined;
+    return [...Object.keys(a), ...Object.keys(b)].every((key) => eq(a[key], b[key]));
+  },
   update: (counter, other) => counterAdd(counter, other, 1),
-  operate: counterOperate,
+  operate: counterOperate, // hook for operate
   methods: {
-    most_common: (counter, args) => {
+    most_common: (counter, args) => { // method
       const n = args[0] ?? null;
       const order = counterOrder(counter);
       return n === null ? order : order.slice(0, Math.max(0, integer(n)));
     },
-    total: (counter) => Object.values(counter).reduce((sum, count) => pyAdd(sum, count), 0),
-    elements: (counter) => Object.entries(counter).flatMap(([key, count]) => Array(Math.max(0, integer(count))).fill(key)),
-    update: (counter, args) => counterAdd(counter, args[0], 1),
-    subtract: (counter, args) => counterAdd(counter, args[0], -1),
+    total: (counter) => Object.values(counter).reduce((sum, count) => pyAdd(sum, count), 0), // method
+    elements: (counter) => dictEntries(counter).flatMap(([key, count]) => Array(Math.max(0, integer(count))).fill(key)), // method
+    update: (counter, args) => counterAdd(counter, args[0], 1), // method
+    subtract: (counter, args) => counterAdd(counter, args[0], -1), // method
   },
 };
 
 /** `Counter(iterable)`: how many times each item comes, as a dict. */
 export function pyColCounter(iterable = null) {
   const counter = colDict(COUNTER);
-  if (iterable !== null && !isDict(iterable) && !Array.isArray(iterable) && typeof iterable !== "string" && !isSet(iterable)) {
+  if (
+    iterable !== null && !isDict(iterable) && !Array.isArray(iterable) && typeof iterable !== "string" && !isSet(iterable) &&
+    !isIterator(iterable)
+  ) {
     throw pyError("TypeError", `'${typeOf(iterable)}' object is not iterable`);
   }
   counterAdd(counter, iterable, 1);
@@ -4392,14 +5975,129 @@ export function pyColDefaultdict(factory = null, initial = null) {
     name: "collections.defaultdict",
     missing: (self, key) => {
       if (factory === null) throw pyError("KeyError", repr(key));
-      self[key] = DEFAULTS[factory]();
-      return self[key];
+      const value = DEFAULTS[factory]();
+      setItem(self, key, value);
+      return value;
     },
     text: (self) => `defaultdict(${factory === null ? "None" : `<class '${factory}'>`}, ${repr({ ...self })})`,
   });
   if (initial !== null) pyUpdate(dict, initial);
   return dict;
 }
+// --- deque: a list that adds and takes at either end, perhaps at most so long.
+//
+// A deque is an array, so `len()`, indexing, `in` and loops treat it as
+// they treat a list, as fast; it adds Python's own name, repr and `==`, and
+// its methods, through `pyMethod`. With a `maxlen`, adding at one end drops
+// from the other once it is full.
+
+/** A deque of `items`, at most `maxlen` of them, the last ones. */
+function dequeOf(items, maxlen) {
+  const made = new PyDeque();
+  made.maxlen = maxlen;
+  for (const item of items) dequeAdd1(made, item, false);
+  return made;
+}
+
+/** Add `item` at the right end, or the left; a full deque drops one from the other. */
+function dequeAdd1(deque, item, left) {
+  if (deque.maxlen === 0) return;
+  if (deque.maxlen !== null && deque.length === deque.maxlen) {
+    if (left) deque.pop();
+    else deque.shift();
+  }
+  if (left) deque.unshift(item);
+  else deque.push(item);
+}
+
+function dequeText(deque) {
+  const items = "deque([" + deque.map(repr).join(", ") + "]";
+  return deque.maxlen === null ? items + ")" : `${items}, maxlen=${deque.maxlen})`;
+}
+
+/** `a + b`: two deques, as one, `a`'s `maxlen` kept. */
+function dequeAdd(a, b) {
+  if (!(a instanceof PyDeque && b instanceof PyDeque)) {
+    const kind = typeOf(a) === "collections.deque" ? "deque" : typeOf(a);
+    if (a instanceof PyDeque) throw pyError("TypeError", `can only concatenate deque (not "${typeOf(b)}") to deque`);
+    throw pyError("TypeError", `can only concatenate ${kind} (not "deque") to ${kind}`);
+  }
+  return dequeOf([...a, ...b], a.maxlen);
+}
+
+/** A deque method's one argument, or Python's TypeError for another count. */
+function dequeArg(name, args, fewest = 1) {
+  if (args.length < fewest || args.length > 1) {
+    const takes = fewest ? "exactly one argument" : "at most 1 argument";
+    throw pyError("TypeError", `deque.${name}() takes ${takes} (${args.length} given)`);
+  }
+  return args[0];
+}
+
+const dequeEmpty = (deque) => {
+  if (deque.length === 0) throw pyError("IndexError", "pop from an empty deque");
+};
+
+class PyDeque extends Array {
+  // What `map` and `slice` make of one is a plain list.
+  static get [Symbol.species]() {
+    return Array;
+  }
+}
+
+PyDeque.prototype[NOT_DICT] = "deque";
+PyDeque.prototype[COLLECTION] = {
+  name: "collections.deque",
+  methods: {
+    append: (deque, args) => (dequeAdd1(deque, dequeArg("append", args), false), null), // method
+    appendleft: (deque, args) => (dequeAdd1(deque, dequeArg("appendleft", args), true), null), // method
+    extend: (deque, args) => { // method
+      for (const item of [...toList(dequeArg("extend", args))]) dequeAdd1(deque, item, false);
+      return null;
+    },
+    extendleft: (deque, args) => { // method
+      for (const item of [...toList(dequeArg("extendleft", args))]) dequeAdd1(deque, item, true);
+      return null;
+    },
+    pop: (deque) => (dequeEmpty(deque), deque.pop()), // method
+    popleft: (deque) => (dequeEmpty(deque), deque.shift()), // method
+    insert: (deque, args) => { // method
+      if (args.length !== 2) throw pyError("TypeError", `insert expected 2 arguments, got ${args.length}`);
+      if (deque.maxlen !== null && deque.length === deque.maxlen) throw pyError("IndexError", "deque already at its maximum size");
+      let at = integer(args[0]);
+      if (at < 0) at = Math.max(0, deque.length + at);
+      deque.splice(Math.min(at, deque.length), 0, args[1]);
+      return null;
+    },
+    remove: (deque, args) => { // method
+      const at = deque.findIndex((item) => eq(item, dequeArg("remove", args)));
+      if (at < 0) throw pyError("ValueError", "deque.remove(x): x not in deque");
+      deque.splice(at, 1);
+      return null;
+    },
+    rotate: (deque, args) => { // method
+      const steps = args.length ? integer(dequeArg("rotate", args, 0)) : 1;
+      if (deque.length > 1) {
+        const n = ((steps % deque.length) + deque.length) % deque.length;
+        deque.unshift(...deque.splice(deque.length - n, n));
+      }
+      return null;
+    },
+    reverse: (deque) => (deque.reverse(), null), // method
+    clear: (deque) => ((deque.length = 0), null), // method
+  },
+};
+
+/** `deque(iterable=(), maxlen=None)`. */
+export function pyColDeque(iterable = null, maxlen = null) {
+  if (maxlen !== null) {
+    if (!isInt(maxlen)) throw pyError("TypeError", "an integer is required");
+    maxlen = Number(maxlen);
+    if (maxlen < 0) throw pyError("ValueError", "maxlen must be non-negative");
+  }
+  return dequeOf(iterable === null ? [] : [...toList(iterable)], maxlen);
+}
+
 // --- itertools and functools.reduce -----------------------------------------
 //
 // `import itertools`, as CPython's itertools does it, each giving a list
@@ -4984,6 +6682,230 @@ export function pyStatQuantiles(data, n = 4, method = "exclusive") {
 export function pyStringCapwords(s, sep = null) {
   return pyJoin(sep === null ? " " : sep, pySplit(s, sep).map((word) => pyCapitalize(word)));
 }
+// --- statistics.NormalDist: a normal distribution, worked out as CPython's.
+//
+// `cdf()` and `overlap()` need erfc, which JavaScript lacks. spidder's sums
+// its series in double-double arithmetic, so it is within a unit in the
+// last place of the C library's, as `math`'s other functions are.
+
+/** `a + b` exactly, as a double and what it rounded away. */
+const ddTwoSum = (a, b) => {
+  const sum = a + b;
+  const v = sum - a;
+  return [sum, a - (sum - v) + (b - v)];
+};
+
+/** `a * b` exactly, as a double and what it rounded away: Dekker's product. */
+function ddTwoProd(a, b) {
+  const product = a * b;
+  const split = (x) => {
+    const t = 134217729 * x;
+    const high = t - (t - x);
+    return [high, x - high];
+  };
+  const [ah, al] = split(a);
+  const [bh, bl] = split(b);
+  return [product, ah * bh - product + ah * bl + al * bh + al * bl];
+}
+
+const ddAdd = ([ah, al], [bh, bl]) => {
+  const [sum, err] = ddTwoSum(ah, bh);
+  return ddTwoSum(sum, err + al + bl);
+};
+const ddMul = ([ah, al], [bh, bl]) => {
+  const [product, err] = ddTwoProd(ah, bh);
+  return ddTwoSum(product, err + ah * bl + al * bh);
+};
+const ddDiv = ([ah, al], b) => {
+  const q = ah / b;
+  const [product, err] = ddTwoProd(q, b);
+  return ddTwoSum(q, (ah - product - err + al) / b);
+};
+
+/** 2/sqrt(pi), as a double-double. */
+const DD_TWO_OVER_ROOT_PI = [1.1283791670955126, 1.533545961316588e-17];
+
+/** erfc(x): its Taylor series near 0, a continued fraction in the tails. */
+function mathErfc(x) {
+  if (Number.isNaN(x)) return NaN;
+  if (x <= -3) return 2 - mathErfc(-x);
+  if (x >= 27) return 0;
+  if (x < 3) {
+    // 1 - (2/sqrt(pi)) * sum of (-1)^n x^(2n+1) / (n! (2n+1)).
+    const square = ddTwoProd(x, x);
+    let term = [x, 0];
+    let sum = [x, 0];
+    for (let n = 1; n < 200; n++) {
+      term = ddDiv(ddMul(term, square), -n);
+      const part = ddDiv(term, 2 * n + 1);
+      sum = ddAdd(sum, part);
+      if (Math.abs(part[0]) < 1e-34 * Math.abs(sum[0])) break;
+    }
+    const erf = ddMul(sum, DD_TWO_OVER_ROOT_PI);
+    const rest = ddAdd([1, 0], [-erf[0], -erf[1]]);
+    return rest[0] + rest[1];
+  }
+  // e^(-x^2) / sqrt(pi) / (x + (1/2) / (x + 1 / (x + (3/2) / (x + ...)))), from its far end.
+  let f = x;
+  for (let n = 160; n >= 1; n--) f = x + n / 2 / f;
+  const [square, err] = ddTwoProd(x, x);
+  return (Math.exp(-square) * (1 - err)) / (1.7724538509055159 * f);
+}
+
+/** CPython's `_normal_dist_inv_cdf`: Wichura's algorithm AS241. */
+function ndInvCdf(p, mu, sigma) {
+  const q = p - 0.5;
+  if (Math.abs(q) <= 0.425) {
+    const r = 0.180625 - q * q;
+    const num = (((((((2.5090809287301226727e+3 * r + 3.3430575583588128105e+4) * r + 6.7265770927008700853e+4) * r +
+      4.5921953931549871457e+4) * r + 1.3731693765509461125e+4) * r + 1.9715909503065514427e+3) * r +
+      1.3314166789178437745e+2) * r + 3.3871328727963666080e+0) * q;
+    const den = (((((((5.2264952788528545610e+3 * r + 2.8729085735721942674e+4) * r + 3.9307895800092710610e+4) * r +
+      2.1213794301586595867e+4) * r + 5.3941960214247511077e+3) * r + 6.8718700749205790830e+2) * r +
+      4.2313330701600911252e+1) * r + 1.0);
+    return mu + (num / den) * sigma;
+  }
+  let r = Math.sqrt(-Math.log(q <= 0 ? p : 1 - p));
+  let num;
+  let den;
+  if (r <= 5) {
+    r -= 1.6;
+    num = (((((((7.74545014278341407640e-4 * r + 2.27238449892691845833e-2) * r + 2.41780725177450611770e-1) * r +
+      1.27045825245236838258e+0) * r + 3.64784832476320460504e+0) * r + 5.76949722146069140550e+0) * r +
+      4.63033784615654529590e+0) * r + 1.42343711074968357734e+0);
+    den = (((((((1.05075007164441684324e-9 * r + 5.47593808499534494600e-4) * r + 1.51986665636164571966e-2) * r +
+      1.48103976427480074590e-1) * r + 6.89767334985100004550e-1) * r + 1.67638483018380384940e+0) * r +
+      2.05319162663775882187e+0) * r + 1.0);
+  } else {
+    r -= 5;
+    num = (((((((2.01033439929228813265e-7 * r + 2.71155556874348757815e-5) * r + 1.24266094738807843860e-3) * r +
+      2.65321895265761230930e-2) * r + 2.96560571828504891230e-1) * r + 1.78482653991729133580e+0) * r +
+      5.46378491116411436990e+0) * r + 6.65790464350110377720e+0);
+    den = (((((((2.04426310338993978564e-15 * r + 1.42151175831644588870e-7) * r + 1.84631831751005468180e-5) * r +
+      7.86869131145613259100e-4) * r + 1.48753612908506148525e-2) * r + 1.36929880922735805310e-1) * r +
+      5.99832206555887937690e-1) * r + 1.0);
+  }
+  const x = num / den;
+  return mu + (q < 0 ? -x : x) * sigma;
+}
+
+/** A float as Python's repr() writes it: `100.0`, not `100`. */
+const floatRepr = (x) => (Number.isInteger(x) && Math.abs(x) < 1e16 ? `${x}.0` : str(x));
+
+/** A number argument, as a float. */
+function ndNumber(x) {
+  if (!isNum(x)) throw pyError("TypeError", `must be real number, not ${typeOf(x)}`);
+  return Number(x);
+}
+
+function ndOf(mu, sigma) {
+  return Object.freeze(Object.assign(new PyNormalDist(), { mean: mu, stdev: sigma, variance: sigma * sigma, median: mu, mode: mu }));
+}
+
+function ndCdf(dist, x) {
+  if (!dist.stdev) throw statError("cdf() not defined when sigma is zero");
+  return 0.5 * mathErfc((dist.mean - ndNumber(x)) / (dist.stdev * Math.SQRT2));
+}
+
+function ndInverse(dist, p) {
+  p = ndNumber(p);
+  if (p <= 0 || p >= 1) throw statError("p must be in the range 0.0 < p < 1.0");
+  return ndInvCdf(p, dist.mean, dist.stdev);
+}
+
+const PyNormalDist = class {};
+Object.defineProperty(PyNormalDist, "name", { value: "NormalDist" });
+
+PyNormalDist.prototype[RECORD] = {
+  fields: ["mean", "stdev", "variance", "median", "mode"],
+  short: "NormalDist",
+  text: (dist) => `NormalDist(mu=${floatRepr(dist.mean)}, sigma=${floatRepr(dist.stdev)})`,
+  eq: (a, b) => b instanceof PyNormalDist && a.mean === b.mean && a.stdev === b.stdev, // hook for eq
+  hash: (dist) => `nd${dist.mean},${dist.stdev}`,
+  operate: (symbol, dist, other, reflected) => { // hook for operate
+    const isDist = other instanceof PyNormalDist;
+    if (symbol === "pos") return ndOf(dist.mean, dist.stdev);
+    if (symbol === "neg") return ndOf(-dist.mean, dist.stdev);
+    if (symbol === "+" && isDist) return ndOf(dist.mean + other.mean, Math.hypot(dist.stdev, other.stdev));
+    if (symbol === "-" && isDist) {
+      const [a, b] = reflected ? [other, dist] : [dist, other];
+      return ndOf(a.mean - b.mean, Math.hypot(a.stdev, b.stdev));
+    }
+    if (!isNum(other)) return undefined;
+    const n = Number(other);
+    if (symbol === "+") return ndOf(dist.mean + n, dist.stdev);
+    if (symbol === "-") return ndOf(reflected ? n - dist.mean : dist.mean - n, dist.stdev);
+    if (symbol === "*") return ndOf(dist.mean * n, dist.stdev * Math.abs(n));
+    if (symbol === "/" && !reflected) {
+      if (n === 0) throw pyError("ZeroDivisionError", "float division by zero");
+      return ndOf(dist.mean / n, dist.stdev / Math.abs(n));
+    }
+    return undefined;
+  },
+  methods: {
+    pdf: (dist, args, named) => { // method
+      const [x] = dtArgs("pdf", args, named, [["x"]]);
+      const variance = dist.stdev * dist.stdev;
+      if (!variance) throw statError("pdf() not defined when sigma is zero");
+      const diff = ndNumber(x) - dist.mean;
+      return Math.exp((diff * diff) / (-2 * variance)) / Math.sqrt(2 * Math.PI * variance);
+    },
+    cdf: (dist, args, named) => ndCdf(dist, ...dtArgs("cdf", args, named, [["x"]])), // method
+    inv_cdf: (dist, args, named) => ndInverse(dist, ...dtArgs("inv_cdf", args, named, [["p"]])), // method
+    zscore: (dist, args, named) => { // method
+      const [x] = dtArgs("zscore", args, named, [["x"]]);
+      if (!dist.stdev) throw statError("zscore() not defined when sigma is zero");
+      return (ndNumber(x) - dist.mean) / dist.stdev;
+    },
+    quantiles: (dist, args, named) => { // method
+      const n = integer(dtArgs("quantiles", args, named, [["n", 4]])[0]);
+      return Array.from({ length: Math.max(n - 1, 0) }, (_, i) => ndInverse(dist, (i + 1) / n));
+    },
+    overlap: (dist, args, named) => { // method
+      const [other] = dtArgs("overlap", args, named, [["other"]]);
+      if (!(other instanceof PyNormalDist)) throw pyError("TypeError", "Expected another NormalDist instance");
+      let [x, y] = [dist, other];
+      if (y.stdev < x.stdev || (y.stdev === x.stdev && y.mean < x.mean)) [x, y] = [y, x];
+      const [xVar, yVar] = [x.variance, y.variance];
+      if (!xVar || !yVar) throw statError("overlap() not defined when sigma is zero");
+      const dv = yVar - xVar;
+      const dm = Math.abs(y.mean - x.mean);
+      if (!dv) return mathErfc(dm / (2 * x.stdev * Math.SQRT2));
+      const a = x.mean * yVar - y.mean * xVar;
+      const b = x.stdev * y.stdev * Math.sqrt(dm * dm + dv * Math.log(yVar / xVar));
+      const [x1, x2] = [(a + b) / dv, (a - b) / dv];
+      return 1 - (Math.abs(ndCdf(y, x1) - ndCdf(x, x1)) + Math.abs(ndCdf(y, x2) - ndCdf(x, x2)));
+    },
+    samples: (dist, args, named) => { // method
+      if (args.length > 1) throw pyError("TypeError", `NormalDist.samples() takes 2 positional arguments but ${args.length + 1} were given`);
+      const n = integer(dtArgs("samples", args, {}, [["n"]])[0]);
+      const seed = named.seed ?? null;
+      // A seed gives its own numbers, as `random.Random(seed)` does, and leaves `random`'s alone.
+      const [state, next] = [randomState?.slice() ?? null, randomNext];
+      if (seed !== null) pyRandomSeed(seed);
+      try {
+        return Array.from({ length: Math.max(n, 0) }, () => ndInvCdf(pyRandomRandom(), dist.mean, dist.stdev));
+      } finally {
+        if (seed !== null) [randomState, randomNext] = [state, next];
+      }
+    },
+  },
+};
+PyNormalDist.prototype[NOT_DICT] = "record";
+
+/** `NormalDist(mu=0.0, sigma=1.0)`. */
+export function pyStatNormalDist(mu = 0, sigma = 1) {
+  if (isNum(sigma) && sigma < 0) throw statError("sigma must be non-negative");
+  return ndOf(pyFloat(mu), pyFloat(sigma));
+}
+
+/** `NormalDist.from_samples(data)`: the sample's mean and standard deviation. */
+export function pyStatNormalDistFromSamples(data) {
+  const items = [...toList(data)];
+  const stdev = pyStatStdev(items);
+  return ndOf(Number(pyStatMean(items)), stdev);
+}
+
 // --- re ----------------------------------------------------------------------
 //
 // `import re`, as CPython's re: a Python pattern is read as CPython's parser
@@ -5530,41 +7452,41 @@ const RePattern = dtClassLike("re.Pattern", "Pattern", RE_PATTERN_FIELDS, {
     const shown = RE_NAMES.filter(([bit]) => p.flags & bit).map(([, name]) => `re.${name}`);
     return `re.compile(${repr(p.pattern)}${shown.length ? ", " + shown.join("|") : ""})`;
   },
-  eq: (a, b) => b instanceof RePattern && a.pattern === b.pattern && a.flags === b.flags,
+  eq: (a, b) => b instanceof RePattern && a.pattern === b.pattern && a.flags === b.flags, // hook for eq
   hash: (p) => `${p.flags}:${p.pattern}`,
   methods: {
-    search: (p, args, named) => reSearchAt(p, ...reArgs("search", args, named, [["string"], ["pos", 0], ["endpos", RE_END]]), false),
-    match: (p, args, named) => reSearchAt(p, ...reArgs("match", args, named, [["string"], ["pos", 0], ["endpos", RE_END]]), true),
-    fullmatch: (p, args, named) => reSearchAt(p, ...reArgs("fullmatch", args, named, [["string"], ["pos", 0], ["endpos", RE_END]]), true, true),
-    findall: (p, args, named) => reFindall(p, ...reArgs("findall", args, named, [["string"], ["pos", 0], ["endpos", RE_END]])),
-    finditer: (p, args, named) => reFinditer(p, ...reArgs("finditer", args, named, [["string"], ["pos", 0], ["endpos", RE_END]])),
-    sub: (p, args, named) => reSub(p, ...reArgs("sub", args, named, [["repl"], ["string"], ["count", 0]]), false),
-    subn: (p, args, named) => reSub(p, ...reArgs("subn", args, named, [["repl"], ["string"], ["count", 0]]), true),
-    split: (p, args, named) => reSplit(p, ...reArgs("split", args, named, [["string"], ["maxsplit", 0]])),
+    search: (p, args, named) => reSearchAt(p, ...reArgs("search", args, named, [["string"], ["pos", 0], ["endpos", RE_END]]), false), // method
+    match: (p, args, named) => reSearchAt(p, ...reArgs("match", args, named, [["string"], ["pos", 0], ["endpos", RE_END]]), true), // method
+    fullmatch: (p, args, named) => reSearchAt(p, ...reArgs("fullmatch", args, named, [["string"], ["pos", 0], ["endpos", RE_END]]), true, true), // method
+    findall: (p, args, named) => reFindall(p, ...reArgs("findall", args, named, [["string"], ["pos", 0], ["endpos", RE_END]])), // method
+    finditer: (p, args, named) => reFinditer(p, ...reArgs("finditer", args, named, [["string"], ["pos", 0], ["endpos", RE_END]])), // method
+    sub: (p, args, named) => reSub(p, ...reArgs("sub", args, named, [["repl"], ["string"], ["count", 0]]), false), // method
+    subn: (p, args, named) => reSub(p, ...reArgs("subn", args, named, [["repl"], ["string"], ["count", 0]]), true), // method
+    split: (p, args, named) => reSplit(p, ...reArgs("split", args, named, [["string"], ["maxsplit", 0]])), // method
   },
 });
 
 const ReMatch = dtClassLike("re.Match", "Match", RE_MATCH_FIELDS, {
   text: (m) => `<re.Match object; span=(${m.spans[0][0]}, ${m.spans[0][1]}), match=${repr(m.values[0])}>`,
-  eq: (a, b) => a === b,
+  eq: (a, b) => a === b, // hook for eq
   item: (m, group) => m.values[reGroup(m, group)],
   methods: {
-    group: (m, args) => {
+    group: (m, args) => { // method
       if (args.length <= 1) return m.values[reGroup(m, args[0] ?? 0)];
       return tuple(args.map((group) => m.values[reGroup(m, group)]));
     },
-    groups: (m, args, named) => {
+    groups: (m, args, named) => { // method
       const [fallback] = reArgs("groups", args, named, [["default", null]]);
       return tuple(m.values.slice(1).map((value) => value ?? fallback));
     },
-    groupdict: (m, args, named) => {
+    groupdict: (m, args, named) => { // method
       const [fallback] = reArgs("groupdict", args, named, [["default", null]]);
       return Object.fromEntries(m.re.names.map((name) => [name, m.values[m.re.groupindex[name]] ?? fallback]));
     },
-    start: (m, args) => m.spans[reGroup(m, args[0] ?? 0)][0],
-    end: (m, args) => m.spans[reGroup(m, args[0] ?? 0)][1],
-    span: (m, args) => tuple([...m.spans[reGroup(m, args[0] ?? 0)]]),
-    expand: (m, args) => reExpand(args[0], m),
+    start: (m, args) => m.spans[reGroup(m, args[0] ?? 0)][0], // method
+    end: (m, args) => m.spans[reGroup(m, args[0] ?? 0)][1], // method
+    span: (m, args) => tuple([...m.spans[reGroup(m, args[0] ?? 0)]]), // method
+    expand: (m, args) => reExpand(args[0], m), // method
   },
 });
 
@@ -5576,6 +7498,7 @@ function dtClassLike(name, short, fields, hooks) {
   const made = class {};
   Object.defineProperty(made, "name", { value: name });
   made.prototype[RECORD] = { fields, short, ...hooks };
+  made.prototype[NOT_DICT] = "record";
   return made;
 }
 
@@ -5711,11 +7634,163 @@ export function pyReEscape(pattern) {
 
 
 
+// --- time --------------------------------------------------------------------
+//
+// `import time`: the clock. A page cannot wait without freezing, so there
+// is no `sleep()`: `after(seconds, ...)` runs something later instead.
+
+/** `time.time()`: seconds since 1970, as a float. */
+export function pyTimeTime() {
+  return (performance.timeOrigin + performance.now()) / 1000;
+}
+
+/** `time.monotonic()` and `time.perf_counter()`: seconds on a clock that never goes back. */
+export function pyTimeMonotonic() {
+  return performance.now() / 1000;
+}
+
+/** `time.monotonic_ns()` and `time.perf_counter_ns()`: the same, in whole nanoseconds. */
+export function pyTimeMonotonicNs() {
+  return Math.round(performance.now() * 1e6);
+}
+
+/** `time.strftime(format)`: the browser's local time now, formatted. */
+export function pyTimeStrftime(format) {
+  if (typeof format !== "string") throw pyError("TypeError", `strftime() argument 1 must be str, not ${typeOf(format)}`);
+  return dtStrftime(pyDtNow(), format);
+}
+
+// --- uuid --------------------------------------------------------------------
+//
+// `import uuid`: a UUID is a record of its 32 hex digits. It prints, compares
+// and hashes as Python's does, so it can be a dict key. `uuid4()` takes the
+// browser's crypto randomness; `uuid5()` hashes with SHA-1, as CPython does.
+
+/** `12345678-1234-...` from 32 hex digits. */
+const uuidText = (hex) => `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+
+const PyUuid = class {};
+Object.defineProperty(PyUuid, "name", { value: "UUID" });
+
+PyUuid.prototype[RECORD] = {
+  fields: ["hex", "version", "urn"],
+  short: "UUID",
+  text: (uuid, forStr) => (forStr ? uuidText(uuid.hex) : `UUID('${uuidText(uuid.hex)}')`),
+  eq: (a, b) => b instanceof PyUuid && a.hex === b.hex, // hook for eq
+  hash: (uuid) => "u" + uuid.hex,
+  compare: (a, b) => (b instanceof PyUuid ? (a.hex < b.hex ? -1 : a.hex > b.hex ? 1 : 0) : undefined), // hook for compare
+};
+PyUuid.prototype[NOT_DICT] = "record";
+
+/** The UUID of 32 lowercase hex digits. Its version is Python's: only an RFC 4122 one has one. */
+function uuidOf(hex) {
+  const rfc = (parseInt(hex[16], 16) & 0xc) === 0x8;
+  return Object.freeze(Object.assign(new PyUuid(), { hex, version: rfc ? parseInt(hex[12], 16) : null, urn: "urn:uuid:" + uuidText(hex) }));
+}
+
+const uuidHex = (bytes) => [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+
+/** `UUID(hex)`: from its digits, with or without `-`, `{}` and `urn:uuid:`. */
+export function pyUuid(hex) {
+  if (typeof hex !== "string") throw pyError("AttributeError", `'${typeOf(hex)}' object has no attribute 'replace'`);
+  const digits = hex.replace("urn:", "").replace("uuid:", "").replace(/^[{}]+|[{}]+$/g, "").replaceAll("-", "");
+  if (digits.length !== 32) throw pyError("ValueError", "badly formed hexadecimal UUID string");
+  if (!/^[0-9a-fA-F]+$/.test(digits)) throw pyError("ValueError", `invalid literal for int() with base 16: ${repr(digits)}`);
+  return uuidOf(digits.toLowerCase());
+}
+
+/** `uuid4()`: a random UUID. */
+export function pyUuid4() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  return uuidOf(uuidHex(bytes));
+}
+
+/** SHA-1 of some bytes: its 20 bytes. */
+function sha1(bytes) {
+  const padded = new Uint8Array(((bytes.length + 72) >> 6) << 6);
+  padded.set(bytes);
+  padded[bytes.length] = 0x80;
+  const view = new DataView(padded.buffer);
+  view.setUint32(padded.length - 8, Math.floor(bytes.length / 0x20000000));
+  view.setUint32(padded.length - 4, (bytes.length * 8) >>> 0);
+  const h = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
+  const w = new Uint32Array(80);
+  for (let block = 0; block < padded.length; block += 64) {
+    for (let i = 0; i < 16; i++) w[i] = view.getUint32(block + i * 4);
+    for (let i = 16; i < 80; i++) {
+      const x = w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16];
+      w[i] = (x << 1) | (x >>> 31);
+    }
+    let [a, b, c, d, e] = h;
+    for (let i = 0; i < 80; i++) {
+      const f = i < 20 ? (b & c) | (~b & d) : i < 40 || i >= 60 ? b ^ c ^ d : (b & c) | (b & d) | (c & d);
+      const k = i < 20 ? 0x5a827999 : i < 40 ? 0x6ed9eba1 : i < 60 ? 0x8f1bbcdc : 0xca62c1d6;
+      const t = (((a << 5) | (a >>> 27)) + f + e + k + w[i]) | 0;
+      [e, d, c, b, a] = [d, c, (b << 30) | (b >>> 2), a, t];
+    }
+    [a, b, c, d, e].forEach((part, i) => (h[i] = (h[i] + part) | 0));
+  }
+  const out = new Uint8Array(20);
+  h.forEach((part, i) => new DataView(out.buffer).setUint32(i * 4, part >>> 0));
+  return out;
+}
+
+/** `uuid5(namespace, name)`: the same UUID for the same name, always. */
+export function pyUuid5(namespace, name) {
+  if (!(namespace instanceof PyUuid)) throw pyError("AttributeError", `'${typeOf(namespace)}' object has no attribute 'bytes'`);
+  if (typeof name !== "string") throw pyError("TypeError", `can't concat ${typeOf(name)} to bytes`);
+  const space = namespace.hex.match(/../g).map((pair) => parseInt(pair, 16));
+  const bytes = sha1(Uint8Array.from([...space, ...new TextEncoder().encode(name)])).slice(0, 16);
+  bytes[6] = (bytes[6] & 0x0f) | 0x50;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  return uuidOf(uuidHex(bytes));
+}
+
+/** `uuid.NAMESPACE_DNS` and the others, for `uuid5()`. */
+export const pyUuidNamespaceDns = () => uuidOf("6ba7b8109dad11d180b400c04fd430c8");
+export const pyUuidNamespaceUrl = () => uuidOf("6ba7b8119dad11d180b400c04fd430c8");
+export const pyUuidNamespaceOid = () => uuidOf("6ba7b8129dad11d180b400c04fd430c8");
+export const pyUuidNamespaceX500 = () => uuidOf("6ba7b8149dad11d180b400c04fd430c8");
+
 // --- Statements in helper functions ----------------------------------------
 //
 // A helper may change a list or dict it made itself (the compiler checks
 // which), raise and catch errors, and unpack values. These do each the way
 // Python does, errors included.
+
+// `match`: what a `case` pattern checks, beyond `==` and `isinstance`.
+
+/** `case [a, b, *rest]:` matches a list or tuple, never a str, of `length` items, or at least that many with a `*`. */
+export function pyMatchSequence(value, length, starred) {
+  if (!Array.isArray(value)) return false;
+  return starred ? value.length >= length : value.length === length;
+}
+
+/** What `*rest` binds: the items from `start` to `after` from the end, as a list. */
+export function pyMatchRest(value, start, after) {
+  return value.slice(start, value.length - after);
+}
+
+/** `case {"type": t}:` matches a dict that has every one of `keys`. */
+export function pyMatchMapping(value, keys) {
+  return isDict(value) && keys.every((key) => Object.hasOwn(value, keyName(key)));
+}
+
+/** What `**rest` binds: a new dict of the other keys. */
+export function pyMatchMappingRest(value, keys) {
+  const taken = keys.map(keyName);
+  const rest = {};
+  for (const name of Object.keys(value)) if (!taken.includes(name)) putItem(rest, name, keyUnder(value, name), value[name]);
+  return rest;
+}
+
+/** `case Point(x=0):` matches only a value that has the attribute. */
+export function pyMatchHas(value, name) {
+  if (isRecord(value) && value[RECORD].object && name in value) return true; // class hook
+  return isRecord(value) && value[RECORD].fields.includes(name);
+}
 
 /**
  * Python `isinstance(value, (int, str))`, `types` being the names. A bool is
@@ -5754,6 +7829,14 @@ function sendable(key, value) {
   if (isSet(value) || isRecord(value)) {
     throw pyError("TypeError", `Object of type ${typeOf(value)} is not JSON serializable`);
   }
+  // A dict with keys that are not strs: its keys as `json.dumps` writes them.
+  if (isDict(value) && value[KEYS]) { // hook for putItem
+    return Object.fromEntries(dictEntries(value).map(([dictKey, item]) => {
+      const text = jsonKey(dictKey, true);
+      if (text === undefined) throw pyError("TypeError", `keys must be str, int, float, bool or None, not ${typeOf(dictKey)}`);
+      return [text, item];
+    }));
+  }
   return value;
 }
 
@@ -5767,6 +7850,7 @@ export function pyBound(value, name) {
 
 /** `a, b = value`: exactly `count` values, or Python's ValueError. */
 export function pyUnpack(value, count) {
+  if (isRecord(value) && value[RECORD].iter) value = toList(value); // class hook
   if (!(typeof value === "string" || Array.isArray(value) || isDict(value))) {
     throw pyError("TypeError", `cannot unpack non-iterable ${typeOf(value)} object`);
   }
@@ -5776,6 +7860,91 @@ export function pyUnpack(value, count) {
   }
   if (items.length > count) throw pyError("ValueError", `too many values to unpack (expected ${count})`);
   return items;
+}
+
+/**
+ * `a, (b, c) = value` and `first, *rest = value`: the names' values, in
+ * order, checked as Python checks them. In `shape`, `null` is one name,
+ * `"*"` the starred one, which gets a list, and a list a part taken apart
+ * again.
+ */
+export function pyDestructure(value, shape) {
+  const out = [];
+  destructureInto(value, shape, out);
+  return out;
+}
+
+function destructureInto(value, shape, out) {
+  const star = shape.indexOf("*");
+  let items;
+  if (star < 0) {
+    items = pyUnpack(value, shape.length);
+  } else {
+    if (isRecord(value) && value[RECORD].iter) value = toList(value); // class hook
+    if (!(typeof value === "string" || Array.isArray(value) || isDict(value))) {
+      throw pyError("TypeError", `cannot unpack non-iterable ${typeOf(value)} object`);
+    }
+    const all = toList(value);
+    const after = shape.length - star - 1;
+    if (all.length < shape.length - 1) {
+      throw pyError(
+        "ValueError",
+        `not enough values to unpack (expected at least ${shape.length - 1}, got ${all.length})`,
+      );
+    }
+    items = [...all.slice(0, star), all.slice(star, all.length - after), ...all.slice(all.length - after)];
+  }
+  for (let i = 0; i < shape.length; i++) {
+    if (Array.isArray(shape[i])) destructureInto(items[i], shape[i], out);
+    else out.push(items[i]);
+  }
+}
+
+/** `for i, (a, b) in items`: each item taken apart, as `pyDestructure` does. */
+export function pyDestructureAll(items, shape) {
+  return list(items).map((item) => pyDestructure(item, shape));
+}
+
+/** The lists of a comprehension's later `for` clauses, joined. */
+export function pyFlat(lists) {
+  return lists.flat();
+}
+
+/** A dict literal with a key that is not a str: `{1: "a", **rest}`. Its
+ * parts, in order, are `[key, value]` pairs and `[mapping]`s to spread. */
+export function pyDictOf(...parts) {
+  const dict = {};
+  for (const part of parts) {
+    if (part.length === 2) setItem(dict, part[0], part[1]);
+    else if (isDict(part[0])) mergeDict(dict, part[0]);
+    else throw pyError("TypeError", `'${typeOf(part[0])}' object is not a mapping`);
+  }
+  return dict;
+}
+
+/** `dict.fromkeys(keys, value)`: each key, with `value`. */
+export function pyDictFromkeys(keys, value = null) {
+  const dict = {};
+  for (const key of toList(keys)) setItem(dict, key, value);
+  return dict;
+}
+
+/** `xs[0]` on a value of unknown kind: a dict's key `0`; for anything else,
+ * `.at()`, as a list, tuple, str, match or object of the app's gives it. */
+export function pyItem(base, index) {
+  if (isDict(base)) return pyAt(base, index);
+  const value = base.at(index);
+  return value !== undefined ? value : pyAt(base, index);
+}
+
+/**
+ * `{k: v for ...}`: a dict from key and value pairs. A dict's keys are
+ * strings here, so a key of another kind is refused, not turned into one.
+ */
+export function pyDictFrom(pairs) {
+  const dict = {};
+  for (const [key, value] of pairs) setItem(dict, key, value);
+  return dict;
 }
 
 /** A list position for `items[i] = x`, `del items[i]` and `pop(i)`. */
@@ -5801,12 +7970,45 @@ export function pyPop(items, index = -1) {
   return items.splice(position(items, index, "pop index out of range"), 1)[0];
 }
 
-/** `d.pop(key)`. */
-export function pyDictPop(dict, key) {
-  if (!Object.hasOwn(dict, key)) throw pyError("KeyError", repr(key));
-  const value = dict[key];
-  delete dict[key];
+/** `d.pop(key)`, or `d.pop(key, default)`, which gives the default for a missing key. */
+export function pyDictPop(dict, key, ...fallback) {
+  const name = keyName(key);
+  if (!Object.hasOwn(dict, name)) {
+    if (fallback.length) return fallback[0];
+    throw pyError("KeyError", repr(key));
+  }
+  const value = dict[name];
+  delete dict[name];
   return value;
+}
+
+/** `d.setdefault(key, default)`: the value, set to the default first if missing. */
+export function pySetdefault(dict, key, fallback = null) {
+  const name = keyName(key);
+  if (!Object.hasOwn(dict, name)) putItem(dict, name, key, fallback);
+  return dict[name];
+}
+
+/** `d.popitem()`: the last key and value put in, taken out. */
+export function pyPopitem(dict) {
+  const keys = Object.keys(dict);
+  if (keys.length === 0) throw pyError("KeyError", "'popitem(): dictionary is empty'");
+  const name = keys[keys.length - 1];
+  const value = dict[name];
+  const key = keyUnder(dict, name);
+  delete dict[name];
+  return tuple([key, value]);
+}
+
+/** `items.sort(key=..., reverse=...)`, in place, stable, as Python sorts. */
+export function pySortInPlace(items, key = null, reverse = false) {
+  const order = sorted(items, key, reverse);
+  items.splice(0, items.length, ...order);
+}
+
+/** `items.reverse()`, in place. */
+export function pyReverseInPlace(items) {
+  items.reverse();
 }
 
 /** `items.remove(x)`: the first item equal to `x`, as Python compares. */
@@ -5827,20 +8029,20 @@ export function pyClear(value) {
 export function pyUpdate(dict, other) {
   if (dict[COLLECTION]?.update) return dict[COLLECTION].update(dict, other); // record hook
   if (isDict(other)) {
-    Object.assign(dict, other);
+    mergeDict(dict, other);
     return;
   }
-  if (!Array.isArray(other)) throw pyError("TypeError", `'${typeOf(other)}' object is not iterable`);
+  if (!Array.isArray(other) && !isIterator(other)) throw pyError("TypeError", `'${typeOf(other)}' object is not iterable`);
   for (const pair of other) {
     const [key, value] = pyUnpack(pair, 2);
-    dict[key] = value;
+    setItem(dict, key, value);
   }
 }
 
 /** `items[i] = x` or `d[key] = x`. */
 export function pySetAt(base, index, value) {
   if (isDict(base)) {
-    base[index] = value;
+    setItem(base, index, value);
     return;
   }
   if (typeof base === "string" || isTuple(base)) {
@@ -5853,8 +8055,9 @@ export function pySetAt(base, index, value) {
 export function pyDelAt(base, index) {
   if (isTuple(base)) throw pyError("TypeError", "'tuple' object doesn't support item deletion");
   if (isDict(base)) {
-    if (!Object.hasOwn(base, index)) throw pyError("KeyError", repr(index));
-    delete base[index];
+    const name = keyName(index);
+    if (!Object.hasOwn(base, name)) throw pyError("KeyError", repr(index));
+    delete base[name];
     return;
   }
   base.splice(position(base, index, "list assignment index out of range"), 1);
@@ -5869,6 +8072,7 @@ export function pyRaise(name, message) {
 const PARENT_ERRORS = {
   JSONDecodeError: "ValueError", // record hook
   StatisticsError: "ValueError", // record hook
+  ZoneInfoNotFoundError: "KeyError", // hook for pyZoneInfo
   ZeroDivisionError: "ArithmeticError",
   OverflowError: "ArithmeticError",
   KeyError: "LookupError",
@@ -5900,20 +8104,45 @@ function sequence(value, what) {
 export function pyAt(base, index) {
   if (isRecord(base) && base[RECORD].item) return base[RECORD].item(base, index); // record hook
   if (isDict(base)) {
-    if (Object.hasOwn(base, index)) return base[index];
-    if (base[COLLECTION]) return base[COLLECTION].missing(base, String(index)); // record hook
+    const name = keyName(index);
+    if (Object.hasOwn(base, name)) return base[name];
+    if (base[COLLECTION]) return base[COLLECTION].missing(base, index); // record hook
     throw pyError("KeyError", repr(index));
   }
   sequence(base, "subscriptable");
-  const kind = typeof base === "string" ? "string" : "list";
+  const kind = typeof base === "string" ? "string" : isTuple(base) ? "tuple" : base[NOT_DICT] === "deque" ? "deque" : "list";
   if (!isInt(index)) {
-    throw pyError("TypeError", `${kind} indices must be integers, not '${typeOf(index)}'`);
+    const type = typeOf(index);
+    throw pyError(
+      "TypeError",
+      kind === "string" ? `string indices must be integers, not '${type}'`
+        : kind === "deque" ? `sequence index must be integer, not '${type}'`
+        : `${kind} indices must be integers or slices, not ${type}`,
+    );
   }
   const position = Number(index) < 0 ? base.length + Number(index) : Number(index);
   if (position < 0 || position >= base.length) {
     throw pyError("IndexError", `${kind} index out of range`);
   }
   return base[position];
+}
+
+/**
+ * `d["key"]`: the value, or Python's KeyError when the key is missing. Every
+ * value a dict's prototype gives is a function (`constructor`), so a plain
+ * dict's value that is not one is surely its own. Anything else (a missing
+ * key, a function, a base that is not a plain dict) takes `pyAt`'s full check.
+ */
+export function pyKey(base, key) {
+  const value = base[key];
+  return value !== undefined && typeof value !== "function" && base.constructor === Object ? value : pyAt(base, key);
+}
+
+/** `xs[0]` on a list, tuple or str: the item, or Python's IndexError when the
+ * position is past either end. No item is `undefined`, so one check does. */
+export function pyPosition(base, index) {
+  const value = base.at(index);
+  return value !== undefined ? value : pyAt(base, index);
 }
 
 /** Python `base[start:stop:step]`, for strings and lists. */
@@ -5979,9 +8208,13 @@ const SPEC = /^(?:(.)?([<>^=]))?([+\- ])?(0)?(\d+)?(,)?(?:\.(\d+))?([dfes%])?$/;
  * Supports fill and alignment, sign, width, `,` grouping, precision, and
  * the types `d`, `f`, `e`, `%` and `s`. `!r` formats the `repr()` instead.
  */
-export function pyFormat(value, spec, useRepr) {
-  if (useRepr) value = repr(value);
-  if (spec === "") return str(value);
+export function pyFormat(value, spec, useRepr, float = false) {
+  // A float the compiler knows of: a whole one is still a float, `1,234.0`,
+  // and a float's repr is its str. What isn't a number after all (`td / 2`
+  // is a timedelta) is formatted as it is.
+  float &&= typeof value === "number";
+  if (useRepr && !float) value = repr(value);
+  if (spec === "") return float ? floatStr(value) : str(value);
   // A date's spec is its strftime format: `f"{day:%d %b}"`.
   if (isRecord(value) && value[RECORD].format) return dtRecordFormat(value, spec); // record hook
   const match = SPEC.exec(spec);
@@ -6011,8 +8244,8 @@ export function pyFormat(value, spec, useRepr) {
       throw pyError("ValueError", `Unknown format code 's' for object of type '${typeOf(value)}'`);
     }
     if (type === "d") {
-      if (!isInt(value)) {
-        throw pyError("ValueError", `Unknown format code 'd' for object of type '${typeOf(value)}'`);
+      if (float || !isInt(value)) {
+        throw pyError("ValueError", `Unknown format code 'd' for object of type '${float ? "float" : typeOf(value)}'`);
       }
       if (precision !== undefined) {
         throw pyError("ValueError", "Precision not allowed in integer format specifier");
@@ -6024,10 +8257,10 @@ export function pyFormat(value, spec, useRepr) {
     if (type === "f") digits = fixed(magnitude, precision ?? 6);
     else if (type === "%") digits = fixed(magnitude * 100, precision ?? 6) + "%";
     else if (type === "e") digits = exponent(magnitude, precision ?? 6);
-    else if (type === "d" || (precision === undefined && isInt(value))) {
+    else if (type === "d" || (precision === undefined && isInt(value) && !float)) {
       digits = String(magnitude);
     } else if (precision !== undefined) digits = general(magnitude, precision);
-    else digits = str(magnitude);
+    else digits = float ? floatStr(magnitude) : str(magnitude);
     if (!Number.isFinite(magnitude)) digits = Number.isNaN(magnitude) ? "nan" : "inf";
     if (comma) {
       const [whole, ...rest] = digits.split(/(?=[.e%])/);

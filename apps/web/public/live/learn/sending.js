@@ -9,24 +9,24 @@ export function TodoRow(__props = {}) {
   const toggle_error = __rt.signal(null);
   const removing = __rt.signal(false);
   const remove_error = __rt.signal(null);
-  const toggle = __rt.send("PATCH", () => ("/learn-api/todos/" + __rt.str(todo()["id"])), toggling, toggle_error, null, on_changed, null);
-  const remove = __rt.send("DELETE", () => ("/learn-api/todos/" + __rt.str(todo()["id"])), removing, remove_error, null, on_changed, null);
+  const toggle = __rt.send("PATCH", () => ("/learn-api/todos/" + __rt.str(__rt.pyKey(todo(), "id"))), toggling, toggle_error, null, on_changed, null);
+  const remove = __rt.send("DELETE", () => ("/learn-api/todos/" + __rt.str(__rt.pyKey(todo(), "id"))), removing, remove_error, null, on_changed, null);
 
   const __el1 = document.createElement("li");
   __el1.className = "flex items-center gap-3 py-2";
   const __el2 = document.createElement("button");
-  __rt.effect(() => __rt.attr(__el2, "class", ("flex size-5 items-center justify-center rounded border text-xs disabled:opacity-40 " + __rt.str((__rt.truthy(todo()["done"]) ? "border-red-500 bg-red-600 text-white" : "border-white/25 text-transparent")))));
-  __rt.effect(() => __rt.attr(__el2, "aria-label", (__rt.truthy(todo()["done"]) ? "Mark as not done" : "Mark as done")));
+  __rt.effect(() => __rt.attr(__el2, "class", ("flex size-5 items-center justify-center rounded border text-xs disabled:opacity-40 " + __rt.str((__rt.truthy(__rt.pyKey(todo(), "done")) ? "border-red-500 bg-red-600 text-white" : "border-white/25 text-transparent")))));
+  __rt.effect(() => __rt.attr(__el2, "aria-label", (__rt.truthy(__rt.pyKey(todo(), "done")) ? "Mark as not done" : "Mark as done")));
   __rt.effect(() => __rt.attr(__el2, "disabled", toggling.get()));
-  __el2.addEventListener("click", () => toggle(({"done": (!__rt.truthy(todo()["done"]))})));
+  __el2.addEventListener("click", () => toggle(({"done": (!__rt.truthy(__rt.pyKey(todo(), "done")))})));
   const __txt3 = document.createTextNode("");
-  __rt.effect(() => { __txt3.data = __rt.str((__rt.truthy(todo()["done"]) ? "✓" : "")); });
+  __rt.effect(() => { __txt3.data = __rt.str((__rt.truthy(__rt.pyKey(todo(), "done")) ? "✓" : "")); });
   __el2.appendChild(__txt3);
   __el1.appendChild(__el2);
   const __el4 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el4, "class", ("flex-1 " + __rt.str((__rt.truthy(todo()["done"]) ? "text-zinc-500 line-through" : "")))));
+  __rt.effect(() => __rt.attr(__el4, "class", ("flex-1 " + __rt.str((__rt.truthy(__rt.pyKey(todo(), "done")) ? "text-zinc-500 line-through" : "")))));
   const __txt5 = document.createTextNode("");
-  __rt.effect(() => { __txt5.data = __rt.str(todo()["text"]); });
+  __rt.effect(() => { __txt5.data = __rt.str(__rt.pyKey(todo(), "text")); });
   __el4.appendChild(__txt5);
   __el1.appendChild(__el4);
   const __show6 = __rt.when(() => __rt.truthy(__rt.or(toggle_error.get(), () => remove_error.get())), () => {
@@ -101,7 +101,7 @@ export function Todos() {
   const __show12 = __rt.when(() => __rt.truthy(todos.get()), () => {
     const __el13 = document.createElement("ul");
     __el13.className = "divide-y divide-white/10";
-    const __list14 = __rt.each(() => todos.get(), (todo) => todo["id"], (todo) => {
+    const __list14 = __rt.each(() => todos.get(), (todo) => __rt.pyKey(todo, "id"), (todo) => {
       const __c15 = TodoRow({ todo: () => todo.get(), on_changed: reload });
       return __c15;
     });

@@ -1,0 +1,5 @@
+error: `item[...] += ...` changes `item`, which this function did not make: Python would change the caller's value too, and spidder never changes a live value in place. Change a copy: `mine = list(item)` or `mine = {**item}`
+  --> quantity_in_place.py:11:9
+   |
+11 |         item["quantity"] += 1
+   |         ^

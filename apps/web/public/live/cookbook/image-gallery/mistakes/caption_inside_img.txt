@@ -1,0 +1,5 @@
+error: `img` holds no children: it is a void element, so give it attributes only, as in `img(src="/logo.png", alt="spidder")`
+  --> caption_inside_img.py:6:12
+  |
+6 |     return img("Dusk, 1200 × 800", src="/photos/dusk.jpg", alt="A gradient from indigo to pink.")
+  |            ^

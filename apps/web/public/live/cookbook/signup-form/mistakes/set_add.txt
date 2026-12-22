@@ -1,0 +1,5 @@
+error: `left.add(...)` changes the value in place, so the UI never hears about it. Build a new value and pass it to the setter instead: `set_left(left | {item})`
+  --> set_add.py:13:25
+   |
+13 |         on_blur=lambda: left.add("name"),
+   |                         ^

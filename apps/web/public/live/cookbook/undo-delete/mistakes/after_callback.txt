@@ -1,0 +1,5 @@
+error: `after()` takes a lambda with no parameters, after the number of seconds, e.g. `after(1, lambda: set_ready(True))`
+  --> after_callback.py:9:5
+  |
+9 |     after(5, on_done)
+  |     ^

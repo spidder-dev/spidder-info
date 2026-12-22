@@ -30,9 +30,9 @@ export default async function Page() {
     readDemo("public/live/learn/tracker/widgets/habit_row.js"),
     readDemo("public/live/learn/explain/tracker_app.txt"),
     readDemo("public/live/learn/explain/tracker_ui.txt"),
-    ...["typo", "wrongprop", "circular", "package"].map((id) => readDemo(`public/live/errors/imports/${id}.txt`)),
+    ...["typo", "wrongprop", "circular", "whole_module"].map((id) => readDemo(`public/live/errors/imports/${id}.txt`)),
   ]);
-  const [typo, wrongprop, circular, pkg] = errors.map((e) => e.trimEnd());
+  const [typo, wrongprop, circular, wholeModule] = errors.map((e) => e.trimEnd());
 
   return (
     <ChapterLayout
@@ -96,6 +96,41 @@ from widgets.habit_row import HabitRow  # widgets/habit_row.py`}
           <C>from lib.money import money, TAX</C>. A file may then hold only helpers, though the file you compile still
           needs a component to mount. The <A href={chapterHref("python")}>Everyday Python</A> chapter shows how.
         </Callout>
+      </Part>
+
+      <Part id="packages" kind="concept" title="A folder as a package">
+        <P>
+          As a library grows, its files go in a folder. Give the folder an <C>__init__.py</C> that imports what the
+          others use, and they can import from the folder by name, as from any Python package:
+        </P>
+        <CodeBlock
+          lang="python"
+          code={`# widgets/__init__.py
+from widgets.badge import Badge
+from widgets.stat import Stat
+
+
+# app.py
+from widgets import Badge, Stat`}
+        />
+        <List>
+          <li>
+            <C>from widgets import Badge</C> reads <C>widgets/__init__.py</C>, and that file finds <C>Badge</C> in{" "}
+            <C>widgets/badge.py</C>. The call is checked against <C>Badge</C>&apos;s real parameters, and a release
+            bundle ships it once, however many files pass it along.
+          </li>
+          <li>
+            A folder&apos;s <C>__init__.py</C> comes before a <C>widgets.py</C> beside it, as in Python.
+          </li>
+          <li>
+            An <C>__init__.py</C> may hold only imports, or nothing at all. Only the entry file needs a component.
+          </li>
+          <li>
+            spidder imports names, not whole modules: <C>import widgets</C>, <C>from widgets import badge</C> (a file)
+            and <C>from . import badge</C> are errors that name the import to write instead.
+          </li>
+        </List>
+        <P>Packages need spidder 0.19.0 or later.</P>
       </Part>
 
       <Part id="build" kind="build" title="Split the habit tracker">
@@ -213,7 +248,7 @@ dist/widgets/habit_row.js`}
               { id: "typo", label: "A misspelled import", file: "app.py", output: typo },
               { id: "wrongprop", label: "A wrong prop, across files", file: "app.py", output: wrongprop },
               { id: "circular", label: "Two files importing each other", file: "app.py", output: circular },
-              { id: "package", label: "Importing a package", file: "app.py", output: pkg },
+              { id: "whole_module", label: "Importing a whole module", file: "app.py", output: wholeModule },
             ]}
           />
         </div>
@@ -231,9 +266,9 @@ dist/widgets/habit_row.js`}
             other freely; two files can&apos;t import from each other. Move what they share into a third file.
           </li>
           <li>
-            <Strong>Packages</Strong> aren&apos;t understood: <C>widgets/__init__.py</C> and <C>from widgets import ...</C>{" "}
-            don&apos;t work. Import the module inside the folder instead: <C>from widgets.badge import Badge</C>. The
-            message is reported where the name is used, and it says the file wasn&apos;t found.
+            <Strong>Importing a whole module</Strong>, <C>import widgets</C> and then <C>widgets.Badge(...)</C>, is
+            rejected at the import line. spidder imports names, so import the ones the file uses:{" "}
+            <C>from widgets import Badge</C>.
           </li>
         </List>
         <Callout kind="note" title="Two more rules">
@@ -294,7 +329,7 @@ dist/widgets/habit_row.js`}
               imports itself.
             </>,
             <>Files are found from the entry file&apos;s folder, as Python finds modules. Relative imports start from the importing file.</>,
-            <>Components, constants and helpers import across files. Packages don&apos;t.</>,
+            <>Components, constants and helpers import across files, and a folder with an <C>__init__.py</C> is a package.</>,
             <>A development build writes one module per file, with real imports. Wires and checks cross files unchanged.</>,
           ]}
         />

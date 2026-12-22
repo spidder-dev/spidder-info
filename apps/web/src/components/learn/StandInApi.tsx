@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { LiveExample } from "@/components/docs/LiveExample";
 
 /**
@@ -14,6 +14,7 @@ import { LiveExample } from "@/components/docs/LiveExample";
  */
 
 type Todo = { id: number; text: string; done: boolean };
+type Song = { id: number; title: string; artist: string; starred: boolean };
 type Entry = { id: number; method: string; path: string; body: string; status: string; pending: boolean };
 
 /** A request's body, as the stand-in reads it. */
@@ -34,6 +35,18 @@ function handled(path: string) {
   return path.startsWith("/learn-api/") || path === "/api/photos";
 }
 
+function startingSongs(): Song[] {
+  return [
+    { id: 1, title: "Blue in Green", artist: "Miles Davis", starred: true },
+    { id: 2, title: "Hoppípolla", artist: "Sigur Rós", starred: false },
+    { id: 3, title: "Teardrop", artist: "Massive Attack", starred: false },
+    { id: 4, title: "Avril 14th", artist: "Aphex Twin", starred: false },
+  ];
+}
+
+/** How long a request takes to fail while "Offline" is ticked: no answer comes, so it fails fast. */
+const OFFLINE_MS = 150;
+
 const store = {
   todos: [
     { id: 1, text: "Water the plants", done: false },
@@ -43,12 +56,19 @@ const store = {
   log: [] as Entry[],
   nextEntry: 1,
   failNext: false,
+  songs: startingSongs(),
+  /** How many answers are still to be 503 Service Unavailable, whatever the request. */
+  busy: 0,
+  /** Every request fails as a dropped connection does. */
+  offline: false,
+  /** The next change is answered 409 Conflict, which is not worth trying again. */
+  refuseNext: false,
   listeners: new Set<() => void>(),
-  snapshot: { log: [] as Entry[], failNext: false },
+  snapshot: { log: [] as Entry[], failNext: false, busy: 0, offline: false, refuseNext: false },
 };
 
 function emit() {
-  store.snapshot = { log: store.log, failNext: store.failNext };
+  store.snapshot = { log: store.log, failNext: store.failNext, busy: store.busy, offline: store.offline, refuseNext: store.refuseNext };
   store.listeners.forEach((l) => l());
 }
 
@@ -144,6 +164,26 @@ function answer(method: string, path: string, body: Body): Answer {
     return json({ album, saved: files.map((f) => ({ name: f.name, type: f.type, size: f.size })) });
   }
 
+  // Songs, for the chapter on failures: a list, a star each, and removal.
+  if (path === "/learn-api/songs") return method === "GET" ? json(store.songs) : plain(405, "Method Not Allowed");
+  const star = path.match(/^\/learn-api\/songs\/(\d+)\/star$/);
+  const one = path.match(/^\/learn-api\/songs\/(\d+)$/);
+  if (star || one) {
+    const id = Number((star ?? one)![1]);
+    const song = store.songs.find((s) => s.id === id);
+    if (!song) return plain(404, "Not Found");
+    if (star && method === "PUT" && body.kind === "json" && typeof body.value === "boolean") {
+      const changed = { ...song, starred: body.value };
+      store.songs = store.songs.map((s) => (s.id === id ? changed : s));
+      return json(changed);
+    }
+    if (one && method === "DELETE") {
+      store.songs = store.songs.filter((s) => s.id !== id);
+      return plain(204, "No Content");
+    }
+    return plain(star && method === "PUT" ? 400 : 405, star && method === "PUT" ? "Bad Request" : "Method Not Allowed");
+  }
+
   const match = path.match(/^\/learn-api\/todos(?:\/(\d+))?$/);
   if (!match) return plain(404, "Not Found");
   const id = match[1] ? Number(match[1]) : null;
@@ -180,8 +220,18 @@ function logRequest(method: string, path: string, body: Body) {
   };
 }
 
-/** The answer, unless "Fail the next change" is ticked and this is a change. */
+/** The answer, unless the server is busy, or set to refuse or fail the next change and this is one. */
 function answerOrFail(method: string, path: string, body: Body): Answer {
+  if (store.busy > 0) {
+    store.busy--;
+    emit();
+    return plain(503, "Service Unavailable");
+  }
+  if (store.refuseNext && method !== "GET") {
+    store.refuseNext = false;
+    emit();
+    return plain(409, "Conflict");
+  }
   if (store.failNext && method !== "GET") {
     store.failNext = false;
     emit();
@@ -202,6 +252,7 @@ function installFetch() {
 
     // Wait, as a network would. Aborting counts only while waiting: the runtime also aborts a request that has
     // already been answered when its component goes away, and that answer must stay logged as it was.
+    const offline = store.offline;
     await new Promise<void>((resolve, reject) => {
       const onAbort = () => {
         clearTimeout(timer);
@@ -211,9 +262,15 @@ function installFetch() {
       const timer = setTimeout(() => {
         request.signal.removeEventListener("abort", onAbort);
         resolve();
-      }, DELAY_MS);
+      }, offline ? OFFLINE_MS : DELAY_MS);
       request.signal.addEventListener("abort", onAbort, { once: true });
     });
+
+    // No answer at all: the browser's fetch fails with a TypeError, as Chrome words it.
+    if (offline) {
+      finish("no connection");
+      throw new TypeError("Failed to fetch");
+    }
 
     const a = answerOrFail(request.method, url.pathname, body);
     finish(`${a.status} ${a.statusText}`);
@@ -342,7 +399,9 @@ function subscribe(listener: () => void) {
 // Installed when this module loads in the browser, before any demo on the page mounts and fetches.
 if (typeof window !== "undefined") install();
 
-const serverSnapshot = { log: [] as Entry[], failNext: false };
+const serverSnapshot = { log: [] as Entry[], failNext: false, busy: 0, offline: false, refuseNext: false };
+
+const BUSY_CHOICES = [0, 1, 2, 3, 5, 10];
 
 /** A live demo that talks to the stand-in server, with the server's request log below it. */
 export function StandInApi({
@@ -350,14 +409,28 @@ export function StandInApi({
   exportName,
   title,
   light = false,
+  network = false,
 }: {
   src: string;
   exportName: string;
   title: string;
   /** Show the demo on a light page, for one built from spidder.ui. */
   light?: boolean;
+  /** Offer ways for the network to fail: a busy server, no connection, a refused change. */
+  network?: boolean;
 }) {
-  const { log, failNext } = useSyncExternalStore(subscribe, () => store.snapshot, () => serverSnapshot);
+  const { log, failNext, busy, offline, refuseNext } = useSyncExternalStore(subscribe, () => store.snapshot, () => serverSnapshot);
+
+  // The network's failures belong to this panel: they end when it leaves, so another page's demos work.
+  useEffect(() => {
+    if (!network) return;
+    return () => {
+      store.busy = 0;
+      store.offline = false;
+      store.refuseNext = false;
+      emit();
+    };
+  }, [network]);
 
   return (
     <div>
@@ -370,19 +443,77 @@ export function StandInApi({
               · runs in your browser, answers after {DELAY_MS} ms, and takes uploads at about {UPLOAD_BYTES_PER_SECOND / 1000} KB a second
             </span>
           </span>
-          <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-silk-2">
-            <input
-              type="checkbox"
-              checked={failNext}
-              onChange={(e) => {
-                store.failNext = e.target.checked;
+          {!network && (
+            <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-silk-2">
+              <input
+                type="checkbox"
+                checked={failNext}
+                onChange={(e) => {
+                  store.failNext = e.target.checked;
+                  emit();
+                }}
+                className="accent-red-600"
+              />
+              Fail the next change
+            </label>
+          )}
+        </div>
+        {network && (
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-white/[0.07] px-4 py-2.5 text-[12.5px] text-silk-2">
+            <label className="flex items-center gap-2">
+              Busy (503) for the next
+              <select
+                value={busy}
+                onChange={(e) => {
+                  store.busy = Number(e.target.value);
+                  emit();
+                }}
+                className="rounded border border-white/15 bg-ink-900 px-1 py-0.5 text-silk"
+              >
+                {[...new Set([...BUSY_CHOICES, busy])].sort((a, b) => a - b).map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+              answers
+            </label>
+            <label className="flex cursor-pointer items-center gap-2">
+              <input
+                type="checkbox"
+                checked={offline}
+                onChange={(e) => {
+                  store.offline = e.target.checked;
+                  emit();
+                }}
+                className="accent-red-600"
+              />
+              Offline
+            </label>
+            <label className="flex cursor-pointer items-center gap-2">
+              <input
+                type="checkbox"
+                checked={refuseNext}
+                onChange={(e) => {
+                  store.refuseNext = e.target.checked;
+                  emit();
+                }}
+                className="accent-red-600"
+              />
+              Refuse the next change (409)
+            </label>
+            <button
+              type="button"
+              onClick={() => {
+                store.songs = startingSongs();
                 emit();
               }}
-              className="accent-red-600"
-            />
-            Fail the next change
-          </label>
-        </div>
+              className="ml-auto text-silk-3 underline-offset-2 hover:text-silk hover:underline"
+            >
+              Put the songs back
+            </button>
+          </div>
+        )}
         <ol className="max-h-56 overflow-y-auto px-4 py-2 font-mono text-[12px]" data-lenis-prevent aria-live="polite">
           {log.length === 0 && <li className="py-1 text-silk-3">No requests yet.</li>}
           {log.map((e) => (

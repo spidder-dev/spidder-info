@@ -1,0 +1,5 @@
+error: unsupported expression: `partial()` here: it goes where a lambda goes, as a handler, a callback, a `key=` or `map()`'s function
+  --> partial_in_name.py:11:14
+   |
+11 |     square = partial(power, exponent=2)
+   |              ^

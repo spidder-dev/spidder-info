@@ -1,0 +1,5 @@
+error: the `error` page is given only `message`, the error's text, but `Broken()` needs `error`. Give it a default
+  --> error_prop.py:16:58
+   |
+16 |     return div(Router({"/orders/<number>": Order}, error=Broken))
+   |                                                          ^

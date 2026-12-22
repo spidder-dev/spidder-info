@@ -9,19 +9,19 @@ export function Scoreboard(__props = {}) {
 
   const __el1 = document.createElement("ul");
   __el1.className = "flex flex-col gap-2";
-  const __list2 = __rt.each(() => players(), (player) => player["id"], (player) => {
+  const __list2 = __rt.each(() => players(), (player) => __rt.pyKey(player, "id"), (player) => {
     const __el3 = document.createElement("li");
     __el3.className = "flex items-center gap-4 rounded-lg border border-white/10 px-3 py-2";
     const __el4 = document.createElement("span");
     __el4.className = "flex-1 font-medium";
     const __txt5 = document.createTextNode("");
-    __rt.effect(() => { __txt5.data = __rt.str(player.get()["name"]); });
+    __rt.effect(() => { __txt5.data = __rt.str(__rt.pyKey(player.get(), "name")); });
     __el4.appendChild(__txt5);
     __el3.appendChild(__el4);
     const __el6 = document.createElement("span");
     __el6.className = "w-14 text-right font-mono text-sm";
     const __txt7 = document.createTextNode("");
-    __rt.effect(() => { __txt7.data = (__rt.str(player.get()["score"]) + " pts"); });
+    __rt.effect(() => { __txt7.data = (__rt.str(__rt.pyKey(player.get(), "score")) + " pts"); });
     __el6.appendChild(__txt7);
     __el3.appendChild(__el6);
     const __el8 = document.createElement("div");
@@ -66,19 +66,19 @@ export function Game() {
       __el5.className = "flex gap-2";
       const __el6 = document.createElement("button");
       __el6.className = "rounded-md bg-red-600 px-2.5 py-1 text-sm text-white";
-      __el6.addEventListener("click", () => set_players(players.get().map((x) => (__rt.eq(x["id"], player.get()["id"]) ? ({...x, "score": __rt.pyAdd(x["score"], 1)}) : x))));
+      __el6.addEventListener("click", () => set_players(players.get().map((x) => (__rt.eq(__rt.pyKey(x, "id"), __rt.pyKey(player.get(), "id")) ? ({...x, "score": __rt.pyAdd(__rt.pyKey(x, "score"), 1)}) : x))));
       const __txt7 = document.createTextNode("+1");
       __el6.appendChild(__txt7);
       __el5.appendChild(__el6);
       const __el8 = document.createElement("button");
       __el8.className = "rounded-md border border-white/15 px-2.5 py-1 text-sm";
-      __el8.addEventListener("click", () => set_players(players.get().map((x) => (__rt.eq(x["id"], player.get()["id"]) ? ({...x, "playing": false}) : x))));
+      __el8.addEventListener("click", () => set_players(players.get().map((x) => (__rt.eq(__rt.pyKey(x, "id"), __rt.pyKey(player.get(), "id")) ? ({...x, "playing": false}) : x))));
       const __txt9 = document.createTextNode("Rest");
       __el8.appendChild(__txt9);
       __el5.appendChild(__el8);
       return __el5;
     };
-    return () => (__rt.truthy(player.get()["playing"]) ? __build10 : null);
+    return () => (__rt.truthy(__rt.pyKey(player.get(), "playing")) ? __build10 : null);
   } });
   __el1.appendChild(__c4);
   const __el11 = document.createElement("button");
@@ -90,7 +90,7 @@ export function Game() {
   const __el13 = document.createElement("p");
   __el13.className = "mt-2 text-sm text-zinc-400";
   const __txt14 = document.createTextNode("");
-  __rt.effect(() => { __txt14.data = ("Total: " + __rt.str(__rt.pySum(players.get().map((x) => x["score"]))) + " pts"); });
+  __rt.effect(() => { __txt14.data = ("Total: " + __rt.str(__rt.pySum(players.get().map((x) => __rt.pyKey(x, "score")))) + " pts"); });
   __el13.appendChild(__txt14);
   __el1.appendChild(__el13);
   return __el1;

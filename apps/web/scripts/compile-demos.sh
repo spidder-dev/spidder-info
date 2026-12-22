@@ -200,6 +200,8 @@ for app in pages_first pages_hello pages pages_errors pages_url; do
   (cd "$scratch" && "$repo/target/debug/spidder" build "$app.py" --base "/live/learn/$app/" --host cloudflare) \
     >"$build/$app.txt"
   cp -r "$scratch/dist" "$dir"
+  # The list of the files the build wrote, for the next build to remove: this folder is made anew each time.
+  rm -f "$dir/.spidder-files"
   rm -rf "$scratch"
   cp "$dir/index.html" "$build/$app-index.html.txt"
   python3 - "$dir/index.html" "$dir/frame.html" "/live/learn/$app" <<'PY'
@@ -283,6 +285,67 @@ run_app_tests app streak 0 -k streak
 run_app_tests app all 0
 rm -rf "$scratch"
 
+# What `spidder deploy` prints, for the deploy chapter. A bare repository in a folder stands in for GitHub: git's
+# url.<folder>.insteadOf sends the push there, while spidder reads the remote's address as written,
+# https://github.com/you/notes.git. git's "To" line names the folder it really pushed to, so the transcript names the
+# address it stands in for. Fixed names and dates make the same commits, and the same transcripts, on every run.
+deploy="$out/learn/deploy"
+rm -rf "$deploy"
+mkdir -p "$deploy"
+scratch="$(mktemp -d)"
+git init --quiet --bare "$scratch/github/notes.git"
+mkdir "$scratch/notes"
+cp "$here/spidder/learn/counter.py" "$scratch/notes/app.py"
+printf 'dist/\n' >"$scratch/notes/.gitignore"
+(
+  cd "$scratch/notes"
+  export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+  export GIT_AUTHOR_NAME=You GIT_AUTHOR_EMAIL=you@example.com GIT_COMMITTER_NAME=You GIT_COMMITTER_EMAIL=you@example.com
+  export GIT_AUTHOR_DATE="2026-01-05T10:00:00Z" GIT_COMMITTER_DATE="2026-01-05T10:00:00Z"
+  git init --quiet -b main
+  git remote add origin https://github.com/you/notes.git
+  git config "url.$scratch/github/.insteadOf" https://github.com/you/
+  git add app.py .gitignore
+  git commit --quiet -m "A counter"
+  run() { "$repo/target/debug/spidder" deploy "$@" 2>&1 | sed "s|$scratch/github/notes.git|https://github.com/you/notes.git|"; }
+  run --dry-run >"$deploy/dry-run.txt"
+  run >"$deploy/first.txt"
+  run >"$deploy/unchanged.txt"
+  sed 's/"Click me"/"Press me"/' app.py >app.py.new && mv app.py.new app.py
+  git commit --quiet -am "Say press"
+  export GIT_COMMITTER_DATE="2026-01-05T11:00:00Z"
+  run >"$deploy/changed.txt"
+  git ls-tree -r --name-only gh-pages >"$deploy/branch.txt"
+  git log --format='%h %s' gh-pages >"$deploy/log.txt"
+  # Each other host's command, without the build's lines before it.
+  for host in netlify vercel cloudflare surge; do
+    printf '$ spidder deploy --host %s --dry-run\n' "$host"
+    run --host "$host" --dry-run | tail -n 1
+  done >"$deploy/hosts.txt"
+  # The errors of the deploy chapter's mistakes, as deploy prints them: a remote that isn't GitHub, and a host's
+  # tool that isn't installed (found on no PATH).
+  git remote set-url origin https://gitlab.com/you/notes.git
+  { "$repo/target/debug/spidder" deploy --dry-run 2>&1 >/dev/null || true; } >"$deploy/not-github.txt"
+  { PATH="$scratch/nowhere" "$repo/target/debug/spidder" deploy --host netlify 2>&1 >/dev/null || true; } \
+    >"$deploy/not-installed.txt"
+)
+# A folder that isn't in a git repository, shown as the reader's own.
+mkdir -p "$scratch/loose/notes"
+cp "$here/spidder/learn/counter.py" "$scratch/loose/notes/app.py"
+{ (cd "$scratch/loose/notes" && "$repo/target/debug/spidder" deploy --dry-run 2>&1 >/dev/null) || true; } \
+  | sed "s|$scratch/loose|/home/you|" >"$deploy/not-git.txt"
+rm -rf "$scratch"
+for name in not-github not-installed not-git; do
+  if ! grep -q "^error:" "$deploy/$name.txt"; then
+    echo "error: spidder deploy gave no error for $name; see $deploy/$name.txt" >&2
+    exit 1
+  fi
+done
+if ! grep -q "^Pushed dist/" "$deploy/changed.txt" || ! grep -q "^Nothing changed" "$deploy/unchanged.txt"; then
+  echo "error: spidder deploy did not push as expected; see $deploy" >&2
+  exit 1
+fi
+
 # The warning `spidder build` gives for a class name put together from pieces.
 scratch="$(mktemp -d)"
 (cd "$here/spidder/warnings" && "$repo/target/debug/spidder" build status.py --no-css --out-dir "$scratch") \
@@ -346,3 +409,146 @@ for src in "$practice"/*.py; do
   rm -rf "$scratch"
 done
 printf '\n}\n' >>"$sizes"
+
+# The cookbook: one folder per recipe in spidder/cookbook/, each an app.py with its tests beside it, and
+# mistakes/ holding versions of it that are meant to fail. Each recipe is built the way an app is shipped,
+# with `spidder build`, into public/live/cookbook/<recipe>/app/: the page shows it in a frame, so it runs
+# with its own styles and at a phone's width as well as a desktop's. Beside it go its tests' output, the
+# errors its mistakes give, a picture of it for the cookbook's front page, and the size of what it sends, in
+# size.json: a file of its own, so recipes added side by side don't change the same file.
+cookbook="$out/cookbook"
+rm -rf "$cookbook"
+mkdir -p "$cookbook"
+for dir in "$here"/spidder/cookbook/*/; do
+  id="$(basename "$dir")"
+  dest="$cookbook/$id"
+  mkdir -p "$dest"
+  scratch="$(mktemp -d)"
+  cp "$dir"/*.py "$scratch/"
+  # A recipe with a Router is built as a site in a folder of its own, as the pages chapter's apps are, since a
+  # Router reads the address of the page it is in. The cookbook frames its frame.html, made below.
+  base=""
+  if grep -q "Router(" "$dir/app.py"; then base="/live/cookbook/$id/app"; fi
+  (cd "$scratch" && "$repo/target/debug/spidder" build app.py --out-dir "$dest/app" ${base:+--base "$base/"}) >/dev/null
+  # The list of the files the build wrote, for the next build to remove: this folder is made anew each time. And
+  # the 404.html a Router app gets for GitHub Pages: the frame opens frame.html, so this site has no use for it.
+  rm -f "$dest/app/.spidder-files" "$dest/app/404.html"
+  # A recipe that talks to a server answers from a stand-in in its own page, written in standin.js to do what
+  # its server.py does. It goes first, so it is in place before the app's first request.
+  if [[ -f "$dir/standin.js" ]]; then
+    cat "$here/spidder/cookbook/_standin.js" "$dir/standin.js" >"$dest/app/standin.js"
+  fi
+  cp "$dir/app.py" "$dest/app.py"              # the page's Download button
+  # The page's title is the first line of the recipe's docstring. The recipe sits in the middle of a
+  # plain page, as the cookbook shows it; an app of your own lays out its own page.
+  python3 - "$dir/app.py" "$dest/app/index.html" "$base" <<'PY'
+import ast, os, sys
+doc = ast.get_docstring(ast.parse(open(sys.argv[1]).read()))
+if not doc:
+    sys.exit(f"error: {sys.argv[1]} needs a docstring; its first line is the recipe's title")
+title = doc.splitlines()[0].rstrip(".")
+page = open(sys.argv[2]).read()
+# One column as wide as the page, so a recipe that is w-full max-w-md takes the width it has and no more. A Router
+# recipe is a whole app, with its own sidebar or header: it fills the frame, edge to edge. Every recipe is set in
+# Geist, the site's own typeface (public/fonts, with its licence); an app of your own uses the system's, or yours.
+font = ('@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;'
+        'font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;'
+        '--default-font-family:var(--font-sans)}')
+if sys.argv[3]:
+    style = f"<style>{font}body{{margin:0;min-height:100dvh}}#app{{min-height:100dvh;display:flex}}</style>"
+else:
+    style = (f"<style>{font}body{{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);"
+             "place-items:center;padding:24px;box-sizing:border-box;background:#fafafa}"
+             "#app{width:100%;display:flex;justify-content:center}</style>")
+start, end = page.index("<title>"), page.index("</title>") + len("</title>")
+page = page[:start] + f"<title>{title} · spidder cookbook</title>\n    {style}" + page[end:]
+# The stand-in is named from the site's root: a Router app's frame puts the app's path in the address before
+# this script loads, and a relative ./standin.js would then be looked for under it, as at /products/standin.js.
+if os.path.exists(os.path.join(os.path.dirname(sys.argv[2]), "standin.js")):
+    recipe = os.path.basename(os.path.dirname(os.path.dirname(sys.argv[2])))
+    page = page.replace("</head>", f'  <script src="/live/cookbook/{recipe}/app/standin.js"></script>\n  </head>', 1)
+open(sys.argv[2], "w").write(page)
+# A Router app opens at frame.html#/path. Its first script, the site's and not spidder's, puts BASE/path in the
+# address before the app reads it, as a host's rewrite would, and tells the page around the frame about every
+# change of address, so the cookbook can show an address bar with Back and Forward.
+if sys.argv[3]:
+    glue = """<head>
+    <script>
+      (function () {
+        var base = "BASE";
+        history.replaceState(null, "", base + (location.hash.slice(1) || "/"));
+        function tell(kind, state) {
+          if (parent === window) return;
+          var at = location.pathname.slice(base.length) + location.search + location.hash;
+          parent.postMessage({ routerAt: { kind: kind, key: (state && state.spidder) || null, at: at } }, location.origin);
+        }
+        var push = history.pushState, replace = history.replaceState;
+        history.pushState = function (state) { push.apply(history, arguments); tell("push", state); };
+        history.replaceState = function (state) { replace.apply(history, arguments); tell("replace", state); };
+        addEventListener("popstate", function (event) { tell("pop", event.state); });
+        tell("load", null);
+      })();
+    </script>""".replace("BASE", sys.argv[3])
+    assert page.count("<head>") == 1
+    open(os.path.join(os.path.dirname(sys.argv[2]), "frame.html"), "w").write(page.replace("<head>", glue))
+PY
+  printf '{ "js": %s, "css": %s }\n' "$(gz "$dest/app/app.js")" "$(gz "$dest/app/styles.css")" >"$dest/size.json"
+  # Its tests, as `spidder test` prints them. They must pass.
+  if ! (cd "$scratch" && "$repo/target/debug/spidder" test) >"$dest/test.txt" 2>&1; then
+    echo "error: the tests of spidder/cookbook/$id failed:" >&2
+    cat "$dest/test.txt" >&2
+    exit 1
+  fi
+  rm -rf "$scratch"
+  # Its mistakes, and the error each one gives.
+  if [[ -d "$dir/mistakes" ]]; then
+    mkdir -p "$dest/mistakes"
+    for src in "$dir"/mistakes/*.py; do
+      name="$(basename "$src" .py)"
+      scratch="$(mktemp -d)"
+      if (cd "$dir/mistakes" && "$repo/target/debug/spidderc" "$name.py" --out-dir "$scratch") \
+          >/dev/null 2>"$dest/mistakes/$name.txt"; then
+        echo "error: spidder/cookbook/$id/mistakes/$name.py compiled, but it is meant to fail" >&2
+        exit 1
+      fi
+      rm -rf "$scratch"
+    done
+  fi
+done
+
+# A picture of each recipe for the cookbook's front page, taken in a browser from a server on this machine: the
+# page loads its code as a module, which a browser won't do from a file. SPIDDER_BROWSER names the browser, as for
+# `spidder test`; it must be Chrome, Chromium or Edge, which can take a picture from the command line.
+browser="${SPIDDER_BROWSER:-$(command -v google-chrome || command -v chromium || command -v chromium-browser || command -v microsoft-edge || true)}"
+if [[ -z "$browser" ]]; then
+  echo "error: no Chrome, Chromium or Edge for the cookbook's pictures; set SPIDDER_BROWSER" >&2
+  exit 1
+fi
+port_file="$(mktemp)"
+python3 - "$here/public" "$port_file" <<'PY' &
+import functools, http.server, sys
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=sys.argv[1]))
+open(sys.argv[2], "w").write(str(server.server_address[1]))
+server.serve_forever()
+PY
+server=$!
+for _ in $(seq 50); do [[ -s "$port_file" ]] && break; python3 -c "import time; time.sleep(0.1)"; done
+port="$(cat "$port_file")"
+profile="$(mktemp -d)"
+for dir in "$here"/spidder/cookbook/*/; do
+  id="$(basename "$dir")"
+  # Served from public/, so a recipe built with --base finds its files where the site has them.
+  url="http://127.0.0.1:$port/live/cookbook/$id/app/index.html"
+  [[ -f "$cookbook/$id/app/frame.html" ]] && url="http://127.0.0.1:$port/live/cookbook/$id/app/frame.html#/"
+  # 800 px wide: as close as the recipes allow (above the md breakpoint, so a recipe keeps its desktop layout),
+  # at 1.8x, so the picture is 1440 by 1080 as before.
+  "$browser" --headless=new --disable-gpu --no-first-run --user-data-dir="$profile" --hide-scrollbars \
+    --window-size=800,600 --force-device-scale-factor=1.8 --virtual-time-budget=3000 \
+    --screenshot="$cookbook/$id/thumbnail.png" "$url" >/dev/null 2>&1
+  [[ -s "$cookbook/$id/thumbnail.png" ]] || { echo "error: no picture of spidder/cookbook/$id" >&2; kill "$server"; exit 1; }
+done
+kill "$server"
+rm -rf "$profile" "$port_file"

@@ -1,0 +1,5 @@
+error: `<id>` is part of the URL, so it is a string, but `Product()` declares `id: int`. Declare it `id: str` and convert it inside, e.g. `int(id)`
+  --> id_as_int.py:12:38
+   |
+12 |     return Router({"/products/<id>": Product})
+   |                                      ^

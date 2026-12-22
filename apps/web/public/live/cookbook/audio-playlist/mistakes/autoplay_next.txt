@@ -1,0 +1,5 @@
+error: `autoplay` and `paused` both say whether it plays, and `autoplay` would win once it loads. Keep `paused`, which state can change: `paused=not playing`, with `playing` starting as `True` to play at once
+  --> autoplay_next.py:10:12
+   |
+10 |     return audio(
+   |            ^

@@ -1,0 +1,5 @@
+error: `PEOPLE.sort()` changes `PEOPLE`, a constant of the file, in place, and a component's body only works out values: `people = sorted(PEOPLE)`
+  --> sort_in_place.py:9:5
+  |
+9 |     PEOPLE.sort()
+  |     ^

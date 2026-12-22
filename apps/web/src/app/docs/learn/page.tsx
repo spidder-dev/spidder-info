@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CourseChapters } from "@/components/learn/ChapterNav";
 import { Footer } from "@/components/site/Footer";
+import { allExamples, exampleGroups, practiceHome, practiceHref, unlockedAfter } from "@/lib/examples";
 import { chapterHref, chapters, totalMinutes } from "@/lib/learn";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -73,6 +74,37 @@ export default function LearnPage() {
               Read them in order: each one builds on the last. Your progress is kept in this browser only.
             </p>
             <CourseChapters />
+          </section>
+
+          <section className="mt-16">
+            <h2 className="text-[clamp(1.5rem,2.8vw,2rem)] font-semibold tracking-[-0.03em]">Practice projects</h2>
+            <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-silk-2">
+              {allExamples.length} small apps to build once you have read their chapters, each with tasks to do
+              yourself and a hint for each one. The end of a chapter tells you which ones it unlocks.
+            </p>
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {exampleGroups.map((g) => (
+                <div key={g.group}>
+                  <p className="text-[11px] font-medium tracking-[0.12em] text-silk-3 uppercase">{g.group}</p>
+                  <ul className="mt-3 flex flex-col gap-2">
+                    {g.examples.map((e) => (
+                      <li key={e.id}>
+                        <Link
+                          href={practiceHref(e.id)}
+                          className="flex items-baseline justify-between gap-3 rounded-lg border border-white/[0.07] bg-ink-900 px-4 py-3 transition-colors hover:border-venom/40"
+                        >
+                          <span className="text-[14.5px] font-medium text-silk">{e.title}</span>
+                          <span className="shrink-0 font-mono text-[11px] text-silk-3">after ch. {unlockedAfter(e) + 1}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <Link href={practiceHome} className="mt-6 inline-flex items-center gap-1.5 text-[14px] text-silk-2 hover:text-silk">
+              How the practice projects work <ArrowRight className="size-4" />
+            </Link>
           </section>
         </div>
       </main>

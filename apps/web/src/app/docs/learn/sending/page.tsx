@@ -12,10 +12,11 @@ import { chapterMetadata } from "@/lib/metadata";
 export const metadata = chapterMetadata("sending");
 
 export default async function Page() {
-  const [sending, sendOneName, fetchThen] = await Promise.all([
+  const [sending, sendOneName, fetchThen, requestInHandler] = await Promise.all([
     readLearnDemo("sending"),
     readError("send_one_name"),
     readError("fetch_then"),
+    readError("request_in_handler"),
   ]);
 
   return (
@@ -52,7 +53,7 @@ export default async function Page() {
           rows={[
             [<C key="a">create</C>, <>the function that sends. Call it with an optional body: <C key="b">create({"{"}&quot;text&quot;: text{"}"})</C></>],
             [<C key="a">creating</C>, <><C key="b">True</C> while its request is out</>],
-            [<C key="a">create_error</C>, <>a message when it fails, such as <C key="b">&quot;500 Internal Server Error&quot;</C>; otherwise <C key="c">None</C></>],
+            [<C key="a">create_error</C>, <>a message when it fails, such as <C key="b">&quot;500 Internal Server Error&quot;</C>, with what the server said after it when it sent a short message, as in <C key="d">&quot;422 Unprocessable Content: name is required&quot;</C>; otherwise <C key="c">None</C></>],
             ["a fourth name", "optional: the server's answer, such as the item it created"],
           ]}
         />
@@ -76,7 +77,7 @@ export default async function Page() {
         <Table
           head={["Keyword", "Does"]}
           rows={[
-            [<C key="a">then=</C>, <>runs after the server accepts the change: <C key="b">reload</C>, a callback prop, a lambda that receives the answer, or a setter, such as <C key="c">then=set_user</C></>],
+            [<C key="a">then=</C>, <>runs after the server accepts the change: <C key="b">reload</C>, a callback prop, a setter, such as <C key="c">then=set_user</C>, a lambda that receives the answer, or a <C key="d">def</C> of the component&apos;s by name, such as <C key="e">then=saved</C> (from 0.19.1)</>],
             [<C key="a">headers=</C>, "a dict of headers to send, such as a sign-in token"],
             [<C key="a">credentials=</C>, <><C key="b">&quot;omit&quot;</C>, <C key="c">&quot;same-origin&quot;</C> or <C key="d">&quot;include&quot;</C>, to send cookies to another origin</>],
           ]}
@@ -181,8 +182,9 @@ export default async function Page() {
           ]}
         />
         <Definition term="Optimistic update">
-          Showing a change before the server confirms it, and undoing it if the request fails. spidder doesn&apos;t do this
-          for you: the list changes once the server has answered.
+          Showing a change before the server confirms it, and undoing it if the request fails. This chapter&apos;s list
+          changes once the server has answered. From spidder 0.19.0, <C>optimistic=</C> on <C>post</C>, <C>put</C>,{" "}
+          <C>patch</C> and <C>delete</C> does it for you (see <A href="/docs/sending">Sending data</A>).
         </Definition>
       </Part>
 
@@ -248,12 +250,18 @@ api = "http://127.0.0.1:5000"`}
             errors={[
               { id: "send_one_name", label: "One name for post", file: "send_one_name.py", output: sendOneName },
               { id: "fetch_then", label: "then= on fetch", file: "fetch_then.py", output: fetchThen },
+              { id: "request_in_handler", label: "A request in a handler", file: "request_in_handler.py", output: requestInHandler },
             ]}
           />
         </div>
         <List>
           <li>
             <Strong>Unpacking into one name.</Strong> Like <C>fetch</C>, <C>post</C> gives three or four values.
+          </li>
+          <li>
+            <Strong>Making the request in the handler.</Strong> <C>put(...)</C> goes on a line of the component&apos;s
+            body, once, and the handler calls the function it gives. Since spidder 0.19.1 the error shows the line to
+            write.
           </li>
           <li>
             <Strong>Calling the function instead of passing it.</Strong> <C>on_click=remove</C> passes it, and it sends on
@@ -269,8 +277,8 @@ api = "http://127.0.0.1:5000"`}
           </li>
         </List>
         <Callout kind="note" title="What isn't covered">
-          No retries or offline queue: a failed request stays failed, and the user tries again. No built-in optimistic
-          updates. Files are the <A href={chapterHref("uploads")}>next chapter</A>.
+          No offline queue: a request that fails after its <C>retries=</C> stays failed, and the user tries again.
+          Files are the <A href={chapterHref("uploads")}>next chapter</A>.
         </Callout>
       </Part>
 

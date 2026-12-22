@@ -19,23 +19,32 @@ function Ch({ slug }: { slug: ChapterSlug }) {
 }
 
 const components: [string, string, ReactNode][] = [
-  ["Button", "label, on_click, variant, size, disabled, type, icon, loading, end_icon", <>An action. <C key="a">variant</C> is primary, secondary, soft, danger, ghost or beam; <C key="b">size</C> is sm, md or lg. <C key="c">loading=True</C> shows a spinner.</>],
+  ["Button", "label, on_click, variant, size, disabled, type, icon, loading, end_icon, expanded, popup, id", <>An action. <C key="a">variant</C> is primary, secondary, soft, danger, ghost or beam; <C key="b">size</C> is sm, md or lg. <C key="c">loading=True</C> shows a spinner.</>],
   ["Badge", "label, tone, dot", <>A small status label. <C key="a">tone</C> is slate, green, amber, red, blue or indigo.</>],
   ["Avatar", "name, size", "A person's initials in a circle, always the same colour for the same name."],
   ["Card", "title, children, description, icon, highlight", "A panel, with an optional title, description and icon."],
   ["Stack", "children, gap, horizontal, justify", <>Spaces its children in a column, or a row with <C key="a">horizontal=True</C>.</>],
-  ["Icon", "name, size", <>One of 27 icons, such as <C key="a">&quot;check&quot;</C> or <C key="b">&quot;trash&quot;</C>.</>],
-  ["TextField", "value, on_input, label, placeholder, type, hint, error, icon", <>A text box. <C key="a">on_input</C> receives the text; <C key="b">error</C> turns it red.</>],
+  ["Icon", "name, size", <>One of 37 icons, such as <C key="a">&quot;check&quot;</C> or <C key="b">&quot;trash&quot;</C>.</>],
+  ["TextField", "value, on_input, label, placeholder, type, hint, error, icon, id, autocomplete, on_blur", <>A text box. <C key="a">on_input</C> receives the text; <C key="b">error</C> turns it red.</>],
   ["Checkbox", "checked, on_change, label, description, disabled", <>Yes or no. Clicking the label toggles it too. <C key="a">on_change</C> receives a bool; <C key="b">disabled</C> locks it.</>],
   ["Switch", "checked, on_change, label, description, disabled", <>On or off, announced to screen readers as a switch. <C key="a">disabled</C> locks it (new in 0.10.0).</>],
   ["Select", "value, options, on_change, label", <>One of a list of strings. <C key="a">on_change</C> receives the one picked.</>],
+  ["Textarea", "value, on_input, label, placeholder, hint, error, rows, max_length, autogrow, variant, disabled", <>Longer text, with a character count for <C key="a">max_length</C>, and a box that can grow with its text. New in 0.18.1.</>],
+  ["RadioGroup", "options, value, on_change, label, variant, columns, disabled", <>One of a few choices, shown at once, as a list or as tiles with descriptions. New in 0.18.1.</>],
+  ["Slider", "value, on_input, label, min, max, step, suffix, variant, disabled", <>A number in a range, dragged or moved with the arrow keys. New in 0.18.1.</>],
+  ["Combobox", "options, value, on_change, label, placeholder, empty, variant", <>One of many options, found by typing part of it. New in 0.18.1.</>],
+  ["DatePicker", "value, on_change, label, placeholder, min, max, monday_first, variant", <>A day from a calendar, as an ISO string such as <C key="a">&quot;2026-12-20&quot;</C>. New in 0.18.1.</>],
   ["FilePicker", "file, on_change, label, accept, hint, max_size, uploading, progress, error, disabled", <>One file, picked or dropped, checked against <C key="a">accept</C> and <C key="b">max_size</C>, with a preview and an upload bar. New in 0.8.1: <Ch key="c" slug="uploads" />.</>],
   ["MultiFilePicker", "files, on_change, label, accept, hint, max_size, max_files, view, uploading, progress, error, disabled", <>Several files, as a list or a grid of tiles, with the same checks, no repeats, and <C key="a">max_files</C>. New in 0.8.1.</>],
   ["FileThumbnail", "file, size", "A picked file's picture: the image itself, or a page with its extension. New in 0.8.1."],
-  ["Tabs", "tabs, selected, on_select, variant", "A row of tabs. You show the matching content yourself."],
+  ["Tabs", "tabs, selected, on_select, variant, children", <>A row of tabs. Pass the selected tab&apos;s content as <C key="a">children</C> and it shows in a panel tied to its tab.</>],
+  ["Accordion", "items, multiple, default_open, level, variant", "Sections, such as questions and answers, each opened by its title. New in 0.18.1."],
   ["Dialog", "title, on_close, children, description, size, icon, tone", "A window over the page. Focus stays inside until it closes."],
+  ["Drawer", "title, on_close, children, description, side, size, variant", <>A panel that slides in from an edge, with <C key="a">DrawerFooter</C> for its actions. New in 0.18.1.</>],
+  ["Tooltip", "text, children, side, shortcut, variant", "A short label beside a control, on hover or keyboard focus. New in 0.18.1."],
   ["Menu", "label, items, on_select, align, variant, icon", "A button that opens a list of actions, driven by mouse or keyboard."],
-  ["Table", "columns, rows, empty, striped, cell", <>Rows of dicts under labelled columns, with avatar and badge columns. Click a header to sort. <C key="a">cell</C> puts your own elements in cells: the next chapter.</>],
+  ["Table", "columns, rows, empty, striped, cell, label, page_size", <>Rows of dicts under labelled columns, with avatar and badge columns. Click a header to sort. <C key="a">cell</C> puts your own elements in cells: the next chapter. <C key="b">page_size</C> shows the rows a page at a time.</>],
+  ["Pagination", "page, pages, on_change, variant, siblings, label", "Moves between the pages of a long list. New in 0.18.1."],
   ["Alert", "title, children, tone", "A message: info, success, warning or error."],
   ["Progress", "value, label, tone", "A progress bar from 0 to 100, with the percentage."],
   ["Skeleton", "width, height, round", "A shimmering placeholder in the shape of content still loading."],
@@ -61,7 +70,7 @@ export default async function Page() {
       slug="library"
       learn={[
         "import ready-made components from spidder.ui instead of styling your own",
-        "know the twenty-three components and the props each one takes",
+        "know the thirty-five components and the props each one takes",
         "build a settings page with tabs, fields, a switch and an alert, without a single class of your own",
         "see that a release build ships only the library components you use",
       ]}
@@ -101,7 +110,7 @@ export default async function Page() {
         </List>
       </Part>
 
-      <Part id="components" kind="concept" title="The twenty-three components">
+      <Part id="components" kind="concept" title={`The ${components.length} components`}>
         <Table
           head={["Component", "Props", "For"]}
           rows={components.map(([name, props, body]) => [<C key="n">{name}</C>, <span key="p" className="font-mono text-[12.5px]">{props}</span>, body])}
@@ -193,7 +202,7 @@ export default async function Page() {
         <P>
           Using <C>Button</C> adds about {bytes(sizes.one_button.release - sizes.counter.release)}: the button and its
           classes, the <C>Spinner</C> and <C>Icon</C> it draws with, the icons&apos; shapes, and the parts of the
-          runtime they call. None of the other twenty components comes along, and none of the plain helper functions
+          runtime they call. None of the other components comes along, and none of the plain helper functions
           the library keeps beside them, such as the file pickers&apos; type and size checks: a release build keeps a
           helper only when something it ships calls it. (Before 0.8.2 it kept them all, about 4 KB more.)
           Restyling one with <C>className=</C> adds about 2 KB more, for merging your classes with the
@@ -226,7 +235,7 @@ export default async function Page() {
             the same way.
           </li>
           <li>
-            <Strong>It is a start.</Strong> Tooltips, custom table cells and a full ARIA menu aren&apos;t in it yet.
+            <Strong>It is still growing.</Strong> Selecting rows in a <C>Table</C>, submenus, and menu items that can be disabled aren&apos;t in it yet.
           </li>
         </List>
       </Part>
@@ -317,7 +326,7 @@ accent = "blue-600"`}
         <Recap
           points={[
             <>
-              <C>from spidder.ui import Button, Card, TextField</C> gives you twenty-three styled, accessible components.
+              <C>from spidder.ui import Button, Card, TextField</C> gives you thirty-five styled, accessible components.
             </>,
             <>They are ordinary spidder components: calls are checked, props carry wires, callbacks work as in your own.</>,
             <>A release build ships only the library components your app reaches.</>,

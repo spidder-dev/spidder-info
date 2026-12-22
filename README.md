@@ -90,9 +90,9 @@ The site sends `/api/*` on to the API (`API_ORIGIN`, by default `http://localhos
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/spidder-dev/spidder-info/main/.github/assets/examples-dark.webp">
-        <img alt="The examples page, apps grouped by topic" src="https://raw.githubusercontent.com/spidder-dev/spidder-info/main/.github/assets/examples-light.webp">
+        <img alt="The practice projects page, apps grouped by topic" src="https://raw.githubusercontent.com/spidder-dev/spidder-info/main/.github/assets/examples-light.webp">
       </picture>
-      <br><b>Examples</b>: apps grouped by topic, each with tasks to practise on. <code>/examples</code>
+      <br><b>Practice projects</b>: the course's exercises, apps grouped by topic, each with tasks to do yourself. <code>/docs/learn/practice</code>
     </td>
   </tr>
 </table>
@@ -135,7 +135,7 @@ Without `SPIDDER_REPO`, `pnpm demos` looks for the compiler in a folder named `s
 
 <br>
 
-**Examples** (`/examples`) group apps by topic, each putting two or three concepts together, with tasks to practise on.
+**Practice projects** (`/docs/learn/practice`, once `/examples`, which redirects there) group apps by topic, each putting two or three concepts together, with tasks to practise on. Each chapter ends with the projects it unlocks: those whose last chapter it is.
 - Most are written for the site, in `apps/web/spidder/practice/`. `books.py` fetches the JSON in `apps/web/public/practice/`.
 - Team and the full apps are the compiler's own `examples/`. `pnpm demos` copies them into `apps/web/spidder/examples/`, so edit them in the compiler's repository, not here. `team.py` fetches `/team.json` and `/team/<id>.json`, so those are copied to `apps/web/public/`.
 - `pnpm demos` compiles all of them. The topics, notes and practice tasks are in `apps/web/src/lib/examples.ts`: when you change an app, check its tasks still make sense.

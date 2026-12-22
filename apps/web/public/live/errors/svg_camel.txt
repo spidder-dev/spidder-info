@@ -1,0 +1,6 @@
+error: `strokeWidth` is not an attribute spidder knows for `line(...)`: write `aria_...` or `data_...` for others, or name the attribute in an issue
+  --> svg_camel.py:6:47
+  |
+6 |     return svg(line(x1=0, x2=100, y1=5, y2=5, strokeWidth=2), view_box="0 0 100 10")
+  |                                               ^
+  = help: did you mean `stroke_width`?

@@ -1,7 +1,7 @@
-import type { ChapterSlug } from "./learn";
+import { chapterIndex, type ChapterSlug } from "./learn";
 
 /**
- * The examples page: apps grouped by topic, each mixing two or three concepts, with tasks to practise on.
+ * Learn's practice projects: apps grouped by topic, each mixing two or three concepts, with tasks to practise on.
  *
  * Most are written for the site, in spidder/practice/. The last group is the compiler repo's own
  * examples/, which `pnpm demos` copies into spidder/examples/. `pnpm demos` compiles both. The notes
@@ -34,6 +34,11 @@ export type Example = {
   server?: string;
   /** Tutorial chapters that teach what it uses. */
   chapters: ChapterSlug[];
+  /**
+   * The cookbook recipe that builds the same kind of screen for a real app, by id. Both pages link to the other:
+   * the example teaches the ideas, the recipe is the pattern to copy.
+   */
+  recipe?: string;
 };
 
 export const exampleGroups: { group: string; intro: string; examples: Example[] }[] = [
@@ -165,6 +170,7 @@ export const exampleGroups: { group: string; intro: string; examples: Example[] 
           },
         ],
         chapters: ["forms", "lists", "python"],
+        recipe: "search-as-you-type",
       },
     ],
   },
@@ -324,6 +330,7 @@ export const exampleGroups: { group: string; intro: string; examples: Example[] 
         ],
         data: ["team.json", "team/1.json"],
         chapters: ["fetching", "lifetime", "library"],
+        recipe: "api-list",
       },
       {
         id: "uploads",
@@ -441,8 +448,26 @@ export const exampleGroups: { group: string; intro: string; examples: Example[] 
 
 export const allExamples = exampleGroups.flatMap((g) => g.examples);
 
-/** The examples as pages: the introduction at /examples, then one page each. */
+/** Where the practice projects live: under Learn, as the course's exercises. */
+export const practiceHome = "/docs/learn/practice";
+
+export function practiceHref(id: string): string {
+  return `${practiceHome}/${id}`;
+}
+
+/** The practice projects as pages: the way back to the course, the introduction, then one page each. */
 export const examplesPagedToc = [
-  { group: "Introduction", items: [{ href: "/examples", label: "How to use these" }] },
-  ...exampleGroups.map((g) => ({ group: g.group, items: g.examples.map((e) => ({ href: `/examples/${e.id}`, label: e.title })) })),
+  { group: "Learn spidder", items: [{ href: "/docs/learn", label: "All chapters" }] },
+  { group: "Practice projects", items: [{ href: practiceHome, label: "How to use these" }] },
+  ...exampleGroups.map((g) => ({ group: g.group, items: g.examples.map((e) => ({ href: practiceHref(e.id), label: e.title })) })),
 ];
+
+/** The chapter, 0-based, after which a reader has learned everything a project uses: the last of its chapters. */
+export function unlockedAfter(example: Example): number {
+  return Math.max(...example.chapters.map(chapterIndex));
+}
+
+/** The projects to try at the end of a chapter: those it unlocks. */
+export function practiceAfter(slug: ChapterSlug): Example[] {
+  return allExamples.filter((e) => unlockedAfter(e) === chapterIndex(slug));
+}

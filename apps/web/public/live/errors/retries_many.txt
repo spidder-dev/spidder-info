@@ -1,0 +1,5 @@
+error: `retries=` is how many more times to try, a whole number from 0 to 10, e.g. `retries=3`
+  --> retries_many.py:6:49
+  |
+6 |     songs, loading, error = fetch("/api/songs", retries=100)
+  |                                                 ^

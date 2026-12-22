@@ -2,7 +2,7 @@
 import * as __rt from "./runtime.js";
 import { Button, Stack, Switch, Table } from "./spidder/ui.js";
 
-export const PEOPLE = [({"id": 1, "name": "Ada Lovelace", "role": "Engineer", "status": "Active", "age": 36}), ({"id": 2, "name": "Grace Hopper", "role": "Admiral", "status": "Away", "age": 45}), ({"id": 3, "name": "Linus Torvalds", "role": "Engineer", "status": "Active", "age": 36}), ({"id": 4, "name": "Margaret Hamilton", "role": "Director", "status": "Offline", "age": 33}), ({"id": 5, "name": "Alan Turing", "role": "Researcher", "status": "Away", "age": 41})];
+export const PEOPLE = [({"id": 1, "name": "Ada Lovelace", "role": "Engineer", "status": "Active", "age": 36}), ({"id": 2, "name": "Grace Hopper", "role": "Admiral", "status": "Away", "age": 45}), ({"id": 3, "name": "Linus Torvalds", "role": "Engineer", "status": "Active", "age": 36}), ({"id": 4, "name": "Margaret Hamilton", "role": "Director", "status": "Offline", "age": 33}), ({"id": 5, "name": "Alan Turing", "role": "Researcher", "status": "Away", "age": 41}), ({"id": 6, "name": "Katherine Johnson", "role": "Mathematician", "status": "Active", "age": 52}), ({"id": 7, "name": "Barbara Liskov", "role": "Professor", "status": "Offline", "age": 48})];
 
 export const COLUMNS = [({"key": "name", "label": "Name", "avatar": true}), ({"key": "role", "label": "Role", "sortable": false}), ({"key": "status", "label": "Status", "badge": ({"Active": "green", "Away": "amber"})}), ({"key": "age", "label": "Age", "align": "right"}), ({"key": "actions", "label": "", "sortable": false})];
 
@@ -16,11 +16,11 @@ export function TableDemo() {
   __el1.className = "flex w-[38rem] max-w-full flex-col gap-4";
   const __c2 = Table({ columns: () => COLUMNS, rows: () => people.get(), empty: () => "Nobody here", striped: () => striped.get(), cell: (row, key) => {
     const __build4 = () => {
-      const __c3 = Button({ label: () => "Remove", on_click: () => set_people(people.get().filter((p) => (!__rt.eq(p["id"], row.get()["id"])))), variant: () => "ghost", size: () => "sm" });
+      const __c3 = Button({ label: () => "Remove", on_click: () => set_people(people.get().filter((p) => (!__rt.eq(__rt.pyKey(p, "id"), __rt.pyKey(row.get(), "id"))))), variant: () => "ghost", size: () => "sm" });
       return __c3;
     };
     return () => ((key.get() === "actions") ? __build4 : null);
-  } });
+  }, label: () => "Team", page_size: () => 5 });
   __el1.appendChild(__c2);
   const __c5 = Stack({ children: () => {
     const __frag6 = document.createDocumentFragment();

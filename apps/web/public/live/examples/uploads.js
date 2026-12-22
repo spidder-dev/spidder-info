@@ -26,7 +26,7 @@ export function Uploads() {
   __rt.dropZone(__el4);
   __el4.addEventListener("dragenter", (__e) => { if (!__rt.dragEdge(__e)) return; set_over(true); });
   __el4.addEventListener("dragleave", (__e) => { if (!__rt.dragEdge(__e)) return; set_over(false); });
-  __el4.addEventListener("drop", (__e) => { __e.preventDefault(); const dropped = __rt.dropped(__e); (set_files([...files.get(), ...__rt.list(dropped).filter((f) => (__rt.pyStartswith(f["type"], "image/") && (!__rt.contains(files.get().map((g) => g["name"]), f["name"]))))]), set_over(false)); });
+  __el4.addEventListener("drop", (__e) => { __e.preventDefault(); const dropped = __rt.dropped(__e); (set_files([...files.get(), ...__rt.list(dropped).filter((f) => (__rt.pyStartswith(__rt.pyKey(f, "type"), "image/") && (!__rt.contains(files.get().map((g) => __rt.pyKey(g, "name")), __rt.pyKey(f, "name")))))]), set_over(false)); });
   const __el5 = document.createElement("p");
   const __txt6 = document.createTextNode("Drop photos here, or");
   __el5.appendChild(__txt6);
@@ -40,7 +40,7 @@ export function Uploads() {
   __el9.setAttribute("type", "file");
   __el9.setAttribute("accept", "image/*");
   __el9.setAttribute("multiple", "");
-  __el9.addEventListener("change", (__e) => { const chosen = __rt.files(__e); set_files([...files.get(), ...__rt.list(chosen).filter((f) => (!__rt.contains(files.get().map((g) => g["name"]), f["name"])))]); });
+  __el9.addEventListener("change", (__e) => { const chosen = __rt.files(__e); set_files([...files.get(), ...__rt.list(chosen).filter((f) => (!__rt.contains(files.get().map((g) => __rt.pyKey(g, "name")), __rt.pyKey(f, "name"))))]); });
   __el7.appendChild(__el9);
   __el4.appendChild(__el7);
   __el1.appendChild(__el4);
@@ -53,23 +53,24 @@ export function Uploads() {
   }, () => {
     const __el13 = document.createElement("ul");
     __el13.className = "grid grid-cols-3 gap-2";
-    const __list14 = __rt.each(() => files.get(), (f) => f["name"], (f) => {
+    const __list14 = __rt.each(() => files.get(), (f) => __rt.pyKey(f, "name"), (f) => {
       const __el15 = document.createElement("li");
       __el15.className = "flex flex-col gap-1 text-xs";
       const __el16 = document.createElement("img");
       __el16.className = "aspect-square w-full rounded object-cover";
       __rt.effect(() => __rt.attr(__el16, "src", __rt.appUrl(__rt.preview(f.get()))));
+      __el16.setAttribute("alt", "");
       __el15.appendChild(__el16);
       const __el17 = document.createElement("span");
       __el17.className = "truncate";
       const __txt18 = document.createTextNode("");
-      __rt.effect(() => { __txt18.data = (__rt.str(f.get()["name"]) + " · " + __rt.pyFormat(__rt.pyDiv(f.get()["size"], 1024), ".0f", false) + " KB"); });
+      __rt.effect(() => { __txt18.data = (__rt.str(__rt.pyKey(f.get(), "name")) + " · " + __rt.pyFormat(__rt.pyDiv(__rt.pyKey(f.get(), "size"), 1024), ".0f", false, true) + " KB"); });
       __el17.appendChild(__txt18);
       __el15.appendChild(__el17);
       const __el19 = document.createElement("button");
       __el19.className = "underline";
       __rt.effect(() => __rt.attr(__el19, "disabled", uploading.get()));
-      __el19.addEventListener("click", () => set_files(files.get().filter((g) => (!__rt.eq(g["name"], f.get()["name"])))));
+      __el19.addEventListener("click", () => set_files(files.get().filter((g) => (!__rt.eq(__rt.pyKey(g, "name"), __rt.pyKey(f.get(), "name"))))));
       const __txt20 = document.createTextNode("Remove");
       __el19.appendChild(__txt20);
       __el15.appendChild(__el19);
@@ -125,7 +126,7 @@ export function Uploads() {
     const __el34 = document.createElement("p");
     __el34.className = "text-green-700";
     const __txt35 = document.createTextNode("");
-    __rt.effect(() => { __txt35.data = ("Saved " + __rt.str(__rt.len(answer.get()["saved"])) + " to " + __rt.str(answer.get()["album"]) + "."); });
+    __rt.effect(() => { __txt35.data = ("Saved " + __rt.str(__rt.len(__rt.pyKey(answer.get(), "saved"))) + " to " + __rt.str(__rt.pyKey(answer.get(), "album")) + "."); });
     __el34.appendChild(__txt35);
     return __el34;
   }, null);

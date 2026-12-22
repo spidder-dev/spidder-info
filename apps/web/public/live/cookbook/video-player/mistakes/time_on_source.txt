@@ -1,0 +1,5 @@
+error: `current_time` says what a video or an audio is doing, so it belongs on `video(...)` or `audio(...)`, not on `source(...)`
+  --> time_on_source.py:8:54
+  |
+8 |         source(src="/clock.webm", type="video/webm", current_time=at),
+  |                                                      ^

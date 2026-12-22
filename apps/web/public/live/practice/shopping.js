@@ -14,8 +14,8 @@ export function ShoppingList() {
   const set_qty = (v) => qty.set(v);
   const showing = __rt.devState("ShoppingList.showing", "all");
   const set_showing = (v) => showing.set(v);
-  const shown = __rt.computed(() => items.get().filter((i) => ((showing.get() === "all") || __rt.eq((showing.get() === "bought"), i["bought"]))));
-  const left = __rt.computed(() => __rt.len(items.get().filter((i) => (!__rt.truthy(i["bought"])))));
+  const shown = __rt.computed(() => items.get().filter((i) => ((showing.get() === "all") || __rt.eq((showing.get() === "bought"), __rt.pyKey(i, "bought")))));
+  const left = __rt.computed(() => __rt.len(items.get().filter((i) => (!__rt.truthy(__rt.pyKey(i, "bought"))))));
 
   const __el1 = document.createElement("div");
   __el1.className = "mx-auto flex w-full max-w-md flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-950/5";
@@ -45,8 +45,8 @@ export function ShoppingList() {
   const __el9 = document.createElement("input");
   __el9.className = "w-16 rounded-lg border border-zinc-300 px-2 py-2 text-sm";
   __el9.setAttribute("type", "number");
-  __rt.effect(() => __rt.attr(__el9, "value", qty.get()));
   __el9.setAttribute("min", "1");
+  __rt.effect(() => __rt.attr(__el9, "value", qty.get()));
   __el9.addEventListener("input", (__e) => { if (set_qty) set_qty(__rt.value(__e)); });
   __el7.appendChild(__el9);
   const __el10 = document.createElement("button");
@@ -58,12 +58,12 @@ export function ShoppingList() {
   __el1.appendChild(__el7);
   const __el12 = document.createElement("div");
   __el12.className = "flex gap-1 rounded-lg bg-zinc-100 p-1";
-  const __list13 = __rt.each(() => FILTERS, (f) => f["id"], (f) => {
+  const __list13 = __rt.each(() => FILTERS, (f) => __rt.pyKey(f, "id"), (f) => {
     const __el14 = document.createElement("button");
-    __rt.effect(() => __rt.attr(__el14, "class", (__rt.eq(f.get()["id"], showing.get()) ? "flex-1 rounded-md bg-white py-1.5 text-sm font-medium text-zinc-900 shadow-sm" : "flex-1 rounded-md py-1.5 text-sm text-zinc-600")));
-    __el14.addEventListener("click", () => set_showing(f.get()["id"]));
+    __rt.effect(() => __rt.attr(__el14, "class", (__rt.eq(__rt.pyKey(f.get(), "id"), showing.get()) ? "flex-1 rounded-md bg-white py-1.5 text-sm font-medium text-zinc-900 shadow-sm" : "flex-1 rounded-md py-1.5 text-sm text-zinc-600")));
+    __el14.addEventListener("click", () => set_showing(__rt.pyKey(f.get(), "id")));
     const __txt15 = document.createTextNode("");
-    __rt.effect(() => { __txt15.data = __rt.str(f.get()["label"]); });
+    __rt.effect(() => { __txt15.data = __rt.str(__rt.pyKey(f.get(), "label")); });
     __el14.appendChild(__txt15);
     return __el14;
   });
@@ -78,30 +78,30 @@ export function ShoppingList() {
   }, () => {
     const __el19 = document.createElement("ul");
     __el19.className = "flex flex-col divide-y divide-zinc-100";
-    const __list20 = __rt.each(() => shown.get(), (item) => item["id"], (item) => {
+    const __list20 = __rt.each(() => shown.get(), (item) => __rt.pyKey(item, "id"), (item) => {
       const __el21 = document.createElement("li");
       __el21.className = "flex items-center gap-3 py-2.5";
       const __el22 = document.createElement("input");
       __el22.className = "size-4 accent-zinc-900";
       __el22.setAttribute("type", "checkbox");
-      __rt.effect(() => __rt.attr(__el22, "checked", item.get()["bought"]));
-      __el22.addEventListener("change", (__e) => { const ticked = __rt.value(__e); set_items(items.get().map((i) => (__rt.eq(i["id"], item.get()["id"]) ? ({...i, "bought": ticked}) : i))); });
+      __rt.effect(() => __rt.attr(__el22, "checked", __rt.pyKey(item.get(), "bought")));
+      __el22.addEventListener("change", (__e) => { const ticked = __rt.value(__e); set_items(items.get().map((i) => (__rt.eq(__rt.pyKey(i, "id"), __rt.pyKey(item.get(), "id")) ? ({...i, "bought": ticked}) : i))); });
       __el21.appendChild(__el22);
       const __el23 = document.createElement("span");
-      __rt.effect(() => __rt.attr(__el23, "class", (__rt.truthy(item.get()["bought"]) ? "flex-1 text-sm text-zinc-400 line-through" : "flex-1 text-sm text-zinc-800")));
+      __rt.effect(() => __rt.attr(__el23, "class", (__rt.truthy(__rt.pyKey(item.get(), "bought")) ? "flex-1 text-sm text-zinc-400 line-through" : "flex-1 text-sm text-zinc-800")));
       const __txt24 = document.createTextNode("");
-      __rt.effect(() => { __txt24.data = __rt.str(item.get()["name"]); });
+      __rt.effect(() => { __txt24.data = __rt.str(__rt.pyKey(item.get(), "name")); });
       __el23.appendChild(__txt24);
       __el21.appendChild(__el23);
       const __el25 = document.createElement("span");
       __el25.className = "text-sm text-zinc-500 tabular-nums";
       const __txt26 = document.createTextNode("");
-      __rt.effect(() => { __txt26.data = ("× " + __rt.str(item.get()["qty"])); });
+      __rt.effect(() => { __txt26.data = ("× " + __rt.str(__rt.pyKey(item.get(), "qty"))); });
       __el25.appendChild(__txt26);
       __el21.appendChild(__el25);
       const __el27 = document.createElement("button");
       __el27.className = "text-xs text-zinc-400 hover:text-red-600";
-      __el27.addEventListener("click", () => set_items(items.get().filter((i) => (!__rt.eq(i["id"], item.get()["id"])))));
+      __el27.addEventListener("click", () => set_items(items.get().filter((i) => (!__rt.eq(__rt.pyKey(i, "id"), __rt.pyKey(item.get(), "id"))))));
       const __txt28 = document.createTextNode("Remove");
       __el27.appendChild(__txt28);
       __el21.appendChild(__el27);
@@ -114,7 +114,7 @@ export function ShoppingList() {
   const __el29 = document.createElement("button");
   __el29.className = "self-end text-sm text-zinc-500 hover:text-zinc-900 disabled:opacity-30";
   __rt.effect(() => __rt.attr(__el29, "disabled", (left.get() === __rt.len(items.get()))));
-  __el29.addEventListener("click", () => set_items(items.get().filter((i) => (!__rt.truthy(i["bought"])))));
+  __el29.addEventListener("click", () => set_items(items.get().filter((i) => (!__rt.truthy(__rt.pyKey(i, "bought"))))));
   const __txt30 = document.createTextNode("Clear bought");
   __el29.appendChild(__txt30);
   __el1.appendChild(__el29);

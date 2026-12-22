@@ -3,46 +3,165 @@ import * as __rt from "../runtime.js";
 
 export const ACCENT_RING = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
 
-export const SURFACE = "bg-white ring-1 ring-zinc-950/[0.07] shadow-[0_1px_2px_rgb(24_24_27/0.04),0_8px_24px_-8px_rgb(24_24_27/0.08)]";
+export const SURFACE = "bg-white ring-1 ring-zinc-950/[0.07] shadow-[0_1px_2px_rgb(24_24_27/0.04),0_8px_24px_-8px_rgb(24_24_27/0.08)] forced-colors:border";
 
-export const ICONS = ({"check": "M5 12.5l4.5 4.5L19 7.5", "x": "M6 6l12 12M18 6L6 18", "plus": "M12 5v14M5 12h14", "minus": "M5 12h14", "chevron-down": "M6 9l6 6 6-6", "chevron-up": "M6 15l6-6 6 6", "chevron-right": "M9 6l6 6-6 6", "chevron-left": "M15 6l-6 6 6 6", "chevrons-up-down": "M8 9l4-4 4 4M8 15l4 4 4-4", "arrow-right": "M5 12h14M13 6l6 6-6 6", "info": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01", "success": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5", "warning": "M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01", "error": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5", "search": "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4", "mail": "M4 6h16v12H4zM4 7l8 6 8-6", "user": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0", "settings": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8", "edit": "M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4", "copy": "M9 9h11v11H9zM5 15H4V4h11v1", "trash": "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3", "download": "M12 4v11M7 10l5 5 5-5M5 20h14", "upload": "M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3", "file": "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5", "image": "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01", "more": "M5 12h.01M12 12h.01M19 12h.01", "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"});
+export const ICONS = ({"check": "M5 12.5l4.5 4.5L19 7.5", "x": "M6 6l12 12M18 6L6 18", "plus": "M12 5v14M5 12h14", "minus": "M5 12h14", "chevron-down": "M6 9l6 6 6-6", "chevron-up": "M6 15l6-6 6 6", "chevron-right": "M9 6l6 6-6 6", "chevron-left": "M15 6l-6 6 6 6", "chevrons-up-down": "M8 9l4-4 4 4M8 15l4 4 4-4", "arrow-right": "M5 12h14M13 6l6 6-6 6", "info": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01", "success": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5", "warning": "M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01", "error": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5", "search": "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4", "mail": "M4 6h16v12H4zM4 7l8 6 8-6", "user": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0", "settings": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8", "users": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.4a6.5 6.5 0 0 1 3 5.6", "home": "M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM10 20v-5.5h4V20", "folder": "M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z", "chart": "M4 4v15a1 1 0 0 0 1 1h15M8.5 16v-4M12.5 16V8M16.5 16v-6", "help": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5M12 17v.01", "log-out": "M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9", "panel-left": "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9.5 4v16", "trending-up": "M3 17l6-6 4 4 8-8M15 7h6v6", "trending-down": "M3 7l6 6 4-4 8 8M15 17h6v-6", "clock": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2", "edit": "M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4", "copy": "M9 9h11v11H9zM5 15H4V4h11v1", "trash": "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3", "download": "M12 4v11M7 10l5 5 5-5M5 20h14", "upload": "M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3", "file": "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5", "image": "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01", "more": "M5 12h.01M12 12h.01M19 12h.01", "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4", "play": "M7 4.5v15l12-7.5z", "pause": "M6.5 5h3.5v14H6.5zM14 5h3.5v14H14z", "volume": "M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13", "volume-off": "M11 5L6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5"});
 
-export const AVATAR_TONES = ["bg-linear-to-br from-zinc-600 to-zinc-900", "bg-linear-to-br from-emerald-400 to-teal-500", "bg-linear-to-br from-amber-400 to-orange-500", "bg-linear-to-br from-sky-400 to-blue-500", "bg-linear-to-br from-rose-400 to-pink-500", "bg-linear-to-br from-lime-500 to-green-600"];
+export const AVATAR_TONES = ["bg-linear-to-br from-zinc-600 to-zinc-900", "bg-linear-to-br from-emerald-700 to-teal-800", "bg-linear-to-br from-amber-700 to-orange-800", "bg-linear-to-br from-sky-700 to-blue-800", "bg-linear-to-br from-rose-700 to-pink-800", "bg-linear-to-br from-lime-700 to-green-800"];
+
+export const _THUMB = "[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-150 [&::-webkit-slider-thumb]:ease-[cubic-bezier(.34,1.56,.64,1)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:transition-transform [&::-moz-range-thumb]:duration-150 [&::-moz-range-thumb]:ease-[cubic-bezier(.34,1.56,.64,1)] focus-visible:[&::-webkit-slider-thumb]:outline-3 focus-visible:[&::-webkit-slider-thumb]:outline-offset-2 focus-visible:[&::-webkit-slider-thumb]:outline-accent/50 focus-visible:[&::-moz-range-thumb]:outline-3 focus-visible:[&::-moz-range-thumb]:outline-offset-2 focus-visible:[&::-moz-range-thumb]:outline-accent/50 motion-reduce:[&::-webkit-slider-thumb]:transition-none motion-reduce:[&::-moz-range-thumb]:transition-none forced-colors:[&::-webkit-slider-thumb]:forced-color-adjust-none forced-colors:[&::-webkit-slider-thumb]:bg-[color:Canvas] forced-colors:[&::-webkit-slider-thumb]:shadow-[0_0_0_2px_CanvasText] forced-colors:[&::-moz-range-thumb]:forced-color-adjust-none forced-colors:[&::-moz-range-thumb]:bg-[color:Canvas] forced-colors:[&::-moz-range-thumb]:shadow-[0_0_0_2px_CanvasText] ";
+
+export const _PLACE = ({"top": "bottom-full left-1/2 mb-2 -translate-x-1/2 origin-bottom", "bottom": "top-full left-1/2 mt-2 -translate-x-1/2 origin-top", "left": "right-full top-1/2 mr-2 -translate-y-1/2 origin-right", "right": "left-full top-1/2 ml-2 -translate-y-1/2 origin-left"});
+
+export const _ARROW = ({"top": "-bottom-1 left-1/2 -ml-1 border-r border-b", "bottom": "-top-1 left-1/2 -ml-1 border-l border-t", "left": "-right-1 top-1/2 -mt-1 border-t border-r", "right": "-left-1 top-1/2 -mt-1 border-b border-l"});
+
+export const _FROM = ({"top": "translate-y-1 starting:translate-y-1! group-hover/tip:translate-y-0 group-has-[:focus-visible]/tip:translate-y-0", "bottom": "-translate-y-1 starting:-translate-y-1! group-hover/tip:translate-y-0 group-has-[:focus-visible]/tip:translate-y-0", "left": "translate-x-1 starting:translate-x-1! group-hover/tip:translate-x-0 group-has-[:focus-visible]/tip:translate-x-0", "right": "-translate-x-1 starting:-translate-x-1! group-hover/tip:translate-x-0 group-has-[:focus-visible]/tip:translate-x-0"});
+
+export const _WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+export const _MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+export const _PANEL = ({"right": "inset-y-0 right-0 h-dvh w-full border-l", "left": "inset-y-0 left-0 h-dvh w-full border-r", "bottom": "inset-x-0 bottom-0 max-h-[85dvh] w-full rounded-t-3xl border-t"});
+
+export const _FLOATING = ({"right": "inset-y-3 right-3 h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] rounded-3xl", "left": "inset-y-3 left-3 h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] rounded-3xl", "bottom": "inset-x-3 bottom-3 mx-auto max-h-[85dvh] rounded-3xl"});
+
+export const _SLIDE_FROM = ({"right": "starting:translate-x-full", "left": "starting:-translate-x-full", "bottom": "starting:translate-y-full"});
+
+export const _WIDTH = ({"sm": "max-w-sm", "md": "max-w-md", "lg": "max-w-xl"});
+
+export const _STEP = "inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition duration-150 select-none motion-reduce:transition-none ";
+
+export const _VIDEO_PLAY = "M8 5.5v13l10.5-6.5z";
+
+export const _VIDEO_PAUSE = "M7 5h3v14H7zM14 5h3v14h-3z";
+
+export const _VIDEO_BACK = "M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5";
+
+export const _VIDEO_FORWARD = "M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5";
+
+export const _VIDEO_SPEAKER = "M4 9.5v5h3.5L12 18V6L7.5 9.5z";
+
+export const _VIDEO_LOUD = "M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11";
+
+export const _VIDEO_SILENT = "M16 9.5l5 5M21 9.5l-5 5";
+
+export const _VIDEO_LIST = "M4 6h16M4 12h16M4 18h10";
+
+export const _VIDEO_CLOSE = "M6 6l12 12M18 6L6 18";
+
+export const _VIDEO_SPEEDS = ["0.5", "0.75", "1", "1.25", "1.5", "2"];
+
+export const _VIDEO_SKIP = 10.0;
+
+export function _calendar_back(day, monday_first) {
+  return (__rt.truthy(monday_first) ? __rt.pyMethod(day, "weekday", [], ({})) : __rt.pyMod(__rt.pyAdd(__rt.pyMethod(day, "weekday", [], ({})), 1), 7));
+}
+
+export function _calendar_days(month, monday_first) {
+  let first, start;
+  first = __rt.pyDtDateFromisoformat(month);
+  start = __rt.pySub(first, __rt.pyDtTimedelta(_calendar_back(first, monday_first), 0, 0, 0, 0, 0, 0));
+  return __rt.pyRange(42).map((i) => __rt.pyMethod(__rt.pyAdd(start, __rt.pyDtTimedelta(i, 0, 0, 0, 0, 0, 0)), "isoformat", [], ({})));
+}
+
+export function _calendar_move(day, days) {
+  return __rt.pyMethod(__rt.pyAdd(__rt.pyDtDateFromisoformat(day), __rt.pyDtTimedelta(days, 0, 0, 0, 0, 0, 0)), "isoformat", [], ({}));
+}
+
+export function _calendar_move_months(day, months) {
+  let d, index, year, month, following, length;
+  d = __rt.pyDtDateFromisoformat(day);
+  index = __rt.pyAdd(__rt.pySub(__rt.pyAttr(d, "month"), 1), months);
+  year = __rt.pyAdd(__rt.pyAttr(d, "year"), __rt.pyFloordiv(index, 12));
+  month = __rt.pyAdd(__rt.pyMod(index, 12), 1);
+  following = ((month === 12) ? __rt.pyDtDate(__rt.pyAdd(year, 1), 1, 1) : __rt.pyDtDate(year, __rt.pyAdd(month, 1), 1));
+  length = __rt.pyAttr(__rt.pySub(following, __rt.pyDtDate(year, month, 1)), "days");
+  return __rt.pyMethod(__rt.pyDtDate(year, month, __rt.pyMin(__rt.pyAttr(d, "day"), length)), "isoformat", [], ({}));
+}
+
+export function _calendar_week_edge(day, monday_first, end) {
+  let d, start;
+  d = __rt.pyDtDateFromisoformat(day);
+  start = __rt.pySub(d, __rt.pyDtTimedelta(_calendar_back(d, monday_first), 0, 0, 0, 0, 0, 0));
+  return __rt.pyMethod(__rt.pyAdd(start, __rt.pyDtTimedelta((__rt.truthy(end) ? 6 : 0), 0, 0, 0, 0, 0, 0)), "isoformat", [], ({}));
+}
+
+export function _calendar_target(day, key, monday_first) {
+  if ((key === "ArrowRight")) {
+    return _calendar_move(day, 1);
+  }
+  if ((key === "ArrowLeft")) {
+    return _calendar_move(day, -1);
+  }
+  if ((key === "ArrowDown")) {
+    return _calendar_move(day, 7);
+  }
+  if ((key === "ArrowUp")) {
+    return _calendar_move(day, -7);
+  }
+  if ((key === "Home")) {
+    return _calendar_week_edge(day, monday_first, false);
+  }
+  if ((key === "End")) {
+    return _calendar_week_edge(day, monday_first, true);
+  }
+  if ((key === "PageUp")) {
+    return _calendar_move_months(day, -1);
+  }
+  if ((key === "PageDown")) {
+    return _calendar_move_months(day, 1);
+  }
+  return "";
+}
+
+export function _calendar_title(month) {
+  return (__rt.str(__rt.pyAt(_MONTHS, __rt.pySub(__rt.pyInt(__rt.pySlice(month, 5, 7, null)), 1))) + " " + __rt.str(__rt.pySlice(month, null, 4, null)));
+}
+
+export function _calendar_short(day) {
+  return (__rt.str(__rt.pyInt(__rt.pySlice(day, 8, null, null))) + " " + __rt.str(__rt.pySlice(__rt.pyAt(_MONTHS, __rt.pySub(__rt.pyInt(__rt.pySlice(day, 5, 7, null)), 1)), null, 3, null)) + " " + __rt.str(__rt.pySlice(day, null, 4, null)));
+}
+
+export function _calendar_long(day) {
+  let weekday;
+  weekday = __rt.pyAt(_WEEKDAYS, __rt.pyMethod(__rt.pyDtDateFromisoformat(day), "weekday", [], ({})));
+  return (__rt.str(weekday) + ", " + __rt.str(__rt.pyInt(__rt.pySlice(day, 8, null, null))) + " " + __rt.str(__rt.pyAt(_MONTHS, __rt.pySub(__rt.pyInt(__rt.pySlice(day, 5, 7, null)), 1))) + " " + __rt.str(__rt.pySlice(day, null, 4, null)));
+}
 
 export function file_size_label(size) {
   let kb, mb;
   kb = __rt.pyDiv(size, 1000);
   mb = __rt.pyDiv(kb, 1000);
-  return ((size < 1000) ? (__rt.str(size) + " B") : ((kb < 999.5) ? (__rt.pyFormat(kb, ".0f", false) + " KB") : ((mb < 999.5) ? (((mb >= 10) || __rt.eq(mb, __rt.pyInt(mb))) ? (__rt.pyFormat(mb, ".0f", false) + " MB") : (__rt.pyFormat(mb, ".1f", false) + " MB")) : (__rt.pyFormat(__rt.pyDiv(mb, 1000), ".1f", false) + " GB"))));
+  return ((size < 1000) ? (__rt.str(size) + " B") : ((kb < 999.5) ? (__rt.pyFormat(kb, ".0f", false, true) + " KB") : ((mb < 999.5) ? (((mb >= 10) || __rt.eq(mb, __rt.pyInt(mb))) ? (__rt.pyFormat(mb, ".0f", false, true) + " MB") : (__rt.pyFormat(mb, ".1f", false, true) + " MB")) : (__rt.pyFormat(__rt.pyDiv(mb, 1000), ".1f", false, true) + " GB"))));
 }
 
 export function file_extension(file) {
   let parts;
-  parts = __rt.pySplit(file["name"], ".");
-  return (__rt.truthy(__rt.and((__rt.len(parts) > 1), () => parts.at(-1))) ? __rt.pySlice(__rt.pyUpper(parts.at(-1)), null, 4, null) : "FILE");
+  parts = __rt.pySplit(__rt.pyKey(file, "name"), ".");
+  return (__rt.truthy(__rt.and((__rt.len(parts) > 1), () => __rt.pyPosition(parts, -1))) ? __rt.pySlice(__rt.pyUpper(__rt.pyPosition(parts, -1)), null, 4, null) : "FILE");
 }
 
 export function file_is_image(file) {
-  return __rt.pyStartswith(file["type"], "image/");
+  return __rt.pyStartswith(__rt.pyKey(file, "type"), "image/");
 }
 
 export function file_problem(file, accept, max_size) {
   let name, kind, wanted, matches;
-  name = __rt.pyLower(file["name"]);
-  kind = __rt.pyLower(file["type"]);
+  name = __rt.pyLower(__rt.pyKey(file, "name"));
+  kind = __rt.pyLower(__rt.pyKey(file, "type"));
   wanted = __rt.pySplit(accept, ",").filter((entry) => __rt.pyStrip(entry)).map((entry) => __rt.pyLower(__rt.pyStrip(entry)));
   matches = __rt.list(wanted).filter((entry) => (__rt.pyStartswith(entry, ".") ? __rt.pyEndswith(name, entry) : (__rt.pyEndswith(entry, "/*") ? __rt.pyStartswith(kind, __rt.pySlice(entry, null, -1, null)) : __rt.eq(kind, entry))));
-  return (__rt.truthy(__rt.and(wanted, () => (!__rt.truthy(matches)))) ? "it isn't an accepted type" : (__rt.truthy(__rt.and(max_size, () => __rt.pyGt(file["size"], max_size))) ? ("it's larger than " + __rt.str(file_size_label(max_size))) : ""));
+  return (__rt.truthy(__rt.and(wanted, () => (!__rt.truthy(matches)))) ? "it isn't an accepted type" : (__rt.truthy(__rt.and(max_size, () => __rt.pyGt(__rt.pyKey(file, "size"), max_size))) ? ("it's larger than " + __rt.str(file_size_label(max_size))) : ""));
 }
 
 export function file_turned_away(chosen, accept, max_size) {
   let problem;
-  problem = (__rt.truthy(chosen) ? file_problem(chosen.at(0), accept, max_size) : "");
-  return (__rt.truthy(problem) ? (__rt.str(chosen.at(0)["name"]) + " can't be used: " + __rt.str(problem) + ".") : "");
+  problem = (__rt.truthy(chosen) ? file_problem(__rt.pyItem(chosen, 0), accept, max_size) : "");
+  return (__rt.truthy(problem) ? (__rt.str(__rt.pyKey(__rt.pyItem(chosen, 0), "name")) + " can't be used: " + __rt.str(problem) + ".") : "");
 }
 
 export function files_fresh(files, chosen, accept, max_size) {
-  return __rt.list(chosen).filter((f) => ((!__rt.truthy(file_problem(f, accept, max_size))) && (!__rt.truthy(__rt.list(files).filter((g) => (__rt.eq(g["name"], f["name"]) && __rt.eq(g["size"], f["size"])))))));
+  return __rt.list(chosen).filter((f) => ((!__rt.truthy(file_problem(f, accept, max_size))) && (!__rt.truthy(__rt.list(files).filter((g) => (__rt.eq(__rt.pyKey(g, "name"), __rt.pyKey(f, "name")) && __rt.eq(__rt.pyKey(g, "size"), __rt.pyKey(f, "size"))))))));
 }
 
 export function files_added(files, chosen, accept, max_size, max_files) {
@@ -57,8 +176,8 @@ export function files_skipped(files, chosen, accept, max_size, max_files) {
   wrong = __rt.list(chosen).filter((f) => __rt.truthy(file_problem(f, accept, max_size)));
   taken = __rt.pySub(__rt.len(files_added(files, chosen, accept, max_size, max_files)), __rt.len(files));
   fresh = files_fresh(files, chosen, accept, max_size);
-  first = (__rt.truthy(wrong) ? (__rt.str(wrong.at(0)["name"]) + " wasn't added: " + __rt.str(file_problem(wrong.at(0), accept, max_size)) + ".") : "");
-  many = (__rt.truthy(wrong) ? (__rt.str(__rt.len(wrong)) + " files weren't added. " + __rt.str(wrong.at(0)["name"]) + ": " + __rt.str(file_problem(wrong.at(0), accept, max_size)) + ".") : "");
+  first = (__rt.truthy(wrong) ? (__rt.str(__rt.pyKey(__rt.pyPosition(wrong, 0), "name")) + " wasn't added: " + __rt.str(file_problem(__rt.pyPosition(wrong, 0), accept, max_size)) + ".") : "");
+  many = (__rt.truthy(wrong) ? (__rt.str(__rt.len(wrong)) + " files weren't added. " + __rt.str(__rt.pyKey(__rt.pyPosition(wrong, 0), "name")) + ": " + __rt.str(file_problem(__rt.pyPosition(wrong, 0), accept, max_size)) + ".") : "");
   full = ((taken < __rt.len(fresh)) ? ("You can add up to " + __rt.str(max_files) + " files.") : "");
   return __rt.pyAdd(__rt.pyAdd(((__rt.len(wrong) > 1) ? many : first), (__rt.truthy(__rt.and(wrong, () => full)) ? " " : "")), full);
 }
@@ -66,8 +185,49 @@ export function files_skipped(files, chosen, accept, max_size, max_files) {
 export function files_total_label(files) {
   let count, total;
   count = __rt.len(files);
-  total = __rt.pySum(__rt.list(files).map((f) => f["size"]));
+  total = __rt.pySum(__rt.list(files).map((f) => __rt.pyKey(f, "size")));
   return (__rt.str(count) + " file" + __rt.str(((count === 1) ? "" : "s")) + " · " + __rt.str(file_size_label(total)));
+}
+
+export function _media_clock(seconds) {
+  let whole;
+  whole = __rt.pyInt(seconds);
+  return (__rt.str(__rt.pyFloordiv(whole, 60)) + ":" + __rt.pyFormat(__rt.pyMod(whole, 60), "02d", false));
+}
+
+export function _video_clock(seconds) {
+  let whole, hours;
+  whole = __rt.pyInt(seconds);
+  hours = __rt.pyFloordiv(whole, 3600);
+  if ((hours > 0)) {
+    return (__rt.str(hours) + ":" + __rt.pyFormat(__rt.pyFloordiv(__rt.pyMod(whole, 3600), 60), "02d", false) + ":" + __rt.pyFormat(__rt.pyMod(whole, 60), "02d", false));
+  }
+  return (__rt.str(__rt.pyFloordiv(whole, 60)) + ":" + __rt.pyFormat(__rt.pyMod(whole, 60), "02d", false));
+}
+
+export function _chapter_at(marks, seconds) {
+  let current, index, mark;
+  current = 0;
+  for ([index, mark] of __rt.pyEnumerate(marks)) {
+    if (__rt.pyGe(seconds, __rt.pyKey(mark, "start"))) {
+      current = index;
+    }
+  }
+  return current;
+}
+
+export function _chapter_end(marks, index, length) {
+  if ((__rt.pyAdd(index, 1) < __rt.len(marks))) {
+    return __rt.pyKey(__rt.pyAt(marks, __rt.pyAdd(index, 1)), "start");
+  }
+  return __rt.pyMax(length, __rt.pyAdd(__rt.pyKey(__rt.pyAt(marks, index), "start"), 1));
+}
+
+export function _chapter_played(marks, index, at, length) {
+  let start, share;
+  start = __rt.pyKey(__rt.pyAt(marks, index), "start");
+  share = __rt.pyDiv(__rt.pySub(at, start), __rt.pySub(_chapter_end(marks, index, length), start));
+  return __rt.pyMul(__rt.pyMin(__rt.pyMax(share, 0.0), 1.0), 100);
 }
 
 export function Icon(__props = {}) {
@@ -187,17 +347,17 @@ export function Progress(__props = {}) {
   }, null);
   __el1.appendChild(__show2);
   const __el8 = document.createElement("div");
-  __el8.className = "relative h-2 w-full overflow-hidden rounded-full bg-zinc-950/[0.06] inset-shadow-[0_1px_2px_rgb(24_24_27/0.08)]";
+  __el8.className = "relative h-2 w-full overflow-hidden rounded-full bg-zinc-950/[0.06] inset-shadow-[0_1px_2px_rgb(24_24_27/0.08)] forced-colors:border forced-colors:border-[color:CanvasText]";
   __el8.setAttribute("role", "progressbar");
   __rt.effect(() => __rt.attr(__el8, "aria-label", (label() ? label() : "Progress")));
   __el8.setAttribute("aria-valuemin", "0");
   __el8.setAttribute("aria-valuemax", "100");
   __rt.effect(() => __rt.attr(__el8, "aria-valuenow", __rt.str(__rt.pyRound(shown.get()))));
   const __el9 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el9, "class", ("relative h-full overflow-hidden rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none " + __rt.str(((tone() === "green") ? "bg-linear-to-r from-emerald-400 to-teal-500" : "bg-accent")))));
+  __rt.effect(() => __rt.attr(__el9, "class", ("relative h-full overflow-hidden rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:bg-none " + __rt.str(((tone() === "green") ? "bg-linear-to-r from-emerald-400 to-teal-500" : "bg-accent")))));
   __rt.effect(() => __rt.attr(__el9, "style", ("width: " + __rt.str(shown.get()) + "%")));
   const __el10 = document.createElement("span");
-  __el10.className = "absolute inset-0 bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.4),transparent)] bg-size-[200%_100%] animate-spidder-shimmer motion-reduce:hidden";
+  __el10.className = "absolute inset-0 bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.4),transparent)] bg-size-[200%_100%] animate-spidder-shimmer motion-reduce:hidden forced-colors:hidden";
   __el9.appendChild(__el10);
   __el8.appendChild(__el9);
   __el1.appendChild(__el8);
@@ -215,12 +375,18 @@ export function Button(__props = {}) {
   const loading = __props.loading ?? (() => false);
   const end_icon = __props.end_icon ?? (() => "");
   const className = __props.className ?? (() => "");
+  const expanded = __props.expanded ?? (() => null);
+  const popup = __props.popup ?? (() => "");
+  const id = __props.id ?? (() => "");
 
   const __el1 = document.createElement("button");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("group/button relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition duration-150 ease-out select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 " + __rt.str(ACCENT_RING) + " " + __rt.str(((size() === "sm") ? "h-8 rounded-lg px-3 text-xs " : ((size() === "lg") ? "h-11 rounded-xl px-5 text-base " : "h-9 rounded-lg px-3.5 text-sm "))) + __rt.str(((variant() === "secondary") ? "bg-white text-zinc-800 ring-1 ring-zinc-950/10 shadow-[0_1px_2px_rgb(24_24_27/0.06)] hover:bg-zinc-50 hover:text-zinc-950 hover:ring-zinc-950/15" : ((variant() === "soft") ? "bg-accent-soft text-accent-ink ring-1 ring-inset ring-accent/10 hover:bg-accent/10" : ((variant() === "ghost") ? "text-zinc-600 hover:bg-zinc-950/5 hover:text-zinc-950" : ((variant() === "beam") ? "border border-transparent font-semibold text-zinc-900 animate-spidder-beam [background:linear-gradient(white,white)_padding-box,conic-gradient(from_var(--spidder-angle),var(--color-zinc-200)_0%,var(--color-zinc-200)_55%,var(--color-accent-light)_75%,var(--color-accent)_88%,var(--color-zinc-200)_100%)_border-box] shadow-md shadow-accent/15 hover:shadow-lg hover:shadow-accent/20 motion-reduce:animate-none" : ((variant() === "danger") ? ("bg-red-600 bg-linear-to-b from-white/15 to-transparent text-white ring-1 ring-red-700/70 inset-shadow-[0_1px_0_rgb(255_255_255/0.22)] shadow-[0_1px_2px_rgb(127_29_29/0.25),0_6px_16px_-6px_rgb(220_38_38/0.55)] hover:bg-red-500 " + "before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-full motion-reduce:before:hidden") : "bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-md shadow-accent/25 hover:shadow-lg hover:shadow-accent/30 before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-full motion-reduce:before:hidden"))))))), className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("group/button relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition duration-150 ease-out select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 " + __rt.str(ACCENT_RING) + " " + __rt.str(((size() === "sm") ? "h-8 rounded-lg px-3 text-xs " : ((size() === "lg") ? "h-11 rounded-xl px-5 text-base " : "h-9 rounded-lg px-3.5 text-sm "))) + __rt.str(((variant() === "secondary") ? "bg-white text-zinc-800 ring-1 ring-zinc-950/10 shadow-[0_1px_2px_rgb(24_24_27/0.06)] hover:bg-zinc-50 hover:text-zinc-950 hover:ring-zinc-950/15 forced-colors:border" : ((variant() === "soft") ? "bg-accent-soft text-accent-ink ring-1 ring-inset ring-accent/10 hover:bg-accent/10 forced-colors:border" : ((variant() === "ghost") ? "text-zinc-600 hover:bg-zinc-950/5 hover:text-zinc-950" : ((variant() === "beam") ? "border border-transparent font-semibold text-zinc-900 animate-spidder-beam [background:linear-gradient(white,white)_padding-box,conic-gradient(from_var(--spidder-angle),var(--color-zinc-200)_0%,var(--color-zinc-200)_55%,var(--color-accent-light)_75%,var(--color-accent)_88%,var(--color-zinc-200)_100%)_border-box] shadow-md shadow-accent/15 hover:shadow-lg hover:shadow-accent/20 motion-reduce:animate-none" : ((variant() === "danger") ? ("bg-red-600 bg-linear-to-b from-red-600 to-red-700 text-white ring-1 ring-red-700/70 inset-shadow-[0_1px_0_rgb(255_255_255/0.22)] shadow-[0_1px_2px_rgb(127_29_29/0.25),0_6px_16px_-6px_rgb(220_38_38/0.55)] hover:from-red-700 hover:to-red-800 forced-colors:border " + "before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-full motion-reduce:before:hidden") : "bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-md shadow-accent/25 hover:shadow-lg hover:shadow-accent/30 forced-colors:border before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-full motion-reduce:before:hidden"))))))), className())));
+  __rt.effect(() => __rt.attr(__el1, "id", (id() ? id() : null)));
   __rt.effect(() => __rt.attr(__el1, "type", type()));
   __rt.effect(() => __rt.attr(__el1, "disabled", (disabled() || loading())));
   __rt.effect(() => __rt.attr(__el1, "aria-busy", (loading() ? "true" : null)));
+  __rt.effect(() => __rt.attr(__el1, "aria-expanded", ((expanded() === null) ? null : (expanded() ? "true" : "false"))));
+  __rt.effect(() => __rt.attr(__el1, "aria-haspopup", (popup() ? popup() : null)));
   __el1.addEventListener("click", () => { if (on_click) on_click(); });
   const __show2 = __rt.when(() => loading(), () => {
     const __c3 = Spinner({ label: () => "", size: () => "sm" });
@@ -285,7 +451,7 @@ export function Avatar(__props = {}) {
   const size = __props.size ?? (() => "md");
   const className = __props.className ?? (() => "");
 
-  const initials = __rt.computed(() => __rt.pyUpper(__rt.pyJoin("", __rt.pySlice(__rt.pySplit(name()).map((part) => part.at(0)), null, 2, null))));
+  const initials = __rt.computed(() => __rt.pyUpper(__rt.pyJoin("", __rt.pySlice(__rt.pySplit(name()).map((part) => __rt.pyItem(part, 0)), null, 2, null))));
   const letters = __rt.computed(() => "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
   const tone = __rt.computed(() => __rt.pyMod((__rt.pyFind(letters.get(), __rt.pySlice(initials.get(), null, 1, null)) + __rt.pyFind(letters.get(), __rt.pySlice(initials.get(), -1, null, null)) + __rt.len(name())), 6));
 
@@ -298,6 +464,101 @@ export function Avatar(__props = {}) {
   __rt.effect(() => { __txt2.data = __rt.str(initials.get()); });
   __el1.appendChild(__txt2);
   return __el1;
+}
+
+export function _ImageBox(__props = {}) {
+  const src = __props.src;
+  const alt = __props.alt;
+  const width = __props.width;
+  const height = __props.height;
+  const srcset = __props.srcset;
+  const sizes = __props.sizes;
+  const ratio = __props.ratio;
+  const fit = __props.fit;
+  const lazy = __props.lazy;
+  const fallback = __props.fallback;
+  const className = __props.className;
+
+  const loaded = __rt.devState("_ImageBox.loaded", false);
+  const set_loaded = (v) => loaded.set(v);
+  const failed = __rt.devState("_ImageBox.failed", false);
+  const set_failed = (v) => failed.set(v);
+  const waiting = __rt.computed(() => ((!loaded.get()) && (!failed.get())));
+  const shape = __rt.computed(() => ((ratio() === "square") ? "aspect-square" : ((ratio() === "video") ? "aspect-video" : ((ratio() === "photo") ? "aspect-[3/2]" : ((ratio() === "portrait") ? "aspect-[3/4]" : "")))));
+  const measured = __rt.computed(() => ((shape.get() === "") && (width() > 0) && (height() > 0)));
+  const sized = __rt.computed(() => ((shape.get() !== "") || measured.get()));
+
+  const __el1 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("relative overflow-hidden rounded-xl bg-zinc-100 forced-colors:border " + __rt.str(shape.get())), className())));
+  __rt.effect(() => __rt.attr(__el1, "style", (measured.get() ? ("aspect-ratio: " + __rt.str(width()) + " / " + __rt.str(height())) : null)));
+  const __show2 = __rt.when(() => waiting.get(), () => {
+    const __el3 = document.createElement("span");
+    __el3.className = "absolute inset-0 bg-[linear-gradient(90deg,var(--color-zinc-100)_0%,var(--color-zinc-200)_50%,var(--color-zinc-100)_100%)] bg-size-[200%_100%] animate-spidder-shimmer motion-reduce:animate-none";
+    __el3.setAttribute("aria-hidden", "true");
+    return __el3;
+  }, null);
+  __el1.appendChild(__show2);
+  const __show4 = __rt.when(() => failed.get(), () => {
+    const __el5 = document.createElement("span");
+    __el5.className = "absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-center text-sm text-zinc-600";
+    __el5.setAttribute("aria-hidden", "true");
+    const __c6 = Icon({ name: () => "image", className: () => "text-zinc-400" });
+    __el5.appendChild(__c6);
+    const __el7 = document.createElement("span");
+    const __txt8 = document.createTextNode("");
+    __rt.effect(() => { __txt8.data = __rt.str(fallback()); });
+    __el7.appendChild(__txt8);
+    __el5.appendChild(__el7);
+    return __el5;
+  }, null);
+  __el1.appendChild(__show4);
+  const __el9 = document.createElement("img");
+  __rt.effect(() => __rt.attr(__el9, "class", ("relative block transition-opacity duration-300 motion-reduce:transition-none " + __rt.str((sized.get() ? "size-full " : "h-auto max-w-full ")) + __rt.str(((fit() === "contain") ? "object-contain " : "object-cover ")) + __rt.str((loaded.get() ? "opacity-100" : "opacity-0")) + __rt.str((((!loaded.get()) && (!sized.get())) ? " min-h-24 w-full" : "")))));
+  __rt.effect(() => __rt.attr(__el9, "src", __rt.appUrl(src())));
+  __rt.effect(() => __rt.attr(__el9, "alt", alt()));
+  __rt.effect(() => __rt.attr(__el9, "width", ((width() > 0) ? width() : null)));
+  __rt.effect(() => __rt.attr(__el9, "height", ((height() > 0) ? height() : null)));
+  __rt.effect(() => __rt.attr(__el9, "srcset", (srcset() ? srcset() : null)));
+  __rt.effect(() => __rt.attr(__el9, "sizes", (sizes() ? sizes() : null)));
+  __rt.effect(() => __rt.attr(__el9, "loading", (lazy() ? "lazy" : null)));
+  __rt.effect(() => __rt.attr(__el9, "decoding", (lazy() ? "async" : null)));
+  __el9.addEventListener("load", () => set_loaded(true));
+  __el9.addEventListener("error", () => set_failed(true));
+  __el1.appendChild(__el9);
+  return __el1;
+}
+
+export function Image(__props = {}) {
+  const src = __props.src;
+  const alt = __props.alt;
+  const width = __props.width ?? (() => 0);
+  const height = __props.height ?? (() => 0);
+  const srcset = __props.srcset ?? (() => "");
+  const sizes = __props.sizes ?? (() => "");
+  const ratio = __props.ratio ?? (() => "");
+  const fit = __props.fit ?? (() => "cover");
+  const lazy = __props.lazy ?? (() => true);
+  const caption = __props.caption ?? (() => "");
+  const fallback = __props.fallback ?? (() => "Image unavailable");
+  const className = __props.className ?? (() => "");
+
+  const __show1 = __rt.when(() => caption(), () => {
+    const __el2 = document.createElement("figure");
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses("flex flex-col gap-2", className())));
+    const __c3 = _ImageBox({ src: () => src(), alt: () => alt(), width: () => width(), height: () => height(), srcset: () => srcset(), sizes: () => sizes(), ratio: () => ratio(), fit: () => fit(), lazy: () => lazy(), fallback: () => fallback(), className: () => "" });
+    __el2.appendChild(__c3);
+    const __el4 = document.createElement("figcaption");
+    __el4.className = "text-sm text-zinc-500";
+    const __txt5 = document.createTextNode("");
+    __rt.effect(() => { __txt5.data = __rt.str(caption()); });
+    __el4.appendChild(__txt5);
+    __el2.appendChild(__el4);
+    return __el2;
+  }, () => {
+    const __c6 = _ImageBox({ src: () => src(), alt: () => alt(), width: () => width(), height: () => height(), srcset: () => srcset(), sizes: () => sizes(), ratio: () => ratio(), fit: () => fit(), lazy: () => lazy(), fallback: () => fallback(), className: () => className() });
+    return __c6;
+  });
+  return __show1;
 }
 
 export function Card(__props = {}) {
@@ -370,7 +631,13 @@ export function TextField(__props = {}) {
   const hint = __props.hint ?? (() => "");
   const error = __props.error ?? (() => "");
   const icon = __props.icon ?? (() => "");
+  const id = __props.id ?? (() => "");
+  const autocomplete = __props.autocomplete ?? (() => "");
+  const on_blur = __props.on_blur ?? null;
   const className = __props.className ?? (() => "");
+
+  const generated = __rt.uniqueId("field");
+  const field = __rt.computed(() => (id() ? id() : generated));
 
   const __el1 = document.createElement("label");
   __el1.className = "group/field flex flex-col gap-1.5";
@@ -394,18 +661,23 @@ export function TextField(__props = {}) {
   }, null);
   __el5.appendChild(__show6);
   const __el9 = document.createElement("input");
-  __rt.effect(() => __rt.attr(__el9, "class", __rt.mergeClasses(("h-10 w-full rounded-lg bg-white px-3 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset transition duration-150 placeholder:text-zinc-400 focus:outline-4 focus:outline-offset-0 " + __rt.str((icon() ? "pl-9.5 " : "")) + __rt.str((error() ? "ring-red-300 focus:ring-red-500 focus:outline-red-500/15" : "ring-zinc-950/12 hover:ring-zinc-950/20 focus:ring-accent focus:outline-accent/10"))), className())));
+  __rt.effect(() => __rt.attr(__el9, "class", __rt.mergeClasses(("h-10 w-full rounded-lg bg-white px-3 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset transition duration-150 forced-colors:border placeholder:text-zinc-500 focus:outline-4 focus:outline-offset-0 " + __rt.str((icon() ? "pl-9.5 " : "")) + __rt.str((error() ? "ring-red-300 focus:ring-red-500 focus:outline-red-500/15" : "ring-zinc-950/12 hover:ring-zinc-950/20 focus:ring-accent focus:outline-accent/10"))), className())));
+  __rt.effect(() => __rt.attr(__el9, "id", (id() ? id() : null)));
   __rt.effect(() => __rt.attr(__el9, "type", type()));
   __rt.effect(() => __rt.attr(__el9, "value", value()));
+  __rt.effect(() => __rt.attr(__el9, "autocomplete", (autocomplete() ? autocomplete() : null)));
   __rt.effect(() => __rt.attr(__el9, "placeholder", placeholder()));
-  __rt.effect(() => __rt.attr(__el9, "aria-label", label()));
+  __rt.effect(() => __rt.attr(__el9, "aria-label", (label() ? label() : (placeholder() ? placeholder() : null))));
   __rt.effect(() => __rt.attr(__el9, "aria-invalid", (error() ? "true" : null)));
+  __rt.effect(() => __rt.attr(__el9, "aria-describedby", (error() ? (__rt.str(field.get()) + "-error") : (hint() ? (__rt.str(field.get()) + "-hint") : null))));
   __el9.addEventListener("input", (__e) => { if (on_input) on_input(__rt.value(__e)); });
+  __el9.addEventListener("blur", () => { if (on_blur) on_blur(); });
   __el5.appendChild(__el9);
   __el1.appendChild(__el5);
   const __show10 = __rt.when(() => error(), () => {
     const __el11 = document.createElement("span");
     __el11.className = "flex items-center gap-1.5 text-xs font-medium text-red-600";
+    __rt.effect(() => __rt.attr(__el11, "id", (__rt.str(field.get()) + "-error")));
     const __c12 = Icon({ name: () => "error", size: () => "sm" });
     __el11.appendChild(__c12);
     const __el13 = document.createElement("span");
@@ -418,6 +690,7 @@ export function TextField(__props = {}) {
     const __show15 = __rt.when(() => hint(), () => {
       const __el16 = document.createElement("span");
       __el16.className = "text-xs text-zinc-500";
+      __rt.effect(() => __rt.attr(__el16, "id", (__rt.str(field.get()) + "-hint")));
       const __txt17 = document.createTextNode("");
       __rt.effect(() => { __txt17.data = __rt.str(hint()); });
       __el16.appendChild(__txt17);
@@ -429,6 +702,94 @@ export function TextField(__props = {}) {
   return __el1;
 }
 
+export function Textarea(__props = {}) {
+  const value = __props.value;
+  const on_input = __props.on_input;
+  const label = __props.label ?? (() => "");
+  const placeholder = __props.placeholder ?? (() => "");
+  const hint = __props.hint ?? (() => "");
+  const error = __props.error ?? (() => "");
+  const rows = __props.rows ?? (() => 4);
+  const max_length = __props.max_length ?? (() => 0);
+  const autogrow = __props.autogrow ?? (() => false);
+  const variant = __props.variant ?? (() => "outline");
+  const disabled = __props.disabled ?? (() => false);
+  const className = __props.className ?? (() => "");
+
+  const box = __rt.uniqueId("textarea");
+  const count = __rt.computed(() => __rt.len(value()));
+  const described = __rt.computed(() => __rt.pyStrip(__rt.pyJoin(" ", [(error() ? (__rt.str(box) + "-error") : (hint() ? (__rt.str(box) + "-hint") : "")), (max_length() ? (__rt.str(box) + "-count") : "")])));
+
+  const __el1 = document.createElement("label");
+  __el1.className = "group/field flex flex-col gap-1.5";
+  const __show2 = __rt.when(() => label(), () => {
+    const __el3 = document.createElement("span");
+    __el3.className = "text-sm font-medium text-zinc-800";
+    const __txt4 = document.createTextNode("");
+    __rt.effect(() => { __txt4.data = __rt.str(label()); });
+    __el3.appendChild(__txt4);
+    return __el3;
+  }, null);
+  __el1.appendChild(__show2);
+  const __el5 = document.createElement("textarea");
+  __rt.effect(() => __rt.attr(__el5, "class", __rt.mergeClasses(("block w-full rounded-xl px-3.5 py-2.5 text-sm/6 text-zinc-950 transition duration-150 placeholder:text-zinc-500 focus:outline-4 focus:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none forced-colors:border " + __rt.str((autogrow() ? "field-sizing-content max-h-72 resize-none " : "resize-y ")) + __rt.str(((variant() === "outline") ? "bg-white shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset " : "bg-zinc-950/[0.04] ring-1 ring-inset hover:bg-zinc-950/[0.06] focus:bg-white ")) + __rt.str((error() ? "ring-red-300 focus:ring-red-500 focus:outline-red-500/15" : ((variant() === "outline") ? "ring-zinc-950/12 hover:ring-zinc-950/20 focus:ring-accent focus:outline-accent/10" : "ring-transparent focus:ring-accent focus:outline-accent/10")))), className())));
+  __rt.effect(() => __rt.attr(__el5, "value", value()));
+  __rt.effect(() => __rt.attr(__el5, "placeholder", placeholder()));
+  __rt.effect(() => __rt.attr(__el5, "rows", rows()));
+  __rt.effect(() => __rt.attr(__el5, "maxlength", (max_length() ? max_length() : null)));
+  __rt.effect(() => __rt.attr(__el5, "disabled", disabled()));
+  __rt.effect(() => __rt.attr(__el5, "aria-label", (label() ? label() : (placeholder() ? placeholder() : null))));
+  __rt.effect(() => __rt.attr(__el5, "aria-invalid", (error() ? "true" : null)));
+  __rt.effect(() => __rt.attr(__el5, "aria-describedby", (described.get() ? described.get() : null)));
+  __el5.addEventListener("input", (__e) => { if (on_input) on_input(__rt.value(__e)); });
+  __el1.appendChild(__el5);
+  const __show6 = __rt.when(() => (error() || hint() || max_length()), () => {
+    const __el7 = document.createElement("div");
+    __el7.className = "flex items-start justify-between gap-3";
+    const __show8 = __rt.when(() => error(), () => {
+      const __el9 = document.createElement("span");
+      __el9.className = "flex items-center gap-1.5 text-xs font-medium text-red-600";
+      __rt.attr(__el9, "id", (__rt.str(box) + "-error"));
+      const __c10 = Icon({ name: () => "error", size: () => "sm" });
+      __el9.appendChild(__c10);
+      const __el11 = document.createElement("span");
+      const __txt12 = document.createTextNode("");
+      __rt.effect(() => { __txt12.data = __rt.str(error()); });
+      __el11.appendChild(__txt12);
+      __el9.appendChild(__el11);
+      return __el9;
+    }, () => {
+      const __show13 = __rt.when(() => hint(), () => {
+        const __el14 = document.createElement("span");
+        __el14.className = "text-xs text-zinc-500";
+        __rt.attr(__el14, "id", (__rt.str(box) + "-hint"));
+        const __txt15 = document.createTextNode("");
+        __rt.effect(() => { __txt15.data = __rt.str(hint()); });
+        __el14.appendChild(__txt15);
+        return __el14;
+      }, () => {
+        const __el16 = document.createElement("span");
+        return __el16;
+      });
+      return __show13;
+    });
+    __el7.appendChild(__show8);
+    const __show17 = __rt.when(() => max_length(), () => {
+      const __el18 = document.createElement("span");
+      __rt.effect(() => __rt.attr(__el18, "class", ("shrink-0 text-xs tabular-nums transition-colors " + __rt.str(((count.get() >= max_length()) ? "font-medium text-red-600" : ((count.get() >= __rt.pyMul(max_length(), 0.9)) ? "font-medium text-amber-700" : "text-zinc-500"))))));
+      __rt.attr(__el18, "id", (__rt.str(box) + "-count"));
+      const __txt19 = document.createTextNode("");
+      __rt.effect(() => { __txt19.data = (__rt.str(count.get()) + "/" + __rt.str(max_length())); });
+      __el18.appendChild(__txt19);
+      return __el18;
+    }, null);
+    __el7.appendChild(__show17);
+    return __el7;
+  }, null);
+  __el1.appendChild(__show6);
+  return __el1;
+}
+
 export function Checkbox(__props = {}) {
   const checked = __props.checked;
   const on_change = __props.on_change;
@@ -437,6 +798,7 @@ export function Checkbox(__props = {}) {
   const disabled = __props.disabled ?? (() => false);
   const className = __props.className ?? (() => "");
 
+  const box = __rt.uniqueId("checkbox");
   const __el1 = document.createElement("label");
   __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("group flex w-fit items-start gap-3 select-none " + __rt.str((disabled() ? "cursor-not-allowed opacity-50" : "cursor-pointer"))), className())));
   const __el2 = document.createElement("input");
@@ -444,11 +806,12 @@ export function Checkbox(__props = {}) {
   __el2.setAttribute("type", "checkbox");
   __rt.effect(() => __rt.attr(__el2, "checked", checked()));
   __rt.effect(() => __rt.attr(__el2, "aria-label", label()));
+  __rt.effect(() => __rt.attr(__el2, "aria-describedby", (description() ? (__rt.str(box) + "-description") : null)));
   __rt.effect(() => __rt.attr(__el2, "disabled", disabled()));
   __el2.addEventListener("change", (__e) => { if (on_change) on_change(__rt.value(__e)); });
   __el1.appendChild(__el2);
   const __el3 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el3, "class", ("mt-px flex size-[18px] shrink-0 items-center justify-center rounded-[6px] transition duration-150 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent/50 motion-reduce:transition-none " + __rt.str((disabled() ? "" : "group-active:scale-90 ")) + __rt.str((checked() ? "bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-sm shadow-accent/30" : ("bg-white text-transparent ring-1 ring-zinc-950/15 shadow-[0_1px_2px_rgb(24_24_27/0.05)] " + __rt.str((disabled() ? "" : "group-hover:ring-accent/40"))))))));
+  __rt.effect(() => __rt.attr(__el3, "class", ("mt-px flex size-[18px] shrink-0 items-center justify-center rounded-[6px] transition duration-150 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent/50 motion-reduce:transition-none forced-colors:border forced-colors:border-[color:CanvasText] " + __rt.str((disabled() ? "" : "group-active:scale-90 ")) + __rt.str((checked() ? "bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-sm shadow-accent/30 forced-colors:forced-color-adjust-none forced-colors:border-[color:CanvasText] forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]" : ("bg-white text-transparent ring-1 ring-zinc-950/15 shadow-[0_1px_2px_rgb(24_24_27/0.05)] " + __rt.str((disabled() ? "" : "group-hover:ring-accent/40"))))))));
   const __el4 = document.createElement("span");
   __rt.effect(() => __rt.attr(__el4, "class", ("transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] " + __rt.str((checked() ? "scale-100 rotate-0 opacity-100" : "scale-0 -rotate-45 opacity-0")))));
   const __c5 = Icon({ name: () => "check", size: () => "sm" });
@@ -466,6 +829,7 @@ export function Checkbox(__props = {}) {
   const __show9 = __rt.when(() => description(), () => {
     const __el10 = document.createElement("span");
     __el10.className = "text-sm text-zinc-500";
+    __rt.attr(__el10, "id", (__rt.str(box) + "-description"));
     const __txt11 = document.createTextNode("");
     __rt.effect(() => { __txt11.data = __rt.str(description()); });
     __el10.appendChild(__txt11);
@@ -473,6 +837,95 @@ export function Checkbox(__props = {}) {
   }, null);
   __el6.appendChild(__show9);
   __el1.appendChild(__el6);
+  return __el1;
+}
+
+export function RadioGroup(__props = {}) {
+  const options = __props.options;
+  const value = __props.value;
+  const on_change = __props.on_change;
+  const label = __props.label ?? (() => "");
+  const variant = __props.variant ?? (() => "list");
+  const columns = __props.columns ?? (() => 1);
+  const disabled = __props.disabled ?? (() => false);
+  const className = __props.className ?? (() => "");
+
+  const group = __rt.uniqueId("radio");
+  const items = __rt.computed(() => options().map((option) => (__rt.pyIsinstance(option, ["str"]) ? ({"value": option, "label": option}) : option)));
+  const cards = __rt.computed(() => (variant() === "cards"));
+
+  const __el1 = document.createElement("fieldset");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("flex min-w-0 flex-col gap-3", className())));
+  __rt.effect(() => __rt.attr(__el1, "disabled", disabled()));
+  const __show2 = __rt.when(() => label(), () => {
+    const __el3 = document.createElement("legend");
+    __el3.className = "mb-3 text-sm font-medium text-zinc-800";
+    const __txt4 = document.createTextNode("");
+    __rt.effect(() => { __txt4.data = __rt.str(label()); });
+    __el3.appendChild(__txt4);
+    return __el3;
+  }, null);
+  __el1.appendChild(__show2);
+  const __el5 = document.createElement("span");
+  __rt.effect(() => __rt.attr(__el5, "class", ("grid gap-3 " + __rt.str(((cards.get() && (columns() === 2)) ? "sm:grid-cols-2" : ((cards.get() && (columns() >= 3)) ? "sm:grid-cols-3" : ""))))));
+  const __list6 = __rt.each(() => __rt.pyEnumerate(items.get()), null, (__item1) => {
+    const __c7 = _RadioChoice({ group: () => group, i: () => __item1.get().at(0), item: () => __item1.get().at(1), picked: () => __rt.eq(__rt.pyKey(__item1.get().at(1), "value"), value()), cards: () => cards.get(), off: () => __rt.or(disabled(), () => __rt.pyGet(__item1.get().at(1), "disabled", false)), on_change: on_change });
+    return __c7;
+  });
+  __el5.appendChild(__list6);
+  __el1.appendChild(__el5);
+  return __el1;
+}
+
+export function _RadioChoice(__props = {}) {
+  const group = __props.group;
+  const i = __props.i;
+  const item = __props.item;
+  const picked = __props.picked;
+  const cards = __props.cards;
+  const off = __props.off;
+  const on_change = __props.on_change;
+
+  const description = __rt.computed(() => __rt.pyGet(item(), "description", ""));
+
+  const __el1 = document.createElement("label");
+  __rt.effect(() => __rt.attr(__el1, "class", ("group relative flex items-start gap-3 select-none " + __rt.str((off() ? "cursor-not-allowed opacity-50 " : "cursor-pointer ")) + __rt.str((cards() ? ("rounded-xl p-4 ring-1 transition duration-150 motion-reduce:transition-none has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent/50 forced-colors:border " + __rt.str((picked() ? "bg-accent-soft ring-2 ring-accent forced-colors:border-[color:Highlight] " : ("bg-white ring-zinc-950/10 shadow-[0_1px_2px_rgb(24_24_27/0.05)] " + __rt.str((off() ? "" : "hover:ring-zinc-950/20 hover:shadow-sm ")))))) : "")))));
+  const __el2 = document.createElement("input");
+  __el2.className = "peer sr-only";
+  __el2.setAttribute("type", "radio");
+  __rt.effect(() => __rt.attr(__el2, "name", group()));
+  __rt.effect(() => __rt.attr(__el2, "value", __rt.pyKey(item(), "value")));
+  __rt.effect(() => __rt.attr(__el2, "checked", picked()));
+  __rt.effect(() => __rt.attr(__el2, "disabled", off()));
+  __rt.effect(() => __rt.attr(__el2, "aria-label", __rt.pyKey(item(), "label")));
+  __rt.effect(() => __rt.attr(__el2, "aria-describedby", (__rt.truthy(description.get()) ? (__rt.str(group()) + "-" + __rt.str(i()) + "-description") : null)));
+  __el2.addEventListener("change", (__e) => { const _ = __rt.value(__e); on_change(__rt.pyKey(item(), "value")); });
+  __el1.appendChild(__el2);
+  const __el3 = document.createElement("span");
+  __rt.effect(() => __rt.attr(__el3, "class", ("mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full transition duration-150 motion-reduce:transition-none forced-colors:border forced-colors:border-[color:CanvasText] " + __rt.str((cards() ? "order-last ml-auto " : "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent/50 ")) + __rt.str((off() ? "" : "group-active:scale-90 ")) + __rt.str((picked() ? "bg-accent bg-linear-to-b from-white/15 to-transparent ring-1 ring-accent-strong shadow-sm shadow-accent/30 forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText]" : ("bg-white ring-1 ring-zinc-950/15 shadow-[0_1px_2px_rgb(24_24_27/0.05)] " + __rt.str((off() ? "" : "group-hover:ring-accent/40"))))))));
+  const __el4 = document.createElement("span");
+  __rt.effect(() => __rt.attr(__el4, "class", ("size-1.5 rounded-full bg-white transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] forced-colors:bg-[color:Canvas] " + __rt.str((picked() ? "scale-100 opacity-100" : "scale-0 opacity-0")))));
+  __el3.appendChild(__el4);
+  __el1.appendChild(__el3);
+  const __el5 = document.createElement("span");
+  __el5.className = "flex min-w-0 flex-col gap-0.5";
+  const __el6 = document.createElement("span");
+  __rt.effect(() => __rt.attr(__el6, "class", ("text-sm font-medium " + __rt.str(((cards() && picked()) ? "text-accent-ink" : "text-zinc-900")))));
+  const __txt7 = document.createTextNode("");
+  __rt.effect(() => { __txt7.data = __rt.str(__rt.pyKey(item(), "label")); });
+  __el6.appendChild(__txt7);
+  __el5.appendChild(__el6);
+  const __show8 = __rt.when(() => __rt.truthy(description.get()), () => {
+    const __el9 = document.createElement("span");
+    __rt.effect(() => __rt.attr(__el9, "class", ("text-sm " + __rt.str(((cards() && picked()) ? "text-zinc-600" : "text-zinc-500")))));
+    __rt.effect(() => __rt.attr(__el9, "id", (__rt.str(group()) + "-" + __rt.str(i()) + "-description")));
+    const __txt10 = document.createTextNode("");
+    __rt.effect(() => { __txt10.data = __rt.str(description.get()); });
+    __el9.appendChild(__txt10);
+    return __el9;
+  }, null);
+  __el5.appendChild(__show8);
+  __el1.appendChild(__el5);
   return __el1;
 }
 
@@ -484,24 +937,27 @@ export function Switch(__props = {}) {
   const disabled = __props.disabled ?? (() => false);
   const className = __props.className ?? (() => "");
 
-  const __el1 = document.createElement("div");
+  const switch$ = __rt.uniqueId("switch");
+  const __el1 = document.createElement("label");
   __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("flex w-fit items-start gap-3" + __rt.str((disabled() ? " cursor-not-allowed opacity-50" : ""))), className())));
+  __rt.attr(__el1, "for", (__rt.str(switch$) + "-control"));
   const __el2 = document.createElement("button");
-  __rt.effect(() => __rt.attr(__el2, "class", ("group/switch relative mt-px inline-flex h-6 w-11 shrink-0 items-center " + __rt.str((disabled() ? "cursor-not-allowed " : "cursor-pointer ")) + "rounded-full p-0.5 transition-colors duration-200 ease-out motion-reduce:transition-none " + __rt.str(ACCENT_RING) + " " + __rt.str((checked() ? "bg-accent inset-shadow-[0_1px_2px_rgb(0_0_0/0.25)] justify-end" : ("bg-zinc-200 inset-shadow-[0_1px_2px_rgb(0_0_0/0.1)] justify-start" + __rt.str((disabled() ? "" : " hover:bg-zinc-300"))))))));
+  __rt.effect(() => __rt.attr(__el2, "class", ("group/switch relative mt-px inline-flex h-6 w-11 shrink-0 items-center " + __rt.str((disabled() ? "cursor-not-allowed " : "cursor-pointer ")) + "rounded-full p-0.5 transition-colors duration-200 ease-out motion-reduce:transition-none " + __rt.str(ACCENT_RING) + " " + "forced-colors:border forced-colors:border-[color:CanvasText] forced-colors:p-px " + __rt.str((checked() ? "bg-accent inset-shadow-[0_1px_2px_rgb(0_0_0/0.25)] forced-colors:forced-color-adjust-none forced-colors:border-[color:CanvasText] forced-colors:bg-[color:CanvasText] justify-end" : ("bg-zinc-200 inset-shadow-[0_1px_2px_rgb(0_0_0/0.1)] justify-start" + __rt.str((disabled() ? "" : " hover:bg-zinc-300"))))))));
+  __rt.attr(__el2, "id", (__rt.str(switch$) + "-control"));
   __el2.setAttribute("type", "button");
   __el2.setAttribute("role", "switch");
   __rt.effect(() => __rt.attr(__el2, "aria-checked", (checked() ? "true" : "false")));
-  __rt.effect(() => __rt.attr(__el2, "aria-label", label()));
+  __rt.effect(() => __rt.attr(__el2, "aria-label", (label() ? label() : null)));
+  __rt.effect(() => __rt.attr(__el2, "aria-describedby", ((description() && label()) ? (__rt.str(switch$) + "-description") : null)));
   __rt.effect(() => __rt.attr(__el2, "disabled", disabled()));
   __el2.addEventListener("click", () => ((!disabled()) ? on_change((!checked())) : undefined));
   const __el3 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el3, "class", ("h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25),0_1px_1px_rgb(0_0_0/0.06)] transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none" + __rt.str((disabled() ? "" : " group-active/switch:w-6")))));
+  __rt.effect(() => __rt.attr(__el3, "class", ("h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25),0_1px_1px_rgb(0_0_0/0.06)] transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none forced-colors:forced-color-adjust-none " + __rt.str((checked() ? "forced-colors:bg-[color:Canvas]" : "forced-colors:bg-[color:CanvasText]")) + __rt.str((disabled() ? "" : " group-active/switch:w-6")))));
   __el2.appendChild(__el3);
   __el1.appendChild(__el2);
   const __show4 = __rt.when(() => label(), () => {
     const __el5 = document.createElement("span");
     __rt.effect(() => __rt.attr(__el5, "class", ("flex flex-col gap-0.5 select-none " + __rt.str((disabled() ? "cursor-not-allowed" : "cursor-pointer")))));
-    __el5.addEventListener("click", () => ((!disabled()) ? on_change((!checked())) : undefined));
     const __el6 = document.createElement("span");
     __el6.className = "text-sm font-medium text-zinc-900";
     const __txt7 = document.createTextNode("");
@@ -511,6 +967,7 @@ export function Switch(__props = {}) {
     const __show8 = __rt.when(() => description(), () => {
       const __el9 = document.createElement("span");
       __el9.className = "text-sm text-zinc-500";
+      __rt.attr(__el9, "id", (__rt.str(switch$) + "-description"));
       const __txt10 = document.createTextNode("");
       __rt.effect(() => { __txt10.data = __rt.str(description()); });
       __el9.appendChild(__txt10);
@@ -520,6 +977,72 @@ export function Switch(__props = {}) {
     return __el5;
   }, null);
   __el1.appendChild(__show4);
+  return __el1;
+}
+
+export function Slider(__props = {}) {
+  const value = __props.value;
+  const on_input = __props.on_input;
+  const label = __props.label ?? (() => "");
+  const min = __props.min ?? (() => 0);
+  const max = __props.max ?? (() => 100);
+  const step = __props.step ?? (() => 1);
+  const suffix = __props.suffix ?? (() => "");
+  const variant = __props.variant ?? (() => "default");
+  const disabled = __props.disabled ?? (() => false);
+  const className = __props.className ?? (() => "");
+
+  const slider = __rt.uniqueId("slider");
+  const thick = __rt.computed(() => (variant() === "thick"));
+  const thumb = __rt.computed(() => (thick.get() ? 24 : 18));
+  const part = __rt.computed(() => ((max() > min()) ? __rt.pyMul(__rt.pyDiv(__rt.pySub(__rt.pyMin(__rt.pyMax(value(), min()), max()), min()), __rt.pySub(max(), min())), 100) : 0));
+  const reach = __rt.computed(() => (thick.get() ? __rt.pySub(thumb.get(), __rt.pyDiv(__rt.pyMul(part.get(), thumb.get()), 100)) : __rt.pySub(__rt.pyDiv(thumb.get(), 2), __rt.pyDiv(__rt.pyMul(part.get(), thumb.get()), 100))));
+
+  const __el1 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("flex w-full flex-col gap-2.5 " + __rt.str((disabled() ? "opacity-50" : ""))), className())));
+  const __show2 = __rt.when(() => label(), () => {
+    const __el3 = document.createElement("label");
+    __el3.className = "flex items-center justify-between text-sm";
+    __rt.attr(__el3, "for", slider);
+    const __el4 = document.createElement("span");
+    __el4.className = "font-medium text-zinc-800";
+    const __txt5 = document.createTextNode("");
+    __rt.effect(() => { __txt5.data = __rt.str(label()); });
+    __el4.appendChild(__txt5);
+    __el3.appendChild(__el4);
+    const __el6 = document.createElement("span");
+    __el6.className = "text-zinc-500 tabular-nums";
+    __el6.setAttribute("aria-hidden", "true");
+    const __txt7 = document.createTextNode("");
+    __rt.effect(() => { __txt7.data = (__rt.str(value()) + __rt.str(suffix())); });
+    __el6.appendChild(__txt7);
+    __el3.appendChild(__el6);
+    return __el3;
+  }, null);
+  __el1.appendChild(__show2);
+  const __el8 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el8, "class", ("relative flex items-center " + __rt.str((thick.get() ? "h-6" : "h-[18px]")))));
+  const __el9 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el9, "class", ("absolute inset-x-0 overflow-hidden rounded-full forced-colors:border forced-colors:border-[color:CanvasText] " + __rt.str((thick.get() ? "h-6 bg-zinc-950/[0.06] inset-shadow-[0_1px_2px_rgb(24_24_27/0.1)]" : "h-1.5 bg-zinc-950/[0.08] inset-shadow-[0_1px_1px_rgb(24_24_27/0.08)]")))));
+  const __el10 = document.createElement("div");
+  __el10.className = "h-full rounded-full bg-accent bg-linear-to-b from-white/15 to-transparent forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:bg-none";
+  __rt.effect(() => __rt.attr(__el10, "style", ("width: calc(" + __rt.str(part.get()) + "% + " + __rt.floatStr(reach.get()) + "px)")));
+  __el9.appendChild(__el10);
+  __el8.appendChild(__el9);
+  const __el11 = document.createElement("input");
+  __rt.effect(() => __rt.attr(__el11, "class", ("relative m-0 w-full appearance-none bg-transparent focus:outline-none [&::-webkit-slider-runnable-track]:h-full [&::-moz-range-track]:h-full [&::-moz-range-track]:bg-transparent " + __rt.str(_THUMB) + __rt.str((disabled() ? "cursor-not-allowed " : "cursor-grab active:cursor-grabbing ")) + __rt.str((thick.get() ? "h-6 [&::-webkit-slider-thumb]:size-6 [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-transparent [&::-webkit-slider-thumb]:bg-clip-padding [&::-webkit-slider-thumb]:shadow-[0_1px_3px_rgb(24_24_27/0.3)] [&::-moz-range-thumb]:size-6 [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-transparent [&::-moz-range-thumb]:bg-clip-padding [&::-moz-range-thumb]:shadow-[0_1px_3px_rgb(24_24_27/0.3)] " : "h-[18px] [&::-webkit-slider-thumb]:size-[18px] [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_rgb(24_24_27/0.12),0_1px_3px_rgb(24_24_27/0.2)] [&::-moz-range-thumb]:size-[18px] [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:shadow-[0_0_0_1px_rgb(24_24_27/0.12),0_1px_3px_rgb(24_24_27/0.2)] ")) + __rt.str((disabled() ? "" : "hover:[&::-webkit-slider-thumb]:scale-110 hover:[&::-moz-range-thumb]:scale-110 active:[&::-webkit-slider-thumb]:scale-95 active:[&::-moz-range-thumb]:scale-95")))));
+  __el11.setAttribute("type", "range");
+  __rt.attr(__el11, "id", slider);
+  __rt.effect(() => __rt.attr(__el11, "min", min()));
+  __rt.effect(() => __rt.attr(__el11, "max", max()));
+  __rt.effect(() => __rt.attr(__el11, "step", step()));
+  __rt.effect(() => __rt.attr(__el11, "value", value()));
+  __rt.effect(() => __rt.attr(__el11, "disabled", disabled()));
+  __rt.effect(() => __rt.attr(__el11, "aria-label", (label() ? label() : null)));
+  __rt.effect(() => __rt.attr(__el11, "aria-valuetext", (__rt.str(value()) + __rt.str(suffix()))));
+  __el11.addEventListener("input", (__e) => { if (on_input) on_input(__rt.value(__e)); });
+  __el8.appendChild(__el11);
+  __el1.appendChild(__el8);
   return __el1;
 }
 
@@ -544,8 +1067,8 @@ export function Select(__props = {}) {
   const __el5 = document.createElement("div");
   __el5.className = "relative flex items-center";
   const __el6 = document.createElement("select");
-  __rt.effect(() => __rt.attr(__el6, "class", __rt.mergeClasses("h-10 w-full cursor-pointer appearance-none rounded-lg bg-white pr-9 pl-3 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset ring-zinc-950/12 transition duration-150 hover:ring-zinc-950/20 focus:outline-4 focus:outline-offset-0 focus:outline-accent/10 focus:ring-accent", className())));
-  __rt.effect(() => __rt.attr(__el6, "aria-label", label()));
+  __rt.effect(() => __rt.attr(__el6, "class", __rt.mergeClasses("h-10 w-full cursor-pointer appearance-none rounded-lg bg-white pr-9 pl-3 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset ring-zinc-950/12 transition duration-150 hover:ring-zinc-950/20 focus:outline-4 focus:outline-offset-0 focus:outline-accent/10 focus:ring-accent forced-colors:border", className())));
+  __rt.effect(() => __rt.attr(__el6, "aria-label", (label() ? label() : null)));
   __el6.addEventListener("change", (__e) => { if (on_change) on_change(__rt.value(__e)); });
   const __list7 = __rt.each(() => options(), (choice) => choice, (choice) => {
     const __el8 = document.createElement("option");
@@ -567,29 +1090,213 @@ export function Select(__props = {}) {
   return __el1;
 }
 
+export function Combobox(__props = {}) {
+  const options = __props.options;
+  const value = __props.value;
+  const on_change = __props.on_change;
+  const label = __props.label ?? (() => "");
+  const placeholder = __props.placeholder ?? (() => "Search…");
+  const empty = __props.empty ?? (() => "No results");
+  const variant = __props.variant ?? (() => "field");
+  const className = __props.className ?? (() => "");
+
+  const combo = __rt.uniqueId("combobox");
+  const field = __rt.computed(() => (variant() === "field"));
+  const open = __rt.devState("Combobox.open", false);
+  const set_open = (v) => open.set(v);
+  const query = __rt.devState("Combobox.query", (field.get() ? value() : ""));
+  const set_query = (v) => query.set(v);
+  const active = __rt.devState("Combobox.active", 0);
+  const set_active = (v) => active.set(v);
+  const armed = __rt.devState("Combobox.armed", false);
+  const set_armed = (v) => armed.set(v);
+  const matches = __rt.computed(() => (((query.get() === "") || (field.get() && (query.get() === value()))) ? options() : options().filter((option) => __rt.contains(__rt.pyLower(option), __rt.pyLower(query.get())))));
+  const home = __rt.computed(() => (field.get() ? (__rt.str(combo) + "-input") : (__rt.str(combo) + "-trigger")));
+
+  const __el1 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("relative flex w-full flex-col gap-1.5", className())));
+  const __show2 = __rt.when(() => label(), () => {
+    const __el3 = document.createElement("span");
+    __el3.className = "text-sm font-medium text-zinc-800";
+    __rt.attr(__el3, "id", (__rt.str(combo) + "-label"));
+    const __txt4 = document.createTextNode("");
+    __rt.effect(() => { __txt4.data = __rt.str(label()); });
+    __el3.appendChild(__txt4);
+    return __el3;
+  }, null);
+  __el1.appendChild(__show2);
+  const __show5 = __rt.when(() => (!field.get()), () => {
+    const __el6 = document.createElement("button");
+    __rt.attr(__el6, "class", ("flex h-10 w-full items-center justify-between gap-2 rounded-lg bg-white px-3 text-left text-sm shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-zinc-950/12 ring-inset transition hover:ring-zinc-950/20 forced-colors:border " + __rt.str(ACCENT_RING)));
+    __rt.attr(__el6, "id", (__rt.str(combo) + "-trigger"));
+    __el6.setAttribute("type", "button");
+    __el6.setAttribute("aria-haspopup", "listbox");
+    __rt.effect(() => __rt.attr(__el6, "aria-expanded", (open.get() ? "true" : "false")));
+    __rt.effect(() => __rt.attr(__el6, "aria-labelledby", (label() ? (__rt.str(combo) + "-label " + __rt.str(combo) + "-trigger") : null)));
+    __el6.addEventListener("click", () => (set_query(""), set_active(0), set_open((!open.get())), __rt.focus((__rt.str(combo) + "-input"))));
+    const __el7 = document.createElement("span");
+    __rt.effect(() => __rt.attr(__el7, "class", ("truncate " + __rt.str((value() ? "text-zinc-950" : "text-zinc-500")))));
+    const __txt8 = document.createTextNode("");
+    __rt.effect(() => { __txt8.data = __rt.str((value() ? value() : placeholder())); });
+    __el7.appendChild(__txt8);
+    __el6.appendChild(__el7);
+    const __el9 = document.createElement("span");
+    __el9.className = "text-zinc-400";
+    const __c10 = Icon({ name: () => "chevrons-up-down", size: () => "sm" });
+    __el9.appendChild(__c10);
+    __el6.appendChild(__el9);
+    return __el6;
+  }, null);
+  __el1.appendChild(__show5);
+  const __show11 = __rt.when(() => open.get(), () => {
+    const __el12 = document.createElement("div");
+    __el12.className = "fixed inset-0 z-40";
+    __el12.addEventListener("click", () => (set_open(false), set_query((field.get() ? value() : ""))));
+    return __el12;
+  }, null);
+  __el1.appendChild(__show11);
+  const __show13 = __rt.when(() => (field.get() || open.get()), () => {
+    const __el14 = document.createElement("div");
+    __rt.effect(() => __rt.attr(__el14, "class", (field.get() ? "relative z-50" : "absolute top-full left-0 z-50 mt-2 w-full min-w-60 overflow-hidden rounded-xl bg-white/95 ring-1 ring-zinc-950/[0.08] backdrop-blur-xl forced-colors:border shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] starting:-translate-y-1 starting:scale-95 starting:opacity-0 origin-top motion-reduce:transition-none")));
+    const __show15 = __rt.when(() => (field.get() || open.get()), () => {
+      const __el16 = document.createElement("div");
+      __rt.effect(() => __rt.attr(__el16, "class", ("relative flex items-center" + __rt.str((field.get() ? "" : " border-b border-zinc-950/[0.06]")))));
+      const __el17 = document.createElement("span");
+      __el17.className = "pointer-events-none absolute left-3 text-zinc-400";
+      const __c18 = Icon({ name: () => "search", size: () => "sm" });
+      __el17.appendChild(__c18);
+      __el16.appendChild(__el17);
+      const __el19 = document.createElement("input");
+      __rt.effect(() => __rt.attr(__el19, "class", ("w-full pr-9 pl-9 text-sm text-zinc-950 placeholder:text-zinc-500 " + __rt.str((field.get() ? "h-10 rounded-lg bg-white shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset ring-zinc-950/12 transition duration-150 hover:ring-zinc-950/20 focus:ring-accent focus:outline-4 focus:outline-offset-0 focus:outline-accent/10 forced-colors:border" : "h-11 bg-transparent focus:outline-none")))));
+      __rt.attr(__el19, "id", (__rt.str(combo) + "-input"));
+      __el19.setAttribute("type", "text");
+      __el19.setAttribute("role", "combobox");
+      __rt.effect(() => __rt.attr(__el19, "value", query.get()));
+      __rt.effect(() => __rt.attr(__el19, "placeholder", placeholder()));
+      __el19.setAttribute("autocomplete", "off");
+      __rt.effect(() => __rt.attr(__el19, "aria-labelledby", (label() ? (__rt.str(combo) + "-label") : null)));
+      __rt.effect(() => __rt.attr(__el19, "aria-label", (label() ? null : placeholder())));
+      __el19.setAttribute("aria-autocomplete", "list");
+      __rt.effect(() => __rt.attr(__el19, "aria-expanded", (open.get() ? "true" : "false")));
+      __rt.effect(() => __rt.attr(__el19, "aria-controls", (__rt.truthy(__rt.and(open.get(), () => matches.get())) ? (__rt.str(combo) + "-list") : null)));
+      __rt.effect(() => __rt.attr(__el19, "aria-activedescendant", (__rt.truthy(__rt.and(open.get(), () => matches.get())) ? (__rt.str(combo) + "-option-" + __rt.str(active.get())) : null)));
+      __el19.addEventListener("input", (__e) => { const text = __rt.value(__e); (set_query(text), set_active(0), set_open(true)); });
+      __el19.addEventListener("click", () => set_open(true));
+      __el19.addEventListener("keydown", (__e) => { const key = __rt.value(__e); (((key === "ArrowDown") && (!open.get())) ? (set_active(0), set_open(true)) : (__rt.truthy(__rt.and((key === "ArrowDown"), () => matches.get())) ? set_active(__rt.pyMod((active.get() + 1), __rt.len(matches.get()))) : (__rt.truthy(__rt.and((key === "ArrowUp"), () => matches.get())) ? set_active(__rt.pyMod(__rt.pySub(active.get(), 1), __rt.len(matches.get()))) : (__rt.truthy(__rt.and((key === "Enter"), () => __rt.and(open.get(), () => matches.get()))) ? set_armed(true) : ((key === "Escape") ? (set_open(false), set_query((field.get() ? value() : "")), __rt.focus(home.get())) : ((key === "Tab") ? (set_open(false), set_query((field.get() ? value() : ""))) : undefined)))))); });
+      __el19.addEventListener("keyup", (__e) => { const key = __rt.value(__e); (__rt.truthy(__rt.and((key === "Enter"), () => __rt.and(armed.get(), () => __rt.and(open.get(), () => matches.get())))) ? (set_armed(false), set_open(false), set_query((field.get() ? __rt.pyAt(matches.get(), active.get()) : "")), on_change(__rt.pyAt(matches.get(), active.get())), __rt.focus(home.get())) : undefined); });
+      __el16.appendChild(__el19);
+      const __show20 = __rt.when(() => field.get(), () => {
+        const __el21 = document.createElement("button");
+        __el21.className = "absolute right-1.5 grid size-7 place-items-center rounded-md text-zinc-400 transition hover:bg-zinc-950/5 hover:text-zinc-600";
+        __el21.setAttribute("type", "button");
+        __el21.setAttribute("tabindex", "-1");
+        __el21.setAttribute("aria-hidden", "true");
+        __el21.addEventListener("click", () => (set_active(0), set_open((!open.get())), __rt.focus(home.get())));
+        const __c22 = Icon({ name: () => "chevrons-up-down", size: () => "sm" });
+        __el21.appendChild(__c22);
+        return __el21;
+      }, null);
+      __el16.appendChild(__show20);
+      return __el16;
+    }, null);
+    __el14.appendChild(__show15);
+    const __show23 = __rt.when(() => open.get(), () => {
+      const __el24 = document.createElement("div");
+      __rt.effect(() => __rt.attr(__el24, "class", (field.get() ? "absolute top-full left-0 mt-2 w-full overflow-hidden rounded-xl bg-white/95 ring-1 ring-zinc-950/[0.08] backdrop-blur-xl forced-colors:border shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] starting:-translate-y-1 starting:scale-95 starting:opacity-0 origin-top motion-reduce:transition-none" : "")));
+      const __show25 = __rt.when(() => __rt.truthy(matches.get()), () => {
+        const __el26 = document.createElement("ul");
+        __el26.className = "flex max-h-64 flex-col gap-px overflow-y-auto p-1.5";
+        __rt.attr(__el26, "id", (__rt.str(combo) + "-list"));
+        __el26.setAttribute("role", "listbox");
+        __rt.effect(() => __rt.attr(__el26, "aria-labelledby", (label() ? (__rt.str(combo) + "-label") : null)));
+        __rt.effect(() => __rt.attr(__el26, "aria-label", (label() ? null : placeholder())));
+        const __list27 = __rt.each(() => __rt.pyEnumerate(matches.get()), ([i, option]) => option, (__item1) => {
+          const __el28 = document.createElement("li");
+          __rt.effect(() => __rt.attr(__el28, "class", ("flex h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-sm transition-colors duration-75 select-none forced-colors:forced-color-adjust-none " + __rt.str((__rt.eq(__item1.get().at(0), active.get()) ? "bg-zinc-100 text-zinc-950 forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]" : "text-zinc-700 forced-colors:text-[color:CanvasText]")))));
+          __rt.effect(() => __rt.attr(__el28, "id", (__rt.str(combo) + "-option-" + __rt.str(__item1.get().at(0)))));
+          __el28.setAttribute("role", "option");
+          __rt.effect(() => __rt.attr(__el28, "aria-selected", (__rt.eq(__item1.get().at(1), value()) ? "true" : "false")));
+          __el28.addEventListener("click", () => (set_open(false), set_query((field.get() ? __item1.get().at(1) : "")), on_change(__item1.get().at(1)), __rt.focus(home.get())));
+          __el28.addEventListener("mouseenter", () => set_active(__item1.get().at(0)));
+          const __el29 = document.createElement("span");
+          __rt.effect(() => __rt.attr(__el29, "class", ("text-accent-ink transition " + __rt.str((__rt.eq(__item1.get().at(1), value()) ? "opacity-100" : "opacity-0")))));
+          const __c30 = Icon({ name: () => "check", size: () => "sm" });
+          __el29.appendChild(__c30);
+          __el28.appendChild(__el29);
+          const __el31 = document.createElement("span");
+          __el31.className = "flex-1 truncate";
+          const __txt32 = document.createTextNode("");
+          __rt.effect(() => { __txt32.data = __rt.str(__item1.get().at(1)); });
+          __el31.appendChild(__txt32);
+          __el28.appendChild(__el31);
+          return __el28;
+        });
+        __el26.appendChild(__list27);
+        return __el26;
+      }, null);
+      __el24.appendChild(__show25);
+      const __show33 = __rt.when(() => (!__rt.truthy(matches.get())), () => {
+        const __el34 = document.createElement("p");
+        __el34.className = "px-4 py-6 text-center text-sm text-zinc-500";
+        __el34.setAttribute("role", "status");
+        const __txt35 = document.createTextNode("");
+        __rt.effect(() => { __txt35.data = __rt.str(empty()); });
+        __el34.appendChild(__txt35);
+        return __el34;
+      }, null);
+      __el24.appendChild(__show33);
+      return __el24;
+    }, null);
+    __el14.appendChild(__show23);
+    return __el14;
+  }, null);
+  __el1.appendChild(__show13);
+  return __el1;
+}
+
 export function Tabs(__props = {}) {
   const tabs = __props.tabs;
   const selected = __props.selected;
   const on_select = __props.on_select;
   const variant = __props.variant ?? (() => "pills");
   const className = __props.className ?? (() => "");
+  const children = __props.children ?? null;
+
+  const row = __rt.uniqueId("tabs");
+  const last = __rt.computed(() => __rt.pySub(__rt.len(tabs()), 1));
+  const at = __rt.computed(() => __rt.pyEnumerate(tabs()).filter(([i, tab]) => __rt.eq(tab, selected())).map(([i, tab]) => i));
 
   const __el1 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(((variant() === "underline") ? "flex gap-2 border-b border-zinc-950/10" : "inline-flex w-fit gap-1 rounded-xl bg-zinc-950/[0.04] p-1 ring-1 ring-inset ring-zinc-950/[0.04]"), className())));
-  __el1.setAttribute("role", "tablist");
-  const __list2 = __rt.each(() => tabs(), (tab) => tab, (tab) => {
-    const __el3 = document.createElement("button");
-    __rt.effect(() => __rt.attr(__el3, "class", ("relative cursor-pointer text-sm font-medium transition duration-150 motion-reduce:transition-none " + __rt.str(ACCENT_RING) + " " + __rt.str(((variant() === "underline") ? ("mb-[-1px] rounded-t-md px-3 pt-1.5 pb-3 after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:transition " + __rt.str((__rt.eq(tab.get(), selected()) ? "text-zinc-950 after:bg-accent" : "text-zinc-500 after:bg-transparent hover:text-zinc-800 hover:after:bg-zinc-300"))) : ("rounded-lg px-3.5 py-1.5 " + __rt.str((__rt.eq(tab.get(), selected()) ? "bg-white text-zinc-950 ring-1 ring-zinc-950/[0.06] shadow-[0_1px_2px_rgb(24_24_27/0.08),0_2px_6px_-2px_rgb(24_24_27/0.06)]" : "text-zinc-500 hover:bg-white/60 hover:text-zinc-900"))))))));
-    __el3.setAttribute("type", "button");
-    __el3.setAttribute("role", "tab");
-    __rt.effect(() => __rt.attr(__el3, "aria-selected", (__rt.eq(tab.get(), selected()) ? "true" : "false")));
-    __el3.addEventListener("click", () => on_select(tab.get()));
-    const __txt4 = document.createTextNode("");
-    __rt.effect(() => { __txt4.data = __rt.str(tab.get()); });
-    __el3.appendChild(__txt4);
-    return __el3;
+  __el1.className = "flex flex-col gap-4";
+  const __el2 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(((variant() === "underline") ? "flex gap-2 border-b border-zinc-950/10" : "inline-flex w-fit gap-1 rounded-xl bg-zinc-950/[0.04] p-1 ring-1 ring-inset ring-zinc-950/[0.04]"), className())));
+  __el2.setAttribute("role", "tablist");
+  const __list3 = __rt.each(() => __rt.pyEnumerate(tabs()), ([i, tab]) => tab, (__item1) => {
+    const __el4 = document.createElement("div");
+    __rt.effect(() => __rt.attr(__el4, "class", ("relative cursor-pointer text-sm font-medium transition duration-150 select-none motion-reduce:transition-none " + __rt.str(ACCENT_RING) + " " + __rt.str(((variant() === "underline") ? ("mb-[-1px] rounded-t-md px-3 pt-1.5 pb-3 after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:transition " + __rt.str((__rt.eq(__item1.get().at(1), selected()) ? "text-zinc-950 after:bg-accent forced-colors:after:forced-color-adjust-none forced-colors:after:h-1 forced-colors:after:bg-[color:CanvasText]" : "text-zinc-600 after:bg-transparent hover:text-zinc-800 hover:after:bg-zinc-300"))) : ("rounded-lg px-3.5 py-1.5 " + __rt.str((__rt.eq(__item1.get().at(1), selected()) ? "bg-white text-zinc-950 ring-1 ring-zinc-950/[0.06] forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas] shadow-[0_1px_2px_rgb(24_24_27/0.08),0_2px_6px_-2px_rgb(24_24_27/0.06)]" : "text-zinc-600 hover:bg-white/60 hover:text-zinc-900"))))))));
+    __rt.effect(() => __rt.attr(__el4, "id", (__rt.str(row) + "-" + __rt.str(__item1.get().at(0)))));
+    __el4.setAttribute("role", "tab");
+    __rt.effect(() => __rt.attr(__el4, "aria-selected", (__rt.eq(__item1.get().at(1), selected()) ? "true" : "false")));
+    __rt.effect(() => __rt.attr(__el4, "aria-controls", (__rt.eq(__item1.get().at(1), selected()) ? (__rt.str(row) + "-panel") : null)));
+    __rt.effect(() => __rt.attr(__el4, "tabindex", ((__rt.eq(__item1.get().at(1), selected()) || ((__item1.get().at(0) === 0) && (!__rt.truthy(at.get())))) ? "0" : "-1")));
+    __el4.addEventListener("click", () => on_select(__item1.get().at(1)));
+    __el4.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); ((key === "ArrowRight") ? (on_select(__rt.pyAt(tabs(), __rt.pyMod(__rt.pyAdd(__item1.get().at(0), 1), __rt.len(tabs())))), __rt.focus((__rt.str(row) + "-" + __rt.str(__rt.pyMod(__rt.pyAdd(__item1.get().at(0), 1), __rt.len(tabs())))))) : ((key === "ArrowLeft") ? (on_select(__rt.pyAt(tabs(), __rt.pyMod(__rt.pySub(__item1.get().at(0), 1), __rt.len(tabs())))), __rt.focus((__rt.str(row) + "-" + __rt.str(__rt.pyMod(__rt.pySub(__item1.get().at(0), 1), __rt.len(tabs())))))) : ((key === "Home") ? (on_select(__rt.pyPosition(tabs(), 0)), __rt.focus((__rt.str(row) + "-0"))) : ((key === "End") ? (on_select(__rt.pyAt(tabs(), last.get())), __rt.focus((__rt.str(row) + "-" + __rt.str(last.get())))) : undefined)))); });
+    const __txt5 = document.createTextNode("");
+    __rt.effect(() => { __txt5.data = __rt.str(__item1.get().at(1)); });
+    __el4.appendChild(__txt5);
+    return __el4;
   });
-  __el1.appendChild(__list2);
+  __el2.appendChild(__list3);
+  __el1.appendChild(__el2);
+  const __el6 = document.createElement("div");
+  __rt.attr(__el6, "class", ("rounded-lg empty:hidden " + __rt.str(ACCENT_RING)));
+  __rt.attr(__el6, "id", (__rt.str(row) + "-panel"));
+  __el6.setAttribute("role", "tabpanel");
+  __rt.effect(() => __rt.attr(__el6, "aria-labelledby", (__rt.truthy(at.get()) ? (__rt.str(row) + "-" + __rt.str(__rt.pyPosition(at.get(), 0))) : null)));
+  __el6.setAttribute("tabindex", "0");
+  const __slot7 = children ? children() : document.createDocumentFragment();
+  __el6.appendChild(__slot7);
+  __el1.appendChild(__el6);
   return __el1;
 }
 
@@ -600,8 +1307,8 @@ export function Alert(__props = {}) {
   const className = __props.className ?? (() => "");
 
   const __el1 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("relative flex gap-3.5 overflow-hidden rounded-xl bg-white p-4 text-sm ring-1 shadow-[0_1px_2px_rgb(24_24_27/0.04)] " + __rt.str(((tone() === "success") ? "bg-linear-to-r from-emerald-50 via-white to-white ring-emerald-600/15" : ((tone() === "warning") ? "bg-linear-to-r from-amber-50 via-white to-white ring-amber-600/20" : ((tone() === "error") ? "bg-linear-to-r from-red-50 via-white to-white ring-red-600/15" : "bg-linear-to-r from-sky-50 via-white to-white ring-sky-600/15"))))), className())));
-  __el1.setAttribute("role", "alert");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("relative flex gap-3.5 overflow-hidden rounded-xl bg-white p-4 text-sm ring-1 shadow-[0_1px_2px_rgb(24_24_27/0.04)] forced-colors:border " + __rt.str(((tone() === "success") ? "bg-linear-to-r from-emerald-50 via-white to-white ring-emerald-600/15" : ((tone() === "warning") ? "bg-linear-to-r from-amber-50 via-white to-white ring-amber-600/20" : ((tone() === "error") ? "bg-linear-to-r from-red-50 via-white to-white ring-red-600/15" : "bg-linear-to-r from-sky-50 via-white to-white ring-sky-600/15"))))), className())));
+  __rt.effect(() => __rt.attr(__el1, "role", (((tone() === "error") || (tone() === "warning")) ? "alert" : "status")));
   const __el2 = document.createElement("span");
   __rt.effect(() => __rt.attr(__el2, "class", ("absolute inset-y-0 left-0 w-1 " + __rt.str(((tone() === "success") ? "bg-emerald-500" : ((tone() === "warning") ? "bg-amber-500" : ((tone() === "error") ? "bg-red-500" : "bg-sky-500")))))));
   __el1.appendChild(__el2);
@@ -630,16 +1337,27 @@ export function Alert(__props = {}) {
 export function Toast(__props = {}) {
   const message = __props.message;
   const on_close = __props.on_close;
-  const seconds = __props.seconds ?? (() => 3);
+  const seconds = __props.seconds ?? (() => 5);
   const tone = __props.tone ?? (() => "info");
   const title = __props.title ?? (() => "");
   const className = __props.className ?? (() => "");
 
-  __rt.after(() => seconds(), () => on_close());
+  const left = __rt.devState("Toast.left", __rt.pyRound(__rt.pyMul(seconds(), 10)));
+  const set_left = (v) => left.set(v);
+  const hovered = __rt.devState("Toast.hovered", false);
+  const set_hovered = (v) => hovered.set(v);
+  const focused = __rt.devState("Toast.focused", false);
+  const set_focused = (v) => focused.set(v);
+  __rt.every(() => 0.1, () => (((!hovered.get()) && (!focused.get())) ? ((left.get() <= 1) ? on_close() : set_left(__rt.pySub(left.get(), 1))) : undefined));
 
   const __el1 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("fixed right-6 bottom-6 z-50 flex w-84 items-start gap-3 overflow-hidden rounded-2xl bg-zinc-900/95 p-4 text-sm text-white ring-1 ring-white/10 backdrop-blur-md shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] starting:translate-y-4 starting:scale-95 starting:opacity-0 motion-reduce:transition-none", className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("fixed right-6 bottom-6 z-50 flex w-84 items-start gap-3 overflow-hidden rounded-2xl bg-zinc-900/95 p-4 text-sm text-white ring-1 ring-white/10 backdrop-blur-md shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] starting:translate-y-4 starting:scale-95 starting:opacity-0 motion-reduce:transition-none forced-colors:border", className())));
   __el1.setAttribute("role", "status");
+  __el1.addEventListener("mouseenter", () => set_hovered(true));
+  __el1.addEventListener("mouseleave", () => set_hovered(false));
+  __el1.addEventListener("focusin", () => set_focused(true));
+  __el1.addEventListener("focusout", () => set_focused(false));
+  __el1.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); ((key === "Escape") ? on_close() : undefined); });
   const __el2 = document.createElement("span");
   __rt.effect(() => __rt.attr(__el2, "class", ("flex size-7 shrink-0 items-center justify-center rounded-full ring-1 " + __rt.str(((tone() === "success") ? "bg-emerald-400/15 text-emerald-400 ring-emerald-400/30" : ((tone() === "error") ? "bg-red-400/15 text-red-400 ring-red-400/30" : "bg-white/10 text-zinc-200 ring-white/20"))))));
   const __c3 = Icon({ name: () => ((tone() === "success") ? "check" : ((tone() === "error") ? "x" : "info")), size: () => "sm" });
@@ -672,9 +1390,53 @@ export function Toast(__props = {}) {
   __el10.appendChild(__c11);
   __el1.appendChild(__el10);
   const __el12 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el12, "class", ("absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 transition-transform ease-linear starting:scale-x-100 " + __rt.str(((tone() === "success") ? "bg-linear-to-r from-emerald-400 to-teal-300" : ((tone() === "error") ? "bg-linear-to-r from-red-400 to-rose-300" : "bg-linear-to-r from-white/70 to-white/30"))))));
-  __rt.effect(() => __rt.attr(__el12, "style", ("transition-duration: " + __rt.str(seconds()) + "s")));
+  __rt.effect(() => __rt.attr(__el12, "class", ("absolute inset-x-0 bottom-0 h-0.5 origin-left transition-transform duration-100 ease-linear " + __rt.str(((tone() === "success") ? "bg-linear-to-r from-emerald-400 to-teal-300" : ((tone() === "error") ? "bg-linear-to-r from-red-400 to-rose-300" : "bg-linear-to-r from-white/70 to-white/30"))))));
+  __rt.effect(() => __rt.attr(__el12, "style", ("transform: scaleX(" + __rt.floatStr(__rt.pyDiv(left.get(), __rt.pyRound(__rt.pyMul(seconds(), 10)))) + ")")));
   __el1.appendChild(__el12);
+  return __el1;
+}
+
+export function Tooltip(__props = {}) {
+  const text = __props.text;
+  const children = __props.children ?? null;
+  const side = __props.side ?? (() => "top");
+  const shortcut = __props.shortcut ?? (() => "");
+  const variant = __props.variant ?? (() => "dark");
+  const className = __props.className ?? (() => "");
+
+  const dismissed = __rt.devState("Tooltip.dismissed", false);
+  const set_dismissed = (v) => dismissed.set(v);
+  const dark = __rt.computed(() => (variant() === "dark"));
+
+  const __el1 = document.createElement("span");
+  __el1.className = "group/tip relative inline-flex";
+  __el1.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); ((key === "Escape") ? set_dismissed(true) : undefined); });
+  __el1.addEventListener("mouseenter", () => set_dismissed(false));
+  __el1.addEventListener("focusin", () => set_dismissed(false));
+  const __slot2 = children ? children() : document.createDocumentFragment();
+  __el1.appendChild(__slot2);
+  const __el3 = document.createElement("span");
+  __rt.effect(() => __rt.attr(__el3, "class", __rt.mergeClasses(("pointer-events-none absolute z-50 hidden invisible w-max max-w-64 items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs/5 font-medium opacity-0 transition-[opacity,translate,scale,visibility,display] transition-discrete duration-150 ease-out scale-95 starting:invisible! starting:opacity-0! starting:scale-95! motion-reduce:transition-none forced-colors:border before:absolute before:-inset-2 before:content-[''] " + __rt.str(__rt.pyAt(_PLACE, side())) + " " + __rt.str(__rt.pyAt(_FROM, side())) + __rt.str((dismissed.get() ? " " : " group-hover/tip:pointer-events-auto group-hover/tip:flex group-hover/tip:visible group-hover/tip:opacity-100 group-hover/tip:scale-100 group-hover/tip:delay-300 group-has-[:focus-visible]/tip:flex group-has-[:focus-visible]/tip:visible group-has-[:focus-visible]/tip:opacity-100 group-has-[:focus-visible]/tip:scale-100 ")) + __rt.str((dark.get() ? "bg-zinc-900 text-white shadow-lg shadow-zinc-950/20" : "bg-white text-zinc-700 ring-1 ring-zinc-950/10 shadow-lg shadow-zinc-950/10"))), className())));
+  __el3.setAttribute("role", "tooltip");
+  const __el4 = document.createElement("span");
+  const __txt5 = document.createTextNode("");
+  __rt.effect(() => { __txt5.data = __rt.str(text()); });
+  __el4.appendChild(__txt5);
+  __el3.appendChild(__el4);
+  const __show6 = __rt.when(() => shortcut(), () => {
+    const __el7 = document.createElement("kbd");
+    __rt.effect(() => __rt.attr(__el7, "class", ("rounded-md px-1.5 font-sans text-[11px] tracking-wide " + __rt.str((dark.get() ? "bg-white/10 text-zinc-300" : "bg-zinc-100 text-zinc-600")))));
+    __el7.setAttribute("aria-hidden", "true");
+    const __txt8 = document.createTextNode("");
+    __rt.effect(() => { __txt8.data = __rt.str(shortcut()); });
+    __el7.appendChild(__txt8);
+    return __el7;
+  }, null);
+  __el3.appendChild(__show6);
+  const __el9 = document.createElement("span");
+  __rt.effect(() => __rt.attr(__el9, "class", ("absolute size-2 rotate-45 " + __rt.str(__rt.pyAt(_ARROW, side())) + __rt.str((dark.get() ? " border-transparent bg-zinc-900" : " border-zinc-950/10 bg-white")))));
+  __el3.appendChild(__el9);
+  __el1.appendChild(__el3);
   return __el1;
 }
 
@@ -734,10 +1496,12 @@ export function Dialog(__props = {}) {
   const tone = __props.tone ?? (() => "default");
   const className = __props.className ?? (() => "");
 
+  const window$ = __rt.uniqueId("dialog");
   const __el1 = document.createElement("dialog");
   __el1.className = "fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-transparent p-0 backdrop:bg-transparent";
   __rt.modal(__el1);
-  __rt.effect(() => __rt.attr(__el1, "aria-label", title()));
+  __rt.attr(__el1, "aria-labelledby", (__rt.str(window$) + "-title"));
+  __rt.effect(() => __rt.attr(__el1, "aria-describedby", (description() ? (__rt.str(window$) + "-description") : null)));
   __el1.addEventListener("close", () => { if (on_close) on_close(); });
   const __el2 = document.createElement("div");
   __el2.className = "fixed inset-0 bg-zinc-950/40 backdrop-blur-sm transition-opacity duration-200 starting:opacity-0 motion-reduce:transition-none";
@@ -746,7 +1510,7 @@ export function Dialog(__props = {}) {
   const __el3 = document.createElement("div");
   __el3.className = "pointer-events-none relative flex min-h-full items-center justify-center p-4";
   const __el4 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el4, "class", __rt.mergeClasses(("pointer-events-auto relative flex w-full flex-col gap-6 rounded-2xl bg-white p-6 focus:outline-none ring-1 ring-zinc-950/10 shadow-[0_24px_64px_-16px_rgb(24_24_27/0.4)] transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] starting:translate-y-3 starting:scale-95 starting:opacity-0 motion-reduce:transition-none " + __rt.str(((size() === "sm") ? "max-w-sm" : ((size() === "lg") ? "max-w-2xl" : "max-w-md")))), className())));
+  __rt.effect(() => __rt.attr(__el4, "class", __rt.mergeClasses(("pointer-events-auto relative flex w-full flex-col gap-6 rounded-2xl bg-white p-6 focus:outline-none ring-1 ring-zinc-950/10 shadow-[0_24px_64px_-16px_rgb(24_24_27/0.4)] forced-colors:border transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] starting:translate-y-3 starting:scale-95 starting:opacity-0 motion-reduce:transition-none " + __rt.str(((size() === "sm") ? "max-w-sm" : ((size() === "lg") ? "max-w-2xl" : "max-w-md")))), className())));
   __el4.setAttribute("tabindex", "-1");
   __el4.setAttribute("autofocus", "");
   __rt.focusSoon(__el4);
@@ -764,6 +1528,7 @@ export function Dialog(__props = {}) {
   __rt.effect(() => __rt.attr(__el9, "class", ("flex flex-col gap-1.5 " + __rt.str((icon() ? "pt-1" : "")))));
   const __el10 = document.createElement("h2");
   __el10.className = "text-lg font-semibold tracking-tight text-zinc-950";
+  __rt.attr(__el10, "id", (__rt.str(window$) + "-title"));
   const __txt11 = document.createTextNode("");
   __rt.effect(() => { __txt11.data = __rt.str(title()); });
   __el10.appendChild(__txt11);
@@ -771,6 +1536,7 @@ export function Dialog(__props = {}) {
   const __show12 = __rt.when(() => description(), () => {
     const __el13 = document.createElement("p");
     __el13.className = "text-sm/6 text-zinc-500";
+    __rt.attr(__el13, "id", (__rt.str(window$) + "-description"));
     const __txt14 = document.createTextNode("");
     __rt.effect(() => { __txt14.data = __rt.str(description()); });
     __el13.appendChild(__txt14);
@@ -780,7 +1546,7 @@ export function Dialog(__props = {}) {
   __el5.appendChild(__el9);
   __el4.appendChild(__el5);
   const __el15 = document.createElement("button");
-  __rt.attr(__el15, "class", ("absolute top-4 right-4 cursor-pointer rounded-lg p-1.5 text-zinc-400 transition hover:rotate-90 hover:bg-zinc-950/5 hover:text-zinc-700 motion-reduce:hover:rotate-0 " + __rt.str(ACCENT_RING)));
+  __rt.attr(__el15, "class", ("absolute top-4 right-4 cursor-pointer rounded-lg p-1.5 text-zinc-500 transition hover:rotate-90 hover:bg-zinc-950/5 hover:text-zinc-700 motion-reduce:hover:rotate-0 " + __rt.str(ACCENT_RING)));
   __el15.setAttribute("type", "button");
   __el15.setAttribute("aria-label", "Close");
   __el15.addEventListener("click", () => { if (on_close) on_close(); });
@@ -797,6 +1563,325 @@ export function Dialog(__props = {}) {
   return __el1;
 }
 
+export function DatePicker(__props = {}) {
+  const value = __props.value;
+  const on_change = __props.on_change;
+  const label = __props.label ?? (() => "");
+  const placeholder = __props.placeholder ?? (() => "Pick a date");
+  const min = __props.min ?? (() => "");
+  const max = __props.max ?? (() => "");
+  const monday_first = __props.monday_first ?? (() => false);
+  const variant = __props.variant ?? (() => "popover");
+  const className = __props.className ?? (() => "");
+
+  const calendar = __rt.uniqueId("calendar");
+  const popover = __rt.computed(() => (variant() === "popover"));
+  const today = __rt.computed(() => __rt.pyMethod(__rt.pyDtToday(), "isoformat", [], ({})));
+  const start = __rt.computed(() => (value() ? value() : today.get()));
+  const open = __rt.devState("DatePicker.open", false);
+  const set_open = (v) => open.set(v);
+  const month = __rt.devState("DatePicker.month", (__rt.str(__rt.pySlice(start.get(), null, 8, null)) + "01"));
+  const set_month = (v) => month.set(v);
+  const focused = __rt.devState("DatePicker.focused", start.get());
+  const set_focused = (v) => focused.set(v);
+  const armed = __rt.devState("DatePicker.armed", false);
+  const set_armed = (v) => armed.set(v);
+  const days = __rt.computed(() => _calendar_days(month.get(), monday_first()));
+  const reach = __rt.computed(() => (__rt.eq(__rt.pySlice(focused.get(), null, 7, null), __rt.pySlice(month.get(), null, 7, null)) ? focused.get() : month.get()));
+  const names = __rt.computed(() => (monday_first() ? _WEEKDAYS : [...__rt.pySlice(_WEEKDAYS, 6, null, null), ...__rt.pySlice(_WEEKDAYS, null, 6, null)]));
+
+  const __el1 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("relative flex w-fit flex-col gap-1.5", className())));
+  const __show2 = __rt.when(() => label(), () => {
+    const __el3 = document.createElement("span");
+    __el3.className = "text-sm font-medium text-zinc-800";
+    __rt.attr(__el3, "id", (__rt.str(calendar) + "-label"));
+    const __txt4 = document.createTextNode("");
+    __rt.effect(() => { __txt4.data = __rt.str(label()); });
+    __el3.appendChild(__txt4);
+    return __el3;
+  }, null);
+  __el1.appendChild(__show2);
+  const __show5 = __rt.when(() => popover.get(), () => {
+    const __el6 = document.createElement("button");
+    __rt.attr(__el6, "class", ("flex h-10 w-64 items-center gap-2.5 rounded-lg bg-white px-3 text-left text-sm shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-zinc-950/12 ring-inset transition hover:ring-zinc-950/20 forced-colors:border " + __rt.str(ACCENT_RING)));
+    __rt.attr(__el6, "id", (__rt.str(calendar) + "-trigger"));
+    __el6.setAttribute("type", "button");
+    __el6.setAttribute("aria-haspopup", "dialog");
+    __rt.effect(() => __rt.attr(__el6, "aria-expanded", (open.get() ? "true" : "false")));
+    __rt.effect(() => __rt.attr(__el6, "aria-labelledby", (label() ? (__rt.str(calendar) + "-label " + __rt.str(calendar) + "-trigger") : null)));
+    __el6.addEventListener("click", () => (set_month((__rt.str(__rt.pySlice(start.get(), null, 8, null)) + "01")), set_focused(start.get()), set_open((!open.get())), __rt.focus((__rt.str(calendar) + "-" + __rt.str(start.get())))));
+    const __el7 = document.createElement("span");
+    __el7.className = "text-zinc-400";
+    const __c8 = Icon({ name: () => "calendar", size: () => "sm" });
+    __el7.appendChild(__c8);
+    __el6.appendChild(__el7);
+    const __el9 = document.createElement("span");
+    __rt.effect(() => __rt.attr(__el9, "class", (value() ? "text-zinc-950" : "text-zinc-500")));
+    const __show10 = __rt.when(() => value(), () => {
+      const __txt11 = document.createTextNode("");
+      __rt.effect(() => { __txt11.data = __rt.str(_calendar_short(value())); });
+      return __txt11;
+    }, () => {
+      const __txt12 = document.createTextNode("");
+      __rt.effect(() => { __txt12.data = __rt.str(placeholder()); });
+      return __txt12;
+    });
+    __el9.appendChild(__show10);
+    __el6.appendChild(__el9);
+    return __el6;
+  }, null);
+  __el1.appendChild(__show5);
+  const __show13 = __rt.when(() => (popover.get() && open.get()), () => {
+    const __el14 = document.createElement("div");
+    __el14.className = "fixed inset-0 z-40";
+    __el14.addEventListener("click", () => set_open(false));
+    return __el14;
+  }, null);
+  __el1.appendChild(__show13);
+  const __show15 = __rt.when(() => (open.get() || (!popover.get())), () => {
+    const __el16 = document.createElement("div");
+    __rt.effect(() => __rt.attr(__el16, "class", ("flex w-fit flex-col gap-3 rounded-2xl p-3 forced-colors:border " + __rt.str((popover.get() ? "absolute top-full left-0 z-50 mt-2 bg-white/95 ring-1 ring-zinc-950/[0.08] backdrop-blur-xl shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] starting:-translate-y-1 starting:scale-95 starting:opacity-0 origin-top-left motion-reduce:transition-none" : SURFACE)))));
+    __rt.effect(() => __rt.attr(__el16, "role", (popover.get() ? "dialog" : "group")));
+    __rt.effect(() => __rt.attr(__el16, "aria-label", ("Choose " + __rt.str((label() ? __rt.pyLower(label()) : "a date")))));
+    const __el17 = document.createElement("div");
+    __el17.className = "flex items-center justify-between gap-2 px-1";
+    const __el18 = document.createElement("button");
+    __rt.attr(__el18, "class", ("grid size-8 place-items-center rounded-lg text-zinc-500 transition hover:bg-zinc-950/5 hover:text-zinc-900 " + __rt.str(ACCENT_RING)));
+    __el18.setAttribute("type", "button");
+    __el18.setAttribute("aria-label", "Previous month");
+    __el18.addEventListener("click", () => set_month(_calendar_move_months(month.get(), -1)));
+    const __c19 = Icon({ name: () => "chevron-left", size: () => "sm" });
+    __el18.appendChild(__c19);
+    __el17.appendChild(__el18);
+    const __el20 = document.createElement("span");
+    __el20.className = "text-sm font-semibold text-zinc-950";
+    __rt.attr(__el20, "id", (__rt.str(calendar) + "-title"));
+    __el20.setAttribute("aria-live", "polite");
+    const __txt21 = document.createTextNode("");
+    __rt.effect(() => { __txt21.data = __rt.str(_calendar_title(month.get())); });
+    __el20.appendChild(__txt21);
+    __el17.appendChild(__el20);
+    const __el22 = document.createElement("button");
+    __rt.attr(__el22, "class", ("grid size-8 place-items-center rounded-lg text-zinc-500 transition hover:bg-zinc-950/5 hover:text-zinc-900 " + __rt.str(ACCENT_RING)));
+    __el22.setAttribute("type", "button");
+    __el22.setAttribute("aria-label", "Next month");
+    __el22.addEventListener("click", () => set_month(_calendar_move_months(month.get(), 1)));
+    const __c23 = Icon({ name: () => "chevron-right", size: () => "sm" });
+    __el22.appendChild(__c23);
+    __el17.appendChild(__el22);
+    __el16.appendChild(__el17);
+    const __el24 = document.createElement("div");
+    __el24.className = "flex flex-col gap-1";
+    __el24.setAttribute("role", "grid");
+    __rt.attr(__el24, "aria-labelledby", (__rt.str(calendar) + "-title"));
+    const __el25 = document.createElement("div");
+    __el25.className = "grid grid-cols-7";
+    __el25.setAttribute("role", "row");
+    const __list26 = __rt.each(() => names.get(), null, (name) => {
+      const __el27 = document.createElement("div");
+      __el27.className = "grid h-8 place-items-center text-[11px] font-medium text-zinc-500";
+      __el27.setAttribute("role", "columnheader");
+      __rt.effect(() => __rt.attr(__el27, "aria-label", name.get()));
+      const __el28 = document.createElement("span");
+      const __txt29 = document.createTextNode("");
+      __rt.effect(() => { __txt29.data = __rt.str(__rt.pySlice(name.get(), null, 2, null)); });
+      __el28.appendChild(__txt29);
+      __el27.appendChild(__el28);
+      return __el27;
+    });
+    __el25.appendChild(__list26);
+    __el24.appendChild(__el25);
+    const __list30 = __rt.each(() => __rt.pyRange(6), null, (row) => {
+      const __el31 = document.createElement("div");
+      __el31.className = "grid grid-cols-7 gap-y-1";
+      __el31.setAttribute("role", "row");
+      const __list32 = __rt.each(() => __rt.pySlice(days.get(), __rt.pyMul(row.get(), 7), (__rt.pyMul(row.get(), 7) + 7), null), (day) => day, (day) => {
+        const __el33 = document.createElement("div");
+        __rt.effect(() => __rt.attr(__el33, "class", ("relative grid size-9 place-items-center rounded-lg max-[22rem]:size-8 text-sm tabular-nums transition duration-100 select-none motion-reduce:transition-none " + __rt.str(ACCENT_RING) + __rt.str((((min() && (day.get() < min())) || (max() && (day.get() > max()))) ? " cursor-not-allowed text-zinc-300 line-through" : (__rt.eq(day.get(), value()) ? " cursor-pointer bg-accent bg-linear-to-b from-white/15 to-transparent font-semibold text-accent-contrast shadow-sm shadow-accent/30 forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]" : (" cursor-pointer hover:bg-zinc-950/5 " + __rt.str((__rt.eq(__rt.pySlice(day.get(), null, 7, null), __rt.pySlice(month.get(), null, 7, null)) ? "text-zinc-950" : "text-zinc-500")) + __rt.str((__rt.eq(day.get(), today.get()) ? " font-semibold" : "")))))))));
+        __rt.effect(() => __rt.attr(__el33, "id", (__rt.str(calendar) + "-" + __rt.str(day.get()))));
+        __el33.setAttribute("role", "gridcell");
+        __rt.effect(() => __rt.attr(__el33, "tabindex", (__rt.eq(day.get(), reach.get()) ? "0" : "-1")));
+        __rt.effect(() => __rt.attr(__el33, "aria-label", _calendar_long(day.get())));
+        __rt.effect(() => __rt.attr(__el33, "aria-selected", (__rt.eq(day.get(), value()) ? "true" : "false")));
+        __rt.effect(() => __rt.attr(__el33, "aria-current", (__rt.eq(day.get(), today.get()) ? "date" : null)));
+        __rt.effect(() => __rt.attr(__el33, "aria-disabled", (((min() && (day.get() < min())) || (max() && (day.get() > max()))) ? "true" : null)));
+        __el33.addEventListener("click", () => ((!((min() && (day.get() < min())) || (max() && (day.get() > max())))) ? (set_focused(day.get()), on_change(day.get()), set_open(false), __rt.focus((popover.get() ? (__rt.str(calendar) + "-trigger") : (__rt.str(calendar) + "-" + __rt.str(day.get()))))) : undefined));
+        __el33.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); (__rt.truthy(_calendar_target(day.get(), key, monday_first())) ? (set_focused(_calendar_target(day.get(), key, monday_first())), set_month((__rt.str(__rt.pySlice(_calendar_target(day.get(), key, monday_first()), null, 8, null)) + "01")), __rt.focus((__rt.str(calendar) + "-" + __rt.str(_calendar_target(day.get(), key, monday_first()))))) : (((key === "Enter") || (key === " ")) ? set_armed(true) : (((key === "Escape") && popover.get()) ? (set_open(false), __rt.focus((__rt.str(calendar) + "-trigger"))) : undefined))); });
+        __el33.addEventListener("keyup", (__e) => { const key = __rt.value(__e); ((((key === "Enter") || (key === " ")) && armed.get() && (!((min() && (day.get() < min())) || (max() && (day.get() > max()))))) ? (set_armed(false), set_focused(day.get()), on_change(day.get()), set_open(false), __rt.focus((popover.get() ? (__rt.str(calendar) + "-trigger") : (__rt.str(calendar) + "-" + __rt.str(day.get()))))) : undefined); });
+        const __el34 = document.createElement("span");
+        __el34.setAttribute("aria-hidden", "true");
+        const __txt35 = document.createTextNode("");
+        __rt.effect(() => { __txt35.data = __rt.str(__rt.pyInt(__rt.pySlice(day.get(), 8, null, null))); });
+        __el34.appendChild(__txt35);
+        __el33.appendChild(__el34);
+        const __show36 = __rt.when(() => __rt.eq(day.get(), today.get()), () => {
+          const __el37 = document.createElement("span");
+          __rt.effect(() => __rt.attr(__el37, "class", ("absolute bottom-1 size-1 rounded-full " + __rt.str((__rt.eq(day.get(), value()) ? "bg-accent-contrast" : "bg-accent")))));
+          __el37.setAttribute("aria-hidden", "true");
+          return __el37;
+        }, null);
+        __el33.appendChild(__show36);
+        return __el33;
+      });
+      __el31.appendChild(__list32);
+      return __el31;
+    });
+    __el24.appendChild(__list30);
+    __el16.appendChild(__el24);
+    return __el16;
+  }, null);
+  __el1.appendChild(__show15);
+  return __el1;
+}
+
+export function Drawer(__props = {}) {
+  const title = __props.title;
+  const on_close = __props.on_close;
+  const children = __props.children ?? null;
+  const description = __props.description ?? (() => "");
+  const side = __props.side ?? (() => "right");
+  const size = __props.size ?? (() => "md");
+  const variant = __props.variant ?? (() => "attached");
+  const className = __props.className ?? (() => "");
+
+  const panel = __rt.uniqueId("drawer");
+  const floating = __rt.computed(() => (variant() === "floating"));
+
+  const __el1 = document.createElement("dialog");
+  __el1.className = "fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 backdrop:bg-transparent";
+  __rt.modal(__el1);
+  __rt.attr(__el1, "aria-labelledby", (__rt.str(panel) + "-title"));
+  __rt.effect(() => __rt.attr(__el1, "aria-describedby", (description() ? (__rt.str(panel) + "-description") : null)));
+  __el1.addEventListener("close", () => { if (on_close) on_close(); });
+  const __el2 = document.createElement("div");
+  __el2.className = "fixed inset-0 bg-zinc-950/40 backdrop-blur-[2px] transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none";
+  __el2.addEventListener("click", () => { if (on_close) on_close(); });
+  __el1.appendChild(__el2);
+  const __el3 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el3, "class", __rt.mergeClasses(("fixed flex flex-col overflow-hidden bg-white focus:outline-none transition-transform duration-500 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none forced-colors:border " + __rt.str((floating.get() ? __rt.pyAt(_FLOATING, side()) : __rt.pyAt(_PANEL, side()))) + " " + __rt.str(__rt.pyAt(_SLIDE_FROM, side())) + " " + __rt.str((((side() === "bottom") && (!floating.get())) ? "" : __rt.pyAt(_WIDTH, size()))) + __rt.str((floating.get() ? " ring-1 ring-zinc-950/10 shadow-[0_24px_64px_-16px_rgb(24_24_27/0.45)]" : " border-zinc-950/10 shadow-[0_0_64px_-16px_rgb(24_24_27/0.4)]"))), className())));
+  __el3.setAttribute("tabindex", "-1");
+  __el3.setAttribute("autofocus", "");
+  __rt.focusSoon(__el3);
+  const __show4 = __rt.when(() => (side() === "bottom"), () => {
+    const __el5 = document.createElement("span");
+    __el5.className = "mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-zinc-950/10";
+    __el5.setAttribute("aria-hidden", "true");
+    return __el5;
+  }, null);
+  __el3.appendChild(__show4);
+  const __el6 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el6, "class", ("flex shrink-0 items-start justify-between gap-4 px-6 " + __rt.str(((side() === "bottom") ? "pt-4 pb-2" : "pt-6 pb-4")))));
+  const __el7 = document.createElement("div");
+  __el7.className = "flex flex-col gap-1";
+  const __el8 = document.createElement("h2");
+  __el8.className = "text-lg font-semibold tracking-tight text-zinc-950";
+  __rt.attr(__el8, "id", (__rt.str(panel) + "-title"));
+  const __txt9 = document.createTextNode("");
+  __rt.effect(() => { __txt9.data = __rt.str(title()); });
+  __el8.appendChild(__txt9);
+  __el7.appendChild(__el8);
+  const __show10 = __rt.when(() => description(), () => {
+    const __el11 = document.createElement("p");
+    __el11.className = "text-sm/6 text-zinc-500";
+    __rt.attr(__el11, "id", (__rt.str(panel) + "-description"));
+    const __txt12 = document.createTextNode("");
+    __rt.effect(() => { __txt12.data = __rt.str(description()); });
+    __el11.appendChild(__txt12);
+    return __el11;
+  }, null);
+  __el7.appendChild(__show10);
+  __el6.appendChild(__el7);
+  const __el13 = document.createElement("button");
+  __rt.attr(__el13, "class", ("-mt-1 -mr-2 shrink-0 cursor-pointer rounded-lg p-1.5 text-zinc-500 transition hover:rotate-90 hover:bg-zinc-950/5 hover:text-zinc-700 motion-reduce:hover:rotate-0 " + __rt.str(ACCENT_RING)));
+  __el13.setAttribute("type", "button");
+  __el13.setAttribute("aria-label", "Close");
+  __el13.addEventListener("click", () => { if (on_close) on_close(); });
+  const __c14 = Icon({ name: () => "x" });
+  __el13.appendChild(__c14);
+  __el6.appendChild(__el13);
+  __el3.appendChild(__el6);
+  const __el15 = document.createElement("div");
+  __el15.className = "flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pb-6 text-sm text-zinc-700 has-[>[data-drawer-footer]]:pb-0";
+  const __slot16 = children ? children() : document.createDocumentFragment();
+  __el15.appendChild(__slot16);
+  __el3.appendChild(__el15);
+  __el1.appendChild(__el3);
+  return __el1;
+}
+
+export function DrawerFooter(__props = {}) {
+  const children = __props.children ?? null;
+  const className = __props.className ?? (() => "");
+
+  const __el1 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("sticky bottom-0 -mx-6 mt-auto flex items-center justify-end gap-2 border-t border-zinc-950/[0.06] bg-white/90 px-6 py-4 backdrop-blur-md", className())));
+  __el1.setAttribute("data-drawer-footer", "");
+  const __slot2 = children ? children() : document.createDocumentFragment();
+  __el1.appendChild(__slot2);
+  return __el1;
+}
+
+export function Accordion(__props = {}) {
+  const items = __props.items;
+  const multiple = __props.multiple ?? (() => false);
+  const default_open = __props.default_open ?? (() => []);
+  const level = __props.level ?? (() => 3);
+  const variant = __props.variant ?? (() => "lines");
+  const className = __props.className ?? (() => "");
+
+  const accordion = __rt.uniqueId("accordion");
+  const opened = __rt.devState("Accordion.opened", default_open());
+  const set_opened = (v) => opened.set(v);
+  const cards = __rt.computed(() => (variant() === "cards"));
+
+  const __el1 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("flex w-full flex-col " + __rt.str((cards.get() ? "gap-3" : ""))), className())));
+  const __list2 = __rt.each(() => __rt.pyEnumerate(items()), null, (__item1) => {
+    const __el3 = document.createElement("div");
+    __rt.effect(() => __rt.attr(__el3, "class", (cards.get() ? ("rounded-2xl " + __rt.str(SURFACE)) : "border-b border-zinc-950/[0.08] last:border-b-0")));
+    const __el4 = document.createElement("div");
+    __el4.setAttribute("role", "heading");
+    __rt.effect(() => __rt.attr(__el4, "aria-level", __rt.str(level())));
+    const __el5 = document.createElement("button");
+    __rt.effect(() => __rt.attr(__el5, "class", ("group flex w-full items-center justify-between gap-4 text-left text-sm font-medium text-zinc-900 transition-colors " + __rt.str(ACCENT_RING) + __rt.str((cards.get() ? " rounded-2xl px-5 py-4 hover:bg-zinc-950/[0.02]" : " rounded-md py-4 hover:text-zinc-600")))));
+    __rt.effect(() => __rt.attr(__el5, "id", (__rt.str(accordion) + "-" + __rt.str(__item1.get().at(0)))));
+    __rt.effect(() => __rt.attr(__el5, "aria-expanded", (__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "true" : "false")));
+    __rt.effect(() => __rt.attr(__el5, "aria-controls", (__rt.str(accordion) + "-" + __rt.str(__item1.get().at(0)) + "-panel")));
+    __el5.addEventListener("click", () => set_opened((__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? opened.get().filter((title) => (!__rt.eq(title, __rt.pyKey(__item1.get().at(1), "title")))) : (multiple() ? [...opened.get(), __rt.pyKey(__item1.get().at(1), "title")] : [__rt.pyKey(__item1.get().at(1), "title")]))));
+    const __el6 = document.createElement("span");
+    const __txt7 = document.createTextNode("");
+    __rt.effect(() => { __txt7.data = __rt.str(__rt.pyKey(__item1.get().at(1), "title")); });
+    __el6.appendChild(__txt7);
+    __el5.appendChild(__el6);
+    const __el8 = document.createElement("span");
+    __rt.effect(() => __rt.attr(__el8, "class", ("grid size-6 shrink-0 place-items-center rounded-full text-zinc-500 transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none " + __rt.str((cards.get() ? ("bg-zinc-950/[0.04] group-hover:bg-zinc-950/[0.07] " + __rt.str((__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "rotate-45 bg-accent-soft text-accent-ink" : ""))) : (__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "rotate-180" : ""))))));
+    const __c9 = Icon({ name: () => (cards.get() ? "plus" : "chevron-down"), size: () => "sm" });
+    __el8.appendChild(__c9);
+    __el5.appendChild(__el8);
+    __el4.appendChild(__el5);
+    __el3.appendChild(__el4);
+    const __el10 = document.createElement("div");
+    __rt.effect(() => __rt.attr(__el10, "class", ("grid transition-[grid-template-rows,visibility] duration-300 ease-out motion-reduce:transition-none " + __rt.str((__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]")))));
+    __rt.effect(() => __rt.attr(__el10, "id", (__rt.str(accordion) + "-" + __rt.str(__item1.get().at(0)) + "-panel")));
+    __el10.setAttribute("role", "region");
+    __rt.effect(() => __rt.attr(__el10, "aria-labelledby", (__rt.str(accordion) + "-" + __rt.str(__item1.get().at(0)))));
+    const __el11 = document.createElement("div");
+    __el11.className = "overflow-hidden";
+    const __el12 = document.createElement("p");
+    __rt.effect(() => __rt.attr(__el12, "class", ("pb-4 text-sm/6 whitespace-pre-line text-zinc-600 " + __rt.str((cards.get() ? "px-5 pb-5" : "pr-10")))));
+    const __txt13 = document.createTextNode("");
+    __rt.effect(() => { __txt13.data = __rt.str(__rt.pyKey(__item1.get().at(1), "content")); });
+    __el12.appendChild(__txt13);
+    __el11.appendChild(__el12);
+    __el10.appendChild(__el11);
+    __el3.appendChild(__el10);
+    return __el3;
+  });
+  __el1.appendChild(__list2);
+  return __el1;
+}
+
 export function Menu(__props = {}) {
   const label = __props.label;
   const items = __props.items;
@@ -806,6 +1891,7 @@ export function Menu(__props = {}) {
   const icon = __props.icon ?? (() => "chevron-down");
   const className = __props.className ?? (() => "");
 
+  const menu = __rt.uniqueId("menu");
   const open = __rt.devState("Menu.open", false);
   const set_open = (v) => open.set(v);
   const active = __rt.devState("Menu.active", 0);
@@ -813,7 +1899,7 @@ export function Menu(__props = {}) {
 
   const __el1 = document.createElement("div");
   __el1.className = "relative inline-block w-fit text-left";
-  const __c2 = Button({ label: () => label(), on_click: () => (set_active(0), set_open((!open.get()))), variant: () => variant(), end_icon: () => icon(), className: () => className() });
+  const __c2 = Button({ label: () => label(), on_click: () => (set_active(0), set_open((!open.get()))), variant: () => variant(), end_icon: () => icon(), className: () => className(), expanded: () => open.get(), popup: () => "menu" });
   __el1.appendChild(__c2);
   const __show3 = __rt.when(() => open.get(), () => {
     const __el4 = document.createElement("div");
@@ -824,25 +1910,28 @@ export function Menu(__props = {}) {
   __el1.appendChild(__show3);
   const __show5 = __rt.when(() => open.get(), () => {
     const __el6 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el6, "class", ("absolute top-full z-50 mt-2 flex min-w-56 flex-col gap-px rounded-xl bg-white/95 p-1.5 ring-1 ring-zinc-950/[0.08] backdrop-blur-xl shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] focus:outline-none starting:-translate-y-1 starting:scale-95 starting:opacity-0 motion-reduce:transition-none " + __rt.str(((align() === "end") ? "right-0 origin-top-right" : "left-0 origin-top-left")))));
+    __rt.effect(() => __rt.attr(__el6, "class", ("absolute top-full z-50 mt-2 flex min-w-56 flex-col gap-px rounded-xl bg-white/95 p-1.5 ring-1 ring-zinc-950/[0.08] backdrop-blur-xl forced-colors:border shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] focus:outline-none starting:-translate-y-1 starting:scale-95 starting:opacity-0 motion-reduce:transition-none " + __rt.str(((align() === "end") ? "right-0 origin-top-right" : "left-0 origin-top-left")))));
     __el6.setAttribute("role", "menu");
     __el6.setAttribute("tabindex", "-1");
     __el6.setAttribute("autofocus", "");
     __rt.focusSoon(__el6);
     __rt.effect(() => __rt.attr(__el6, "aria-label", label()));
-    __el6.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); ((key === "ArrowDown") ? set_active(__rt.pyMod((active.get() + 1), __rt.len(items()))) : ((key === "ArrowUp") ? set_active(__rt.pyMod(__rt.pySub(active.get(), 1), __rt.len(items()))) : ((key === "Home") ? set_active(0) : ((key === "End") ? set_active(__rt.pySub(__rt.len(items()), 1)) : (((key === "Enter") || (key === " ")) ? (set_open(false), on_select(__rt.pyAt(items(), active.get())["label"])) : (((key === "Escape") || (key === "Tab")) ? set_open(false) : undefined)))))); });
-    const __list7 = __rt.each(() => __rt.pyEnumerate(items()), ([i, item]) => item["label"], (__item0) => {
+    __rt.effect(() => __rt.attr(__el6, "aria-activedescendant", (__rt.str(menu) + "-" + __rt.str(active.get()))));
+    __el6.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); ((key === "ArrowDown") ? set_active(__rt.pyMod((active.get() + 1), __rt.len(items()))) : ((key === "ArrowUp") ? set_active(__rt.pyMod(__rt.pySub(active.get(), 1), __rt.len(items()))) : ((key === "Home") ? set_active(0) : ((key === "End") ? set_active(__rt.pySub(__rt.len(items()), 1)) : (((key === "Enter") || (key === " ")) ? (set_open(false), on_select(__rt.pyKey(__rt.pyAt(items(), active.get()), "label"))) : (((key === "Escape") || (key === "Tab")) ? set_open(false) : undefined)))))); });
+    const __list7 = __rt.each(() => __rt.pyEnumerate(items()), ([i, item]) => __rt.pyKey(item, "label"), (__item1) => {
       const __el8 = document.createElement("button");
-      __rt.effect(() => __rt.attr(__el8, "class", ("flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-left text-sm transition-colors duration-75 focus:outline-none " + __rt.str((__rt.truthy(__rt.pyGet(__item0.get().at(1), "danger", false)) ? (__rt.eq(__item0.get().at(0), active.get()) ? "bg-red-50 text-red-700" : "text-red-600") : (__rt.eq(__item0.get().at(0), active.get()) ? "bg-zinc-100 text-zinc-950" : "text-zinc-700"))))));
+      __rt.effect(() => __rt.attr(__el8, "class", ("flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-left text-sm transition-colors duration-75 focus:outline-none " + __rt.str((__rt.truthy(__rt.pyGet(__item1.get().at(1), "danger", false)) ? (__rt.eq(__item1.get().at(0), active.get()) ? "bg-red-50 text-red-700" : "text-red-600") : (__rt.eq(__item1.get().at(0), active.get()) ? "bg-zinc-100 text-zinc-950" : "text-zinc-700"))))));
+      __rt.effect(() => __rt.attr(__el8, "id", (__rt.str(menu) + "-" + __rt.str(__item1.get().at(0)))));
       __el8.setAttribute("type", "button");
       __el8.setAttribute("role", "menuitem");
+      __rt.effect(() => __rt.attr(__el8, "aria-keyshortcuts", (__rt.truthy(__rt.pyGet(__item1.get().at(1), "shortcut", "")) ? __rt.pyGet(__item1.get().at(1), "shortcut", "") : null)));
       __el8.setAttribute("tabindex", "-1");
-      __el8.addEventListener("click", () => (set_open(false), on_select(__item0.get().at(1)["label"])));
-      __el8.addEventListener("mouseenter", () => set_active(__item0.get().at(0)));
-      const __show9 = __rt.when(() => __rt.truthy(__rt.pyGet(__item0.get().at(1), "icon", "")), () => {
+      __el8.addEventListener("click", () => (set_open(false), on_select(__rt.pyKey(__item1.get().at(1), "label"))));
+      __el8.addEventListener("mouseenter", () => set_active(__item1.get().at(0)));
+      const __show9 = __rt.when(() => __rt.truthy(__rt.pyGet(__item1.get().at(1), "icon", "")), () => {
         const __el10 = document.createElement("span");
-        __rt.effect(() => __rt.attr(__el10, "class", ("transition-colors " + __rt.str((__rt.truthy(__rt.pyGet(__item0.get().at(1), "danger", false)) ? "opacity-80" : (__rt.eq(__item0.get().at(0), active.get()) ? "text-accent-ink" : "text-zinc-400"))))));
-        const __c11 = Icon({ name: () => __rt.pyGet(__item0.get().at(1), "icon", "") });
+        __rt.effect(() => __rt.attr(__el10, "class", ("transition-colors " + __rt.str((__rt.truthy(__rt.pyGet(__item1.get().at(1), "danger", false)) ? "opacity-80" : (__rt.eq(__item1.get().at(0), active.get()) ? "text-accent-ink" : "text-zinc-400"))))));
+        const __c11 = Icon({ name: () => __rt.pyGet(__item1.get().at(1), "icon", "") });
         __el10.appendChild(__c11);
         return __el10;
       }, null);
@@ -850,14 +1939,15 @@ export function Menu(__props = {}) {
       const __el12 = document.createElement("span");
       __el12.className = "flex-1";
       const __txt13 = document.createTextNode("");
-      __rt.effect(() => { __txt13.data = __rt.str(__item0.get().at(1)["label"]); });
+      __rt.effect(() => { __txt13.data = __rt.str(__rt.pyKey(__item1.get().at(1), "label")); });
       __el12.appendChild(__txt13);
       __el8.appendChild(__el12);
-      const __show14 = __rt.when(() => __rt.truthy(__rt.pyGet(__item0.get().at(1), "shortcut", "")), () => {
+      const __show14 = __rt.when(() => __rt.truthy(__rt.pyGet(__item1.get().at(1), "shortcut", "")), () => {
         const __el15 = document.createElement("kbd");
         __el15.className = "min-w-5 rounded-md bg-white px-1.5 py-px text-center font-sans text-[11px] font-medium text-zinc-500 ring-1 ring-zinc-950/10 shadow-[0_1px_0_rgb(24_24_27/0.08)]";
+        __el15.setAttribute("aria-hidden", "true");
         const __txt16 = document.createTextNode("");
-        __rt.effect(() => { __txt16.data = __rt.str(__rt.pyGet(__item0.get().at(1), "shortcut", "")); });
+        __rt.effect(() => { __txt16.data = __rt.str(__rt.pyGet(__item1.get().at(1), "shortcut", "")); });
         __el15.appendChild(__txt16);
         return __el15;
       }, null);
@@ -871,6 +1961,106 @@ export function Menu(__props = {}) {
   return __el1;
 }
 
+export function Pagination(__props = {}) {
+  const page = __props.page;
+  const pages = __props.pages;
+  const on_change = __props.on_change;
+  const variant = __props.variant ?? (() => "numbers");
+  const siblings = __props.siblings ?? (() => 1);
+  const label = __props.label ?? (() => "Pages");
+  const className = __props.className ?? (() => "");
+
+  const shown = __rt.computed(() => __rt.pyRange(1, (pages() + 1)).filter((n) => ((n === 1) || __rt.eq(n, pages()) || (__rt.pyAbs(__rt.pySub(n, page())) <= siblings()) || ((n === 2) && (__rt.pySub(page(), siblings()) === 3)) || (__rt.eq(n, __rt.pySub(pages(), 1)) && ((page() + siblings()) === __rt.pySub(pages(), 2))))));
+  const first = __rt.computed(() => (page() <= 1));
+  const last = __rt.computed(() => (page() >= pages()));
+
+  const __el1 = document.createElement("nav");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("flex", className())));
+  __rt.effect(() => __rt.attr(__el1, "aria-label", label()));
+  const __el2 = document.createElement("ul");
+  __el2.className = "flex items-center gap-1";
+  const __el3 = document.createElement("li");
+  const __el4 = document.createElement("button");
+  __rt.effect(() => __rt.attr(__el4, "class", (_STEP + ACCENT_RING + (first.get() ? " cursor-not-allowed text-zinc-400" : " text-zinc-700 hover:bg-zinc-950/[0.04] hover:text-zinc-950") + ((variant() === "simple") ? " pr-3 ring-1 ring-zinc-950/10 shadow-xs" : ""))));
+  __el4.setAttribute("type", "button");
+  __el4.setAttribute("aria-label", "Previous page");
+  __rt.effect(() => __rt.attr(__el4, "aria-disabled", (first.get() ? "true" : null)));
+  __el4.addEventListener("click", () => ((!first.get()) ? on_change(__rt.pySub(page(), 1)) : undefined));
+  const __c5 = Icon({ name: () => "chevron-left", size: () => "sm" });
+  __el4.appendChild(__c5);
+  const __el6 = document.createElement("span");
+  __el6.className = "max-sm:sr-only";
+  const __txt7 = document.createTextNode("Previous");
+  __el6.appendChild(__txt7);
+  __el4.appendChild(__el6);
+  __el3.appendChild(__el4);
+  __el2.appendChild(__el3);
+  const __el8 = document.createElement("li");
+  __rt.effect(() => __rt.attr(__el8, "class", ("px-3 text-sm whitespace-nowrap text-zinc-500 tabular-nums " + __rt.str(((variant() === "simple") ? "" : "sm:hidden")))));
+  const __el9 = document.createElement("span");
+  const __txt10 = document.createTextNode("Page ");
+  __el9.appendChild(__txt10);
+  __el8.appendChild(__el9);
+  const __el11 = document.createElement("span");
+  __el11.className = "font-medium text-zinc-900";
+  const __txt12 = document.createTextNode("");
+  __rt.effect(() => { __txt12.data = __rt.str(page()); });
+  __el11.appendChild(__txt12);
+  __el8.appendChild(__el11);
+  const __el13 = document.createElement("span");
+  const __txt14 = document.createTextNode("");
+  __rt.effect(() => { __txt14.data = (" of " + __rt.str(pages())); });
+  __el13.appendChild(__txt14);
+  __el8.appendChild(__el13);
+  __el2.appendChild(__el8);
+  const __show15 = __rt.when(() => (variant() !== "simple"), () => {
+    const __list16 = __rt.each(() => __rt.pyEnumerate(shown.get()), ([i, n]) => __rt.str(n), (__item0) => {
+      const __el17 = document.createElement("li");
+      __el17.className = "flex items-center gap-1 max-sm:hidden";
+      const __show18 = __rt.when(() => ((__item0.get().at(0) > 0) && (__rt.pySub(__item0.get().at(1), __rt.pyAt(shown.get(), __rt.pySub(__item0.get().at(0), 1))) > 1)), () => {
+        const __el19 = document.createElement("span");
+        __el19.className = "grid w-6 place-items-center text-zinc-400";
+        __el19.setAttribute("aria-hidden", "true");
+        const __txt20 = document.createTextNode("…");
+        __el19.appendChild(__txt20);
+        return __el19;
+      }, null);
+      __el17.appendChild(__show18);
+      const __el21 = document.createElement("button");
+      __rt.effect(() => __rt.attr(__el21, "class", ("grid h-9 min-w-9 place-items-center rounded-lg px-2 text-sm tabular-nums transition duration-150 motion-reduce:transition-none " + __rt.str(ACCENT_RING) + __rt.str((__rt.eq(__item0.get().at(1), page()) ? " bg-accent bg-linear-to-b from-white/15 to-transparent font-semibold text-accent-contrast shadow-sm shadow-accent/25 ring-1 ring-accent-strong forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]" : " font-medium text-zinc-600 hover:bg-zinc-950/[0.04] hover:text-zinc-950")))));
+      __el21.setAttribute("type", "button");
+      __rt.effect(() => __rt.attr(__el21, "aria-label", ("Page " + __rt.str(__item0.get().at(1)))));
+      __rt.effect(() => __rt.attr(__el21, "aria-current", (__rt.eq(__item0.get().at(1), page()) ? "page" : null)));
+      __el21.addEventListener("click", () => on_change(__item0.get().at(1)));
+      const __txt22 = document.createTextNode("");
+      __rt.effect(() => { __txt22.data = __rt.str(__item0.get().at(1)); });
+      __el21.appendChild(__txt22);
+      __el17.appendChild(__el21);
+      return __el17;
+    });
+    return __list16;
+  }, null);
+  __el2.appendChild(__show15);
+  const __el23 = document.createElement("li");
+  const __el24 = document.createElement("button");
+  __rt.effect(() => __rt.attr(__el24, "class", (_STEP + ACCENT_RING + (last.get() ? " cursor-not-allowed text-zinc-400" : " text-zinc-700 hover:bg-zinc-950/[0.04] hover:text-zinc-950") + ((variant() === "simple") ? " pl-3 ring-1 ring-zinc-950/10 shadow-xs" : ""))));
+  __el24.setAttribute("type", "button");
+  __el24.setAttribute("aria-label", "Next page");
+  __rt.effect(() => __rt.attr(__el24, "aria-disabled", (last.get() ? "true" : null)));
+  __el24.addEventListener("click", () => ((!last.get()) ? on_change((page() + 1)) : undefined));
+  const __el25 = document.createElement("span");
+  __el25.className = "max-sm:sr-only";
+  const __txt26 = document.createTextNode("Next");
+  __el25.appendChild(__txt26);
+  __el24.appendChild(__el25);
+  const __c27 = Icon({ name: () => "chevron-right", size: () => "sm" });
+  __el24.appendChild(__c27);
+  __el23.appendChild(__el24);
+  __el2.appendChild(__el23);
+  __el1.appendChild(__el2);
+  return __el1;
+}
+
 export function Table(__props = {}) {
   const columns = __props.columns;
   const rows = __props.rows;
@@ -878,47 +2068,66 @@ export function Table(__props = {}) {
   const striped = __props.striped ?? (() => false);
   const cell = __props.cell ?? null;
   const className = __props.className ?? (() => "");
+  const label = __props.label ?? (() => "");
+  const page_size = __props.page_size ?? (() => 0);
 
   const sort_by = __rt.devState("Table.sort_by", "");
   const set_sort_by = (v) => sort_by.set(v);
   const descending = __rt.devState("Table.descending", false);
   const set_descending = (v) => descending.set(v);
+  const page = __rt.devState("Table.page", 1);
+  const set_page = (v) => page.set(v);
+  const pages = __rt.computed(() => (page_size() ? __rt.pyMax(1, __rt.pyFloordiv(__rt.pySub((__rt.len(rows()) + page_size()), 1), page_size())) : 1));
+  const current = __rt.computed(() => __rt.pyMin(page.get(), pages.get()));
+  const start = __rt.computed(() => __rt.pyMul(__rt.pySub(current.get(), 1), page_size()));
+  const end = __rt.computed(() => __rt.pyMin((start.get() + page_size()), __rt.len(rows())));
   const shown = __rt.computed(() => (sort_by.get() ? __rt.sorted(rows(), ((row) => __rt.pyAt(row, sort_by.get())), descending.get()) : rows()));
 
   const __el1 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("overflow-x-auto rounded-2xl " + __rt.str(SURFACE)), className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("relative overflow-x-auto rounded-2xl " + __rt.str(SURFACE)), className())));
   const __el2 = document.createElement("table");
   __el2.className = "w-full border-collapse text-left text-sm";
+  __rt.effect(() => __rt.attr(__el2, "aria-label", (label() ? label() : null)));
   const __el3 = document.createElement("thead");
   __el3.className = "border-b border-zinc-950/[0.06] bg-zinc-50/80";
   const __el4 = document.createElement("tr");
-  const __list5 = __rt.each(() => columns(), (column) => column["key"], (column) => {
+  const __list5 = __rt.each(() => columns(), (column) => __rt.pyKey(column, "key"), (column) => {
     const __el6 = document.createElement("th");
     __rt.effect(() => __rt.attr(__el6, "class", ("px-5 py-3 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase " + __rt.str(((__rt.pyGet(column.get(), "align", "left") === "right") ? "text-right" : "text-left")))));
     __el6.setAttribute("scope", "col");
-    __rt.effect(() => __rt.attr(__el6, "aria-sort", (__rt.eq(column.get()["key"], sort_by.get()) ? (descending.get() ? "descending" : "ascending") : null)));
+    __rt.effect(() => __rt.attr(__el6, "aria-sort", (__rt.eq(__rt.pyKey(column.get(), "key"), sort_by.get()) ? (descending.get() ? "descending" : "ascending") : null)));
     const __show7 = __rt.when(() => __rt.truthy(__rt.pyGet(column.get(), "sortable", true)), () => {
       const __el8 = document.createElement("button");
-      __rt.effect(() => __rt.attr(__el8, "class", ("group -mx-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 uppercase transition hover:text-zinc-950 " + __rt.str(ACCENT_RING) + " " + __rt.str((__rt.eq(column.get()["key"], sort_by.get()) ? "text-zinc-950" : "")))));
+      __rt.effect(() => __rt.attr(__el8, "class", ("group -mx-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 uppercase transition hover:text-zinc-950 " + __rt.str(ACCENT_RING) + " " + __rt.str((__rt.eq(__rt.pyKey(column.get(), "key"), sort_by.get()) ? "text-zinc-950" : "")))));
       __el8.setAttribute("type", "button");
-      __el8.addEventListener("click", () => ((!__rt.eq(sort_by.get(), column.get()["key"])) ? (set_sort_by(column.get()["key"]), set_descending(false)) : ((!descending.get()) ? set_descending(true) : (set_sort_by(""), set_descending(false)))));
+      __el8.addEventListener("click", () => ((!__rt.eq(sort_by.get(), __rt.pyKey(column.get(), "key"))) ? (set_sort_by(__rt.pyKey(column.get(), "key")), set_descending(false), set_page(1)) : ((!descending.get()) ? (set_descending(true), set_page(1)) : (set_sort_by(""), set_descending(false), set_page(1)))));
       const __el9 = document.createElement("span");
       const __txt10 = document.createTextNode("");
-      __rt.effect(() => { __txt10.data = __rt.str(column.get()["label"]); });
+      __rt.effect(() => { __txt10.data = __rt.str(__rt.pyKey(column.get(), "label")); });
       __el9.appendChild(__txt10);
       __el8.appendChild(__el9);
       const __el11 = document.createElement("span");
-      __rt.effect(() => __rt.attr(__el11, "class", ("transition " + __rt.str((__rt.eq(column.get()["key"], sort_by.get()) ? "opacity-100" : "opacity-0 group-hover:opacity-50")))));
-      const __c12 = Icon({ name: () => ((__rt.eq(column.get()["key"], sort_by.get()) && (!descending.get())) ? "chevron-up" : "chevron-down"), size: () => "sm" });
+      __rt.effect(() => __rt.attr(__el11, "class", ("transition " + __rt.str((__rt.eq(__rt.pyKey(column.get(), "key"), sort_by.get()) ? "opacity-100" : "opacity-0 group-hover:opacity-50")))));
+      const __c12 = Icon({ name: () => ((__rt.eq(__rt.pyKey(column.get(), "key"), sort_by.get()) && (!descending.get())) ? "chevron-up" : "chevron-down"), size: () => "sm" });
       __el11.appendChild(__c12);
       __el8.appendChild(__el11);
       return __el8;
     }, () => {
-      const __el13 = document.createElement("span");
-      const __txt14 = document.createTextNode("");
-      __rt.effect(() => { __txt14.data = __rt.str(column.get()["label"]); });
-      __el13.appendChild(__txt14);
-      return __el13;
+      const __show13 = __rt.when(() => __rt.truthy(__rt.pyKey(column.get(), "label")), () => {
+        const __el14 = document.createElement("span");
+        const __txt15 = document.createTextNode("");
+        __rt.effect(() => { __txt15.data = __rt.str(__rt.pyKey(column.get(), "label")); });
+        __el14.appendChild(__txt15);
+        return __el14;
+      }, () => {
+        const __el16 = document.createElement("span");
+        __el16.className = "sr-only";
+        const __txt17 = document.createTextNode("");
+        __rt.effect(() => { __txt17.data = __rt.str(__rt.pyKey(column.get(), "key")); });
+        __el16.appendChild(__txt17);
+        return __el16;
+      });
+      return __show13;
     });
     __el6.appendChild(__show7);
     return __el6;
@@ -926,50 +2135,67 @@ export function Table(__props = {}) {
   __el4.appendChild(__list5);
   __el3.appendChild(__el4);
   __el2.appendChild(__el3);
-  const __el15 = document.createElement("tbody");
-  __el15.className = "divide-y divide-zinc-950/[0.05]";
-  const __list16 = __rt.each(() => shown.get(), null, (row) => {
-    const __el17 = document.createElement("tr");
-    __rt.effect(() => __rt.attr(__el17, "class", ("transition-colors hover:bg-zinc-50/80 hover:shadow-[inset_3px_0_0_var(--color-accent)] " + __rt.str((striped() ? "even:bg-zinc-50/60" : "")))));
-    const __list18 = __rt.each(() => columns(), (column) => column["key"], (column) => {
-      const __el19 = document.createElement("td");
-      __rt.effect(() => __rt.attr(__el19, "class", ("px-5 py-3.5 whitespace-nowrap " + __rt.str(((__rt.pyGet(column.get(), "align", "left") === "right") ? "text-right text-zinc-700 tabular-nums" : (__rt.eq(column.get()["key"], columns().at(0)["key"]) ? "font-medium text-zinc-950" : "text-zinc-600"))))));
-      const __show20 = __rt.when(() => __rt.truthy(cell), () => {
-        const __pick21 = __rt.pick(cell, [{ get: () => row.get() }, { get: () => column.get()["key"] }], () => {
-          const __c22 = TableCell({ column: () => column.get(), row: () => row.get() });
-          return __c22;
+  const __el18 = document.createElement("tbody");
+  __el18.className = "divide-y divide-zinc-950/[0.05]";
+  const __list19 = __rt.each(() => (page_size() ? __rt.pySlice(shown.get(), start.get(), end.get(), null) : shown.get()), null, (row) => {
+    const __el20 = document.createElement("tr");
+    __rt.effect(() => __rt.attr(__el20, "class", ("transition-colors hover:bg-zinc-50/80 hover:shadow-[inset_3px_0_0_var(--color-accent)] " + __rt.str((striped() ? "even:bg-zinc-50/60" : "")))));
+    const __list21 = __rt.each(() => columns(), (column) => __rt.pyKey(column, "key"), (column) => {
+      const __el22 = document.createElement("td");
+      __rt.effect(() => __rt.attr(__el22, "class", ("px-5 py-3.5 whitespace-nowrap " + __rt.str(((__rt.pyGet(column.get(), "align", "left") === "right") ? "text-right text-zinc-700 tabular-nums" : (__rt.eq(__rt.pyKey(column.get(), "key"), __rt.pyKey(__rt.pyPosition(columns(), 0), "key")) ? "font-medium text-zinc-950" : "text-zinc-600"))))));
+      const __show23 = __rt.when(() => __rt.truthy(cell), () => {
+        const __pick24 = __rt.pick(cell, [{ get: () => row.get() }, { get: () => __rt.pyKey(column.get(), "key") }], () => {
+          const __c25 = TableCell({ column: () => column.get(), row: () => row.get() });
+          return __c25;
         });
-        return __pick21;
+        return __pick24;
       }, () => {
-        const __c23 = TableCell({ column: () => column.get(), row: () => row.get() });
-        return __c23;
+        const __c26 = TableCell({ column: () => column.get(), row: () => row.get() });
+        return __c26;
       });
-      __el19.appendChild(__show20);
-      return __el19;
+      __el22.appendChild(__show23);
+      return __el22;
     });
-    __el17.appendChild(__list18);
-    return __el17;
+    __el20.appendChild(__list21);
+    return __el20;
   });
-  __el15.appendChild(__list16);
-  __el2.appendChild(__el15);
+  __el18.appendChild(__list19);
+  __el2.appendChild(__el18);
   __el1.appendChild(__el2);
-  const __show24 = __rt.when(() => (!__rt.truthy(shown.get())), () => {
-    const __el25 = document.createElement("div");
-    __el25.className = "flex flex-col items-center gap-3 px-4 py-14 text-center";
-    const __el26 = document.createElement("span");
-    __el26.className = "flex size-12 items-center justify-center rounded-2xl bg-linear-to-b from-zinc-50 to-zinc-100 text-zinc-400 ring-1 ring-inset ring-zinc-950/5";
-    const __c27 = Icon({ name: () => "search", size: () => "lg" });
-    __el26.appendChild(__c27);
-    __el25.appendChild(__el26);
-    const __el28 = document.createElement("span");
-    __el28.className = "text-sm font-medium text-zinc-500";
-    const __txt29 = document.createTextNode("");
-    __rt.effect(() => { __txt29.data = __rt.str(empty()); });
-    __el28.appendChild(__txt29);
-    __el25.appendChild(__el28);
-    return __el25;
+  const __show27 = __rt.when(() => (!__rt.truthy(shown.get())), () => {
+    const __el28 = document.createElement("div");
+    __el28.className = "flex flex-col items-center gap-3 px-4 py-14 text-center";
+    const __el29 = document.createElement("span");
+    __el29.className = "flex size-12 items-center justify-center rounded-2xl bg-linear-to-b from-zinc-50 to-zinc-100 text-zinc-400 ring-1 ring-inset ring-zinc-950/5";
+    const __c30 = Icon({ name: () => "search", size: () => "lg" });
+    __el29.appendChild(__c30);
+    __el28.appendChild(__el29);
+    const __el31 = document.createElement("span");
+    __el31.className = "text-sm font-medium text-zinc-500";
+    const __txt32 = document.createTextNode("");
+    __rt.effect(() => { __txt32.data = __rt.str(empty()); });
+    __el31.appendChild(__txt32);
+    __el28.appendChild(__el31);
+    return __el28;
   }, null);
-  __el1.appendChild(__show24);
+  __el1.appendChild(__show27);
+  const __show33 = __rt.when(() => (pages.get() > 1), () => {
+    const __el34 = document.createElement("div");
+    __el34.className = "flex flex-wrap items-center justify-between gap-3 border-t border-zinc-950/[0.06] px-5 py-3";
+    const __el35 = document.createElement("span");
+    __el35.className = "text-sm text-zinc-500 tabular-nums";
+    const __txt36 = document.createTextNode("");
+    __rt.effect(() => { __txt36.data = __rt.str(((end.get() > (start.get() + 1)) ? (__rt.str((start.get() + 1)) + "–" + __rt.str(end.get()) + " of " + __rt.str(__rt.len(rows()))) : (__rt.str(end.get()) + " of " + __rt.str(__rt.len(rows()))))); });
+    __el35.appendChild(__txt36);
+    __el34.appendChild(__el35);
+    const __el37 = document.createElement("div");
+    __el37.className = "-my-1";
+    const __c38 = Pagination({ page: () => current.get(), pages: () => pages.get(), on_change: set_page, label: () => (label() ? (__rt.str(label()) + " pages") : "Table pages") });
+    __el37.appendChild(__c38);
+    __el34.appendChild(__el37);
+    return __el34;
+  }, null);
+  __el1.appendChild(__show33);
   return __el1;
 }
 
@@ -981,23 +2207,23 @@ export function TableCell(__props = {}) {
   const __show1 = __rt.when(() => __rt.truthy(__rt.pyGet(column(), "avatar", false)), () => {
     const __el2 = document.createElement("div");
     __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses("flex items-center gap-3", className())));
-    const __c3 = Avatar({ name: () => __rt.str(__rt.pyAt(row(), column()["key"])), size: () => "sm" });
+    const __c3 = Avatar({ name: () => __rt.str(__rt.pyAt(row(), __rt.pyKey(column(), "key"))), size: () => "sm" });
     __el2.appendChild(__c3);
     const __el4 = document.createElement("span");
     const __txt5 = document.createTextNode("");
-    __rt.effect(() => { __txt5.data = __rt.str(__rt.pyAt(row(), column()["key"])); });
+    __rt.effect(() => { __txt5.data = __rt.str(__rt.pyAt(row(), __rt.pyKey(column(), "key"))); });
     __el4.appendChild(__txt5);
     __el2.appendChild(__el4);
     return __el2;
   }, () => {
     const __show6 = __rt.when(() => __rt.truthy(__rt.pyGet(column(), "badge", null)), () => {
-      const __c7 = Badge({ label: () => __rt.str(__rt.pyAt(row(), column()["key"])), tone: () => __rt.pyGet(column()["badge"], __rt.str(__rt.pyAt(row(), column()["key"])), "slate"), dot: () => true, className: () => className() });
+      const __c7 = Badge({ label: () => __rt.str(__rt.pyAt(row(), __rt.pyKey(column(), "key"))), tone: () => __rt.pyGet(__rt.pyKey(column(), "badge"), __rt.str(__rt.pyAt(row(), __rt.pyKey(column(), "key"))), "slate"), dot: () => true, className: () => className() });
       return __c7;
     }, () => {
       const __el8 = document.createElement("span");
       __rt.effect(() => __rt.attr(__el8, "class", className()));
       const __txt9 = document.createTextNode("");
-      __rt.effect(() => { __txt9.data = __rt.str(__rt.pyAt(row(), column()["key"])); });
+      __rt.effect(() => { __txt9.data = __rt.str(__rt.pyAt(row(), __rt.pyKey(column(), "key"))); });
       __el8.appendChild(__txt9);
       return __el8;
     });
@@ -1020,7 +2246,7 @@ export function FileThumbnail(__props = {}) {
     __el3.setAttribute("alt", "");
     return __el3;
   }, () => {
-    const __c4 = Icon({ name: () => "file", size: () => "lg", className: () => ((size() === "fill") ? "size-7 stroke-[1.5]" : "stroke-[1.5]") });
+    const __c4 = _FileIcon({ name: () => "file", classes: () => ((size() === "fill") ? "size-7 stroke-[1.5]" : "size-5 stroke-[1.5]") });
     return __c4;
   });
   __el1.appendChild(__show2);
@@ -1097,6 +2323,25 @@ export function _FileDropArea(__props = {}) {
   return __el1;
 }
 
+export function _FileIcon(__props = {}) {
+  const name = __props.name;
+  const classes = __props.classes;
+
+  const __el1 = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  __rt.effect(() => __rt.attr(__el1, "class", ("shrink-0 " + __rt.str(classes()))));
+  __el1.setAttribute("viewBox", "0 0 24 24");
+  __el1.setAttribute("fill", "none");
+  __el1.setAttribute("stroke", "currentColor");
+  __el1.setAttribute("stroke-width", "2");
+  __el1.setAttribute("stroke-linecap", "round");
+  __el1.setAttribute("stroke-linejoin", "round");
+  __el1.setAttribute("aria-hidden", "true");
+  const __el2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  __rt.effect(() => __rt.attr(__el2, "d", __rt.pyGet(ICONS, name(), "")));
+  __el1.appendChild(__el2);
+  return __el1;
+}
+
 export function _FileMessage(__props = {}) {
   const text = __props.text;
   const className = __props.className ?? (() => "");
@@ -1104,7 +2349,7 @@ export function _FileMessage(__props = {}) {
   const __el1 = document.createElement("span");
   __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("flex items-start gap-1.5 text-xs font-medium text-red-600", className())));
   __el1.setAttribute("role", "alert");
-  const __c2 = Icon({ name: () => "error", size: () => "sm", className: () => "mt-px" });
+  const __c2 = _FileIcon({ name: () => "error", classes: () => "size-3.5 mt-px" });
   __el1.appendChild(__c2);
   const __el3 = document.createElement("span");
   const __txt4 = document.createTextNode("");
@@ -1153,7 +2398,7 @@ export function FilePicker(__props = {}) {
     __rt.dropZone(__el6);
     __el6.addEventListener("dragenter", (__e) => { if (!__rt.dragEdge(__e)) return; set_over((!locked.get())); });
     __el6.addEventListener("dragleave", (__e) => { if (!__rt.dragEdge(__e)) return; set_over(false); });
-    __el6.addEventListener("drop", (__e) => { __e.preventDefault(); const dropped = __rt.dropped(__e); (set_over(false), set_turned_away(file_turned_away(dropped, accept(), max_size())), (__rt.truthy(__rt.and(dropped, () => __rt.and((!locked.get()), () => (!__rt.truthy(file_problem(dropped.at(0), accept(), max_size())))))) ? on_change(dropped.at(0)) : undefined)); });
+    __el6.addEventListener("drop", (__e) => { __e.preventDefault(); const dropped = __rt.dropped(__e); (set_over(false), set_turned_away(file_turned_away(dropped, accept(), max_size())), (__rt.truthy(__rt.and(dropped, () => __rt.and((!locked.get()), () => (!__rt.truthy(file_problem(__rt.pyPosition(dropped, 0), accept(), max_size())))))) ? on_change(__rt.pyPosition(dropped, 0)) : undefined)); });
     const __c7 = _FileDropArea({ action: () => "Choose a file", rest: () => "or drag it here", hint: () => hint(), over: () => over.get(), compact: () => false, invalid: () => __rt.truthy(message.get()), disabled: () => locked.get(), children: () => {
       const __list8 = __rt.each(() => [picks.get()], (n) => __rt.str(n), (n) => {
         const __el9 = document.createElement("input");
@@ -1163,7 +2408,7 @@ export function FilePicker(__props = {}) {
         __rt.effect(() => __rt.attr(__el9, "disabled", locked.get()));
         __rt.effect(() => __rt.attr(__el9, "aria-label", (label() ? label() : "Choose a file")));
         __rt.effect(() => __rt.attr(__el9, "aria-invalid", (message.get() ? "true" : null)));
-        __el9.addEventListener("change", (__e) => { const chosen = __rt.files(__e); (set_picks((picks.get() + 1)), set_turned_away(file_turned_away(chosen, accept(), max_size())), (__rt.truthy(__rt.and(chosen, () => (!__rt.truthy(file_problem(chosen.at(0), accept(), max_size()))))) ? on_change(chosen.at(0)) : undefined)); });
+        __el9.addEventListener("change", (__e) => { const chosen = __rt.files(__e); (set_picks((picks.get() + 1)), set_turned_away(file_turned_away(chosen, accept(), max_size())), (__rt.truthy(__rt.and(chosen, () => (!__rt.truthy(file_problem(__rt.pyPosition(chosen, 0), accept(), max_size()))))) ? on_change(__rt.pyPosition(chosen, 0)) : undefined)); });
         return __el9;
       });
       return __list8;
@@ -1176,16 +2421,16 @@ export function FilePicker(__props = {}) {
     __rt.dropZone(__el10);
     __el10.addEventListener("dragenter", (__e) => { if (!__rt.dragEdge(__e)) return; set_over((!locked.get())); });
     __el10.addEventListener("dragleave", (__e) => { if (!__rt.dragEdge(__e)) return; set_over(false); });
-    __el10.addEventListener("drop", (__e) => { __e.preventDefault(); const dropped = __rt.dropped(__e); (set_over(false), set_turned_away(file_turned_away(dropped, accept(), max_size())), (__rt.truthy(__rt.and(dropped, () => __rt.and((!locked.get()), () => (!__rt.truthy(file_problem(dropped.at(0), accept(), max_size())))))) ? on_change(dropped.at(0)) : undefined)); });
+    __el10.addEventListener("drop", (__e) => { __e.preventDefault(); const dropped = __rt.dropped(__e); (set_over(false), set_turned_away(file_turned_away(dropped, accept(), max_size())), (__rt.truthy(__rt.and(dropped, () => __rt.and((!locked.get()), () => (!__rt.truthy(file_problem(__rt.pyPosition(dropped, 0), accept(), max_size())))))) ? on_change(__rt.pyPosition(dropped, 0)) : undefined)); });
     const __c11 = FileThumbnail({ file: () => file() });
     __el10.appendChild(__c11);
     const __el12 = document.createElement("div");
     __el12.className = "flex min-w-0 flex-1 flex-col gap-0.5 contain-inline-size";
     const __el13 = document.createElement("span");
     __el13.className = "truncate text-sm font-medium text-zinc-900";
-    __rt.effect(() => __rt.attr(__el13, "title", file()["name"]));
+    __rt.effect(() => __rt.attr(__el13, "title", __rt.pyKey(file(), "name")));
     const __txt14 = document.createTextNode("");
-    __rt.effect(() => { __txt14.data = __rt.str(file()["name"]); });
+    __rt.effect(() => { __txt14.data = __rt.str(__rt.pyKey(file(), "name")); });
     __el13.appendChild(__txt14);
     __el12.appendChild(__el13);
     const __show15 = __rt.when(() => uploading(), () => {
@@ -1197,68 +2442,71 @@ export function FilePicker(__props = {}) {
       __rt.effect(() => { __txt18.data = ("Uploading… " + __rt.str(__rt.pyRound(__rt.pyMin(__rt.pyMax(progress(), 0), 100))) + "%"); });
       __el17.appendChild(__txt18);
       __el16.appendChild(__el17);
-      const __c19 = Progress({ value: () => progress(), className: () => "[&_[role=progressbar]]:h-1" });
-      __el16.appendChild(__c19);
+      const __el19 = document.createElement("span");
+      __el19.className = "block [&_[role=progressbar]]:h-1";
+      const __c20 = Progress({ value: () => progress() });
+      __el19.appendChild(__c20);
+      __el16.appendChild(__el19);
       return __el16;
     }, () => {
-      const __el20 = document.createElement("span");
-      __el20.className = "flex items-center gap-1.5 text-xs text-zinc-500";
       const __el21 = document.createElement("span");
-      __el21.className = "tabular-nums";
-      const __txt22 = document.createTextNode("");
-      __rt.effect(() => { __txt22.data = __rt.str(file_size_label(file()["size"])); });
-      __el21.appendChild(__txt22);
-      __el20.appendChild(__el21);
-      const __el23 = document.createElement("span");
-      __el23.setAttribute("aria-hidden", "true");
-      const __txt24 = document.createTextNode("·");
-      __el23.appendChild(__txt24);
-      __el20.appendChild(__el23);
-      const __el25 = document.createElement("span");
-      const __show26 = __rt.when(() => (file_extension(file()) !== "FILE"), () => {
-        const __txt27 = document.createTextNode("");
-        __rt.effect(() => { __txt27.data = __rt.str(file_extension(file())); });
-        return __txt27;
-      }, () => {
-        const __txt28 = document.createTextNode("File");
+      __el21.className = "flex items-center gap-1.5 text-xs text-zinc-500";
+      const __el22 = document.createElement("span");
+      __el22.className = "tabular-nums";
+      const __txt23 = document.createTextNode("");
+      __rt.effect(() => { __txt23.data = __rt.str(file_size_label(__rt.pyKey(file(), "size"))); });
+      __el22.appendChild(__txt23);
+      __el21.appendChild(__el22);
+      const __el24 = document.createElement("span");
+      __el24.setAttribute("aria-hidden", "true");
+      const __txt25 = document.createTextNode("·");
+      __el24.appendChild(__txt25);
+      __el21.appendChild(__el24);
+      const __el26 = document.createElement("span");
+      const __show27 = __rt.when(() => (file_extension(file()) !== "FILE"), () => {
+        const __txt28 = document.createTextNode("");
+        __rt.effect(() => { __txt28.data = __rt.str(file_extension(file())); });
         return __txt28;
+      }, () => {
+        const __txt29 = document.createTextNode("File");
+        return __txt29;
       });
-      __el25.appendChild(__show26);
-      __el20.appendChild(__el25);
-      return __el20;
+      __el26.appendChild(__show27);
+      __el21.appendChild(__el26);
+      return __el21;
     });
     __el12.appendChild(__show15);
     __el10.appendChild(__el12);
-    const __el29 = document.createElement("label");
-    __rt.effect(() => __rt.attr(__el29, "class", ("relative inline-flex h-8 shrink-0 items-center rounded-lg px-2.5 text-xs font-medium text-zinc-700 ring-1 ring-zinc-950/10 transition duration-150 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent/50 " + __rt.str((locked.get() ? "pointer-events-none opacity-40" : "cursor-pointer hover:bg-zinc-50 hover:text-zinc-950")))));
-    const __txt30 = document.createTextNode("Replace");
-    __el29.appendChild(__txt30);
-    const __el31 = document.createElement("input");
-    __el31.className = "sr-only";
-    __el31.setAttribute("type", "file");
-    __rt.effect(() => __rt.attr(__el31, "accept", accept()));
-    __rt.effect(() => __rt.attr(__el31, "disabled", locked.get()));
-    __rt.effect(() => __rt.attr(__el31, "aria-label", ("Replace " + __rt.str(file()["name"]))));
-    __el31.addEventListener("change", (__e) => { const chosen = __rt.files(__e); (set_turned_away(file_turned_away(chosen, accept(), max_size())), (__rt.truthy(__rt.and(chosen, () => (!__rt.truthy(file_problem(chosen.at(0), accept(), max_size()))))) ? on_change(chosen.at(0)) : undefined)); });
-    __el29.appendChild(__el31);
-    __el10.appendChild(__el29);
-    const __el32 = document.createElement("button");
-    __rt.attr(__el32, "class", ("flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 transition duration-150 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40 " + __rt.str(ACCENT_RING)));
-    __el32.setAttribute("type", "button");
-    __rt.effect(() => __rt.attr(__el32, "aria-label", ("Remove " + __rt.str(file()["name"]))));
+    const __el30 = document.createElement("label");
+    __rt.effect(() => __rt.attr(__el30, "class", ("relative inline-flex h-8 shrink-0 items-center rounded-lg px-2.5 text-xs font-medium text-zinc-700 ring-1 ring-zinc-950/10 transition duration-150 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent/50 " + __rt.str((locked.get() ? "pointer-events-none opacity-40" : "cursor-pointer hover:bg-zinc-50 hover:text-zinc-950")))));
+    const __txt31 = document.createTextNode("Replace");
+    __el30.appendChild(__txt31);
+    const __el32 = document.createElement("input");
+    __el32.className = "sr-only";
+    __el32.setAttribute("type", "file");
+    __rt.effect(() => __rt.attr(__el32, "accept", accept()));
     __rt.effect(() => __rt.attr(__el32, "disabled", locked.get()));
-    __el32.addEventListener("click", () => (set_turned_away(""), on_change(null)));
-    const __c33 = Icon({ name: () => "x" });
-    __el32.appendChild(__c33);
-    __el10.appendChild(__el32);
+    __rt.effect(() => __rt.attr(__el32, "aria-label", ("Replace " + __rt.str(__rt.pyKey(file(), "name")))));
+    __el32.addEventListener("change", (__e) => { const chosen = __rt.files(__e); (set_turned_away(file_turned_away(chosen, accept(), max_size())), (__rt.truthy(__rt.and(chosen, () => (!__rt.truthy(file_problem(__rt.pyPosition(chosen, 0), accept(), max_size()))))) ? on_change(__rt.pyPosition(chosen, 0)) : undefined)); });
+    __el30.appendChild(__el32);
+    __el10.appendChild(__el30);
+    const __el33 = document.createElement("button");
+    __rt.attr(__el33, "class", ("flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-500 transition duration-150 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40 " + __rt.str(ACCENT_RING)));
+    __el33.setAttribute("type", "button");
+    __rt.effect(() => __rt.attr(__el33, "aria-label", ("Remove " + __rt.str(__rt.pyKey(file(), "name")))));
+    __rt.effect(() => __rt.attr(__el33, "disabled", locked.get()));
+    __el33.addEventListener("click", () => (set_turned_away(""), on_change(null)));
+    const __c34 = Icon({ name: () => "x" });
+    __el33.appendChild(__c34);
+    __el10.appendChild(__el33);
     return __el10;
   });
   __el1.appendChild(__show5);
-  const __show34 = __rt.when(() => message.get(), () => {
-    const __c35 = _FileMessage({ text: () => message.get() });
-    return __c35;
+  const __show35 = __rt.when(() => message.get(), () => {
+    const __c36 = _FileMessage({ text: () => message.get() });
+    return __c36;
   }, null);
-  __el1.appendChild(__show34);
+  __el1.appendChild(__show35);
   return __el1;
 }
 
@@ -1353,7 +2601,7 @@ export function MultiFilePicker(__props = {}) {
     const __el19 = document.createElement("ul");
     __rt.effect(() => __rt.attr(__el19, "class", ((view() === "grid") ? "grid grid-cols-3 gap-2 sm:grid-cols-4" : "flex flex-col gap-2")));
     __el19.setAttribute("aria-label", "Files picked");
-    const __list20 = __rt.each(() => files(), (f) => (__rt.str(f["name"]) + ":" + __rt.str(f["size"])), (f) => {
+    const __list20 = __rt.each(() => files(), (f) => (__rt.str(__rt.pyKey(f, "name")) + ":" + __rt.str(__rt.pyKey(f, "size"))), (f) => {
       const __el21 = document.createElement("li");
       __rt.effect(() => __rt.attr(__el21, "class", ((view() === "grid") ? "group/tile relative aspect-square overflow-hidden rounded-xl ring-1 ring-zinc-950/[0.07] transition duration-300 ease-out starting:scale-95 starting:opacity-0 motion-reduce:transition-none" : (__rt.str(SURFACE) + " flex items-center gap-3 rounded-xl p-2 pr-2.5 transition duration-300 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"))));
       const __show22 = __rt.when(() => (view() === "grid"), () => {
@@ -1370,13 +2618,13 @@ export function MultiFilePicker(__props = {}) {
         const __el27 = document.createElement("span");
         __el27.className = "block truncate text-[11px] font-medium text-white";
         const __txt28 = document.createTextNode("");
-        __rt.effect(() => { __txt28.data = __rt.str(f.get()["name"]); });
+        __rt.effect(() => { __txt28.data = __rt.str(__rt.pyKey(f.get(), "name")); });
         __el27.appendChild(__txt28);
         __el26.appendChild(__el27);
         const __el29 = document.createElement("span");
         __el29.className = "block text-[10px] tabular-nums text-white/70";
         const __txt30 = document.createTextNode("");
-        __rt.effect(() => { __txt30.data = __rt.str(file_size_label(f.get()["size"])); });
+        __rt.effect(() => { __txt30.data = __rt.str(file_size_label(__rt.pyKey(f.get(), "size"))); });
         __el29.appendChild(__txt30);
         __el26.appendChild(__el29);
         return __el26;
@@ -1385,26 +2633,26 @@ export function MultiFilePicker(__props = {}) {
         __el31.className = "flex min-w-0 flex-1 flex-col gap-0.5 contain-inline-size";
         const __el32 = document.createElement("span");
         __el32.className = "truncate text-sm font-medium text-zinc-900";
-        __rt.effect(() => __rt.attr(__el32, "title", f.get()["name"]));
+        __rt.effect(() => __rt.attr(__el32, "title", __rt.pyKey(f.get(), "name")));
         const __txt33 = document.createTextNode("");
-        __rt.effect(() => { __txt33.data = __rt.str(f.get()["name"]); });
+        __rt.effect(() => { __txt33.data = __rt.str(__rt.pyKey(f.get(), "name")); });
         __el32.appendChild(__txt33);
         __el31.appendChild(__el32);
         const __el34 = document.createElement("span");
         __el34.className = "text-xs tabular-nums text-zinc-500";
         const __txt35 = document.createTextNode("");
-        __rt.effect(() => { __txt35.data = (__rt.str(file_size_label(f.get()["size"])) + " · " + __rt.str(((file_extension(f.get()) !== "FILE") ? file_extension(f.get()) : "File"))); });
+        __rt.effect(() => { __txt35.data = (__rt.str(file_size_label(__rt.pyKey(f.get(), "size"))) + " · " + __rt.str(((file_extension(f.get()) !== "FILE") ? file_extension(f.get()) : "File"))); });
         __el34.appendChild(__txt35);
         __el31.appendChild(__el34);
         return __el31;
       });
       __el21.appendChild(__show25);
       const __el36 = document.createElement("button");
-      __rt.effect(() => __rt.attr(__el36, "class", (((view() === "grid") ? "absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-full bg-zinc-950/55 text-white backdrop-blur-sm transition duration-150 hover:bg-red-600 sm:opacity-0 sm:group-hover/tile:opacity-100 focus-visible:opacity-100 disabled:invisible " : "flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 transition duration-150 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40 ") + ACCENT_RING)));
+      __rt.effect(() => __rt.attr(__el36, "class", (((view() === "grid") ? "absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-full bg-zinc-950/55 text-white backdrop-blur-sm transition duration-150 hover:bg-red-600 sm:opacity-0 sm:group-hover/tile:opacity-100 focus-visible:opacity-100 disabled:invisible " : "flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-500 transition duration-150 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40 ") + ACCENT_RING)));
       __el36.setAttribute("type", "button");
-      __rt.effect(() => __rt.attr(__el36, "aria-label", ("Remove " + __rt.str(f.get()["name"]))));
+      __rt.effect(() => __rt.attr(__el36, "aria-label", ("Remove " + __rt.str(__rt.pyKey(f.get(), "name")))));
       __rt.effect(() => __rt.attr(__el36, "disabled", locked.get()));
-      __el36.addEventListener("click", () => (set_turned_away(""), on_change(files().filter((g) => (!(__rt.eq(g["name"], f.get()["name"]) && __rt.eq(g["size"], f.get()["size"])))))));
+      __el36.addEventListener("click", () => (set_turned_away(""), on_change(files().filter((g) => (!(__rt.eq(__rt.pyKey(g, "name"), __rt.pyKey(f.get(), "name")) && __rt.eq(__rt.pyKey(g, "size"), __rt.pyKey(f.get(), "size"))))))));
       const __c37 = Icon({ name: () => "x", size: () => "sm" });
       __el36.appendChild(__c37);
       __el21.appendChild(__el36);
@@ -1419,6 +2667,525 @@ export function MultiFilePicker(__props = {}) {
     return __c39;
   }, null);
   __el1.appendChild(__show38);
+  return __el1;
+}
+
+export function AudioPlayer(__props = {}) {
+  const src = __props.src;
+  const title = __props.title ?? (() => "");
+  const subtitle = __props.subtitle ?? (() => "");
+  const autoplay = __props.autoplay ?? (() => false);
+  const on_ended = __props.on_ended ?? null;
+  const className = __props.className ?? (() => "");
+
+  const playing = __rt.devState("AudioPlayer.playing", autoplay());
+  const set_playing = (v) => playing.set(v);
+  const at = __rt.devState("AudioPlayer.at", 0.0);
+  const set_at = (v) => at.set(v);
+  const length = __rt.devState("AudioPlayer.length", 0.0);
+  const set_length = (v) => length.set(v);
+  const muted = __rt.devState("AudioPlayer.muted", false);
+  const set_muted = (v) => muted.set(v);
+  const problem = __rt.devState("AudioPlayer.problem", "");
+  const set_problem = (v) => problem.set(v);
+  const part = __rt.computed(() => ((length.get() > 0) ? __rt.pyMul(__rt.pyMin(__rt.pyDiv(at.get(), length.get()), 1.0), 100) : 0));
+  function failed(why) {
+    set_problem((__rt.pyStartswith(why, "The browser wouldn't start") ? "" : why));
+    return null;
+  }
+
+  const __el1 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses((__rt.str(SURFACE) + " flex w-full max-w-md items-center gap-4 rounded-2xl p-4"), className())));
+  const __el2 = document.createElement("audio");
+  __rt.effect(() => __rt.attr(__el2, "src", __rt.appUrl(src())));
+  __el2.setAttribute("preload", "metadata");
+  __rt.effect(() => { __el2.muted = __rt.truthy(muted.get()); });
+  __el2.addEventListener("play", () => set_playing(true));
+  __el2.addEventListener("pause", () => set_playing(false));
+  __el2.addEventListener("timeupdate", (__e) => { if (set_at) set_at(__rt.media(__e)); });
+  __el2.addEventListener("loadedmetadata", (__e) => { const seconds = __rt.media(__e); set_length(__rt.or(seconds, () => 0.0)); });
+  __el2.addEventListener("ended", () => { if (on_ended) on_ended(); });
+  __el2.addEventListener("error", (__e) => { if (!__rt.mediaFailed(__e)) return; if (failed) failed(__rt.mediaError(__e)); }, true);
+  __rt.effect(() => __rt.mediaPaused(__el2, (!playing.get())));
+  __rt.effect(() => __rt.mediaSeek(__el2, at.get()));
+  __el1.appendChild(__el2);
+  const __el3 = document.createElement("button");
+  __rt.attr(__el3, "class", ("grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-accent text-accent-contrast shadow-md shadow-accent/25 transition hover:brightness-110 active:scale-95 motion-reduce:transition-none " + __rt.str(ACCENT_RING)));
+  __el3.setAttribute("type", "button");
+  __rt.effect(() => __rt.attr(__el3, "aria-label", ((playing.get() ? "Pause " : "Play ") + (title() ? title() : "audio"))));
+  __el3.addEventListener("click", () => set_playing((!playing.get())));
+  const __c4 = Icon({ name: () => (playing.get() ? "pause" : "play"), size: () => "lg", className: () => "fill-current" });
+  __el3.appendChild(__c4);
+  __el1.appendChild(__el3);
+  const __el5 = document.createElement("div");
+  __el5.className = "flex min-w-0 flex-1 flex-col gap-1.5";
+  const __show6 = __rt.when(() => (title() || subtitle()), () => {
+    const __el7 = document.createElement("div");
+    __el7.className = "flex min-w-0 items-baseline gap-2";
+    const __show8 = __rt.when(() => title(), () => {
+      const __el9 = document.createElement("span");
+      __el9.className = "truncate text-sm font-medium text-zinc-900";
+      const __txt10 = document.createTextNode("");
+      __rt.effect(() => { __txt10.data = __rt.str(title()); });
+      __el9.appendChild(__txt10);
+      return __el9;
+    }, null);
+    __el7.appendChild(__show8);
+    const __show11 = __rt.when(() => subtitle(), () => {
+      const __el12 = document.createElement("span");
+      __el12.className = "truncate text-xs text-zinc-500";
+      const __txt13 = document.createTextNode("");
+      __rt.effect(() => { __txt13.data = __rt.str(subtitle()); });
+      __el12.appendChild(__txt13);
+      return __el12;
+    }, null);
+    __el7.appendChild(__show11);
+    return __el7;
+  }, null);
+  __el5.appendChild(__show6);
+  const __el14 = document.createElement("div");
+  __el14.className = "relative flex h-[18px] items-center";
+  const __el15 = document.createElement("div");
+  __el15.className = "absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-zinc-950/[0.08] forced-colors:border forced-colors:border-[color:CanvasText]";
+  const __el16 = document.createElement("div");
+  __el16.className = "h-full rounded-full bg-accent forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText]";
+  __rt.effect(() => __rt.attr(__el16, "style", ("width: calc(" + __rt.str(part.get()) + "% + " + __rt.floatStr(__rt.pySub(9, __rt.pyDiv(__rt.pyMul(part.get(), 18), 100))) + "px)")));
+  __el15.appendChild(__el16);
+  __el14.appendChild(__el15);
+  const __el17 = document.createElement("input");
+  __rt.attr(__el17, "class", ("relative m-0 h-[18px] w-full cursor-pointer appearance-none bg-transparent focus:outline-none disabled:cursor-default [&::-webkit-slider-runnable-track]:h-full [&::-moz-range-track]:h-full [&::-moz-range-track]:bg-transparent " + __rt.str(_THUMB) + " [&::-webkit-slider-thumb]:size-[14px] [&::-moz-range-thumb]:size-[14px] [&::-moz-range-thumb]:border-0 [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_rgb(24_24_27/0.12),0_1px_3px_rgb(24_24_27/0.2)] [&::-moz-range-thumb]:shadow-[0_0_0_1px_rgb(24_24_27/0.12),0_1px_3px_rgb(24_24_27/0.2)] hover:[&::-webkit-slider-thumb]:scale-110 hover:[&::-moz-range-thumb]:scale-110"));
+  __el17.setAttribute("type", "range");
+  __el17.setAttribute("min", "0");
+  __rt.effect(() => __rt.attr(__el17, "max", length.get()));
+  __el17.setAttribute("step", "0.1");
+  __rt.effect(() => __rt.attr(__el17, "value", at.get()));
+  __rt.effect(() => __rt.attr(__el17, "disabled", (length.get() <= 0)));
+  __rt.effect(() => __rt.attr(__el17, "aria-label", (title() ? title() : "Position")));
+  __rt.effect(() => __rt.attr(__el17, "aria-valuetext", (__rt.str(_media_clock(at.get())) + " of " + __rt.str(_media_clock(length.get())))));
+  __el17.addEventListener("input", (__e) => { const moved = __rt.value(__e); set_at(__rt.pyFloat(moved)); });
+  __el14.appendChild(__el17);
+  __el5.appendChild(__el14);
+  const __el18 = document.createElement("div");
+  __el18.className = "flex justify-between font-mono text-[11px] tabular-nums text-zinc-500";
+  __el18.setAttribute("aria-hidden", "true");
+  const __el19 = document.createElement("span");
+  const __txt20 = document.createTextNode("");
+  __rt.effect(() => { __txt20.data = __rt.str(_media_clock(at.get())); });
+  __el19.appendChild(__txt20);
+  __el18.appendChild(__el19);
+  const __el21 = document.createElement("span");
+  const __show22 = __rt.when(() => (length.get() > 0), () => {
+    const __txt23 = document.createTextNode("");
+    __rt.effect(() => { __txt23.data = __rt.str(_media_clock(length.get())); });
+    return __txt23;
+  }, () => {
+    const __txt24 = document.createTextNode("–:––");
+    return __txt24;
+  });
+  __el21.appendChild(__show22);
+  __el18.appendChild(__el21);
+  __el5.appendChild(__el18);
+  const __show25 = __rt.when(() => problem.get(), () => {
+    const __el26 = document.createElement("p");
+    __el26.className = "text-xs text-red-700";
+    __el26.setAttribute("role", "alert");
+    const __txt27 = document.createTextNode("");
+    __rt.effect(() => { __txt27.data = __rt.str(problem.get()); });
+    __el26.appendChild(__txt27);
+    return __el26;
+  }, null);
+  __el5.appendChild(__show25);
+  __el1.appendChild(__el5);
+  const __el28 = document.createElement("button");
+  __rt.attr(__el28, "class", ("grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-zinc-500 transition hover:bg-zinc-950/[0.05] hover:text-zinc-900 " + __rt.str(ACCENT_RING)));
+  __el28.setAttribute("type", "button");
+  __el28.setAttribute("aria-label", "Mute");
+  __rt.effect(() => __rt.attr(__el28, "aria-pressed", (muted.get() ? "true" : "false")));
+  __el28.addEventListener("click", () => set_muted((!muted.get())));
+  const __c29 = Icon({ name: () => (muted.get() ? "volume-off" : "volume") });
+  __el28.appendChild(__c29);
+  __el1.appendChild(__el28);
+  return __el1;
+}
+
+export function _VideoGlyph(__props = {}) {
+  const d = __props.d;
+  const solid = __props.solid ?? (() => true);
+  const size = __props.size ?? (() => "size-5");
+
+  const __el1 = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  __rt.effect(() => __rt.attr(__el1, "class", ("shrink-0 " + __rt.str(size()))));
+  __el1.setAttribute("viewBox", "0 0 24 24");
+  __el1.setAttribute("aria-hidden", "true");
+  const __show2 = __rt.when(() => solid(), () => {
+    const __el3 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    __rt.effect(() => __rt.attr(__el3, "d", d()));
+    __el3.setAttribute("fill", "currentColor");
+    return __el3;
+  }, () => {
+    const __el4 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    __rt.effect(() => __rt.attr(__el4, "d", d()));
+    __el4.setAttribute("fill", "none");
+    __el4.setAttribute("stroke", "currentColor");
+    __el4.setAttribute("stroke-width", "2");
+    __el4.setAttribute("stroke-linecap", "round");
+    __el4.setAttribute("stroke-linejoin", "round");
+    return __el4;
+  });
+  __el1.appendChild(__show2);
+  return __el1;
+}
+
+export function VideoPlayer(__props = {}) {
+  const src = __props.src;
+  const poster = __props.poster ?? (() => "");
+  const title = __props.title ?? (() => "");
+  const captions = __props.captions ?? (() => "");
+  const captions_label = __props.captions_label ?? (() => "English");
+  const captions_lang = __props.captions_lang ?? (() => "en");
+  const chapters = __props.chapters ?? (() => []);
+  const on_ended = __props.on_ended ?? null;
+  const className = __props.className ?? (() => "");
+
+  const ids = __rt.uniqueId("video");
+  const playing = __rt.devState("VideoPlayer.playing", false);
+  const set_playing = (v) => playing.set(v);
+  const at = __rt.devState("VideoPlayer.at", 0.0);
+  const set_at = (v) => at.set(v);
+  const volume = __rt.devState("VideoPlayer.volume", 1.0);
+  const set_volume = (v) => volume.set(v);
+  const muted = __rt.devState("VideoPlayer.muted", false);
+  const set_muted = (v) => muted.set(v);
+  const speed = __rt.devState("VideoPlayer.speed", "1");
+  const set_speed = (v) => speed.set(v);
+  const length = __rt.devState("VideoPlayer.length", 0.0);
+  const set_length = (v) => length.set(v);
+  const problem = __rt.devState("VideoPlayer.problem", "");
+  const set_problem = (v) => problem.set(v);
+  const listing = __rt.devState("VideoPlayer.listing", false);
+  const set_listing = (v) => listing.set(v);
+  const marks = __rt.computed(() => (__rt.truthy(chapters()) ? chapters() : [({"start": 0.0, "title": ""})]));
+  const now = __rt.computed(() => _chapter_at(marks.get(), at.get()));
+  const name = __rt.computed(() => (title() ? title() : "Video"));
+  const button_look = __rt.computed(() => "size-8 shrink-0 cursor-pointer place-items-center rounded-full text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white @md:size-9");
+  const control = __rt.computed(() => ("grid " + __rt.str(button_look.get())));
+  const skip = __rt.computed(() => ("hidden @xs:grid " + __rt.str(button_look.get())));
+  function go_to(seconds) {
+    set_at(__rt.pyMin(__rt.pyMax(0.0, seconds), length.get()));
+    return null;
+  }
+  function key(pressed) {
+    if (((pressed === " ") || (pressed === "k"))) {
+      set_playing((!playing.get()));
+    } else if ((pressed === "ArrowLeft")) {
+      go_to(__rt.pySub(at.get(), _VIDEO_SKIP));
+    } else if ((pressed === "ArrowRight")) {
+      go_to((at.get() + _VIDEO_SKIP));
+    } else if ((pressed === "m")) {
+      set_muted((!muted.get()));
+    }
+    return null;
+  }
+  function loudness(level) {
+    set_volume(__rt.pyDiv(level, 100));
+    set_muted(false);
+    return null;
+  }
+  function play_chapter(index) {
+    set_at(__rt.pyKey(__rt.pyAt(marks.get(), index), "start"));
+    set_playing(true);
+    set_listing(false);
+    return null;
+  }
+  function close_list() {
+    set_listing(false);
+    __rt.focus((__rt.str(ids) + "-chapters"));
+    return null;
+  }
+  function clicked() {
+    if (listing.get()) {
+      set_listing(false);
+    } else {
+      set_playing((!playing.get()));
+    }
+    return null;
+  }
+  function failed(why) {
+    set_problem((__rt.pyStartswith(why, "The browser wouldn't start") ? "" : why));
+    return null;
+  }
+
+  const __el1 = document.createElement("section");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("@container group/player relative w-full overflow-hidden rounded-2xl bg-black text-white shadow-xl ring-1 ring-zinc-950/10 forced-colors:border", className())));
+  __rt.effect(() => __rt.attr(__el1, "aria-label", name.get()));
+  __el1.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const pressed = __rt.value(__e); (((pressed === "Escape") && listing.get()) ? close_list() : undefined); });
+  const __el2 = document.createElement("video");
+  __el2.className = "block aspect-video w-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white [&::-webkit-media-text-track-container]:[transform:translateY(-4rem)] @md:[&::-webkit-media-text-track-container]:[transform:translateY(-4.5rem)]";
+  __rt.effect(() => __rt.attr(__el2, "poster", __rt.appUrl((poster() ? poster() : null))));
+  __rt.effect(() => __rt.attr(__el2, "crossorigin", (captions() ? "anonymous" : null)));
+  __el2.setAttribute("preload", "metadata");
+  __el2.setAttribute("playsinline", "");
+  __el2.setAttribute("tabindex", "0");
+  __rt.effect(() => __rt.attr(__el2, "aria-label", (__rt.str(name.get()) + ". Space plays and pauses, the arrow keys skip 10 seconds, M mutes.")));
+  __rt.effect(() => { __el2.muted = __rt.truthy(muted.get()); });
+  __el2.addEventListener("play", () => set_playing(true));
+  __el2.addEventListener("pause", () => set_playing(false));
+  __el2.addEventListener("timeupdate", (__e) => { if (set_at) set_at(__rt.media(__e)); });
+  __el2.addEventListener("loadedmetadata", (__e) => { const seconds = __rt.media(__e); set_length(__rt.or(seconds, () => 0.0)); });
+  __el2.addEventListener("ended", () => { if (on_ended) on_ended(); });
+  __el2.addEventListener("error", (__e) => { if (!__rt.mediaFailed(__e)) return; if (failed) failed(__rt.mediaError(__e)); }, true);
+  __el2.addEventListener("click", () => { if (clicked) clicked(); });
+  __el2.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); if (key) key(__rt.value(__e)); });
+  const __el3 = document.createElement("source");
+  __rt.effect(() => __rt.attr(__el3, "src", __rt.appUrl(src())));
+  __el2.appendChild(__el3);
+  const __show4 = __rt.when(() => captions(), () => {
+    const __el5 = document.createElement("track");
+    __el5.setAttribute("kind", "captions");
+    __rt.effect(() => __rt.attr(__el5, "src", __rt.appUrl(captions())));
+    __rt.effect(() => __rt.attr(__el5, "srclang", captions_lang()));
+    __rt.effect(() => __rt.attr(__el5, "label", captions_label()));
+    __el5.setAttribute("default", "");
+    return __el5;
+  }, null);
+  __el2.appendChild(__show4);
+  __rt.effect(() => __rt.mediaPaused(__el2, (!playing.get())));
+  __rt.effect(() => __rt.mediaSeek(__el2, at.get()));
+  __rt.effect(() => __rt.mediaVolume(__el2, volume.get()));
+  __rt.effect(() => __rt.mediaSpeed(__el2, __rt.pyFloat(speed.get())));
+  __el1.appendChild(__el2);
+  const __show6 = __rt.when(() => ((!playing.get()) && (!problem.get()) && (!listing.get())), () => {
+    const __el7 = document.createElement("div");
+    __el7.className = "pointer-events-none absolute inset-x-0 top-0 bottom-14 grid place-items-center @md:bottom-0";
+    __el7.setAttribute("aria-hidden", "true");
+    const __el8 = document.createElement("span");
+    __el8.className = "grid size-12 place-items-center rounded-full bg-white/15 shadow-xl ring-1 ring-white/30 backdrop-blur-md transition group-hover/player:scale-105 group-hover/player:bg-white/25 motion-reduce:transition-none @3xs:size-14 @md:size-18";
+    const __c9 = _VideoGlyph({ d: () => _VIDEO_PLAY, size: () => "size-5 translate-x-0.5 @3xs:size-6 @md:size-8" });
+    __el8.appendChild(__c9);
+    __el7.appendChild(__el8);
+    return __el7;
+  }, null);
+  __el1.appendChild(__show6);
+  const __show10 = __rt.when(() => problem.get(), () => {
+    const __el11 = document.createElement("p");
+    __el11.className = "absolute inset-x-6 top-1/2 -translate-y-1/2 rounded-xl bg-black/75 px-4 py-3 text-center text-sm backdrop-blur";
+    __el11.setAttribute("role", "alert");
+    const __txt12 = document.createTextNode("");
+    __rt.effect(() => { __txt12.data = __rt.str(problem.get()); });
+    __el11.appendChild(__txt12);
+    return __el11;
+  }, null);
+  __el1.appendChild(__show10);
+  const __show13 = __rt.when(() => __rt.truthy(__rt.and(listing.get(), () => chapters())), () => {
+    const __el14 = document.createElement("div");
+    __el14.className = "absolute inset-2 z-10 overflow-y-auto rounded-xl bg-zinc-900/95 p-1.5 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl @md:inset-auto @md:right-3 @md:bottom-[4.75rem] @md:max-h-[calc(100%-5.5rem)] @md:w-64 @md:rounded-2xl @md:bg-zinc-900/90";
+    __rt.attr(__el14, "id", (__rt.str(ids) + "-list"));
+    const __el15 = document.createElement("div");
+    __el15.className = "flex items-center justify-between";
+    const __el16 = document.createElement("p");
+    __el16.className = "px-2.5 text-xs font-medium text-white/60";
+    const __txt17 = document.createTextNode("Chapters");
+    __el16.appendChild(__txt17);
+    __el15.appendChild(__el16);
+    const __el18 = document.createElement("button");
+    __el18.className = "grid size-8 cursor-pointer place-items-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white";
+    __el18.setAttribute("type", "button");
+    __el18.setAttribute("aria-label", "Close chapters");
+    __el18.addEventListener("click", () => { if (close_list) close_list(); });
+    const __c19 = _VideoGlyph({ d: () => _VIDEO_CLOSE, solid: () => false, size: () => "size-4" });
+    __el18.appendChild(__c19);
+    __el15.appendChild(__el18);
+    __el14.appendChild(__el15);
+    const __el20 = document.createElement("ol");
+    const __list21 = __rt.each(() => __rt.pyEnumerate(marks.get()), ([index, mark]) => __rt.str(index), (__item1) => {
+      const __el22 = document.createElement("li");
+      const __el23 = document.createElement("button");
+      __rt.effect(() => __rt.attr(__el23, "class", ("flex w-full cursor-pointer items-center gap-2 rounded-xl px-2.5 py-2 text-left transition focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white " + __rt.str((__rt.eq(__item1.get().at(0), now.get()) ? "bg-white/15 text-white" : "text-white/85 hover:bg-white/10")))));
+      __el23.setAttribute("type", "button");
+      __rt.effect(() => __rt.attr(__el23, "aria-label", (__rt.str(__rt.pyKey(__item1.get().at(1), "title")) + ", from " + __rt.str(_video_clock(__rt.pyKey(__item1.get().at(1), "start"))))));
+      __rt.effect(() => __rt.attr(__el23, "aria-current", (__rt.eq(__item1.get().at(0), now.get()) ? "true" : null)));
+      __el23.addEventListener("click", () => play_chapter(__item1.get().at(0)));
+      const __el24 = document.createElement("span");
+      __el24.className = "w-12 shrink-0 font-mono text-[11px] tabular-nums text-white/60";
+      const __txt25 = document.createTextNode("");
+      __rt.effect(() => { __txt25.data = __rt.str(_video_clock(__rt.pyKey(__item1.get().at(1), "start"))); });
+      __el24.appendChild(__txt25);
+      __el23.appendChild(__el24);
+      const __el26 = document.createElement("span");
+      __el26.className = "min-w-0 flex-1";
+      const __el27 = document.createElement("span");
+      __el27.className = "block truncate text-sm";
+      const __txt28 = document.createTextNode("");
+      __rt.effect(() => { __txt28.data = __rt.str(__rt.pyKey(__item1.get().at(1), "title")); });
+      __el27.appendChild(__txt28);
+      __el26.appendChild(__el27);
+      const __el29 = document.createElement("span");
+      __el29.className = "mt-1.5 block h-0.5 overflow-hidden rounded-full bg-white/15";
+      const __el30 = document.createElement("span");
+      __el30.className = "block h-full bg-white";
+      __rt.effect(() => __rt.attr(__el30, "style", ("width: " + __rt.str(_chapter_played(marks.get(), __item1.get().at(0), at.get(), length.get())) + "%")));
+      __el29.appendChild(__el30);
+      __el26.appendChild(__el29);
+      __el23.appendChild(__el26);
+      __el22.appendChild(__el23);
+      return __el22;
+    });
+    __el20.appendChild(__list21);
+    __el14.appendChild(__el20);
+    return __el14;
+  }, null);
+  __el1.appendChild(__show13);
+  const __el31 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el31, "class", ("pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/40 to-transparent px-2 pt-10 pb-1.5 transition-opacity duration-300 motion-reduce:transition-none @md:px-4 @md:pt-16 @md:pb-2.5 " + __rt.str(((playing.get() && (!listing.get())) ? "opacity-0 group-hover/player:opacity-100 group-focus-within/player:opacity-100 pointer-coarse:opacity-100" : "opacity-100")))));
+  const __el32 = document.createElement("div");
+  __el32.className = "group/bar pointer-events-auto relative mx-1 flex h-5 items-center rounded has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-white";
+  const __el33 = document.createElement("div");
+  __el33.className = "flex w-full gap-[3px]";
+  __el33.setAttribute("aria-hidden", "true");
+  const __list34 = __rt.each(() => __rt.pyEnumerate(marks.get()), ([index, mark]) => __rt.str(index), (__item1) => {
+    const __el35 = document.createElement("div");
+    __el35.className = "h-1 overflow-hidden rounded-full bg-white/25 transition-[height] group-hover/bar:h-1.5 motion-reduce:transition-none";
+    __rt.effect(() => __rt.attr(__el35, "style", ("flex: " + __rt.str(__rt.pySub(_chapter_end(marks.get(), __item1.get().at(0), length.get()), __rt.pyKey(__item1.get().at(1), "start"))) + " 1 0%")));
+    const __el36 = document.createElement("div");
+    __el36.className = "h-full bg-white";
+    __rt.effect(() => __rt.attr(__el36, "style", ("width: " + __rt.str(_chapter_played(marks.get(), __item1.get().at(0), at.get(), length.get())) + "%")));
+    __el35.appendChild(__el36);
+    return __el35;
+  });
+  __el33.appendChild(__list34);
+  __el32.appendChild(__el33);
+  const __el37 = document.createElement("span");
+  __el37.className = "absolute size-3.5 -translate-x-1/2 scale-0 rounded-full bg-white shadow transition group-hover/bar:scale-100 motion-reduce:transition-none";
+  __el37.setAttribute("aria-hidden", "true");
+  __rt.effect(() => __rt.attr(__el37, "style", ("left: " + __rt.str(((length.get() > 0) ? __rt.pyMul(__rt.pyDiv(at.get(), length.get()), 100) : 0)) + "%")));
+  __el32.appendChild(__el37);
+  const __el38 = document.createElement("input");
+  __el38.className = "absolute inset-0 w-full cursor-pointer opacity-0";
+  __el38.setAttribute("type", "range");
+  __el38.setAttribute("min", "0");
+  __rt.effect(() => __rt.attr(__el38, "max", length.get()));
+  __el38.setAttribute("step", "0.1");
+  __rt.effect(() => __rt.attr(__el38, "value", at.get()));
+  __el38.setAttribute("aria-label", "Position");
+  __rt.effect(() => __rt.attr(__el38, "aria-valuetext", ((__rt.str(_video_clock(at.get())) + " of " + __rt.str(_video_clock(length.get()))) + (__rt.truthy(chapters()) ? (", " + __rt.str(__rt.pyKey(__rt.pyAt(marks.get(), now.get()), "title"))) : ""))));
+  __el38.addEventListener("input", (__e) => { const moved = __rt.value(__e); set_at(__rt.pyFloat(moved)); });
+  __el32.appendChild(__el38);
+  __el31.appendChild(__el32);
+  const __el39 = document.createElement("div");
+  __el39.className = "pointer-events-auto mt-0.5 flex items-center @md:mt-1 @md:gap-0.5";
+  const __el40 = document.createElement("button");
+  __rt.effect(() => __rt.attr(__el40, "class", control.get()));
+  __el40.setAttribute("type", "button");
+  __rt.effect(() => __rt.attr(__el40, "aria-label", (playing.get() ? "Pause" : "Play")));
+  __el40.addEventListener("click", () => set_playing((!playing.get())));
+  const __c41 = _VideoGlyph({ d: () => (playing.get() ? _VIDEO_PAUSE : _VIDEO_PLAY) });
+  __el40.appendChild(__c41);
+  __el39.appendChild(__el40);
+  const __el42 = document.createElement("button");
+  __rt.effect(() => __rt.attr(__el42, "class", skip.get()));
+  __el42.setAttribute("type", "button");
+  __el42.setAttribute("aria-label", "Back 10 seconds");
+  __el42.addEventListener("click", () => go_to(__rt.pySub(at.get(), _VIDEO_SKIP)));
+  const __c43 = _VideoGlyph({ d: () => _VIDEO_BACK, solid: () => false });
+  __el42.appendChild(__c43);
+  __el39.appendChild(__el42);
+  const __el44 = document.createElement("button");
+  __rt.effect(() => __rt.attr(__el44, "class", skip.get()));
+  __el44.setAttribute("type", "button");
+  __el44.setAttribute("aria-label", "Forward 10 seconds");
+  __el44.addEventListener("click", () => go_to((at.get() + _VIDEO_SKIP)));
+  const __c45 = _VideoGlyph({ d: () => _VIDEO_FORWARD, solid: () => false });
+  __el44.appendChild(__c45);
+  __el39.appendChild(__el44);
+  const __el46 = document.createElement("button");
+  __rt.effect(() => __rt.attr(__el46, "class", control.get()));
+  __el46.setAttribute("type", "button");
+  __el46.setAttribute("aria-label", "Mute");
+  __rt.effect(() => __rt.attr(__el46, "aria-pressed", (muted.get() ? "true" : "false")));
+  __el46.addEventListener("click", () => set_muted((!muted.get())));
+  const __el47 = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  __el47.setAttribute("class", "size-5");
+  __el47.setAttribute("viewBox", "0 0 24 24");
+  __el47.setAttribute("aria-hidden", "true");
+  const __el48 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  __rt.attr(__el48, "d", _VIDEO_SPEAKER);
+  __el48.setAttribute("fill", "currentColor");
+  __el47.appendChild(__el48);
+  const __el49 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  __rt.effect(() => __rt.attr(__el49, "d", (muted.get() ? _VIDEO_SILENT : _VIDEO_LOUD)));
+  __el49.setAttribute("fill", "none");
+  __el49.setAttribute("stroke", "currentColor");
+  __el49.setAttribute("stroke-width", "2");
+  __el49.setAttribute("stroke-linecap", "round");
+  __el47.appendChild(__el49);
+  __el46.appendChild(__el47);
+  __el39.appendChild(__el46);
+  const __el50 = document.createElement("input");
+  __el50.className = "hidden w-20 cursor-pointer accent-white @md:block";
+  __el50.setAttribute("type", "range");
+  __el50.setAttribute("min", "0");
+  __el50.setAttribute("max", "100");
+  __el50.setAttribute("step", "5");
+  __rt.effect(() => __rt.attr(__el50, "value", (muted.get() ? 0 : __rt.pyMul(volume.get(), 100))));
+  __el50.setAttribute("aria-label", "Volume");
+  __rt.effect(() => __rt.attr(__el50, "aria-valuetext", (muted.get() ? "Muted" : (__rt.pyFormat(__rt.pyMul(volume.get(), 100), ".0f", false, true) + "%"))));
+  __el50.addEventListener("input", (__e) => { const level = __rt.value(__e); loudness(__rt.pyFloat(level)); });
+  __el39.appendChild(__el50);
+  const __el51 = document.createElement("p");
+  __el51.className = "ml-1 flex min-w-0 flex-1 items-baseline gap-2 text-sm @md:ml-2";
+  const __el52 = document.createElement("span");
+  __el52.className = "shrink-0 font-mono text-xs tabular-nums text-white/90";
+  const __txt53 = document.createTextNode("");
+  __rt.effect(() => { __txt53.data = (__rt.str(_video_clock(at.get())) + " / " + __rt.str(_video_clock(length.get()))); });
+  __el52.appendChild(__txt53);
+  __el51.appendChild(__el52);
+  const __show54 = __rt.when(() => __rt.truthy(chapters()), () => {
+    const __el55 = document.createElement("span");
+    __el55.className = "hidden truncate text-white/70 @lg:inline";
+    const __txt56 = document.createTextNode("");
+    __rt.effect(() => { __txt56.data = __rt.str(__rt.pyKey(__rt.pyAt(marks.get(), now.get()), "title")); });
+    __el55.appendChild(__txt56);
+    return __el55;
+  }, null);
+  __el51.appendChild(__show54);
+  __el39.appendChild(__el51);
+  const __show57 = __rt.when(() => __rt.truthy(chapters()), () => {
+    const __el58 = document.createElement("button");
+    __rt.effect(() => __rt.attr(__el58, "class", ("flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2 py-1.5 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-white @md:px-3 " + __rt.str((listing.get() ? "bg-white/25" : "bg-white/10 hover:bg-white/20")))));
+    __el58.setAttribute("type", "button");
+    __rt.attr(__el58, "id", (__rt.str(ids) + "-chapters"));
+    __el58.setAttribute("aria-label", "Chapters");
+    __rt.effect(() => __rt.attr(__el58, "aria-expanded", (listing.get() ? "true" : "false")));
+    __rt.effect(() => __rt.attr(__el58, "aria-controls", (listing.get() ? (__rt.str(ids) + "-list") : null)));
+    __el58.addEventListener("click", () => set_listing((!listing.get())));
+    const __c59 = _VideoGlyph({ d: () => _VIDEO_LIST, solid: () => false, size: () => "size-4" });
+    __el58.appendChild(__c59);
+    const __el60 = document.createElement("span");
+    __el60.className = "hidden @md:inline";
+    const __txt61 = document.createTextNode("Chapters");
+    __el60.appendChild(__txt61);
+    __el58.appendChild(__el60);
+    return __el58;
+  }, null);
+  __el39.appendChild(__show57);
+  const __el62 = document.createElement("select");
+  __el62.className = "ml-1 hidden shrink-0 cursor-pointer appearance-none rounded-full bg-white/10 px-2.5 py-1.5 text-xs font-medium tabular-nums text-white transition [text-align-last:center] hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white @3xs:block @md:ml-1.5 @md:px-3";
+  __el62.setAttribute("aria-label", "Speed");
+  __el62.addEventListener("change", (__e) => { if (set_speed) set_speed(__rt.value(__e)); });
+  const __list63 = __rt.each(() => _VIDEO_SPEEDS, null, (s) => {
+    const __el64 = document.createElement("option");
+    __el64.className = "bg-zinc-900";
+    __rt.effect(() => __rt.attr(__el64, "value", s.get()));
+    const __txt65 = document.createTextNode("");
+    __rt.effect(() => { __txt65.data = (__rt.str(s.get()) + "×"); });
+    __el64.appendChild(__txt65);
+    return __el64;
+  });
+  __el62.appendChild(__list63);
+  __rt.effect(() => __rt.attr(__el62, "value", speed.get()));
+  __el39.appendChild(__el62);
+  __el31.appendChild(__el39);
+  __el1.appendChild(__el31);
   return __el1;
 }
 //# sourceMappingURL=ui.js.map

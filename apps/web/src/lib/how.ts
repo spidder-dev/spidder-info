@@ -1,5 +1,5 @@
 /**
- * The steps of /how-it-works, in reading order. The page renders one section per step, with the id
+ * The steps of /docs/how-it-works, in reading order. The page renders one section per step, with the id
  * `how-<id>`, and the explorer beside it lights up the step whose section is on screen.
  */
 export const howSteps = [

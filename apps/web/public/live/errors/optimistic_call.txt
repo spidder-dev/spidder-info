@@ -1,0 +1,5 @@
+error: `optimistic=` takes a function that shows the result before the server answers: a setter, a callback prop, or a `def` or lambda with at most one parameter, which receives the body sent, e.g. `optimistic=lambda todo: set_todos(todos + [todo])`
+  --> optimistic_call.py:7:49
+  |
+7 |     like, liking, like_error = put("/api/like", optimistic=set_liked(True))
+  |                                                 ^

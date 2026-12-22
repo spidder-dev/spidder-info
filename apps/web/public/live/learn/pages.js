@@ -5,8 +5,8 @@ export const PEOPLE = [({"id": "ada", "name": "Ada Lovelace", "role": "Mathemati
 
 export function find(id) {
   let found;
-  found = PEOPLE.filter((person) => __rt.eq(person["id"], id));
-  return (__rt.truthy(found) ? found.at(0) : null);
+  found = PEOPLE.filter((person) => __rt.eq(__rt.pyKey(person, "id"), id));
+  return (__rt.truthy(found) ? __rt.pyPosition(found, 0) : null);
 }
 
 export function Home() {
@@ -45,20 +45,20 @@ export function People() {
   __el1.appendChild(__el4);
   const __el6 = document.createElement("ul");
   __el6.className = "mt-4 flex flex-col gap-1";
-  const __list7 = __rt.each(() => PEOPLE, (person) => person["id"], (person) => {
+  const __list7 = __rt.each(() => PEOPLE, (person) => __rt.pyKey(person, "id"), (person) => {
     const __el8 = document.createElement("li");
     const __el9 = document.createElement("a");
     __el9.className = "flex justify-between rounded-lg border border-white/10 px-3 py-3 hover:bg-white/5";
-    __rt.effect(() => __rt.attr(__el9, "href", __rt.appUrl(("/people/" + __rt.str(person.get()["id"])))));
+    __rt.effect(() => __rt.attr(__el9, "href", __rt.appUrl(("/people/" + __rt.str(__rt.pyKey(person.get(), "id"))))));
     const __el10 = document.createElement("span");
     const __txt11 = document.createTextNode("");
-    __rt.effect(() => { __txt11.data = __rt.str(person.get()["name"]); });
+    __rt.effect(() => { __txt11.data = __rt.str(__rt.pyKey(person.get(), "name")); });
     __el10.appendChild(__txt11);
     __el9.appendChild(__el10);
     const __el12 = document.createElement("span");
     __el12.className = "text-xs text-zinc-500";
     const __txt13 = document.createTextNode("");
-    __rt.effect(() => { __txt13.data = __rt.str(person.get()["role"]); });
+    __rt.effect(() => { __txt13.data = __rt.str(__rt.pyKey(person.get(), "role")); });
     __el12.appendChild(__txt13);
     __el9.appendChild(__el12);
     __el8.appendChild(__el9);
@@ -80,13 +80,13 @@ export function Person(__props = {}) {
   const __el2 = document.createElement("h1");
   __el2.className = "text-2xl font-semibold";
   const __txt3 = document.createTextNode("");
-  __rt.effect(() => { __txt3.data = __rt.str((__rt.truthy(person.get()) ? person.get()["name"] : ("No one called " + __rt.str(id())))); });
+  __rt.effect(() => { __txt3.data = __rt.str((__rt.truthy(person.get()) ? __rt.pyKey(person.get(), "name") : ("No one called " + __rt.str(id())))); });
   __el2.appendChild(__txt3);
   __el1.appendChild(__el2);
   const __el4 = document.createElement("p");
   __el4.className = "mt-1 text-zinc-400";
   const __txt5 = document.createTextNode("");
-  __rt.effect(() => { __txt5.data = __rt.str((__rt.truthy(person.get()) ? person.get()["role"] : "Check the address.")); });
+  __rt.effect(() => { __txt5.data = __rt.str((__rt.truthy(person.get()) ? __rt.pyKey(person.get(), "role") : "Check the address.")); });
   __el4.appendChild(__txt5);
   __el1.appendChild(__el4);
   const __el6 = document.createElement("button");
@@ -100,7 +100,7 @@ export function Person(__props = {}) {
   __el8.className = "mt-6 flex gap-4 text-sm";
   const __el9 = document.createElement("a");
   __el9.className = "text-red-400 underline";
-  __rt.effect(() => __rt.attr(__el9, "href", __rt.appUrl((__rt.truthy(person.get()) ? ("/people/" + __rt.str(person.get()["next"])) : "/people"))));
+  __rt.effect(() => __rt.attr(__el9, "href", __rt.appUrl((__rt.truthy(person.get()) ? ("/people/" + __rt.str(__rt.pyKey(person.get(), "next"))) : "/people"))));
   const __txt10 = document.createTextNode("Next person");
   __el9.appendChild(__txt10);
   __el8.appendChild(__el9);
@@ -143,7 +143,7 @@ export function Search() {
   const _ = __rt.urlPath();
   const query = __rt.urlQuery();
   const q = __rt.computed(() => __rt.pyGet(query.get(), "q", ""));
-  const found = __rt.computed(() => PEOPLE.filter((person) => __rt.contains(person["name"], q.get())));
+  const found = __rt.computed(() => PEOPLE.filter((person) => __rt.contains(__rt.pyKey(person, "name"), q.get())));
 
   const __el1 = document.createElement("div");
   const __el2 = document.createElement("h1");
@@ -159,13 +159,13 @@ export function Search() {
   __el1.appendChild(__el4);
   const __el5 = document.createElement("ul");
   __el5.className = "mt-3 flex flex-col gap-1 text-sm";
-  const __list6 = __rt.each(() => found.get(), (person) => person["id"], (person) => {
+  const __list6 = __rt.each(() => found.get(), (person) => __rt.pyKey(person, "id"), (person) => {
     const __el7 = document.createElement("li");
     const __el8 = document.createElement("a");
     __el8.className = "underline";
-    __rt.effect(() => __rt.attr(__el8, "href", __rt.appUrl(("/people/" + __rt.str(person.get()["id"])))));
+    __rt.effect(() => __rt.attr(__el8, "href", __rt.appUrl(("/people/" + __rt.str(__rt.pyKey(person.get(), "id"))))));
     const __txt9 = document.createTextNode("");
-    __rt.effect(() => { __txt9.data = __rt.str(person.get()["name"]); });
+    __rt.effect(() => { __txt9.data = __rt.str(__rt.pyKey(person.get(), "name")); });
     __el8.appendChild(__txt9);
     __el7.appendChild(__el8);
     return __el7;

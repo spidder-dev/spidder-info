@@ -35,10 +35,10 @@ export function ButtonDemo() {
     __frag11.appendChild(__c13);
     const __c14 = Button({ label: () => "Next", variant: () => "secondary", end_icon: () => "arrow-right" });
     __frag11.appendChild(__c14);
-    const __c15 = Button({ label: () => "Save", on_click: () => set_saving(true), icon: () => "check", loading: () => saving.get() });
+    const __c15 = Button({ label: () => "Save", on_click: () => set_saving(true), icon: () => "check", loading: () => saving.get(), id: () => "preview-save" });
     __frag11.appendChild(__c15);
     const __show16 = __rt.when(() => saving.get(), () => {
-      const __c17 = Button({ label: () => "Reset", on_click: () => set_saving(false), variant: () => "ghost" });
+      const __c17 = Button({ label: () => "Reset", on_click: () => (set_saving(false), __rt.focus("preview-save")), variant: () => "ghost" });
       return __c17;
     }, null);
     __frag11.appendChild(__show16);

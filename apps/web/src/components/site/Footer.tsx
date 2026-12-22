@@ -7,7 +7,7 @@ const columns = [
   {
     title: "Product",
     links: [
-      { href: "/how-it-works", label: "How it works" },
+      { href: "/docs/how-it-works", label: "How it works" },
       { href: "/#python", label: "Python" },
       { href: "/#lists", label: "Performance" },
     ],
@@ -15,10 +15,11 @@ const columns = [
   {
     title: "Learn",
     links: [
+      { href: "/docs/learn", label: "Course" },
+      { href: "/docs/learn/practice", label: "Practice projects" },
       { href: "/docs", label: "Docs" },
       { href: "/components", label: "Components" },
-      { href: "/examples", label: "Examples" },
-      { href: "/docs/learn", label: "Tutorial" },
+      { href: "/cookbook", label: "Cookbook" },
     ],
   },
   {

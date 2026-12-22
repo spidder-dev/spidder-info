@@ -1,0 +1,5 @@
+error: `fetch()` goes on a line of the component's body, not in a handler: `data, loading, error, reload = fetch(...)` loads it, and a handler calls `reload()` to load it again
+  --> fetch_on_click.py:10:34
+   |
+10 |         answer, loading, error = fetch(f"/api/invoices?sort={column}&page=1")
+   |                                  ^

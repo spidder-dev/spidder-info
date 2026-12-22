@@ -1,5 +1,5 @@
-error: statement not supported in a component body: an `if` statement. A component body runs once, so branch in the view instead: `p("Open") if is_open else p("Closed")`
-  --> statement_if.py:7:5
+error: a component returns its view once, at the end: choose in the view instead, `return p("Loading...") if loading else ul(...)`
+  --> statement_if.py:8:9
   |
-7 |     if is_open:
-  |     ^
+8 |         return div(p("Open"))
+  |         ^

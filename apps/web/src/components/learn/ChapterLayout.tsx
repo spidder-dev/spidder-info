@@ -1,9 +1,10 @@
 import clsx from "clsx";
-import { ArrowLeft, ArrowRight, BookOpen, Hammer } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Dumbbell, Hammer } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/site/Footer";
 import { chapterHref, chapterIndex, chapters, type ChapterSlug } from "@/lib/learn";
+import { practiceAfter, practiceHome, practiceHref } from "@/lib/examples";
 import { ChapterMobileNav, ChapterSidebar, MarkComplete } from "./ChapterNav";
 
 /** The frame every chapter shares: outline, header, and the way on. */
@@ -12,6 +13,7 @@ export function ChapterLayout({ slug, learn, children }: { slug: ChapterSlug; le
   const chapter = chapters[i];
   const prev = chapters[i - 1];
   const next = chapters[i + 1];
+  const practice = practiceAfter(slug);
 
   return (
     <>
@@ -48,6 +50,39 @@ export function ChapterLayout({ slug, learn, children }: { slug: ChapterSlug; le
               <div className="mt-4">{children}</div>
 
               <footer className="mt-16 border-t border-white/[0.06] pt-10">
+                {practice.length > 0 && (
+                  <section aria-labelledby="practise" className="mb-10 rounded-xl border border-white/[0.07] bg-ink-900 p-5">
+                    <div className="flex items-center gap-2.5">
+                      <Dumbbell aria-hidden className="size-4 text-venom-bright" />
+                      <h2 id="practise" className="text-[15px] font-semibold text-silk">
+                        Practise what you&apos;ve learned
+                      </h2>
+                    </div>
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-silk-2">
+                      You now know everything {practice.length === 1 ? "this project uses" : "these projects use"}. Build{" "}
+                      {practice.length === 1 ? "it" : "one"}, then try the tasks at the end.
+                    </p>
+                    <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                      {practice.map((e) => (
+                        <li key={e.id}>
+                          <Link
+                            href={practiceHref(e.id)}
+                            className="flex h-full flex-col gap-1 rounded-lg border border-white/[0.07] px-4 py-3 transition-colors hover:border-venom/40"
+                          >
+                            <span className="flex items-baseline justify-between gap-3">
+                              <span className="text-[14.5px] font-medium text-silk">{e.title}</span>
+                              <span className="shrink-0 font-mono text-[11px] text-silk-3">{e.practise.length} tasks</span>
+                            </span>
+                            <span className="text-[13px] leading-relaxed text-silk-3">{e.summary}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href={practiceHome} className="mt-4 inline-flex items-center gap-1.5 text-[13px] text-silk-3 hover:text-silk">
+                      All practice projects <ArrowRight className="size-3.5" />
+                    </Link>
+                  </section>
+                )}
                 <MarkComplete slug={slug} />
                 <nav aria-label="Chapters" className="mt-8 grid gap-3 sm:grid-cols-2">
                   {prev ? (

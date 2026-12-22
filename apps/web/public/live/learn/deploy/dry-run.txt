@@ -1,0 +1,6 @@
+Serving from /notes/, as GitHub Pages serves https://you.github.io/notes/: --base sets another folder
+Built dist/ from app.py:
+  app.js (7.1 KB, 2.6 KB gzipped)
+  styles.css (5.7 KB)
+  index.html
+Would commit dist/ to gh-pages and push it to origin (https://you.github.io/notes/)

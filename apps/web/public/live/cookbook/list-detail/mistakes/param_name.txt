@@ -1,0 +1,5 @@
+error: `Product()` has no prop `product_id` for the path's `<product_id>` (its props: id)
+  --> param_name.py:12:46
+   |
+12 |     return Router({"/products/<product_id>": Product})
+   |                                              ^

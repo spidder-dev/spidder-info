@@ -25,7 +25,7 @@ function Inline({ text }: { text: string }) {
 export function SinceTag({ since }: { since: string }) {
   return (
     <span
-      title={since === site.nextVersion ? `New in ${since}, not on PyPI yet` : `New in ${since}`}
+      title={since === site.nextVersion && site.nextVersion !== site.version ? `New in ${since}, not on PyPI yet` : `New in ${since}`}
       className="ml-2 inline-block rounded-full border border-venom/40 bg-venom/10 px-2 py-0.5 align-middle font-mono text-[11px] font-normal tracking-normal text-venom-bright"
     >
       {since}
@@ -73,7 +73,7 @@ export async function ComponentBody({ doc }: { doc: ComponentDoc }) {
           ))}
         </>
       )}
-      <LiveExample src={`/live/components/${doc.file}.js`} exportName={doc.exportName} light showWrites={false} title={`${doc.name}, live`} />
+      <LiveExample src={`/live/components/${doc.file}.js`} exportName={doc.exportName} light showWrites={false} wide={doc.wide} title={`${doc.name}, live`} />
       <CodeBlock code={code} lang="python" title={`${doc.file}.py`} />
       <h3 className="mt-8 mb-1 text-[16px] font-semibold tracking-tight text-silk">Props</h3>
       <Table
@@ -393,8 +393,9 @@ Pill("Live", className="bg-emerald-100 px-4")   # green, wider: bg-zinc-100 and 
                     rings, shadows, gradients and the rest. A class of yours that sets nothing of ours is simply added.
                   </li>
                   <li>
-                    It ships only in an app that passes <C>className=</C> to a library component, and costs about 2 KB of
-                    its bundle, gzipped. An app that restyles nothing leaves it out.
+                    It ships in an app that passes <C>className=</C> to a library component, and costs about 2 KB of
+                    its bundle, gzipped. An app that restyles nothing leaves it out. (Before 0.18.2, an app with a
+                    file picker had it anyway: the pickers restyled their own parts with it.)
                   </li>
                 </List>
         </>

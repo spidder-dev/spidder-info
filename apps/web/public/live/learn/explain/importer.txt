@@ -1,0 +1,47 @@
+importer.py
+
+Importer (line 30)
+  files  state, line 31
+    → `picked`, computed                       line 32
+  picked  computed, line 32
+    → the file `text` is read from             line 35
+    → text in <span>                           line 57
+  text  fetched, line 35
+    → `columns`, computed                      line 37
+    → `rows`, computed                         line 37
+    → `problems`, computed                     line 37
+    → `status`, computed                       line 41
+  reading  fetched, line 35
+    → `status`, computed                       line 41
+  error  fetched, line 35
+    → `status`, computed                       line 41
+    → class of <p>                             line 61  (while <p> shows)
+  columns  computed, line 37
+    → `status`, computed                       line 41
+    → which rows the list in <tr> has          line 65  (while <table> shows)
+    → which rows the list in <tr> has          line 68  (while <table> shows, in each row)
+  rows  computed, line 37
+    → `total`, computed                        line 38
+    → `status`, computed                       line 41
+    → whether <table> or nothing shows         line 62
+    → which rows the list in <tbody> has       line 67  (while <table> shows)
+  problems  computed, line 37
+    → whether <ul> or nothing shows            line 76
+    → which rows the list in <ul> has          line 78  (while <ul> shows)
+  total  computed, line 38
+    → `status`, computed                       line 41
+  status  computed, line 41
+    → whether <p> or nothing shows             line 61
+    → text in <p>                              line 61  (while <p> shows)
+  name  row item of the list in <tr>, line 65
+    → text in <th>                             line 65  (while <table> shows, in each row)
+  i, row  row item of the list in <tbody>, line 67
+    → text in <td>                             line 68  (while <table> shows, in each row, in each row)
+  name  row item of the list in <tr>, line 68
+    → text in <td>                             line 68  (while <table> shows, in each row, in each row)
+  problem  row item of the list in <ul>, line 78
+    → text in <li>                             line 78  (while <ul> shows, in each row)
+
+1 component · 14 live values · 26 wires
+14 elements and 1 text node are built once and never written again.
+When a value changes, only its wires are written. No component re-runs.
