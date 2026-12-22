@@ -476,7 +476,7 @@ const next=truthy(value);
 if(el.checked!==next)el.checked=next;
 return;
 }
-if(name==="value"){
+if(name==="value"&&el.tagName!=="OPTION"){
 const next=value===null||value===undefined?"":str(value);
 if(el.value!==next)el.value=next;
 return;

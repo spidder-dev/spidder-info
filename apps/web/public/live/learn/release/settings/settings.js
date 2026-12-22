@@ -215,7 +215,7 @@ const next=truthy(value);
 if(el.checked!==next)el.checked=next;
 return;
 }
-if(name==="value"){
+if(name==="value"&&el.tagName!=="OPTION"){
 const next=value===null||value===undefined?"":str(value);
 if(el.value!==next)el.value=next;
 return;
@@ -990,7 +990,6 @@ const on_change=__props.on_change;
 const label=__props.label??(()=>"");
 const placeholder=__props.placeholder??(()=>"");
 const className=__props.className??(()=>"");
-const entries=__rt.computed(()=>(placeholder()?["",...options()]:options()));
 const __el1=document.createElement("label");
 __el1.className="group/field flex flex-col gap-1.5";
 const __show2=__rt.when(()=>label(),()=>{
@@ -1008,23 +1007,32 @@ const __el6=document.createElement("select");
 __rt.effect(()=>__rt.attr(__el6,"class",("h-10 w-full cursor-pointer appearance-none rounded-lg bg-white pr-9 pl-3 text-sm "+__rt.str(((placeholder()&&(value()===""))?"text-zinc-500 ":"text-zinc-950 "))+"shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset ring-zinc-950/12 transition duration-150 hover:ring-zinc-950/20 focus:outline-4 focus:outline-offset-0 focus:outline-accent/10 focus:ring-accent forced-colors:border")));
 __rt.effect(()=>__rt.attr(__el6,"aria-label",(label()?label():null)));
 __el6.addEventListener("change",(__e)=>{if(on_change)on_change(__rt.value(__e));});
-const __list7=__rt.each(()=>entries.get(),(choice)=>choice,(choice)=>{
+const __show7=__rt.when(()=>placeholder(),()=>{
 const __el8=document.createElement("option");
-__rt.effect(()=>__rt.attr(__el8,"value",choice.get()));
-__rt.effect(()=>__rt.attr(__el8,"disabled",(choice.get()==="")));
+__el8.setAttribute("value","");
+__el8.setAttribute("disabled","");
 const __txt9=document.createTextNode("");
-__rt.effect(()=>{__txt9.data=__rt.str(((choice.get()==="")?placeholder():choice.get()));});
+__rt.effect(()=>{__txt9.data=__rt.str(placeholder());});
 __el8.appendChild(__txt9);
 return __el8;
+},null);
+__el6.appendChild(__show7);
+const __list10=__rt.each(()=>options(),(choice)=>choice,(choice)=>{
+const __el11=document.createElement("option");
+__rt.effect(()=>__rt.attr(__el11,"value",choice.get()));
+const __txt12=document.createTextNode("");
+__rt.effect(()=>{__txt12.data=__rt.str(choice.get());});
+__el11.appendChild(__txt12);
+return __el11;
 });
-__el6.appendChild(__list7);
+__el6.appendChild(__list10);
 __rt.effect(()=>__rt.attr(__el6,"value",value()));
 __el5.appendChild(__el6);
-const __el10=document.createElement("span");
-__el10.className="pointer-events-none absolute right-2.5 text-zinc-400 transition-colors group-focus-within/field:text-accent-ink";
-const __c11=Icon({name:()=>"chevrons-up-down"});
-__el10.appendChild(__c11);
-__el5.appendChild(__el10);
+const __el13=document.createElement("span");
+__el13.className="pointer-events-none absolute right-2.5 text-zinc-400 transition-colors group-focus-within/field:text-accent-ink";
+const __c14=Icon({name:()=>"chevrons-up-down"});
+__el13.appendChild(__c14);
+__el5.appendChild(__el13);
 __el1.appendChild(__el5);
 return __el1;
 }

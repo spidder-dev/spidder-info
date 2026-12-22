@@ -2,7 +2,7 @@
  * The spidder.ui components, as the components page shows them.
  *
  * Props, types and defaults are copied from the components in github.com/spidder-dev/components (as released in
- * spidder-ui 0.9.1, with spidder 0.20.0). Keep them in step with it: the page states them as fact. `since` is the
+ * spidder-ui 0.9.2, with spidder 0.20.0). Keep them in step with it: the page states them as fact. `since` is the
  * spidder version that added a component or prop; one equal to `site.nextVersion`, while that is ahead of `site.version`,
  * is not on PyPI yet.
  */
@@ -263,6 +263,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     notes: [
       "It is the browser's own `select`, so it opens the phone's native picker on mobile.",
       "The placeholder is a disabled first option. Start `value` at `\"\"` to show it, so nothing is picked until the user picks.",
+      "In spidder-ui 0.9.1 the placeholder showed as an empty box. Update to 0.9.2 or newer to see it.",
     ],
   },
   badge: {
