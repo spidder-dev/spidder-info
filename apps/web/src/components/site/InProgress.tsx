@@ -8,7 +8,7 @@ import { Footer } from "./Footer";
 export function InProgress({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
   return (
     <>
-      <main className="relative isolate flex min-h-[80vh] items-center overflow-hidden pt-32 pb-24">
+      <main id="main" tabIndex={-1} className="relative isolate flex min-h-[80vh] items-center overflow-hidden pt-32 pb-24 scroll-mt-20">
         <div aria-hidden className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(60%_60%_at_50%_30%,black,transparent)]" />
         <div className="mx-auto max-w-2xl px-5 text-center">
           <SpiderMark className="mx-auto h-14 w-auto drop-shadow-[0_0_24px_rgba(228,12,28,0.5)]" />

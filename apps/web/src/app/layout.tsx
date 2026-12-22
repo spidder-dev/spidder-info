@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Nav } from "@/components/site/Nav";
+import { SkipLink } from "@/components/site/SkipLink";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { THEME_KEY } from "@/lib/theme";
 import { site } from "@/lib/site";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         )}
       </head>
       <body className="min-h-dvh">
+        <SkipLink />
         <SmoothScroll />
         <Nav />
         {children}

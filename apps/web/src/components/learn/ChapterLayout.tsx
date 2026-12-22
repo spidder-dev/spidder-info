@@ -17,7 +17,7 @@ export function ChapterLayout({ slug, learn, children }: { slug: ChapterSlug; le
 
   return (
     <>
-      <main className="relative isolate pt-32 pb-24 sm:pt-36">
+      <main id="main" tabIndex={-1} className="relative isolate pt-32 pb-24 scroll-mt-20 sm:pt-36">
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[420px] bg-grid [mask-image:radial-gradient(60%_70%_at_50%_0%,black,transparent)]" />
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-[240px_minmax(0,1fr)] xl:gap-16">
