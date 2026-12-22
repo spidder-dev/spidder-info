@@ -2,4 +2,670 @@
 import type { RecipeReady } from "@/lib/cookbook";
 
 export const ui: Record<string, RecipeReady> = {
+  "undo-delete": {
+    exportName: "Files",
+    intro:
+      "A folder of shared files where **Delete** takes a row away at once, with no \"Are you sure?\" first. A bar at the bottom says what went and offers **Undo** for five seconds; Undo puts the file back exactly where it was. After five seconds, or when you dismiss the bar, the delete is final. Delete a second file while the bar is up and the first one is made final there and then, and the new one gets five seconds of its own.",
+    uses: [
+      { label: "state", href: "/docs/state" },
+      { label: "after()", href: "/docs/lifetime" },
+      { label: "Lists and keys", href: "/docs/lists" },
+      { label: "focus()", href: "/docs/learn/accessibility" },
+      { label: "Callbacks", href: "/docs/callbacks" },
+      { label: "Button", href: "/components/button" },
+      { label: "Avatar", href: "/components/avatar" },
+    ],
+    frameHeight: 520,
+    keyLines: [
+      {
+        title: "Remember what went, and where",
+        from: "# The file waiting to be gone for good",
+        to: "pending, set_pending = state(None)",
+        text: "Undo needs two things: the file, and its place in the list. Keep both in one state. While `pending` holds something, the bar is up; when it goes back to `None`, the delete is final and there is nothing left to undo.",
+      },
+      {
+        title: "Delete is instant, because it can be taken back",
+        from: "def delete(file: dict):",
+        to: "set_files(rest)",
+        text: "The row leaves the list straight away, so the app feels quick and nobody has to answer a dialog. A file already waiting is counted as gone first: one Undo at a time is all a person can keep track of.",
+      },
+      {
+        title: "Undo puts it back where it was",
+        from: "def undo():",
+        to: "focus(f\"delete-{file['id']}\")",
+        text: "Slicing the list around `place` puts the file back in its old position, not at the end. `file` and `place` are read before `set_pending(None)`, because in a handler a state's name gives its newest value: after that line, `pending` is `None`.",
+      },
+      {
+        title: "The timer belongs to the bar",
+        from: "def UndoBar(",
+        to: "after(UNDO_SECONDS, lambda: on_done())",
+        text: "`after` runs once, five seconds after its component appears, unless the component leaves first. So the bar owns the clock: Undo or Dismiss removes the bar, and its timer goes with it. There is no timer to cancel by hand, and none left over to fire late.",
+      },
+      {
+        title: "A key gives each delete its own five seconds",
+        from: "# Keyed by the file",
+        to: "for file in ([waiting] if waiting else [])",
+        text: "With a plain `UndoBar(...) if waiting else None`, deleting a second file would change the bar's text but keep the same bar, and the same timer, already part way through. A list of at most one bar, keyed by the file, makes a new file a new bar: the old one leaves with its timer, and the new one starts from five.",
+      },
+    ],
+    variations: [
+      {
+        title: "Tell the server when it's final",
+        text: "Send the `delete` when the five seconds are up, not when the row goes: Undo then needs no request at all. The address is read when `remove()` is called, so it names the file that is waiting at that moment. A request still out ignores another call, so if people delete many files in quick succession, send the ids in one request instead.",
+        code: `# In Files, under the state (import delete from spidder, and rename the handler):
+remove, removing, remove_error = delete(f"/api/files/{pending['file']['id']}" if pending else "/api/files")
+
+def trash(file: dict):
+    if pending:
+        remove()        # the file before this one is final now
+        set_gone(gone + 1)
+    ...
+
+def done():
+    remove()
+    set_gone(gone + 1)
+    set_pending(None)`,
+      },
+      {
+        title: "More time while the pointer is on the bar",
+        text: "spidder.ui's `Toast` stops its clock while the pointer is over it or focus is inside it. To do the same here, count down in tenths with `every` and skip the count while either is true.",
+        code: `left, set_left = state(UNDO_SECONDS * 10)
+held, set_held = state(False)
+every(0.1, lambda: (on_done() if left <= 1 else set_left(left - 1)) if not held else None)
+
+return div(
+    role="status",
+    on_mouseenter=lambda: set_held(True),
+    on_mouseleave=lambda: set_held(False),
+    ...
+)`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Handing after() the callback itself",
+        text: "`after` takes a lambda with no parameters, so the compiler knows exactly what runs when the time is up. A callback prop given as it is gets refused; wrap it.",
+        mistake: "after_callback",
+        fix: `after(UNDO_SECONDS, lambda: on_done())`,
+      },
+      {
+        title: "Starting the timer in the handler",
+        text: "`after` and `every` go on a line of a component's body, never in a handler: a timer belongs to a component, and stops when it leaves. To start one from a click, show a component that holds it, as `UndoBar` does here.",
+      },
+      {
+        title: "Reading state after setting it",
+        text: "In a handler, `pending` is the newest value, so the line after `set_pending(None)` sees `None`, and `pending[\"file\"]` fails. Take what you need into names of your own first.",
+      },
+      {
+        title: "Asking first and offering Undo too",
+        text: "A confirmation dialog teaches people to press OK without reading. Undo is the better safety net for something people do often. Keep the dialog for what Undo can't bring back, such as deleting a whole workspace.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "To a file's Delete button, and on to Undo when the bar is up" },
+      { keys: ["Enter"], action: "Delete the focused file, or press Undo" },
+    ],
+    related: ["crud", "bulk-actions", "unsaved-changes"],
+  },
+  "unsaved-changes": {
+    exportName: "Settings",
+    intro:
+      "Workspace settings that are saved together, as most settings pages are. Change anything and a bar comes up from the bottom, saying how many changes are waiting, with **Discard** to go back and **Save changes** to keep them. Change a field back by hand, or flip a switch twice, and the bar goes away on its own, because nothing differs any more. Escape discards too.",
+    uses: [
+      { label: "state", href: "/docs/state" },
+      { label: "Computed values", href: "/docs/computed" },
+      { label: "Forms", href: "/docs/forms" },
+      { label: "focus()", href: "/docs/learn/accessibility" },
+      { label: "TextField", href: "/components/text-field" },
+      { label: "Select", href: "/components/select" },
+      { label: "RadioGroup", href: "/components/radio-group" },
+      { label: "Switch", href: "/components/switch" },
+      { label: "Toast", href: "/components/toast" },
+    ],
+    frameHeight: 820,
+    keyLines: [
+      {
+        title: "Two copies: what was saved, and the draft",
+        from: "# What the server has",
+        to: "draft, set_draft = state(SAVED)",
+        text: "The form never touches `saved`. Every field reads from `draft` and writes to it, so going back is one line, and what was saved is always there to compare with.",
+      },
+      {
+        title: "One change makes a new draft",
+        from: "def change(key: str, value):",
+        to: "set_draft({**draft, key: value})",
+        text: "`{**draft, key: value}` is a new dict: the old draft with one key replaced. A state is never changed in place, so the page hears about the new one. Every field shares this one handler, each naming its key.",
+      },
+      {
+        title: "The bar is worked out, not switched on",
+        from: "# Worked out again whenever either dict changes",
+        to: "changes = len(",
+        text: "`changes` counts the keys whose values differ, and spidder works it out again whenever `draft` or `saved` changes. A `dirty` flag set by each field would stay on when someone types a name and then types the old one back; a comparison can't get that wrong.",
+      },
+      {
+        title: "Save and Discard are one line each",
+        from: "def save():",
+        to: "focus(\"workspace-name\")",
+        text: "Saving makes the draft the new saved copy, so they are equal and the bar leaves. Discarding makes the draft the saved copy again. After Discard, focus goes to the first field, since the button that was pressed has just gone with the bar.",
+      },
+      {
+        title: "The bar only exists while there is something to save",
+        from: "# The bar: only while something differs",
+        to: "if changes",
+        text: "The bar sits inside the form, so **Save changes** is a submit button and Enter in a text field saves too. It is a `region` named \"Unsaved changes\", so screen reader users can jump to it from anywhere on the page.",
+      },
+    ],
+    variations: [
+      {
+        title: "Save to your server",
+        text: "Send the draft with `put`, and make the server's answer the saved copy: it may have tidied what it was sent. The button shows a spinner while the request is out, and the bar stays up if it fails.",
+        code: `# Import put from spidder. In Settings:
+def stored(answer: dict):
+    set_saved(answer)
+    set_toast(True)
+
+send, saving, save_error = put("/api/settings", then=stored)
+
+def save():
+    if changes and not name_error:
+        send(draft)
+
+# In the bar:
+Button("Save changes", type="submit", variant="secondary", size="sm", loading=saving),`,
+      },
+      {
+        title: "Mark each field that changed",
+        text: "The same comparison, one key at a time, gives each field a hint of its own.",
+        code: `def edited(key: str) -> str:
+    return f"Was {saved[key]}" if draft[key] != saved[key] else ""
+
+Select(draft["timezone"], TIMEZONES, on_change=lambda zone: change("timezone", zone),
+       label="Time zone")
+p(edited("timezone"), className="text-xs text-amber-700")`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Changing the draft in place",
+        text: "`draft[key] = value` would change the very dict the page is showing, and `saved` too if they are the same dict, as they are at the start. The compiler refuses it. Make a new dict with `{**draft, key: value}`.",
+        mistake: "change_in_place",
+        fix: `def change(key: str, value):
+    set_draft({**draft, key: value})`,
+      },
+      {
+        title: "Discarding to the first version",
+        text: "`set_draft(SAVED)` looks right until someone saves once: then Discard goes back to the settings from before that save. Discard to `saved`, the state, not the constant it started from.",
+      },
+      {
+        title: "Expecting the draft to survive a reload",
+        text: "The draft lives in the page. Reloading, or closing the tab, loses it without a word. If the form is long, keep the draft in the browser's storage as it changes; see Remember settings across visits.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "Through the fields, then to Discard and Save changes" },
+      { keys: ["Enter"], action: "Save, from a text field" },
+      { keys: ["Escape"], action: "Discard the changes" },
+      { keys: ["Space"], action: "Flip the focused switch" },
+    ],
+    related: ["signup-form", "remember-settings", "undo-delete"],
+  },
+  "bulk-actions": {
+    exportName: "Inbox",
+    intro:
+      "A support inbox where each ticket has a checkbox. Pick one and the header turns into a bar of actions: **Close**, **Assign to me**, or **Delete**, which asks first and says how many will go. **Select all** in the table's header picks every ticket, and shows a dash when only some are picked. After an action the selection clears, so the next one starts fresh.",
+    uses: [
+      { label: "state", href: "/docs/state" },
+      { label: "Computed values", href: "/docs/computed" },
+      { label: "Lists and keys", href: "/docs/lists" },
+      { label: "Events", href: "/docs/events" },
+      { label: "Accessibility", href: "/docs/accessibility" },
+      { label: "Dialog", href: "/components/dialog" },
+      { label: "Badge", href: "/components/badge" },
+      { label: "Button", href: "/components/button" },
+    ],
+    frameHeight: 600,
+    keyLines: [
+      {
+        title: "The selection is a set of ids",
+        from: "# The ids of the picked tickets",
+        to: "selected, set_selected = state(set())",
+        text: "Keep the ids, not the tickets. When a ticket changes (closed, or assigned to you), it is a new dict, but its id is the same, so it stays picked. A set makes \"is it picked?\" one `in`, and picking twice changes nothing.",
+      },
+      {
+        title: "Select all has three states, worked out",
+        from: "count = len(selected)",
+        to: "all_state = ",
+        text: "Nothing picked, everything picked, or some: `all_state` is worked out from the set each time it changes, so the header can never disagree with the rows. The set of every id compares with `==`, as in Python.",
+      },
+      {
+        title: "Picking makes a new set",
+        from: "def pick(id: int, on: bool):",
+        to: "set_selected(set() if all_state",
+        text: "`selected | {id}` adds and `selected - {id}` takes away, each giving a new set for the setter. A row's checkbox gives `on_change` whether it is now checked, which says which of the two to do. Select all clears when everything is already picked, and otherwise picks the lot, as mail apps do.",
+      },
+      {
+        title: "One action, every picked row",
+        from: "def update(changes: dict):",
+        to: "set_selected(set())",
+        text: "`{**ticket, **changes}` is the ticket with the changes laid over it. Every action in the bar is one call: `update({\"status\": \"Closed\"})` or `update({\"owner\": ME})`. Clearing the selection afterwards tells the user the action is done, and stops a second click acting on the same rows.",
+      },
+      {
+        title: "A half-checked checkbox",
+        from: "def SelectAll(",
+        to: "aria_checked=checked,",
+        text: "An `input` can't show the dash without JavaScript, since `indeterminate` is a property, not an attribute. A button with `role=\"checkbox\"` and `aria-checked` of `\"true\"`, `\"false\"` or `\"mixed\"` is a real checkbox to a screen reader, half-checked included.",
+      },
+      {
+        title: "Ask before deleting many",
+        from: "Dialog(",
+        to: "if confirming",
+        text: "Closing and assigning are easy to take back; deleting six tickets with their replies isn't. The dialog's title counts what will go, so a stray Select all is caught before it does damage.",
+      },
+    ],
+    variations: [
+      {
+        title: "Filter, and select what's shown",
+        text: "With a filter, Select all should mean all you can see. When the filter changes, keep only the picked ids that are still on screen, so an action never reaches rows nobody is looking at.",
+        code: `status, set_status = state("All")
+shown = [t for t in tickets if status == "All" or t["status"] == status]
+everything = {t["id"] for t in shown}
+
+def show(new: str):
+    set_status(new)
+    set_selected({id for id in selected if id in {
+        t["id"] for t in tickets if new == "All" or t["status"] == new
+    }})`,
+      },
+      {
+        title: "One request for the lot",
+        text: "Send the ids in one request rather than one per ticket. A set isn't JSON, so send a sorted list.",
+        code: `close, closing, close_error = post("/api/tickets/close", then=lambda answer: set_selected(set()))
+
+Button("Close", on_click=lambda: close({"ids": sorted(selected)}), loading=closing, ...)`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Adding to the set you have",
+        text: "`selected.add(id)` changes the set the page is showing, so nothing would know to update. The compiler refuses it and says to change a copy; `selected | {id}` is that copy in one step.",
+        mistake: "select_in_place",
+        fix: `set_selected(selected | {id} if on else selected - {id})`,
+      },
+      {
+        title: "Setting indeterminate on an input",
+        text: "`indeterminate` is a property a script sets, not an attribute in the HTML, so the compiler doesn't know it. Build the header box as a button with `role=\"checkbox\"` and `aria-checked=\"mixed\"`, as this recipe does.",
+        mistake: "indeterminate",
+        fix: `button(role="checkbox", aria_checked="mixed", aria_label="Select all tickets", on_click=toggle_all, ...)`,
+      },
+      {
+        title: "Keeping the picked tickets themselves",
+        text: "A list of picked dicts goes stale the moment a ticket changes: the closed ticket is a new dict, and `ticket in picked` turns false. Ids don't change.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "To Select all, then each ticket's checkbox; the actions come first once something is picked" },
+      { keys: ["Space"], action: "Pick or unpick the focused ticket" },
+      { keys: ["Escape"], action: "Close the delete dialog without deleting" },
+    ],
+    related: ["undo-delete", "crud", "server-table"],
+  },
+  "session-timeout": {
+    exportName: "App",
+    intro:
+      "A payroll screen that signs you out after a spell with no clicks or key presses, as banking and admin apps do. A minute before it does, a dialog asks **Still there?** and counts down. **Stay signed in** starts the clock again; **Sign out** goes now. Clicking around the page counts as activity, until the warning is up: from then on, only an answer to it does. Here the session lasts 90 seconds, so the warning comes after 30 seconds of leaving the preview alone.",
+    uses: [
+      { label: "every()", href: "/docs/lifetime" },
+      { label: "state", href: "/docs/state" },
+      { label: "Computed values", href: "/docs/computed" },
+      { label: "Conditionals", href: "/docs/conditionals" },
+      { label: "Callbacks", href: "/docs/callbacks" },
+      { label: "Dialog", href: "/components/dialog" },
+      { label: "Button", href: "/components/button" },
+      { label: "Badge", href: "/components/badge" },
+    ],
+    frameHeight: 600,
+    keyLines: [
+      {
+        title: "Two numbers decide everything",
+        from: "# Seconds without activity",
+        to: "WARN = 60",
+        text: "How long a session lasts without activity, and how long before the end to warn. A minute is enough time to notice the dialog and answer it, even from another window.",
+      },
+      {
+        title: "The clock lives in the signed-in part",
+        from: "def Session(",
+        to: "every(1, lambda: tick())",
+        text: "`every` belongs to the component it is in, and stops when that component leaves. `Session` is only on the page while you are signed in, so after signing out there is no clock still running, and signing in again mounts a new `Session` with a full 90 seconds. `warning` is worked out from `left`, so the dialog appears and goes by itself.",
+      },
+      {
+        title: "Activity counts, until the warning is up",
+        from: "def active():",
+        to: "set_left(SESSION)",
+        text: "A click or a key anywhere in the app bubbles up to `on_click` and `on_keydown` on its outermost element, and starts the clock again. Once the warning shows, that stops: someone tabbing through the dialog hasn't said they want to stay, and a stray click shouldn't quietly keep a payroll session open.",
+      },
+      {
+        title: "Answering the question",
+        from: "Dialog(",
+        to: "if warning",
+        text: "The countdown is in the dialog's description, which screen readers read when it opens. **Stay signed in**, Escape and a click outside all mean the same thing, so they all start the clock again. **Sign out** leaves at once.",
+      },
+      {
+        title: "Two ways to leave, two messages",
+        from: "def App():",
+        to: "Session(on_sign_out=sign_out, on_time_out=time_out)",
+        text: "Signing out yourself and being signed out are different events, and say different things. `Session` reports which through two callbacks; `App` decides what the page shows after it.",
+      },
+    ],
+    variations: [
+      {
+        title: "Count real time, not ticks",
+        text: "Browsers slow timers down in a tab in the background, and a laptop that sleeps stops them. Counting ticks would then give more time than the session has. Remember when the last activity was, and compare it with the time now at each tick.",
+        code: `import time
+
+last, set_last = state(time.time())
+now, set_now = state(time.time())
+left = max(0, SESSION - int(now - last))
+warning = left <= WARN
+
+def tick():
+    set_now(time.time())
+    if time.time() - last >= SESSION:
+        on_time_out()
+
+every(1, lambda: tick())
+
+# Wherever the clock started again, write set_last(time.time()).`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Handing every() a def by name",
+        text: "`every` and `after` take a lambda with no parameters, even when the work is in a `def` of the component's. Wrap the call.",
+        mistake: "every_def",
+        fix: `every(1, lambda: tick())`,
+      },
+      {
+        title: "Keeping the clock in the top component",
+        text: "In `App`, the timer would go on ticking after sign-out, and calling `on_time_out` on a page that is already signed out. Put it in the component that exists only while there is a session.",
+      },
+      {
+        title: "Trusting the page to end the session",
+        text: "This is a courtesy to the user, not security. The server must expire the session itself, and refuse requests after it, whatever the page shows: a page can be left open, or have its scripts paused, by anyone.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "Between Sign out and Stay signed in, inside the dialog" },
+      { keys: ["Enter"], action: "Press the focused button" },
+      { keys: ["Escape"], action: "Stay signed in" },
+    ],
+    related: ["login-gate", "login-form", "live-refresh"],
+  },
+  "live-refresh": {
+    exportName: "Status",
+    server: true,
+    intro:
+      "A status page that loads itself again every 30 seconds. The footer says when it last updated and when the next load is due; **Pause** holds the page still, and **Refresh** loads now and starts the count again. If a refresh fails, what was on screen stays, with a note saying it will try again. The stand-in server slows the email service down for a couple of loads in every six, so leave the preview open a while, or use the controls under it to take the server down.",
+    uses: [
+      { label: "every()", href: "/docs/lifetime" },
+      { label: "fetch", href: "/docs/fetching" },
+      { label: "Computed values", href: "/docs/computed" },
+      { label: "state", href: "/docs/state" },
+      { label: "Lists and keys", href: "/docs/lists" },
+      { label: "Badge", href: "/components/badge" },
+      { label: "Skeleton", href: "/components/skeleton" },
+      { label: "Button", href: "/components/button" },
+    ],
+    frameHeight: 600,
+    keyLines: [
+      {
+        title: "One clock, counting seconds",
+        from: "# Seconds since the last load started",
+        to: "since, set_since = state(0)",
+        text: "`since` is the only clock. The footer reads it for \"Updated 12s ago\" and \"Next in 18s\", and the timer reads it to know when to load. A count kept by the page's own timer is also one the tests can move forward with `wait()`.",
+      },
+      {
+        title: "Each tick: count, or load",
+        from: "def refresh():",
+        to: "every(1, lambda: tick())",
+        text: "`every(1, ...)` runs once a second for as long as the page is open. When 30 seconds have passed and nothing is paused, it loads again; otherwise it counts. **Refresh** calls the same `refresh`, so a load by hand pushes the next automatic one back by a full 30 seconds instead of firing a second later.",
+      },
+      {
+        title: "Pause stops the loads, not the clock",
+        from: "elif paused:",
+        to: "note = [f\"Updated {ago(since)}\", f\"Next",
+        text: "While paused, `since` keeps counting, so the footer goes on telling the truth about how old the figures are. Resume, and if more than 30 seconds have passed, the next tick loads at once. A pause button is more than a nicety: WCAG asks that anything updating on its own can be paused.",
+      },
+      {
+        title: "Quiet for screen readers",
+        from: "# Read out when the headline changes",
+        to: "aria_live=\"polite\"",
+        text: "The footer changes every second, so it is not a live region: a screen reader would talk over everything. The headline is, and it only changes when a service does, which is the news worth hearing.",
+      },
+    ],
+    variations: [
+      {
+        title: "Check more often during an outage",
+        text: "When something is down, people watch the page for it coming back. Load every 10 seconds while any service is affected, and every 30 otherwise.",
+        code: `def tick():
+    if not paused and since + 1 >= (10 if down else EVERY):
+        refresh()
+    else:
+        set_since(since + 1)`,
+      },
+      {
+        title: "Skip loads while the tab is hidden",
+        text: "Nobody reads a page in a background tab, so its loads are wasted, for the user's battery and for your server. A one-line JavaScript function, through `@js`, says whether the page is on screen; the next tick after the tab comes back loads at once.",
+        code: `# visible.js, beside app.py:
+#   export function pageVisible() { return document.visibilityState === "visible"; }
+
+@js("./visible.js", name="pageVisible")
+def page_visible() -> bool: ...
+
+def tick():
+    if not paused and page_visible() and since + 1 >= EVERY:
+        refresh()
+    else:
+        set_since(since + 1)`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Handing every() the reload function",
+        text: "`reload` looks like exactly what `every` wants, but `every` takes a lambda with no parameters. Wrap it, or, as here, have the lambda call a function of yours that decides.",
+        mistake: "every_reload",
+        fix: `every(1, lambda: tick())`,
+      },
+      {
+        title: "Starting and stopping the timer with an if",
+        text: "`if not paused: every(...)` reads well, but a timer can't come and go with a condition in the body, and the compiler refuses it. Keep one timer running, and let it decide at each tick, as `tick` does here. A timer that should truly stop belongs to a component that leaves the page.",
+      },
+      {
+        title: "Loading more often than the data changes",
+        text: "Every open tab loads every 30 seconds. A thousand people with the page open is 33 requests a second to your server for figures that may change once a minute. Pick the slowest interval people won't notice, and let the server cache the answer.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "To Pause, then Refresh" },
+      { keys: ["Enter"], action: "Press the focused button" },
+    ],
+    related: ["api-list", "session-timeout", "load-more"],
+  },
+  "cart-totals": {
+    exportName: "Cart",
+    intro:
+      "A cart whose totals always add up. Change a quantity, remove an item or apply a code (**WELCOME10** takes 10% off, **FREESHIP** drops the shipping) and the subtotal, discount, shipping and total are all worked out again from the items. Every amount is kept in whole cents and only turned into dollars for display, so no sum ever comes out a cent wrong.",
+    uses: [
+      { label: "Computed values", href: "/docs/computed" },
+      { label: "state", href: "/docs/state" },
+      { label: "Lists and keys", href: "/docs/lists" },
+      { label: "Callbacks", href: "/docs/callbacks" },
+      { label: "Forms", href: "/docs/forms" },
+      { label: "TextField", href: "/components/text-field" },
+      { label: "Badge", href: "/components/badge" },
+      { label: "Button", href: "/components/button" },
+    ],
+    frameHeight: 640,
+    keyLines: [
+      {
+        title: "Money in whole cents",
+        from: "# Prices are whole cents",
+        to: "return f\"{sign}${abs(cents) / 100:,.2f}\"",
+        text: "A price of $18.00 is stored as `1800`. Ints add and multiply exactly, where floats don't: `0.1 + 0.2` is `0.30000000000000004`, and a cart that adds such numbers up shows a total a cent off sooner or later. `money()` is the one place cents become dollars, with a comma for the thousands and a real minus sign for a discount.",
+      },
+      {
+        title: "Every total from the items",
+        from: "# Every amount in cents",
+        to: "total = subtotal - discount + shipping",
+        text: "Nothing here is stored: the count, subtotal, discount, shipping and total are worked out from `items` and `code` on every change. There is no total to forget to update when an item is removed. `//` keeps the discount in whole cents, rounded down, so 10% off never takes off more than 10%.",
+      },
+      {
+        title: "A changed copy of one item",
+        from: "def set_quantity(",
+        to: "set_items([{**item, \"quantity\": quantity}",
+        text: "The new list has a copy of the changed item and the same dicts for the rest. Changing `item[\"quantity\"]` itself is refused: spidder only sees a change when it gets a new value.",
+      },
+      {
+        title: "A code is checked, then applied",
+        from: "def apply():",
+        to: "set_code_error(\"That code isn't valid.",
+        text: "What's typed and the code that's applied are separate states. Only a code that exists becomes `code`, so the totals never see a half-typed one, and the field empties once it's applied. In a real shop, the server checks the code again at checkout.",
+      },
+      {
+        title: "The total is read out",
+        from: "span(money(total), aria_live=\"polite\"",
+        to: "span(money(total), aria_live=\"polite\"",
+        text: "Someone pressing **One more** on a screen reader hears the new total, without having to go looking for it.",
+      },
+    ],
+    variations: [
+      {
+        title: "Show prices in euros",
+        text: "Only `money()` knows how an amount is written, so a shop in Germany changes that one function: a point for the thousands, a comma for the cents and the sign after the number.",
+        code: `def euros(cents: int) -> str:
+    """1.234,50 €: a point for the thousands, a comma for the cents."""
+    whole = f"{abs(cents) / 100:,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".")
+    return f"{'−' if cents < 0 else ''}{whole} €"`,
+      },
+      {
+        title: "Let people type a quantity",
+        text: "For a cart that sells by the dozen, a field beats a dozen clicks. Anything that isn't a number keeps the quantity it had, and a number is held between 1 and the most allowed.",
+        code: `def typed_quantity(text: str, before: int) -> int:
+    return max(1, min(MAX_EACH, int(text))) if text.isdigit() else before
+
+TextField(str(item["quantity"]), type="number", label=f"Quantity of {item['name']}",
+          on_input=lambda text: on_quantity(typed_quantity(text, item["quantity"])))`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Changing the item in place",
+        text: "`item[\"quantity\"] += 1` and then `set_items(items)` hands back the same list, so nothing would update, and the compiler stops it. Build a new list with a copy of the item.",
+        mistake: "quantity_in_place",
+        fix: `set_items([{**item, "quantity": quantity} if item["id"] == id else item for item in items])`,
+      },
+      {
+        title: "Prices as floats",
+        text: "`19.99 * 3` is `59.97000000000001`. Round each line and the total can drift a cent from the sum of the lines; don't, and odd digits show up. Keep cents as ints all the way through, and format only at the end.",
+      },
+      {
+        title: "Trusting the browser's total",
+        text: "Anything the page works out, the person using it can change. The cart's total is for showing; the server works out the price again from the item ids, the quantities and the code before taking any money.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "Through each item's One fewer, One more and Remove, then the code field" },
+      { keys: ["Enter"], action: "Press the focused button, or apply the typed code" },
+    ],
+    related: ["shared-cart", "add-remove-rows", "booking-dates"],
+  },
+  "booking-dates": {
+    exportName: "Booking",
+    intro:
+      "Two date pickers for a stay at a cabin. Check-out can only be picked between 2 and 14 nights after check-in, and moving check-in past check-out takes check-out along, keeping the stay as long as it was. A stay that runs over a night someone else has booked can't be reserved, and the price is worked out night by night, with Friday and Saturday nights costing more. The dates start a week from today, so the preview is always in the future.",
+    uses: [
+      { label: "DatePicker", href: "/components/date-picker" },
+      { label: "Computed values", href: "/docs/computed" },
+      { label: "state", href: "/docs/state" },
+      { label: "Conditionals", href: "/docs/conditionals" },
+      { label: "Alert", href: "/components/alert" },
+      { label: "Button", href: "/components/button" },
+      { label: "Accessibility", href: "/docs/accessibility" },
+    ],
+    frameHeight: 720,
+    keyLines: [
+      {
+        title: "Dates as ISO strings",
+        from: "# Days travel as ISO strings",
+        to: "return (date.fromisoformat(end) - date.fromisoformat(start)).days",
+        text: "`DatePicker` gives and takes days as strings like `\"2027-01-08\"`, so the state holds them that way too. They sort and compare correctly as plain strings, and the two helpers turn them into `date`s only to add days or count the nights between two of them, which takes care of month ends, year ends and leap years.",
+      },
+      {
+        title: "The stay, night by night",
+        from: "# The stay, night by night",
+        to: "total = (nights - weekends) * WEEKNIGHT",
+        text: "`stay` lists each night by the day it starts. From it come the number of weekend nights, any night already taken, and the price. None of it is stored, so it is never out of step with the two dates.",
+      },
+      {
+        title: "Check-out's range follows check-in",
+        from: "# Check-out's range follows check-in",
+        to: "min=plus(check_in, MIN_NIGHTS), max=plus(check_in, MAX_NIGHTS)",
+        text: "`min` and `max` grey out the days that would make a stay too short or too long, so they can't be picked at all, by mouse or keyboard. Better than letting someone pick a day and then telling them it was wrong.",
+      },
+      {
+        title: "Moving check-in moves check-out",
+        from: "def pick_check_in(day: str):",
+        to: "set_moved(\"\")",
+        text: "If the new check-in leaves a stay of the wrong length, or check-out before it, check-out moves too, keeping as many nights as before. A note under the pickers says so, through `aria_live`, so a screen reader user hears it too: a date changing without a word would be a surprise.",
+      },
+      {
+        title: "A booked night stops the booking",
+        from: "Alert(f\"The {short(clash[0])} night",
+        to: "Button(\"Reserve\"",
+        text: "The picker can't grey out single days, so a taken night is caught after picking: the price gives way to an error naming the night, read out at once, and **Reserve** is disabled until the dates go around it.",
+      },
+    ],
+    variations: [
+      {
+        title: "Load the booked nights",
+        text: "Here the taken nights are made up from today's date. In a real app they come from the server, as a list of ISO days, and the page works the same way with whatever it gets.",
+        code: `nights_taken, loading, error, reload = fetch("/api/cabins/fernhill/taken")
+taken = nights_taken if nights_taken else []`,
+      },
+      {
+        title: "Always keep the length of the stay",
+        text: "Some sites treat a stay as a block: move check-in and check-out always moves with it, whatever the new dates.",
+        code: `def pick_check_in(day: str):
+    set_check_in(day)
+    set_check_out(plus(day, nights))`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Returning early until both dates are picked",
+        text: "`if not check_out: return ...` reads naturally, but a component returns its view once, at the end, and the compiler says so. Choose inside the view with `... if check_out else ...`, as the price and the error do here.",
+        mistake: "early_return",
+        fix: `return p(f"{nights} nights") if check_out else p("Pick a check-out date.")`,
+      },
+      {
+        title: "Putting date objects in state",
+        text: "`state(date.today())` compiles, but `DatePicker` expects an ISO string and won't show the day. Keep strings in state, and make a `date` only where you add days or count them.",
+      },
+      {
+        title: "Counting days instead of nights",
+        text: "Check-in on the 8th and out on the 11th is three nights, not four days. Count the nights between the two dates, and name each night by the day it starts, or the weekend price lands on the wrong night.",
+      },
+      {
+        title: "Trusting the page with what's free",
+        text: "Two people can pick the same nights at the same moment. The server checks the dates again when the booking is made, and the page shows its answer.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Enter"], action: "Open a date picker, or pick the focused day" },
+      { keys: ["←", "→"], action: "A day back or forward in the calendar" },
+      { keys: ["↑", "↓"], action: "A week back or forward" },
+      { keys: ["Page Up", "Page Down"], action: "A month back or forward" },
+      { keys: ["Escape"], action: "Close the calendar" },
+    ],
+    related: ["cart-totals", "dependent-dropdowns", "wizard"],
+  },
 };

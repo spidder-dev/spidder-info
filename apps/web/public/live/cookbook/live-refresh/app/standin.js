@@ -1,0 +1,103 @@
+// The cookbook's stand-in server, for a recipe that talks to one. It runs in the recipe's own page, before the
+// app, and answers the app's requests under /api/ as the recipe's server.py would, so the live preview needs no
+// server. compile-demos.sh puts this file first, then the recipe's standin.js, which calls standIn() with its
+// routes, and adds the result to the built page.
+//
+// The page around the frame can make the network slow or the server down, and is told of every request, for
+// its log. Opened on its own, the recipe runs with a normal network.
+(() => {
+  const settings = { slow: false, down: false };
+  const STATUS = {
+    200: "OK",
+    201: "Created",
+    204: "No Content",
+    400: "Bad Request",
+    401: "Unauthorized",
+    404: "Not Found",
+    405: "Method Not Allowed",
+    409: "Conflict",
+    422: "Unprocessable Content",
+    503: "Service Unavailable",
+  };
+
+  addEventListener("message", (event) => {
+    if (event.origin === location.origin && event.data && event.data.standin) Object.assign(settings, event.data.standin);
+  });
+  // Ask the page around the frame for its settings, which it sends now and whenever they change.
+  if (parent !== window) parent.postMessage({ standinReady: true }, location.origin);
+
+  let next = 1;
+  const tell = (entry) => {
+    if (parent !== window) parent.postMessage({ standinLog: entry }, location.origin);
+  };
+
+  const realFetch = fetch.bind(window);
+
+  /** Answer requests under /api/ with `route(method, path, body, query)`, which returns [status, json]. */
+  window.standIn = (route) => {
+    window.fetch = async (input, init) => {
+      const request = new Request(input, init);
+      const url = new URL(request.url);
+      if (url.origin !== location.origin || !url.pathname.startsWith("/api/")) return realFetch(input, init);
+
+      const sent = request.method === "GET" || request.method === "HEAD" ? "" : await request.text();
+      let body = null;
+      try {
+        body = sent ? JSON.parse(sent) : null;
+      } catch {
+        body = sent;
+      }
+      const id = next++;
+      tell({ id, method: request.method, path: url.pathname + url.search, body: sent, status: "…" });
+
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(resolve, settings.slow ? 2500 : 600);
+        request.signal.addEventListener("abort", () => {
+          clearTimeout(timer);
+          tell({ id, status: "cancelled" });
+          reject(new DOMException("The request was cancelled.", "AbortError"));
+        });
+      });
+
+      const [status, json] = settings.down
+        ? [503, { detail: "The server is down" }]
+        : route(request.method, url.pathname, body, url.searchParams);
+      tell({ id, status: `${status} ${STATUS[status] || ""}`.trim() });
+      return new Response(status === 204 ? null : JSON.stringify(json), {
+        status,
+        statusText: STATUS[status] || "",
+        headers: { "Content-Type": "application/json" },
+      });
+    };
+  };
+})();
+// The live preview's stand-in for server.py: the same services, with response times that move a little at each
+// load, and the email service slowing down for a few loads, then recovering.
+const services = [
+  { name: "API", latency: 82 },
+  { name: "Web app", latency: 140 },
+  { name: "Database", latency: 12 },
+  { name: "Background jobs", latency: 230 },
+  { name: "Email delivery", latency: 410 },
+  { name: "Search", latency: 95 },
+];
+let loads = 0;
+
+standIn((method, path) => {
+  if (path !== "/api/status") return [404, { detail: "Not Found" }];
+  if (method !== "GET") return [405, { detail: "Method Not Allowed" }];
+  const load = loads++;
+  return [
+    200,
+    {
+      services: services.map((service, i) => {
+        const slow = service.name === "Email delivery" && load % 6 >= 2 && load % 6 <= 3;
+        return {
+          name: service.name,
+          latency: slow ? 2400 + 37 * load : service.latency + ((load * 7 + i * 13) % 23),
+          status: slow ? "Degraded" : "Operational",
+        };
+      }),
+    },
+  ];
+});
