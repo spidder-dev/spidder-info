@@ -1,0 +1,5 @@
+error: `every()` takes a lambda with no parameters, after the number of seconds, e.g. `every(1, lambda: set_ready(True))`
+  --> every_reload.py:7:5
+  |
+7 |     every(30, reload)
+  |     ^

@@ -1,0 +1,5 @@
+error: `progress` is not defined in this component
+  --> progress_three_names.py:10:80
+   |
+10 |         FilePicker(picked, on_change=set_picked, uploading=uploading, progress=progress),
+   |                                                                                ^

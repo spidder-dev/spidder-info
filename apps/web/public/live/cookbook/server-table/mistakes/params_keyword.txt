@@ -1,0 +1,5 @@
+error: `fetch()` does not take `params=`; it takes `headers=`, `credentials=` and `retries=`
+  --> params_keyword.py:8:53
+  |
+8 |     answer, loading, error = fetch("/api/invoices", params={"sort": sort, "page": page})
+  |                                                     ^

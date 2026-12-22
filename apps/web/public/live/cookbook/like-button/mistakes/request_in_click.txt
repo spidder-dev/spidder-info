@@ -1,0 +1,5 @@
+error: `put()` goes on a line of the component's body, not in a handler: `send, sending, error = put(...)` declares the request once, and the handler calls `send(...)` to make it
+  --> request_in_click.py:10:36
+   |
+10 |         like, liking, like_error = put(f"/api/posts/{post_id}/like")
+   |                                    ^
