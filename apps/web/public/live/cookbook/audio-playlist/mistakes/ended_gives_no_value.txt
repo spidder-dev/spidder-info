@@ -1,0 +1,5 @@
+error: `on_ended` does not give a value, so its lambda takes no parameter: `on_ended=lambda: ...`. A value comes with `on_input` and `on_change` (what was typed or picked), `on_keydown` and `on_keyup` (the key) and `on_drop` (the files dropped); on a video or an audio, `on_timeupdate`, `on_seeking` and `on_seeked` (where it is), `on_loadedmetadata` and `on_durationchange` (how long it is), `on_volumechange`, `on_ratechange`, `on_progress` (how far it has loaded) and `on_error` (what went wrong)
+  --> ended_gives_no_value.py:13:18
+   |
+13 |         on_ended=lambda seconds: set_current(current + 1),
+   |                  ^
