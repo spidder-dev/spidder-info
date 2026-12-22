@@ -6,4 +6,4 @@ PEOPLE.sort()
 
 @component
 def People():
-    return ul(*[li(name) for name in PEOPLE])
+    return ul([li(name, key=name) for name in PEOPLE])
