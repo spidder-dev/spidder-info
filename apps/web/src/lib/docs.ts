@@ -97,6 +97,11 @@ export const docsToc = [
         description: "A keyword starting with on_ binds the DOM event of that name: on_click listens for click, on_submit for submit, and so on.",
       },
       {
+        id: "media",
+        label: "Images, video and audio",
+        description: "Show images with alt text and sizes, and play video and audio from state: paused=, current_time=, volume= and playback_rate=, with events that give the time, the length and what went wrong.",
+      },
+      {
         id: "forms",
         label: "Forms and input",
         description: "What a handler on a text field, select, checkbox, number input or file input receives: the control's value, never a browser event.",
