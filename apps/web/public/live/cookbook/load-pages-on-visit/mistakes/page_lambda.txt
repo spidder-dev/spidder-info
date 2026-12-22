@@ -1,0 +1,5 @@
+error: a page in `Router()` is a component, named without calling it: `"/": Home`, not a value
+  --> page_lambda.py:16:47
+   |
+16 |     return Router({"/": Overview, "/billing": lambda: Billing()})
+   |                                               ^
