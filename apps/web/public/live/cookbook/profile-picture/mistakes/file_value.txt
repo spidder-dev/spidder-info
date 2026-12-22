@@ -1,0 +1,5 @@
+error: a file input takes no `value=`: browsers let only the person choose its files. Keep what they pick in state: `on_change=lambda files: set_files(files)`
+  --> file_value.py:9:46
+  |
+9 |         input(type="file", accept="image/*", value=picked, on_change=lambda chosen: set_picked(chosen[0])),
+  |                                              ^
