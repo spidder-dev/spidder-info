@@ -11,6 +11,7 @@ import { server } from "@/lib/recipes/server";
 import { structure } from "@/lib/recipes/structure";
 import { ui } from "@/lib/recipes/ui";
 import { browser } from "@/lib/recipes/browser";
+import { media } from "@/lib/recipes/media";
 
 export const categories = [
   { id: "forms", title: "Forms and input", blurb: "Fields, checks and the moment a user presses submit." },
@@ -18,6 +19,7 @@ export const categories = [
   { id: "structure", title: "App structure", blurb: "Pages, layouts and state more than one page shares." },
   { id: "ui", title: "Everyday UI", blurb: "Dialogs, tabs, timers and the other pieces apps are made of." },
   { id: "browser", title: "Browser and JavaScript", blurb: "Storage, the clipboard and JavaScript libraries, through @js." },
+  { id: "media", title: "Images, video and audio", blurb: "Players, playlists and galleries, driven by state." },
 ] as const;
 
 export type CategoryId = (typeof categories)[number]["id"];
@@ -32,7 +34,7 @@ export type KeyLines = { title: string; from: string; to: string; text: string; 
 
 export type Recipe = {
   id: string;
-  /** Its place in the cookbook, 1 to 30. */
+  /** Its place in the cookbook, from 1. */
   number: number;
   title: string;
   /** One line, for cards and search results. */
@@ -103,12 +105,15 @@ const list: Omit<Recipe, "ready">[] = [
   { id: "remember-settings", number: 28, title: "Remember settings across visits", summary: "Save to the browser's local storage through @js.", category: "browser", level: "Intermediate" },
   { id: "copy-to-clipboard", number: 29, title: "Copy to clipboard", summary: "A copy button that says \"Copied!\" for two seconds.", category: "browser", level: "Beginner" },
   { id: "chart", number: 30, title: "A chart from your data", summary: "Chart.js through @js, redrawn when the data changes.", category: "browser", level: "Advanced" },
+  { id: "video-player", number: 31, title: "Video player with chapters", summary: "Your own controls, a chapter list that jumps and follows, and keys to play, skip and mute.", category: "media", level: "Intermediate" },
+  { id: "audio-playlist", number: 32, title: "Audio playlist", summary: "Previous, next and a track list, the next track at the end, and Repeat.", category: "media", level: "Intermediate" },
+  { id: "image-gallery", number: 33, title: "Image gallery with a lightbox", summary: "Thumbnails sized by srcset and loaded lazily, opening large with arrow keys.", category: "media", level: "Beginner" },
 ];
 
 /** What a ready recipe adds to its line in the list. */
 export type RecipeReady = NonNullable<Recipe["ready"]>;
 
-const files: Record<CategoryId, Record<string, RecipeReady>> = { forms, server, structure, ui, browser };
+const files: Record<CategoryId, Record<string, RecipeReady>> = { forms, server, structure, ui, browser, media };
 for (const [category, file] of Object.entries(files)) {
   for (const id of Object.keys(file)) {
     const line = list.find((r) => r.id === id);
