@@ -2,7 +2,7 @@
  * The spidder.ui components, as the components page shows them.
  *
  * Props, types and defaults are copied from the components in github.com/spidder-dev/components (as released in
- * spidder-ui 0.9.0, with spidder 0.20.0). Keep them in step with it: the page states them as fact. `since` is the
+ * spidder-ui 0.9.2, with spidder 0.20.0). Keep them in step with it: the page states them as fact. `since` is the
  * spidder version that added a component or prop; one equal to `site.nextVersion`, while that is ahead of `site.version`,
  * is not on PyPI yet.
  */
@@ -257,9 +257,14 @@ export const componentDocs: Record<string, ComponentDoc> = {
       { name: "options", type: "list", description: "The choices, a list of strings." },
       { name: "on_change", type: "Callable[[str], None]", description: "Receives the option picked." },
       { name: "label", type: "str", default: '""', description: "Shown above it, and read out by screen readers." },
+      { name: "placeholder", type: "str", default: '""', description: 'Shown, muted, while `value` is `""`. It can\'t be picked back, so `on_change` never gets `""` from it. New in spidder-ui 0.9.1.' },
       className("the drop-down box"),
     ],
-    notes: ["It is the browser's own `select`, so it opens the phone's native picker on mobile."],
+    notes: [
+      "It is the browser's own `select`, so it opens the phone's native picker on mobile.",
+      "The placeholder is a disabled first option. Start `value` at `\"\"` to show it, so nothing is picked until the user picks.",
+      "In spidder-ui 0.9.1 the placeholder showed as an empty box. Update to 0.9.2 or newer to see it.",
+    ],
   },
   badge: {
     id: "badge",
@@ -279,21 +284,22 @@ export const componentDocs: Record<string, ComponentDoc> = {
   icon: {
     id: "icon",
     name: "Icon",
-    summary: "One of 41 icons, drawn in the current text colour. Button, TextField and Menu take icon names too.",
+    summary: "One of 46 icons, drawn in the current text colour. Button, TextField and Menu take icon names too.",
     file: "icon",
     exportName: "IconDemo",
     since: "0.4.0",
     props: [
-      { name: "name", type: "str", description: "One of the 41 names shown above." },
+      { name: "name", type: "str", description: "One of the 46 names shown above." },
       { name: "size", type: "str", default: '"md"', description: '`"sm"`, `"md"` or `"lg"`.' },
       className("the `svg`"),
     ],
     notes: [
       "It is an inline `svg` with `aria-hidden`: put the meaning in text beside it, or in a label.",
-      "The set is one dict, so an app that uses any icon ships all 41 (about 1 KB gzipped).",
+      "The set is one dict, so an app that uses any icon ships all 46 (about 1.3 KB gzipped).",
       "`upload`, `file` and `image` are new in 0.8.1, for the file pickers.",
       "`users`, `home`, `folder`, `chart`, `help`, `log-out`, `panel-left`, `trending-up`, `trending-down` and `clock` are new in 0.19.1, from spidder-ui 0.7.0, for app shells and dashboards.",
       "`play`, `pause`, `volume` and `volume-off` are new in 0.20.0, from spidder-ui 0.9.0, for media controls.",
+      "`external-link`, `eye`, `eye-off`, `menu` and `bell` are new in spidder-ui 0.9.1.",
     ],
   },
   table: {
@@ -559,10 +565,12 @@ export const componentDocs: Record<string, ComponentDoc> = {
       { name: "title", type: "str", description: "The bold first line." },
       children,
       { name: "tone", type: "str", default: '"info"', description: '`"info"`, `"success"`, `"warning"` or `"error"`. Each has its own icon.' },
+      { name: "on_close", type: "Callable[[], None]", default: "None", description: 'Adds a close button, named "Dismiss", in the top-right corner, and runs on a click. New in spidder-ui 0.9.1.' },
       className(),
     ],
     notes: [
       "An error or a warning has `role=\"alert\"`: a screen reader reads it out as soon as it appears, interrupting. An info or success message has `role=\"status\"` and waits its turn. Before 0.18.1, all four interrupted.",
+      "The alert keeps no state of its own: `on_close` decides whether it goes, usually by setting a state that hides it.",
     ],
   },
   spinner: {

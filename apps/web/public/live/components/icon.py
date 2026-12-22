@@ -6,7 +6,7 @@ NAMES = [
     "chevrons-up-down", "arrow-right", "info", "success", "warning", "error", "search", "mail",
     "user", "users", "settings", "home", "folder", "chart", "help", "log-out", "panel-left", "trending-up",
     "trending-down", "clock", "edit", "copy", "trash", "download", "more", "calendar", "play", "pause",
-    "volume", "volume-off",
+    "volume", "volume-off", "external-link", "eye", "eye-off", "menu", "bell",
 ]
 
 
