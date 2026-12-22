@@ -1,0 +1,5 @@
+error: `TextField` is a component, so it renders elements: use it in the view, not inside a value
+  --> step_in_a_variable.py:10:14
+   |
+10 |     fields = TextField(name, on_input=set_name, label="Workspace name") if step == 0 else p("Pick a plan")
+   |              ^

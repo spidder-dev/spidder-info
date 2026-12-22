@@ -1,0 +1,5 @@
+error: a component's body works out values, again whenever what they read changes, so it does not change state: do this in a handler, or in a function the component defines, `def save(): ...`
+  --> navigate_in_body.py:10:9
+   |
+10 |         navigate("/")
+   |         ^

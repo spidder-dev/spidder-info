@@ -356,4 +356,486 @@ found = [
     ],
     related: ["search-in-url", "api-list", "server-table"],
   },
+  wizard: {
+    exportName: "NewWorkspace",
+    intro:
+      "Setting up a workspace in three steps: name it and say how big the team is, pick a plan, then check every answer before creating it. **Next** checks only the step you are on, and moves the keyboard to the first field that needs fixing. **Back** finds everything as you left it, because the answers live in the component around the steps, not in the steps. The review sends you back to any step with **Edit**, and one rule reads two steps at once: Starter is for up to 5 people, so a bigger team can't pick it.",
+    uses: [
+      { label: "state", href: "/docs/state" },
+      { label: "Conditionals", href: "/docs/conditionals" },
+      { label: "Forms", href: "/docs/forms" },
+      { label: "focus()", href: "/docs/learn/accessibility" },
+      { label: "TextField", href: "/components/text-field" },
+      { label: "Select", href: "/components/select" },
+      { label: "RadioGroup", href: "/components/radio-group" },
+      { label: "Alert", href: "/components/alert" },
+    ],
+    frameHeight: 860,
+    keyLines: [
+      {
+        title: "Every answer lives above the steps",
+        from: "step, set_step = state(0)",
+        to: "done, set_done = state(False)",
+        text: "The step shown is one state among the answers. Each step's fields leave the page when you move on, but what they held is here, in the component that stays, so Back and Edit find it as it was. `tried` remembers the steps where Next was pressed too early, which is when their errors start to show.",
+      },
+      {
+        title: "Each step checks its own fields",
+        from: "url = address if edited else slug(name)",
+        to: "shown = errors[step] if step in tried else {}",
+        text: "One dict of errors a step, worked out again whenever an answer changes. `shown` is the current step's, once you have tried to leave it. The web address follows the name until you type one of your own: `edited` turns true and the slug stops being made for you.",
+      },
+      {
+        title: "Next: check, then move on",
+        from: "def next_step():",
+        to: "go(step + 1)",
+        text: "If the step has something to fix, Next marks it as tried, which shows its errors, and puts the cursor in the first field at fault. Every field has an id made from `unique_id`, so `focus` can find it. Otherwise it moves on, or on the last step creates the workspace.",
+      },
+      {
+        title: "Moving between steps moves the focus",
+        from: "def go(to):",
+        to: "focus(f\"{ids}-heading\")",
+        text: "Next, Back and Edit all go through `go`. It changes the step and puts the keyboard focus on the step's heading, so a screen reader announces where you are, and the next Tab starts at the top of the new step instead of at the button you pressed.",
+      },
+      {
+        title: "One step's fields at a time",
+        from: "# One step's fields at a time.",
+        to: "if step == 0",
+        text: "The three steps are branches of one conditional expression. Only the branch that matches `step` is on the page; when it changes, spidder swaps that part and leaves the header, the progress line and the buttons alone.",
+      },
+      {
+        title: "A rule that reads two steps",
+        from: "def plan_error",
+        to: "return \"\"",
+        text: "The plan is checked against the team size from step one. It is a plain function of two answers, so it is checked whichever step changes them: pick Starter, go back, make the team bigger, and the plan step is at fault again.",
+      },
+      {
+        title: "The review goes back to the step",
+        from: "Row(\"Workspace name\"",
+        to: "Row(\"Price\"",
+        text: "Each answer is shown with the step it was given on. **Edit** calls `go` with that step, and the answer is there to change, because it never left state.",
+      },
+    ],
+    variations: [
+      {
+        title: "Go back by clicking a finished step",
+        text: "Make each finished step in the progress line a button that goes back to it. Steps ahead stay text: they haven't been checked yet.",
+        code: `@component
+def Steps(current: int, on_pick):
+    return ol(children=[
+        li(
+            children=[
+                button(title, type="button", on_click=lambda: on_pick(i),
+                       className="text-sm text-zinc-500 hover:text-zinc-950 hover:underline")
+                if i < current
+                else span(title, className="text-sm text-zinc-500"),
+            ],
+            key=title,
+        )
+        for i, title in enumerate(STEPS)
+    ])
+
+# In NewWorkspace:
+Steps(step, on_pick=go)`,
+      },
+      {
+        title: "Save a draft at every step",
+        text: "Send the answers each time the step changes, so a closed tab doesn't lose them. Load the draft with `fetch` as the page opens to pick up where they left off.",
+        code: `save, saving, save_error = put("/api/workspace-draft")
+
+def go(to):
+    save({"name": name, "address": url, "size": size, "plan": plan, "yearly": yearly, "step": to})
+    set_step(to)
+    focus(f"{ids}-heading")`,
+      },
+      {
+        title: "Keep the step in the address",
+        text: "With the step in the URL, the browser's Back button goes back a step too, and a reload stays on it. The answers still live in state, so a reload on step 3 should send you to step 1 if they are empty.",
+        code: `_, query = location()
+step = int(query["step"]) - 1 if query.get("step") in ["1", "2", "3"] else 0
+
+def go(to):
+    navigate(f"?step={to + 1}")
+    focus(f"{ids}-heading")`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Keeping a step's fields in a variable",
+        text: "`fields = TextField(...) if step == 0 else ...` looks like a tidy way to pick the step, but a component's elements can't be kept in a variable: spidder needs to see where each one goes, so it can swap it in place. Write the choice where it is shown.",
+        mistake: "step_in_a_variable",
+        fix: `div(children=[
+    TextField(name, on_input=set_name, label="Workspace name") if step == 0 else p("Pick a plan"),
+    Button("Next", on_click=lambda: set_step(step + 1)),
+])`,
+      },
+      {
+        title: "Calling go in on_click",
+        text: "`on_click=go(step - 1)` calls `go` while the page is being built, not when Back is pressed. Wrap it in a lambda.",
+        mistake: "back_called",
+        fix: `Button("Back", on_click=lambda: go(step - 1), variant="ghost")`,
+      },
+      {
+        title: "State inside each step",
+        text: "If each step is a component with its own `state`, Back builds that step again, and its state starts again empty. Keep the answers in the component that stays on the page and pass them down, as this one does.",
+      },
+      {
+        title: "Checking every step at once",
+        text: "Showing step 3's errors while someone is on step 1 tells them about fields they haven't seen. Check the step they are leaving, and run every check once more before creating, in case an earlier answer changed.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Enter"], action: "Next, or Create on the last step, from any field" },
+      { keys: ["Tab"], action: "Through the step's fields, then Back and Next" },
+      { keys: ["↑", "↓"], action: "Between the plans" },
+    ],
+    related: ["signup-form", "unsaved-changes", "search-in-url"],
+  },
+  "search-in-url": {
+    exportName: "App",
+    router: true,
+    intro:
+      "An issue list whose search, state, label and order live in the address, not in state: `/?q=export&state=all`. Share the link and the other person sees the same list; reload and nothing is lost; press Back and the last filter is undone. Typing replaces the address as you go, so Back doesn't step through it a letter at a time, and a setting left at its default stays out of the address. Type in the search, pick a label, then use the address bar above the preview: go Back, or type `/?state=closed` and press Enter.",
+    uses: [
+      { label: "location()", href: "/docs/pages#url" },
+      { label: "navigate", href: "/docs/pages" },
+      { label: "Router", href: "/docs/learn/pages" },
+      { label: "urlencode", href: "/docs/pages#url" },
+      { label: "Computed values", href: "/docs/computed" },
+      { label: "Select", href: "/components/select" },
+      { label: "Badge", href: "/components/badge" },
+    ],
+    frameHeight: 640,
+    keyLines: [
+      {
+        title: "The page is worked out from the address",
+        from: "_, query = location()",
+        to: "filtered = settings !=",
+        text: "`location()` gives the query string as a dict, and it changes whenever the address does: a link, `navigate`, Back or Forward. Everything below it follows, so there is no state to keep in step with the address and no step that could forget to.",
+      },
+      {
+        title: "Read what the address asks for",
+        from: "def read(query: dict) -> dict:",
+        to: "\"sort\": query.get(\"sort\")",
+        text: "An address is typed by people and copied between them, so anything in it can be wrong. Each setting is checked against what it may be, and anything else falls back to its default: `?state=maybe` shows the open issues, as a plain `/` does.",
+      },
+      {
+        title: "Write an address with one thing changed",
+        from: "def address(settings",
+        to: "return \"/?\" + urlencode(kept)",
+        text: "Every control makes its address the same way: the settings as they are, one of them changed, the defaults dropped so the link stays short, and `urlencode` to make the text safe. A search for `R&D` becomes `q=R%26D`, so its `&` doesn't start a new setting.",
+      },
+      {
+        title: "Typing replaces; filters add a visit",
+        from: "value=query.get(\"q\", \"\"),",
+        to: "replace=True),",
+        text: "The box shows what the address says, and typing changes the address. `replace=True` swaps the current entry in the history, so typing \"export\" is one step back, not six. The label and order controls leave it out, so Back undoes each of them.",
+      },
+      {
+        title: "Links for the tabs",
+        from: "# Plain links:",
+        to: "href=address(settings, \"state\", state),",
+        text: "Open, Closed and All are plain links to addresses. spidder changes the page without reloading it, and a link still does what links do: open in a new tab, be copied, be read as a link by a screen reader. The tab you are on has `aria-current=\"page\"`.",
+      },
+      {
+        title: "One page, in a Router",
+        from: "def App():",
+        to: "Router({\"/\": Issues}",
+        text: "`location()` and `navigate()` work in any component. This recipe has a Router with one page so the preview can show its address, and so an address with another path gets a page that says so.",
+      },
+    ],
+    variations: [
+      {
+        title: "A page number in the address",
+        text: "Add the page to the defaults and to `read`, show a slice of the list, and link to the next page. Have `address` set the page back to 1 when any other setting changes, or a new search can open on an empty page 4.",
+        code: `DEFAULTS = {"q": "", "state": "open", "label": "all", "sort": "newest", "page": "1"}
+
+# In read():
+"page": query.get("page") if query.get("page", "").isdigit() else "1",
+
+# In Issues:
+page = int(settings["page"])
+shown = found[(page - 1) * 10:page * 10]
+
+a("Next page", href=address(settings, "page", str(page + 1))) if page * 10 < len(found) else None,`,
+      },
+      {
+        title: "Let the server search",
+        text: "For more issues than a page should hold, send the same settings to the server. A new address fetches again by itself, and a slow old answer never overwrites a newer one.",
+        code: `found, loading, error = fetch("/api/issues?" + urlencode(settings))`,
+      },
+      {
+        title: "Without a Router",
+        text: "An app with no pages can keep its search in the address too: `navigate(\"?q=...\")` changes the query of the page it is on.",
+        code: `@component
+def Search():
+    _, query = location()
+    return input(type="search", value=query.get("q", ""), aria_label="Search",
+                 on_input=lambda text: navigate("?" + urlencode({"q": text}), replace=True))`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Correcting the address in the body",
+        text: "Sending a bad address to `/` with `navigate` as the page is worked out would change the address while it is being read. The compiler refuses it. Read it leniently instead, as `read` does, and let the next link or search write a clean one.",
+        mistake: "navigate_in_body",
+        fix: `state = query.get("state") if query.get("state") in STATES else "open"`,
+      },
+      {
+        title: "Building the address by hand",
+        text: "`f\"/?q={text}\"` works until someone searches for `R&D`, `C#` or `1+1`: the `&` starts a new setting, the `#` ends the address, and the `+` becomes a space. `urlencode` writes each so it comes back as typed.",
+      },
+      {
+        title: "Keeping the search in state too",
+        text: "A `state` for the search beside the address gives two answers to \"what is the search?\", and Back changes only one of them. Read the address; write the address.",
+      },
+      {
+        title: "Adding a visit for every key",
+        text: "Without `replace=True`, each letter typed is a page in the history, and Back has to be pressed once per letter. Replace while typing; add a visit for choices people make on purpose.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "To the search, the label, the order, then the tabs" },
+      { keys: ["Enter"], action: "Open the tab or link that has focus" },
+      { keys: ["Alt", "←"], action: "Back: undo the last filter (⌘ [ on a Mac)" },
+    ],
+    related: ["search-as-you-type", "server-table", "pages-with-menu"],
+  },
+  "dependent-dropdowns": {
+    exportName: "ShipTo",
+    intro:
+      "A checkout's shipping step. Pick a country and the city list changes to that country's cities; until then, the city is greyed out. Pick another country and the city empties, so a city from the old country can't stay chosen. Once both are picked, a card says when the parcel arrives and what shipping costs, and the total follows. **Continue to payment** too early says which choice is missing and puts the keyboard on it.",
+    uses: [
+      { label: "state", href: "/docs/state" },
+      { label: "Computed values", href: "/docs/computed" },
+      { label: "Events", href: "/docs/events" },
+      { label: "Lists and keys", href: "/docs/lists" },
+      { label: "focus()", href: "/docs/learn/accessibility" },
+      { label: "Icon", href: "/components/icon" },
+      { label: "Button", href: "/components/button" },
+    ],
+    frameHeight: 560,
+    keyLines: [
+      {
+        title: "The cities come from the country",
+        from: "cities = [place[\"name\"]",
+        to: "place = found[0] if found else None",
+        text: "The city list isn't state: it is worked out from `country`, so it is always that country's. The chosen city is looked up in it too, which means a city from another country can never count as picked, even for a moment.",
+      },
+      {
+        title: "A new country empties the city",
+        from: "def pick_country(picked):",
+        to: "set_confirmed(False)",
+        text: "The reset happens where the change happens: in the handler for the country. Both setters run in the same handler, so the page updates once, with the new country's cities and an empty choice asking for one of them.",
+      },
+      {
+        title: "A first choice that asks",
+        from: "# The empty choice",
+        to: "+ [option(choice",
+        text: "`\"\"` means nothing is picked, and the first option has that value, so the box says \"Choose a city\" rather than quietly showing the first city as if it had been chosen. It is disabled once there are cities, so it can't be picked again.",
+      },
+      {
+        title: "The city waits for a country",
+        from: "\"City\", city, cities",
+        to: "disabled=not country,",
+        text: "A disabled box with a grey label says \"not yet\" more plainly than an empty list does. It turns on as soon as a country is picked, because `disabled` reads `country`.",
+      },
+      {
+        title: "Continue says what is missing",
+        from: "def submit():",
+        to: "set_confirmed(True)",
+        text: "The button is never disabled. Pressed too early, it marks the form as tried, which shows the error under the box at fault, and moves the keyboard there with `focus`.",
+      },
+      {
+        title: "The total follows the pick",
+        from: "Line(\"Subtotal\"",
+        to: "Line(\"Total\"",
+        text: "Shipping and the total read `place`, so they change with each pick, and say \"Pick a city\" while there is none.",
+      },
+    ],
+    variations: [
+      {
+        title: "A third level",
+        text: "Each level empties every level below it. A pickup point waits for a city, as the city waits for a country.",
+        code: `STORES = {"Lyon": ["Part-Dieu", "Confluence"], "Paris": ["Châtelet", "La Défense", "Montparnasse"]}
+
+store, set_store = state("")
+stores = STORES.get(city, [])
+
+def pick_country(picked):
+    set_country(picked)
+    set_city("")
+    set_store("")
+
+def pick_city(picked):
+    set_city(picked)
+    set_store("")
+
+Dropdown("Pickup point", store, stores, "Choose a store", on_change=set_store,
+         field=f"{ids}-store", disabled=not city),`,
+      },
+      {
+        title: "Start with a country picked",
+        text: "When most orders go to one country, start with it, and use `Select` from spidder.ui: there is always a value, so it needs no empty choice.",
+        code: `country, set_country = state("France")
+
+Select(country, list(CITIES), on_change=pick_country, label="Country")`,
+      },
+      {
+        title: "Cities from a server",
+        text: "For a long list, fetch the cities of the country picked. A URL of `None` fetches nothing, so there is no request until a country is chosen, and a new country fetches again by itself.",
+        code: `from urllib.parse import quote
+
+answer, loading, error = fetch(f"/api/cities?country={quote(country)}" if country else None)
+cities = [place["name"] for place in answer] if answer else []
+
+Dropdown("City", city, cities, "Loading cities…" if loading else "Choose a city",
+         on_change=pick_city, field=f"{ids}-city", disabled=not cities),`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Emptying the city in the body",
+        text: "\"If the city isn't in this country, empty it\" sounds like a rule for the body, but the body works out values, again whenever what they read changes: it doesn't change state. The compiler refuses it. Empty the city in the handler that changes the country.",
+        mistake: "reset_in_body",
+        fix: `def pick_country(picked):
+    set_country(picked)
+    set_city("")`,
+      },
+      {
+        title: "Two setters in one lambda",
+        text: "`lambda picked: set_country(picked) and set_city(\"\")` would never empty the city in Python: a setter returns `None`, so `and` stops there. The compiler asks for a `def` instead, which can run as many lines as it needs.",
+        mistake: "two_setters_in_a_lambda",
+        fix: `def pick_country(picked):
+    set_country(picked)
+    set_city("")
+
+select(value=country, on_change=pick_country, ...)`,
+      },
+      {
+        title: "A first choice that can't be shown",
+        text: "A select whose only option is disabled shows nothing at all, so before a country is picked, the empty choice is left enabled: it is the only one there is. Once there are cities, it is disabled.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "Country, then City once it is on, then Continue" },
+      { keys: ["↑", "↓"], action: "Through the choices of the box that has focus" },
+      { keys: ["Enter"], action: "Continue to payment" },
+    ],
+    related: ["wizard", "cart-totals", "signup-form"],
+  },
+  "add-remove-rows": {
+    exportName: "Invoice",
+    intro:
+      "An invoice you edit a line at a time. Each line's amount, the subtotal, the tax and the amount due follow every key you press. **Add line** puts a new line at the bottom with the cursor already in it; the bin removes a line, and the others keep what you typed in them. A half-typed number counts as nothing until it is a number, and **Send invoice** checks that every line says what it is for. On a phone each line takes two rows.",
+    uses: [
+      { label: "state", href: "/docs/state" },
+      { label: "Lists and keys", href: "/docs/lists" },
+      { label: "Computed values", href: "/docs/computed" },
+      { label: "Callback props", href: "/docs/callbacks" },
+      { label: "focus()", href: "/docs/learn/accessibility" },
+      { label: "Badge", href: "/components/badge" },
+      { label: "Icon", href: "/components/icon" },
+    ],
+    frameHeight: 620,
+    keyLines: [
+      {
+        title: "Lines are a list in state, each with an id",
+        from: "lines, set_lines = state(FIRST_LINES)",
+        to: "next_id, set_next_id",
+        text: "Each line is a dict with an `id` that never changes and is never given to another line: `next_id` only goes up. The boxes hold text, as typed, and the numbers are worked out from it.",
+      },
+      {
+        title: "Totals are worked out, never stored",
+        from: "subtotal = sum(",
+        to: "blank = [",
+        text: "Nothing sets a total. `subtotal`, `tax` and `blank` (the lines with no description) are worked out from `lines`, so they change with every key pressed in any box, and can never disagree with the lines.",
+      },
+      {
+        title: "A number from a box",
+        from: "def number(text: str)",
+        to: "return 0.0",
+        text: "While someone types \"19.\" or clears a box, the text isn't a number yet. `float` raises `ValueError` for it, as in Python, and the line counts as 0 until it is. The text in the box is left alone, so nothing jumps while they type.",
+      },
+      {
+        title: "Changing one box of one line",
+        from: "def change(line_id, field, text):",
+        to: "set_lines([{**line",
+        text: "Every box calls `change` with its line's id, which box it is, and the text. The setter gets a new list in which that one line is a new dict, `{**line, field: text}`; the others are the same dicts as before, so their rows aren't touched.",
+      },
+      {
+        title: "Adding puts the cursor in the new line",
+        from: "def add():",
+        to: "focus(f\"{ids}-item-{new}\")",
+        text: "The new line takes `next_id`, and the counter moves on. `focus` waits until the page shows the new line, then puts the cursor in its description. Removing a line moves focus to **Add line**, since the bin that was pressed is gone.",
+      },
+      {
+        title: "A key per line",
+        from: "Line(line, n + 1,",
+        to: "Line(line, n + 1,",
+        text: "`key=line[\"id\"]` ties each row on the page to its line. Remove line 2 and spidder takes away line 2's row; the rows below stay where they are, cursor and all. Each row is numbered by position, for the labels a screen reader reads: \"Line 2, quantity\".",
+      },
+    ],
+    variations: [
+      {
+        title: "Duplicate a line",
+        text: "Copy the line with a new id, right after it.",
+        code: `def duplicate(line_id):
+    new = next_id
+    copies = []
+    for line in lines:
+        copies.append(line)
+        if line["id"] == line_id:
+            copies.append({**line, "id": new})
+    set_lines(copies)
+    set_next_id(new + 1)`,
+      },
+      {
+        title: "Move a line up",
+        text: "Slice the list around the line and swap it with the one above. The keys move the rows; nothing is built again.",
+        code: `def move_up(line_id):
+    i = [line["id"] for line in lines].index(line_id)
+    if i > 0:
+        set_lines(lines[:i - 1] + [lines[i], lines[i - 1]] + lines[i + 1:])`,
+      },
+      {
+        title: "Send it to your server",
+        text: "Turn the text into numbers once, when sending, and let the server work the totals out again: never trust a total a browser sends.",
+        code: `send_invoice, sending, send_error = post("/api/invoices/42/send", then=lambda answer: set_sent(True))
+
+def send():
+    set_tried(True)
+    if not blank:
+        send_invoice({"lines": [
+            {"item": line["item"].strip(), "qty": number(line["qty"]), "price": number(line["price"])}
+            for line in lines
+        ]})`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Changing the line in place",
+        text: "`line[field] = text` changes the dict that state already holds, so nothing on the page hears about it, and giving the setter the same list changes nothing either. The compiler refuses it. Make a new dict for the line and a new list around it.",
+        mistake: "change_in_place",
+        fix: `set_lines([{**line, field: text} if line["id"] == line_id else line for line in lines])`,
+      },
+      {
+        title: "Keys from the position",
+        text: "With `key=n`, removing line 2 doesn't remove line 2's row: the rows are matched by position, so the row that was line 2 is given line 3, and the last row goes. The cursor, if it was in line 3, is lost with it. Key each row by something that belongs to its line.",
+      },
+      {
+        title: "An id from the length",
+        text: "`len(lines) + 1` gives a new line the id of one still there, as soon as a line in the middle has been removed: two rows with one key. Keep a counter that only goes up.",
+      },
+      {
+        title: "Enter that sends",
+        text: "In a form, Enter in any box submits it. For an invoice, that sends it from the middle of a price. This one isn't a form, and sends only from its button.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "Through each line's boxes and its bin, then Add line" },
+      { keys: ["Shift", "Tab"], action: "Back a box" },
+      { keys: ["Enter"], action: "Press the button that has focus: Add line, a bin, or Send" },
+    ],
+    related: ["cart-totals", "bulk-actions", "crud"],
+  },
 };
