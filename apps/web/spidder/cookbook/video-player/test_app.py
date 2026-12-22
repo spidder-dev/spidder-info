@@ -95,6 +95,15 @@ def test_escape_or_the_video_closes_the_list():
     assert clip.paused
 
 
+def test_the_close_button_closes_the_list():
+    # On a phone there is no Escape key; the list has its own Close button.
+    screen, _ = loaded()
+    open_chapters(screen)
+    click(screen.find(role="button", name="Close chapters"))
+    assert not screen.has(css="ol")
+    assert screen.find(role="button", name="Chapters").focused
+
+
 def test_the_seek_bar_moves_it():
     screen, clip = loaded()
     bar = screen.find(role="slider", name="Position")
