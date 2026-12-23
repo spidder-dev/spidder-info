@@ -3,4 +3,6 @@ Built dist/ from app.py:
   app.js (7.1 KB, 2.6 KB gzipped)
   styles.css (5.7 KB)
   index.html
+  index.html (the HTML of /, made in Chrome)
+  making the pages' HTML in Chrome took 0.6 s (up to 60 s for a slow page; --no-prerender skips it)
 Would commit dist/ to gh-pages and push it to origin (https://you.github.io/notes/)

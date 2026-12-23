@@ -3,6 +3,8 @@ Built dist/ from app.py:
   app.js (7.1 KB, 2.6 KB gzipped)
   styles.css (5.7 KB)
   index.html
+  index.html (the HTML of /, made in Chrome)
+  making the pages' HTML in Chrome took 0.5 s (up to 60 s for a slow page; --no-prerender skips it)
 To https://github.com/you/notes.git
-   65c1692..373ea48  373ea488e9bb21a1264b45b13a9bbbbd78eaec4b -> gh-pages
+   6378372..2a1f09f  2a1f09f00ecac82f7a2520c5c222ff43c227a6da -> gh-pages
 Pushed dist/ to gh-pages on origin. It shows at https://you.github.io/notes/ once GitHub Pages has published it.

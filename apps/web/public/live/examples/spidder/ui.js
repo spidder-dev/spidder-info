@@ -2255,6 +2255,78 @@ export function TableCell(__props = {}) {
   return __show1;
 }
 
+export function VirtualList(__props = {}) {
+  const items = __props.items;
+  const row = __props.row ?? null;
+  const row_height = __props.row_height ?? (() => 44);
+  const height = __props.height ?? (() => 400);
+  const id_field = __props.id_field ?? (() => "");
+  const label = __props.label ?? (() => "");
+  const empty = __props.empty ?? (() => "Nothing here yet");
+  const overscan = __props.overscan ?? (() => 4);
+  const className = __props.className ?? (() => "");
+
+  const top = __rt.devState("VirtualList.top", 0.0);
+  const set_top = (v) => top.set(v);
+  const count = __rt.computed(() => __rt.len(items()));
+  const fit = __rt.computed(() => (__rt.pyFloordiv(__rt.pySub((height() + row_height()), 1), row_height()) + 1));
+  const first = __rt.computed(() => __rt.pyMin(__rt.pyMax(0, __rt.pySub(__rt.pyInt(__rt.pyFloordiv(top.get(), row_height())), overscan())), __rt.pyMax(0, __rt.pySub(__rt.pySub(count.get(), fit.get()), overscan()))));
+  const built = __rt.computed(() => __rt.pyEnumerate(__rt.pySlice(items(), first.get(), __rt.pyAdd(__rt.pyAdd(first.get(), fit.get()), __rt.pyMul(2, overscan())), null)).map(([place, item]) => ({"item": item, "at": __rt.pyAdd(first.get(), place), "id": (id_field() ? __rt.pyAt(item, id_field()) : __rt.pyAdd(first.get(), place))})));
+
+  const __show1 = __rt.when(() => count.get(), () => {
+    const __el2 = document.createElement("div");
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("relative overflow-y-auto overscroll-contain rounded-2xl " + __rt.str(SURFACE) + " " + __rt.str(ACCENT_RING)), className())));
+    __el2.setAttribute("role", "list");
+    __rt.effect(() => __rt.attr(__el2, "aria-label", (label() ? label() : null)));
+    __el2.setAttribute("tabindex", "0");
+    __rt.effect(() => __rt.attr(__el2, "style", ("height: " + __rt.str(height()) + "px")));
+    __el2.addEventListener("scroll", (__e) => { if (set_top) set_top(__rt.scrolled(__e)); });
+    const __el3 = document.createElement("div");
+    __el3.className = "relative";
+    __el3.setAttribute("role", "presentation");
+    __rt.effect(() => __rt.attr(__el3, "style", ("height: " + __rt.str(__rt.pyMul(count.get(), row_height())) + "px")));
+    const __list4 = __rt.each(() => built.get(), (entry) => __rt.pyKey(entry, "id"), (entry) => {
+      const __el5 = document.createElement("div");
+      __el5.className = "absolute inset-x-0 flex items-center overflow-hidden border-b border-zinc-950/[0.06] px-4 text-sm text-zinc-700";
+      __el5.setAttribute("role", "listitem");
+      __rt.effect(() => __rt.attr(__el5, "aria-setsize", count.get()));
+      __rt.effect(() => __rt.attr(__el5, "aria-posinset", __rt.pyAdd(__rt.pyKey(entry.get(), "at"), 1)));
+      __rt.effect(() => __rt.attr(__el5, "style", ("top: " + __rt.str(__rt.pyMul(__rt.pyKey(entry.get(), "at"), row_height())) + "px; height: " + __rt.str(row_height()) + "px")));
+      const __show6 = __rt.when(() => __rt.truthy(row), () => {
+        const __pick7 = __rt.pick(row, [{ get: () => __rt.pyKey(entry.get(), "item") }], () => {
+          const __el8 = document.createElement("span");
+          const __txt9 = document.createTextNode("");
+          __rt.effect(() => { __txt9.data = __rt.str(__rt.pyKey(entry.get(), "item")); });
+          __el8.appendChild(__txt9);
+          return __el8;
+        });
+        return __pick7;
+      }, () => {
+        const __el10 = document.createElement("span");
+        const __txt11 = document.createTextNode("");
+        __rt.effect(() => { __txt11.data = __rt.str(__rt.pyKey(entry.get(), "item")); });
+        __el10.appendChild(__txt11);
+        return __el10;
+      });
+      __el5.appendChild(__show6);
+      return __el5;
+    });
+    __el3.appendChild(__list4);
+    __el2.appendChild(__el3);
+    return __el2;
+  }, () => {
+    const __el12 = document.createElement("div");
+    __rt.effect(() => __rt.attr(__el12, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 " + __rt.str(SURFACE)), className())));
+    const __el13 = document.createElement("span");
+    const __txt14 = document.createTextNode("");
+    __rt.effect(() => { __txt14.data = __rt.str(empty()); });
+    __el13.appendChild(__txt14);
+    __el12.appendChild(__el13);
+    return __el12;
+  });
+  return __show1;
+}
+
 export function FileThumbnail(__props = {}) {
   const file = __props.file;
   const size = __props.size ?? (() => "md");

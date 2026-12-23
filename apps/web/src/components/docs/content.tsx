@@ -1117,6 +1117,37 @@ return div(button("Add", on_click=add), p(f"{left} left"), ul([li(t["text"]) for
 div([h1("Title"), p("Body")])           # a list passed by position is several children
 div(children=[h1("Title"), p("Body")])`}
                 />
+                <H3 id="classes-first">Classes first</H3>
+                <P>
+                  For a big container, you can put its classes first: <C>{'div["..."](...)'}</C>. It&apos;s the same as{" "}
+                  <C>className=</C>, so the container&apos;s layout reads before what it holds:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`return div["flex items-center gap-3 rounded-xl border p-4"](
+    Avatar(person["name"], size="sm"),
+    div(
+        p(person["name"], className="text-sm font-medium"),
+        p(person["role"], className="text-xs text-zinc-500"),
+    ),
+    Button("Message", variant="secondary", size="sm"),
+)`}
+                />
+                <List>
+                  <li>
+                    <Strong>Use the brackets on a parent that holds several lines of children</Strong>, and{" "}
+                    <C>className=</C> everywhere else.
+                  </li>
+                  <li>
+                    <Strong>One or the other:</Strong> an element with both is a compile error that says which to keep.
+                    The brackets take one string, or an expression giving one:{" "}
+                    <C>{'div["px-2 " + ("bg-red-50" if error else "")](...)'}</C>.
+                  </li>
+                  <li>
+                    <Strong>Elements only.</Strong> Components take <C>className=</C>:{" "}
+                    <C>{'Card(..., className="p-4")'}</C>. Brackets on a component are an error that says so.
+                  </li>
+                </List>
                 <H3>Elements</H3>
                 <div className="my-4 flex flex-wrap gap-1.5">
                   {elements.map((e) => (
@@ -3014,7 +3045,8 @@ def Person(id: str):
                   <li>
                     <Strong>The newest wins.</Strong> The tab shows the newest title still on the page, so a page the{" "}
                     <C>Router</C> shows names itself over the layout around it. When the last one leaves, the
-                    page&apos;s own <A href="#head">title</A> comes back.
+                    project&apos;s <A href="#head">title</A> comes back, on a page pre-rendered under its own title
+                    too (from 0.20.5).
                   </li>
                   <li>
                     <Strong>A line of the body.</Strong> It goes on a line of its own in the component&apos;s body, not

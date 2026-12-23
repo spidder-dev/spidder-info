@@ -4,7 +4,27 @@ What changed in each release of spidder on
 [PyPI](https://pypi.org/project/spidder/). Install or upgrade with
 `pip install -U spidder`.
 
-## Unreleased
+## 0.20.5
+
+Classes can go first, in brackets, for a big container whose layout
+should read before what it holds: `div["flex gap-3"](...)`. The README's
+first example and the app `spidder new` makes are in the short form. And
+a pre-rendered page gets the project's title back once its own leaves.
+
+### Added
+
+- **Classes first, in brackets** (#264): `div["flex items-center gap-3"](...)`
+  is `div(..., className="flex items-center gap-3")`, with the classes
+  above what the element holds. Python allows no positional argument after
+  a keyword, so with children in the call, `className=` comes last; the
+  brackets put a container's layout on top. Any element takes them, with
+  an expression too: `div["px-2 " + ("bg-red-50" if error else "")](...)`.
+  The code is the same as with `className=`, and the class checks apply.
+  Giving both, or more than one string (`div["a", "b"]`), is an error that
+  says what to write, and so do brackets on a component
+  (`Card["p-4"](...)`: components take `className=`) and brackets left
+  uncalled (`div["flex"]`). A name the file binds itself, such as a
+  parameter `b`, keeps Python's meaning: `b[0](x)` is indexing.
 
 ### Changed
 
@@ -14,6 +34,15 @@ What changed in each release of spidder on
   counter is 8 lines instead of 15, then shown again with classes. The
   new app's welcome page and counter look exactly as before; the
   counter's code it shows is the short form too.
+
+### Fixed
+
+- **The project's title comes back on a pre-rendered page** (#262). When
+  the last `page_title()` left, the tab went back to the title the page
+  opened with, and a page pre-rendered under its own `page_title()` opens
+  with that one: opened at `/about`, then moved to a page that names
+  itself with none, the tab still said "About". Now it says the project's
+  title, which such a page's HTML keeps in `<meta name="spidder-title">`.
 
 ## 0.20.4
 
