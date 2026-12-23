@@ -4,27 +4,27 @@ Details (line 5)
   person_id  prop, line 5
     → the URL `person` fetches                 line 7
   person  fetched, line 7
-    → text in <p>                              line 15  (while a nested conditional shows, while <p> shows)
-  loading  fetched, line 7
-    → whether <p> or a nested conditional shows line 11
-  error  fetched, line 7
-    → whether <p> or <p> shows                 line 13  (while a nested conditional shows)
     → text in <p>                              line 13  (while a nested conditional shows, while <p> shows)
+  loading  fetched, line 7
+    → whether <p> or a nested conditional shows line 9
+  error  fetched, line 7
+    → whether <p> or <p> shows                 line 11  (while a nested conditional shows)
+    → text in <p>                              line 11  (while a nested conditional shows, while <p> shows)
 
-People (line 22)
-  people  fetched, line 23
-    → which rows the list in <ul> has          line 35  (while a nested conditional shows, while <ul> shows)
-  loading  fetched, line 23
-    → whether <p> or a nested conditional shows line 29
-  error  fetched, line 23
-    → whether <p> or <ul> shows                line 31  (while a nested conditional shows)
-    → text in <p>                              line 31  (while a nested conditional shows, while <p> shows)
-  picked  state, line 24
-    → whether Details or <p> shows             line 48
-    → prop `person_id` of Details              line 48  (while Details shows)
-  person  row item of the list in <ul>, line 35
-    → text in <span>                           line 38  (while a nested conditional shows, while <ul> shows, in each row)
-    → text in <span>                           line 39  (while a nested conditional shows, while <ul> shows, in each row)
+People (line 20)
+  people  fetched, line 21
+    → which rows the list in <ul> has          line 30  (while a nested conditional shows, while <ul> shows)
+  loading  fetched, line 21
+    → whether <p> or a nested conditional shows line 25
+  error  fetched, line 21
+    → whether <p> or <ul> shows                line 27  (while a nested conditional shows)
+    → text in <p>                              line 27  (while a nested conditional shows, while <p> shows)
+  picked  state, line 22
+    → whether Details or <p> shows             line 44
+    → prop `person_id` of Details              line 44  (while Details shows)
+  person  row item of the list in <ul>, line 30
+    → text in <span>                           line 33  (while a nested conditional shows, while <ul> shows, in each row)
+    → text in <span>                           line 34  (while a nested conditional shows, while <ul> shows, in each row)
 
 2 components · 9 live values · 13 wires
 14 elements and 4 text nodes are built once and never written again.

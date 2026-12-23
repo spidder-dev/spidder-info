@@ -18,9 +18,9 @@ NotFound (line 33)
   no live values: built once, never written again
 
 App (line 41)
-  the URL's path  changes on navigation, line 52
-    → which page the Router shows              line 52
-    → prop `n` of Square                       line 52  (while `/square/<n>` shows)
+  the URL's path  changes on navigation, line 50
+    → which page the Router shows              line 50
+    → prop `n` of Square                       line 50  (while `/square/<n>` shows)
 
 5 components · 4 live values · 6 wires
 19 elements and 10 text nodes are built once and never written again.

@@ -6,12 +6,12 @@ Stopwatch (line 7)
 
 Timer (line 18)
   shown  state, line 19
-    → whether Stopwatch or <p> shows           line 25
-    → text in <button>                         line 28
+    → whether Stopwatch or <p> shows           line 23
+    → text in <button>                         line 26
   log  state, line 20
-    → which rows the list in <ul> has          line 35
-  line  row item of the list in <ul>, line 35
-    → text in <li>                             line 35  (in each row)
+    → which rows the list in <ul> has          line 32
+  line  row item of the list in <ul>, line 32
+    → text in <li>                             line 32  (in each row)
 
 2 components · 4 live values · 5 wires
 6 elements and 1 text node are built once and never written again.

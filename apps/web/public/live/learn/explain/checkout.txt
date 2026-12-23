@@ -4,14 +4,14 @@ Checkout (line 13)
   items  state, line 14
     → `subtotal`, computed                     line 22
     → `heavy`, computed                        line 21
-    → which rows the list in <ul> has          line 64
+    → which rows the list in <ul> has          line 61
   code  state, line 15
     → `note`, computed                         line 31
     → `discount`, computed                     line 29
-    → `value` of <input>                       line 91
+    → `value` of <input>                       line 85
   express  state, line 16
     → `shipping`, computed                     line 46
-    → `checked` of <input>                     line 103
+    → `checked` of <input>                     line 96
   subtotal  computed, line 19
     · set again on line 22 before anything reads it
   heavy  computed, line 20
@@ -21,7 +21,7 @@ Checkout (line 13)
     → `discount`, computed                     line 29
     → `shipping`, computed                     line 44
     → `total`, computed                        line 49
-    → text in <p>                              line 105
+    → text in <p>                              line 100
   heavy  computed, line 21
     → `shipping`, computed                     line 47
   discount  computed, line 27
@@ -29,25 +29,25 @@ Checkout (line 13)
   note  computed, line 28
     · set again on line 31 before anything reads it
   note  computed, line 31
-    → text in <span>                           line 98
+    → text in <span>                           line 92
   discount  computed, line 29
     → `shipping`, computed                     line 44
     → `total`, computed                        line 49
-    → text in <p>                              line 105
+    → text in <p>                              line 100
   shipping  computed, line 44
     → `shipping`, computed                     line 46
   shipping  computed, line 46
     → `shipping`, computed                     line 47
   shipping  computed, line 47
     → `total`, computed                        line 49
-    → text in <p>                              line 105
+    → text in <p>                              line 100
   total  computed, line 49
-    → text in <p>                              line 109
-  item  row item of the list in <ul>, line 64
-    → text in <span>                           line 68  (in each row)
-    → `aria-label` of <button>                 line 69  (in each row)
-    → text in <span>                           line 75  (in each row)
-    → `aria-label` of <button>                 line 76  (in each row)
+    → text in <p>                              line 104
+  item  row item of the list in <ul>, line 61
+    → text in <span>                           line 63  (in each row)
+    → `aria-label` of <button>                 line 64  (in each row)
+    → text in <span>                           line 70  (in each row)
+    → `aria-label` of <button>                 line 71  (in each row)
 
 1 component · 16 live values · 27 wires
 10 elements and 3 text nodes are built once and never written again.

@@ -2,14 +2,14 @@ list.py
 
 Groceries (line 5)
   items  state, line 6
-    → text in <h3>                             line 16
-    → whether <p> or <ul> shows                line 30
-    → which rows the list in <ul> has          line 32  (while <ul> shows)
+    → text in <h3>                             line 14
+    → whether <p> or <ul> shows                line 26
+    → which rows the list in <ul> has          line 27  (while <ul> shows)
   next_id  state, line 11
     · not on the page: only event handlers read it
-  item  row item of the list in <ul>, line 32
-    → text in <span>                           line 37  (while <ul> shows, in each row)
-    → text in <button>                         line 38  (while <ul> shows, in each row)
+  item  row item of the list in <ul>, line 27
+    → text in <span>                           line 29  (while <ul> shows, in each row)
+    → text in <button>                         line 30  (while <ul> shows, in each row)
 
 1 component · 3 live values · 5 wires
 12 elements and 5 text nodes are built once and never written again.

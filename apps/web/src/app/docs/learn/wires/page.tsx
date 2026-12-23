@@ -27,6 +27,15 @@ export default async function Page() {
     readLearnDemo("tasks"),
     readLearnDemo("list"),
   ]);
+  // The report's lines, read from it, so the table can't fall out of step with the file.
+  const reportLine = (pattern: RegExp): string => {
+    const found = toggle.explain.match(pattern);
+    if (!found) throw new Error(`wires: ${pattern} not found in toggle's report`);
+    return found[1];
+  };
+  const faqLine = reportLine(/^Faq \(line (\d+)\)/m);
+  const isOpenLine = reportLine(/^\s+is_open\s+state, line (\d+)/m);
+  const buttonLine = reportLine(/→ text in <button>\s+line (\d+)/);
 
   return (
     <ChapterLayout
@@ -84,9 +93,9 @@ export default async function Page() {
         <Table
           head={["Part of the report", "What it tells you"]}
           rows={[
-            [<C key="a">Faq (line 5)</C>, "A component, and where it starts in your file."],
-            [<C key="b">is_open  state, line 6</C>, "A live value: its name, where it comes from (state, prop, or a list row's item) and the line that declares it."],
-            [<C key="c">→ text in &lt;button&gt;  line 12</C>, "One wire: what it writes, and the line of the expression that feeds it."],
+            [<C key="a">Faq (line {faqLine})</C>, "A component, and where it starts in your file."],
+            [<C key="b">is_open  state, line {isOpenLine}</C>, "A live value: its name, where it comes from (state, prop, or a list row's item) and the line that declares it."],
+            [<C key="c">→ text in &lt;button&gt;  line {buttonLine}</C>, "One wire: what it writes, and the line of the expression that feeds it."],
             [<C key="d">(while &lt;div&gt; shows)</C>, "This wire exists only while that part of a conditional is on the page. When it is hidden, the wire is switched off."],
             [<C key="e">(in each row)</C>, "This wire is copied into every row of a list: one wire per row."],
           ]}

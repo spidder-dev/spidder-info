@@ -4,10 +4,10 @@ Home (line 27)
   no live values: built once, never written again
 
 People (line 37)
-  person  row item of the list in <ul>, line 43
-    → `href` of <a>                            line 45  (in each row)
+  person  row item of the list in <ul>, line 42
+    → `href` of <a>                            line 44  (in each row)
+    → text in <span>                           line 45  (in each row)
     → text in <span>                           line 46  (in each row)
-    → text in <span>                           line 47  (in each row)
 
 Person (line 60)
   id  prop, line 60
@@ -18,50 +18,50 @@ Person (line 60)
   person  computed, line 64
     → text in <h1>                             line 66
     → text in <p>                              line 67
-    → `href` of <a>                            line 73
+    → `href` of <a>                            line 71
 
-NewPerson (line 83)
-  name  state, line 85
-    → `value` of <input>                       line 88
+NewPerson (line 81)
+  name  state, line 83
+    → `value` of <input>                       line 86
 
-Search (line 96)
-  _  from the URL, line 99
+Search (line 94)
+  _  from the URL, line 97
     · never read
-  query  from the URL, line 99
-    → `q`, computed                            line 100
-  q  computed, line 100
-    → `found`, computed                        line 101
-    → `value` of <input>                       line 104
-  found  computed, line 101
-    → which rows the list in <ul> has          line 108
-    → text in <p>                              line 113
-  person  row item of the list in <ul>, line 108
-    → `href` of <a>                            line 109  (in each row)
-    → text in <a>                              line 109  (in each row)
+  query  from the URL, line 97
+    → `q`, computed                            line 98
+  q  computed, line 98
+    → `found`, computed                        line 99
+    → `value` of <input>                       line 102
+  found  computed, line 99
+    → which rows the list in <ul> has          line 105
+    → text in <p>                              line 111
+  person  row item of the list in <ul>, line 105
+    → `href` of <a>                            line 106  (in each row)
+    → text in <a>                              line 106  (in each row)
 
-NotFound (line 118)
-  path  from the URL, line 119
-    → text in <p>                              line 122
-  _  from the URL, line 119
+NotFound (line 116)
+  path  from the URL, line 117
+    → text in <p>                              line 120
+  _  from the URL, line 117
     · never read
 
-NavLink (line 128)
-  label  prop, line 128
-    → text in <a>                              line 132
-  to  prop, line 128
-    → `here`, computed                         line 131
-    → `href` of <a>                            line 132
-  path  from the URL, line 130
-    → `here`, computed                         line 131
-  _  from the URL, line 130
+NavLink (line 126)
+  label  prop, line 126
+    → text in <a>                              line 130
+  to  prop, line 126
+    → `here`, computed                         line 129
+    → `href` of <a>                            line 130
+  path  from the URL, line 128
+    → `here`, computed                         line 129
+  _  from the URL, line 128
     · never read
-  here  computed, line 131
-    → class of <a>                             line 132
+  here  computed, line 129
+    → class of <a>                             line 130
 
-App (line 136)
-  the URL's path  changes on navigation, line 150
-    → which page the Router shows              line 150
-    → prop `id` of Person                      line 150  (while `/people/<id>` shows)
+App (line 134)
+  the URL's path  changes on navigation, line 144
+    → which page the Router shows              line 144
+    → prop `id` of Person                      line 144  (while `/people/<id>` shows)
 
 8 components · 18 live values · 25 wires
 32 elements and 13 text nodes are built once and never written again.

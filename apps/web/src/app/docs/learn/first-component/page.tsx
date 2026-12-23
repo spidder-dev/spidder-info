@@ -118,7 +118,7 @@ div(h1("Title"), p("Body"), className="rounded-xl border p-6")`}
           head={["You write", "It means"]}
           rows={[
             ["Positional arguments", "The element's children, in order: text or other elements."],
-            [<><C key="c">children=[...]</C></>, "The same as positional children. Easier to read when there are many."],
+            [<><C key="c">children=[...]</C></>, "The same as positional children, given by keyword."],
             [<><C key="k">className=&quot;...&quot;</C></>, <>The element&apos;s CSS classes. It is called <C key="cl">className</C> rather than <C key="c2">class</C> because <C key="c3">class</C> is a Python keyword.</>],
           ]}
         />
@@ -152,8 +152,8 @@ div(h1("Title"), p("Body"), className="rounded-xl border p-6")`}
           <CodeBlock lang="python" title="card.py" code={card.python} />
           <List>
             <li>
-              The outer <C>div</C> uses <C>children=[...]</C> for its three children, because a list reads better than
-              three long positional arguments.
+              The outer <C>div</C> takes its three children by position, and its classes last, after them: Python
+              puts keyword arguments after the rest.
             </li>
             <li>Each child is an element with one text child and a few classes.</li>
           </List>

@@ -62,11 +62,11 @@ export default async function Page() {
           title="Works once, breaks twice"
           code={`@component
 def Field(name: str, error: str = ""):
-    return div(children=[
+    return div(
         label(name, for_="field"),
         input(id="field", aria_describedby="field-error"),
         span(error, id="field-error"),
-    ])`}
+    )`}
         />
         <P>
           Use it once and it works. Use it twice, and the page has two elements with the id <C>field</C>. Both labels
@@ -84,11 +84,11 @@ def Field(name: str, error: str = ""):
 def Field(name: str, error: str = ""):
     field = unique_id("field")          # "field-sp1", then "field-sp2"
     error_id = f"{field}-error"
-    return div(children=[
+    return div(
         label(name, for_=field),
         input(id=field, aria_describedby=error_id),
         span(error, id=error_id),
-    ])`}
+    )`}
         />
         <Table
           head={["You write", "You get"]}

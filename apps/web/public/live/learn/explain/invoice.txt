@@ -2,15 +2,15 @@ invoice.py
 
 Invoice (line 21)
   customer  state, line 22
-    → text in <p>                              line 32
+    → text in <p>                              line 30
   items  state, line 23
-    → which rows the list in <ul> has          line 35
-    → text in <p>                              line 49
-    → text in <p>                              line 50
-    → text in <p>                              line 51
-  i, item  row item of the list in <ul>, line 35
-    → text in <span>                           line 39  (in each row)
-    → text in <span>                           line 41  (in each row)
+    → which rows the list in <ul> has          line 32
+    → text in <p>                              line 45
+    → text in <p>                              line 46
+    → text in <p>                              line 47
+  i, item  row item of the list in <ul>, line 32
+    → text in <span>                           line 34  (in each row)
+    → text in <span>                           line 36  (in each row)
 
 1 component · 3 live values · 7 wires
 11 elements and 2 text nodes are built once and never written again.

@@ -3,41 +3,41 @@ planner.py
 Planner (line 52)
   day  state, line 53
     → `start`, computed                        line 59
-    → `aria-pressed` of <button>               line 78  (in each row)
+    → `aria-pressed` of <button>               line 75  (in each row)
   hour  state, line 54
     → `start`, computed                        line 59
-    → `value` of <input>                       line 91
-    → text in <span>                           line 100
+    → `value` of <input>                       line 87
+    → text in <span>                           line 96
   recent  state, line 55
-    → text in <span>                           line 110
+    → text in <span>                           line 104
   keys  state, line 56
     → `slots`, computed                        line 60
     → `others`, computed                       line 62
   adding  state, line 57
-    → `value` of <select>                      line 139
+    → `value` of <select>                      line 129
   start  computed, line 59
     → `slots`, computed                        line 60
   slots  computed, line 60
     → `awake`, computed                        line 61
-    → which rows the list in <ul> has          line 115
-    → text in <p>                              line 135
+    → which rows the list in <ul> has          line 108
+    → text in <p>                              line 127
   awake  computed, line 61
-    → text in <p>                              line 135
+    → text in <p>                              line 127
   others  computed, line 62
     · not on the page: only event handlers read it
-  i, d  row item of the list in <div>, line 77
-    → `aria-pressed` of <button>               line 78  (in each row)
-    → text in <button>                         line 78  (in each row)
-  id, s  row item of the list in <ul>, line 115
-    → class of <span>                          line 119  (in each row)
-    → text in <span>                           line 119  (in each row)
-    → text in <span>                           line 120  (in each row)
-    → text in <span>                           line 121  (in each row)
-    → text in <span>                           line 122  (in each row)
-    → `aria-label` of <button>                 line 123  (in each row)
-  key  row item of the list in <select>, line 144
-    → `value` of <option>                      line 144  (in each row)
-    → text in <option>                         line 144  (in each row)
+  i, d  row item of the list in <div>, line 74
+    → `aria-pressed` of <button>               line 75  (in each row)
+    → text in <button>                         line 75  (in each row)
+  id, s  row item of the list in <ul>, line 108
+    → class of <span>                          line 110  (in each row)
+    → text in <span>                           line 110  (in each row)
+    → text in <span>                           line 111  (in each row)
+    → text in <span>                           line 112  (in each row)
+    → text in <span>                           line 113  (in each row)
+    → `aria-label` of <button>                 line 114  (in each row)
+  key  row item of the list in <select>, line 130
+    → `value` of <option>                      line 130  (in each row)
+    → text in <option>                         line 130  (in each row)
 
 1 component · 12 live values · 24 wires
 18 elements and 6 text nodes are built once and never written again.

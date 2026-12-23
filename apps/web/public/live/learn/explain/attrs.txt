@@ -2,13 +2,13 @@ attrs.py
 
 Checklist (line 5)
   steps  state, line 6
-    → which rows the list in <ul> has          line 17
-    → `disabled` of <button>                   line 35
-  s  row item of the list in <ul>, line 17
-    → class of <span>                          line 23  (in each row)
-    → text in <span>                           line 23  (in each row)
-    → `aria-label` of <button>                 line 24  (in each row)
-    → text in <button>                         line 24  (in each row)
+    → which rows the list in <ul> has          line 14
+    → `disabled` of <button>                   line 31
+  s  row item of the list in <ul>, line 14
+    → class of <span>                          line 17  (in each row)
+    → text in <span>                           line 17  (in each row)
+    → `aria-label` of <button>                 line 18  (in each row)
+    → text in <button>                         line 18  (in each row)
 
 1 component · 2 live values · 6 wires
 3 elements and 1 text node are built once and never written again.

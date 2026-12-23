@@ -3,13 +3,13 @@ notice.py
 Notice (line 7)
   no live values: built once, never written again
 
-SaveButton (line 20)
-  shown  state, line 21
-    → whether Notice or <p> shows              line 29
-  timed_out  state, line 22
-    → text in <p>                              line 35
-  dismissed  state, line 23
-    → text in <p>                              line 35
+SaveButton (line 18)
+  shown  state, line 19
+    → whether Notice or <p> shows              line 25
+  timed_out  state, line 20
+    → text in <p>                              line 31
+  dismissed  state, line 21
+    → text in <p>                              line 31
 
 2 components · 3 live values · 3 wires
 7 elements and 4 text nodes are built once and never written again.

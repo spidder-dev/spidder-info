@@ -2,14 +2,14 @@ team_cells.py
 
 Team (line 21)
   team  state, line 22
-    → prop `rows` of Table                     line 26
-    → text in <p>                              line 50
-    → whether Button or nothing shows          line 51
-  row  given by Table's `cell`, line 26
-    → prop `row` of TableCell                  line 40  (inside Table's `cell`)
-  key  given by Table's `cell`, line 26
-    → which branch of Table's `cell` builds    line 26  (inside Table's `cell`)
-    → which branch of Table's `cell` builds    line 26  (inside Table's `cell`)
+    → prop `rows` of Table                     line 24
+    → text in <p>                              line 48
+    → whether Button or nothing shows          line 49
+  row  given by Table's `cell`, line 24
+    → prop `row` of TableCell                  line 38  (inside Table's `cell`)
+  key  given by Table's `cell`, line 24
+    → which branch of Table's `cell` builds    line 24  (inside Table's `cell`)
+    → which branch of Table's `cell` builds    line 24  (inside Table's `cell`)
 
 1 component · 3 live values · 6 wires
 3 elements and 0 text nodes are built once and never written again.

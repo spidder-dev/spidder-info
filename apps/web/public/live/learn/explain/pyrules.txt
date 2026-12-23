@@ -2,13 +2,13 @@ pyrules.py
 
 PyRules (line 5)
   n  state, line 6
-    → text in <span>                           line 15
+    → text in <span>                           line 11
+    → text in <p>                              line 15
+    → text in <p>                              line 16
+    → text in <p>                              line 17
+    → text in <p>                              line 18
     → text in <p>                              line 19
     → text in <p>                              line 20
-    → text in <p>                              line 21
-    → text in <p>                              line 22
-    → text in <p>                              line 23
-    → text in <p>                              line 24
 
 1 component · 1 live value · 7 wires
 11 elements and 2 text nodes are built once and never written again.

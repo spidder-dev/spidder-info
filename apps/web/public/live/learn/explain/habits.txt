@@ -2,34 +2,34 @@ habits.py
 
 Panel (line 7)
   title  prop, line 7
-    → text in <h2>                             line 11
+    → text in <h2>                             line 9
   subtitle  prop, line 7
-    → text in <p>                              line 12
+    → text in <p>                              line 10
 
-Streak (line 19)
-  days  prop, line 19
-    → text in <span>                           line 20
-  done  prop, line 19
-    → class of <span>                          line 20
+Streak (line 17)
+  days  prop, line 17
+    → text in <span>                           line 18
+  done  prop, line 17
+    → class of <span>                          line 18
 
-HabitRow (line 29)
-  habit  prop, line 29
-    → class of <span>                          line 33
-    → text in <span>                           line 33
-    → prop `days` of Streak                    line 37
-    → prop `done` of Streak                    line 37
-    → `disabled` of <button>                   line 38
+HabitRow (line 27)
+  habit  prop, line 27
+    → class of <span>                          line 29
+    → text in <span>                           line 29
+    → prop `days` of Streak                    line 31
+    → prop `done` of Streak                    line 31
+    → `disabled` of <button>                   line 32
 
-Habits (line 51)
-  habits  state, line 52
-    → prop `subtitle` of Panel                 line 59
-    → which rows the list in <ul> has          line 80  (inside Panel's children)
-    → whether <p> or nothing shows             line 92  (inside Panel's children)
-  show_all  state, line 57
-    → text in <button>                         line 66  (inside Panel's children)
-    → which rows the list in <ul> has          line 80  (inside Panel's children)
-  h  row item of the list in <ul>, line 80
-    → prop `habit` of HabitRow                 line 81  (inside Panel's children, in each row)
+Habits (line 45)
+  habits  state, line 46
+    → prop `subtitle` of Panel                 line 53
+    → which rows the list in <ul> has          line 71  (inside Panel's children)
+    → whether <p> or nothing shows             line 84  (inside Panel's children)
+  show_all  state, line 51
+    → text in <button>                         line 58  (inside Panel's children)
+    → which rows the list in <ul> has          line 71  (inside Panel's children)
+  h  row item of the list in <ul>, line 71
+    → prop `habit` of HabitRow                 line 72  (inside Panel's children, in each row)
 
 4 components · 8 live values · 15 wires
 11 elements and 3 text nodes are built once and never written again.

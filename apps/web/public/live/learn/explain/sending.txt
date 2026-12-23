@@ -2,43 +2,43 @@ sending.py
 
 TodoRow (line 7)
   todo  prop, line 7
-    → class of <button>                        line 15
-    → `aria-label` of <button>                 line 15
-    → text in <button>                         line 15
-    → class of <span>                          line 23
-    → text in <span>                           line 23
+    → class of <button>                        line 13
+    → `aria-label` of <button>                 line 13
+    → text in <button>                         line 13
+    → class of <span>                          line 21
+    → text in <span>                           line 21
   toggling  set by a request, line 9
-    → `disabled` of <button>                   line 15
+    → `disabled` of <button>                   line 13
   toggle_error  set by a request, line 9
-    → whether <span> or nothing shows          line 24
-    → text in <span>                           line 24  (while <span> shows)
+    → whether <span> or nothing shows          line 22
+    → text in <span>                           line 22  (while <span> shows)
   removing  set by a request, line 10
-    → `disabled` of <button>                   line 25
-    → text in <button>                         line 25
+    → `disabled` of <button>                   line 23
+    → text in <button>                         line 23
   remove_error  set by a request, line 10
-    → whether <span> or nothing shows          line 24
-    → text in <span>                           line 24  (while <span> shows)
+    → whether <span> or nothing shows          line 22
+    → text in <span>                           line 22  (while <span> shows)
 
-Todos (line 31)
-  todos  fetched, line 32
-    → whether <ul> or <p> shows                line 59
-    → which rows the list in <ul> has          line 61  (while <ul> shows)
-  loading  fetched, line 32
-    → text in <p>                              line 64  (while <p> shows)
-  error  fetched, line 32
-    → whether <p> or nothing shows             line 58
+Todos (line 29)
+  todos  fetched, line 30
+    → whether <ul> or <p> shows                line 53
+    → which rows the list in <ul> has          line 54  (while <ul> shows)
+  loading  fetched, line 30
     → text in <p>                              line 58  (while <p> shows)
-  text  state, line 33
-    → `value` of <input>                       line 43
-    → `disabled` of <button>                   line 49
-  creating  set by a request, line 34
-    → `disabled` of <button>                   line 49
-    → text in <button>                         line 49
-  create_error  set by a request, line 34
-    → whether <p> or nothing shows             line 57
-    → text in <p>                              line 57  (while <p> shows)
-  todo  row item of the list in <ul>, line 61
-    → prop `todo` of TodoRow                   line 61  (while <ul> shows, in each row)
+  error  fetched, line 30
+    → whether <p> or nothing shows             line 52
+    → text in <p>                              line 52  (while <p> shows)
+  text  state, line 31
+    → `value` of <input>                       line 36
+    → `disabled` of <button>                   line 42
+  creating  set by a request, line 32
+    → `disabled` of <button>                   line 42
+    → text in <button>                         line 42
+  create_error  set by a request, line 32
+    → whether <p> or nothing shows             line 51
+    → text in <p>                              line 51  (while <p> shows)
+  todo  row item of the list in <ul>, line 54
+    → prop `todo` of TodoRow                   line 54  (while <ul> shows, in each row)
 
 2 components · 12 live values · 24 wires
 8 elements and 0 text nodes are built once and never written again.

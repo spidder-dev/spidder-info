@@ -2,13 +2,13 @@ todos.py
 
 Todos (line 5)
   text  state, line 6
-    → `value` of <input>                       line 16
-    → `disabled` of <button>                   line 22
-    → text in <p>                              line 30
+    → `value` of <input>                       line 11
+    → `disabled` of <button>                   line 17
+    → text in <p>                              line 26
   todos  state, line 7
-    → which rows the list in <ul> has          line 32
-  t  row item of the list in <ul>, line 32
-    → text in <li>                             line 32  (in each row)
+    → which rows the list in <ul> has          line 28
+  t  row item of the list in <ul>, line 28
+    → text in <li>                             line 28  (in each row)
 
 1 component · 3 live values · 5 wires
 6 elements and 2 text nodes are built once and never written again.
