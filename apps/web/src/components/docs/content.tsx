@@ -709,6 +709,8 @@ p(msg, className="text-sm text-red-600" if failed else "text-sm text-zinc-500")`
 entry = "app.py"                  # the file spidder dev and spidder build start from
 # api = "http://127.0.0.1:5000"   # spidder dev forwards /api/ here
 # accent = "blue-600"             # spidder.ui's accent colour
+# title = "Team directory"        # the page's title: the tab, search results, link previews
+# description = "Find anyone."    # a sentence about it, for the same
 # base = "/myapp/"                # the folder the site is served from
 # host = "netlify"                # where spidder deploy puts the app
 # project = "notes"               # the Cloudflare Pages project
@@ -720,6 +722,8 @@ entry = "app.py"                  # the file spidder dev and spidder build start
                     [<C key="a">entry</C>, <C key="b">&quot;app.py&quot;</C>, "The file the commands start from, when you don't name one."],
                     [<C key="a">api</C>, "none", <>Where <C key="b">spidder dev</C> forwards <C key="c">/api/</C> requests. See <A key="d" href="/docs/sending">Sending data</A>.</>],
                     [<C key="a">accent</C>, "near-black", <>The colour of <C key="b">spidder.ui</C>: a Tailwind colour such as <C key="c">&quot;blue-600&quot;</C>, or any CSS colour such as <C key="e">&quot;#2563eb&quot;</C>. New in 0.4.0. See <A key="d" href="/docs/library#customising">Customising the library</A>.</>],
+                    [<C key="a">title</C>, <>the project&apos;s <C key="b">name</C></>, <>The page&apos;s title, written into the built page for the browser tab, search results and link previews. <C key="c">spidder new</C> writes one from the folder&apos;s name. New in 0.20.1. See <A key="d" href="/docs/pages#head">Pages</A>.</>],
+                    [<C key="a">description</C>, "none", <>A sentence about the page, for search results and link previews. Without it, none is written. New in 0.20.1.</>],
                     [<C key="a">base</C>, <C key="b">&quot;/&quot;</C>, <>The folder the site is served from, such as <C key="c">&quot;/myapp/&quot;</C>. New in 0.6.0. See <A key="d" href="/docs/pages#online">Pages</A>.</>],
                     [<C key="a">host</C>, <C key="b">&quot;github&quot;</C>, <>Where the app goes online: <C key="c">github</C>, <C key="e">netlify</C>, <C key="f">vercel</C>, <C key="g">cloudflare</C> or <C key="h">surge</C>. <C key="i">spidder build</C> writes what that host needs for an app with pages, and <C key="j">spidder deploy</C> puts the app there. New in 0.6.0.</>],
                     [<C key="a">project</C>, "the folder's name", <>The Cloudflare Pages project <C key="b">spidder deploy</C> uploads to. From 0.19.0.</>],
@@ -730,7 +734,7 @@ entry = "app.py"                  # the file spidder dev and spidder build start
                 <Table
                   head={["File", "What it is"]}
                   rows={[
-                    [<C key="a">index.html</C>, <>A page with a <C key="b">&lt;div id=&quot;app&quot;&gt;</C> that mounts the entry file&apos;s last component, or the one named by <C key="c">--component</C></>],
+                    [<C key="a">index.html</C>, <>A page with a <C key="b">&lt;div id=&quot;app&quot;&gt;</C> that mounts the entry file&apos;s last component, or the one named by <C key="c">--component</C>, and the page&apos;s <A key="d" href="/docs/pages#head">title and description</A></>],
                     [<C key="a">app.js</C>, <>The <A key="b" href="/docs/release">release bundle</A>: your app, the files it imports and the runtime it uses, in one file</>],
                     [<C key="a">styles.css</C>, <>Only the Tailwind classes your files use. See <A key="b" href="/docs/styling">Styling</A>.</>],
                     ["everything in public/", "Copied as it is"],
@@ -2922,6 +2926,39 @@ def Person(id: str):
                   the same shape, such as <C>/people/&lt;id&gt;</C> and <C>/people/&lt;name&gt;</C>. Each mistake is
                   reported at its line, before anything runs.
                 </P>
+                <H3 id="head">The page&apos;s title and description</H3>
+                <P>
+                  Search results, link previews in chat apps and social sites, and the browser tab before the app loads
+                  all read the page&apos;s HTML, not the app. Name the page in <C>pyproject.toml</C>. New in 0.20.1.
+                </P>
+                <CodeBlock
+                  lang="bash"
+                  title="pyproject.toml"
+                  code={`[tool.spidder]
+title = "Team directory"
+description = "Find anyone on the team, by name or role."`}
+                />
+                <P>
+                  <C>spidder build</C> writes them into <C>index.html</C> as <C>&lt;title&gt;</C>,{" "}
+                  <C>&lt;meta name=&quot;description&quot;&gt;</C> and the Open Graph tags link previews read (
+                  <C>og:title</C>, <C>og:description</C>, <C>og:type</C>). <C>spidder dev</C> names the tab the same way.
+                </P>
+                <List>
+                  <li>
+                    <Strong>Without a title</Strong>, the page is named after the project, <C>name</C> under{" "}
+                    <C>[project]</C>; with no <C>pyproject.toml</C>, after the component it mounts. Before 0.20.1, every
+                    app was named after its component, usually <C>App</C>. <C>spidder new</C> writes a <C>title</C> from
+                    the folder&apos;s name.
+                  </li>
+                  <li>
+                    <Strong>Without a description</Strong>, none is written, rather than an empty one: a search engine
+                    then picks text from the page.
+                  </li>
+                  <li>
+                    <Strong>Text in quotes</Strong>, as TOML writes it: <C>title = &quot;Say \&quot;hi\&quot;&quot;</C>.
+                    Anything else stops the build with an error that says so.
+                  </li>
+                </List>
                 <H3 id="title">The tab&apos;s title</H3>
                 <P>
                   <C>page_title(text)</C> names the browser tab while the component is on the page. New in 0.19.1.
@@ -2943,7 +2980,7 @@ def Person(id: str):
                   <li>
                     <Strong>The newest wins.</Strong> The tab shows the newest title still on the page, so a page the{" "}
                     <C>Router</C> shows names itself over the layout around it. When the last one leaves, the
-                    page&apos;s own <C>&lt;title&gt;</C> comes back.
+                    page&apos;s own <A href="#head">title</A> comes back.
                   </li>
                   <li>
                     <Strong>A line of the body.</Strong> It goes on a line of its own in the component&apos;s body, not
@@ -3120,6 +3157,12 @@ host = "github"`}
                     300 ms (or after 5 seconds). There is no backend while it builds, so a page that asks your own{" "}
                     <C>/api/...</C> for data gets no HTML of its own, and the build says so. A page that differs for each
                     visitor shows them the build&apos;s copy until the script loads.
+                  </li>
+                  <li>
+                    <Strong>Each page keeps its title.</Strong> A page that calls <C>page_title(&quot;Reports&quot;)</C>{" "}
+                    has <C>&lt;title&gt;Reports&lt;/title&gt;</C> in its HTML, and the same <C>og:title</C>, so its
+                    search result and link preview name it. The others keep the project&apos;s{" "}
+                    <A href="#head">title</A>. New in 0.20.1.
                   </li>
                 </List>
                 <H3 id="split">Loading each page&apos;s code when it shows</H3>
@@ -4931,7 +4974,8 @@ spidder --version`}
                   Writes a static site to <C>dist/</C>, or <C>--out-dir</C>: <C>index.html</C>, one minified bundle,{" "}
                   <C>styles.css</C> unless <C>--no-css</C>, and the files in <C>public/</C>, after removing the files
                   the last build wrote. It warns about class names Tailwind can&apos;t find. See{" "}
-                  <A href="/docs/styling">Styling</A>.
+                  <A href="/docs/styling">Styling</A>. The page gets the <C>title</C> and <C>description</C> under{" "}
+                  <C>[tool.spidder]</C> (from 0.20.1); see <A href="/docs/pages#head">Pages</A>.
                 </P>
                 <P>
                   <C>--base /myapp/</C> builds an app served from a sub-folder, and <C>--host</C> (<C>github</C>, the
