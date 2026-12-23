@@ -353,7 +353,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
       className("the box that scrolls"),
     ],
     notes: [
-      "A plain list of 5,000 rows makes the browser lay out and style 5,000 rows, which on a phone is most of the time it takes to show them. On the benchmark's 5,000-person app, the same page with a VirtualList is usable on a phone in 1.0 s against 2.2 s, and a search updates in 31 ms against 113 ms.",
+      "A plain list of 5,000 rows makes the browser lay out and style 5,000 rows, which on a phone is most of the time it takes to show them. Measured on a page listing 5,000 people with a search, in Chrome with a mid-range phone's 4× slower CPU and slow 4G (150 ms round trip, 1.6 Mbps), built the same way and sent compressed: with a VirtualList it is usable in 1.0 s against 2.2 s as a plain list, and a search updates in 31 ms against 113 ms.",
       'Screen readers hear each row\'s place, "37 of 5,000", and the list\'s `label`. The list takes the focus, with the accent ring, so the arrow keys, Page Up, Page Down, Home and End scroll it.',
       "Only the rows in view are on the page, so find in page (Ctrl+F) finds only those, and a pre-rendered page holds the first screenful. For a list that must be searchable by the browser, or read in full without the app, use a plain list or `Table` with `page_size`.",
       "Every row is the same height. Text that might wrap needs `truncate`, or a `row_height` with room for it.",
