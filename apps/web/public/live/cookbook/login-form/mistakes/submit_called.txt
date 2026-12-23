@@ -1,5 +1,5 @@
 error: `on_submit=send(...)` calls `send` once, while the page is being built, not when the event happens. Wrap the call in a lambda, `on_submit=lambda: send(...)`, or call it in a `def` and pass that
-  --> submit_called.py:11:19
+  --> submit_called.py:14:19
    |
-11 |         on_submit=send({"email": email, "password": password}),
+14 |         on_submit=send({"email": email, "password": password}),
    |                   ^

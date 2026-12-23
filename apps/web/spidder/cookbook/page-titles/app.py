@@ -55,11 +55,9 @@ def Heading(text: str, sub: str = ""):
     # tabindex="-1" lets the heading take the focus from code without adding it to the Tab order.
     on_mount(lambda: set_first(False) if first else focus(heading))
     return div(
+        h1(text, id=heading, tabindex="-1", className="text-xl font-semibold tracking-tight text-zinc-950 outline-none"),
+        p(sub, className="mt-1 text-sm text-zinc-500") if sub else None,
         className="mb-5",
-        children=[
-            h1(text, id=heading, tabindex="-1", className="text-xl font-semibold tracking-tight text-zinc-950 outline-none"),
-            p(sub, className="mt-1 text-sm text-zinc-500") if sub else None,
-        ],
     )
 
 
@@ -68,27 +66,21 @@ def Row(message: dict):
     new = message["id"] in unread
     return li(
         a(
+            Avatar(message["from"], size="sm", className=PLAIN),
+            div(
+                div(
+                    span(message["from"], className="truncate text-sm " + ("font-semibold text-zinc-950" if new else "text-zinc-700")),
+                    span(message["time"], className="shrink-0 text-xs text-zinc-500"),
+                    className="flex items-baseline justify-between gap-3",
+                ),
+                p(message["subject"], className="truncate text-sm " + ("font-medium text-zinc-950" if new else "text-zinc-600")),
+                className="min-w-0 flex-1",
+            ),
+            span(aria_hidden="true", className="mt-2 size-2 shrink-0 rounded-full " + ("bg-zinc-900" if new else "bg-transparent")),
             href=f"/messages/{message['id']}",
             # One clear name for the whole row, in place of the initials, name, time and subject run together.
             aria_label=f"{message['from']}: {message['subject']}" + (", unread" if new else ""),
             className="flex items-start gap-3 px-4 py-3 hover:bg-zinc-50",
-            children=[
-                Avatar(message["from"], size="sm", className=PLAIN),
-                div(
-                    className="min-w-0 flex-1",
-                    children=[
-                        div(
-                            className="flex items-baseline justify-between gap-3",
-                            children=[
-                                span(message["from"], className="truncate text-sm " + ("font-semibold text-zinc-950" if new else "text-zinc-700")),
-                                span(message["time"], className="shrink-0 text-xs text-zinc-500"),
-                            ],
-                        ),
-                        p(message["subject"], className="truncate text-sm " + ("font-medium text-zinc-950" if new else "text-zinc-600")),
-                    ],
-                ),
-                span(aria_hidden="true", className="mt-2 size-2 shrink-0 rounded-full " + ("bg-zinc-900" if new else "bg-transparent")),
-            ],
         ),
     )
 
@@ -98,10 +90,8 @@ def Inbox():
     # The title follows the unread count: open a message and the tab says one fewer.
     page_title(tab("Inbox", len(unread)))
     return div(
-        children=[
-            Heading("Inbox", f"{len(unread)} unread" if unread else "All caught up"),
-            ul(className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white", children=[Row(message, key=message["id"]) for message in MESSAGES]),
-        ]
+        Heading("Inbox", f"{len(unread)} unread" if unread else "All caught up"),
+        ul([Row(message, key=message["id"]) for message in MESSAGES], className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white"),
     )
 
 
@@ -110,12 +100,10 @@ def Starred():
     page_title(tab("Starred"))
     marked = [message for message in MESSAGES if message["id"] in starred]
     return div(
-        children=[
-            Heading("Starred", f"{len(marked)} kept for later"),
-            ul(className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white", children=[Row(message, key=message["id"]) for message in marked])
-            if marked
-            else p("Star a message to keep it here.", className="rounded-xl border border-dashed border-zinc-300 px-4 py-10 text-center text-sm text-zinc-500"),
-        ]
+        Heading("Starred", f"{len(marked)} kept for later"),
+        ul([Row(message, key=message["id"]) for message in marked], className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white")
+        if marked
+        else p("Star a message to keep it here.", className="rounded-xl border border-dashed border-zinc-300 px-4 py-10 text-center text-sm text-zinc-500"),
     )
 
 
@@ -123,26 +111,23 @@ def Starred():
 def Sent():
     page_title(tab("Sent"))
     return div(
-        children=[
-            Heading("Sent"),
-            ul(
-                className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white",
-                children=[
-                    li(
-                        className="flex items-baseline justify-between gap-3 px-4 py-3",
-                        children=[
-                            div(className="min-w-0", children=[
-                                p(f"To {sent['to']}", className="truncate text-sm text-zinc-700"),
-                                p(sent["subject"], className="truncate text-sm text-zinc-600"),
-                            ]),
-                            span(sent["time"], className="shrink-0 text-xs text-zinc-500"),
-                        ],
-                        key=sent["subject"],
-                    )
-                    for sent in SENT
-                ],
-            ),
-        ]
+        Heading("Sent"),
+        ul(
+            [
+                li(
+                    div(
+                        p(f"To {sent['to']}", className="truncate text-sm text-zinc-700"),
+                        p(sent["subject"], className="truncate text-sm text-zinc-600"),
+                        className="min-w-0",
+                    ),
+                    span(sent["time"], className="shrink-0 text-xs text-zinc-500"),
+                    className="flex items-baseline justify-between gap-3 px-4 py-3",
+                    key=sent["subject"],
+                )
+                for sent in SENT
+            ],
+            className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white",
+        ),
     )
 
 
@@ -153,36 +138,35 @@ def Reading(message: dict):
     on_mount(lambda: set_unread(unread - {message["id"]}))
     kept = message["id"] in starred
     return div(
-        className="max-w-2xl",
-        children=[
-            a(href="/", className="mb-4 inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-950",
-              children=[Icon("chevron-left", size="sm"), span("Inbox")]),
-            Heading(message["subject"]),
+        a(
+            Icon("chevron-left", size="sm"),
+            span("Inbox"),
+            href="/",
+            className="mb-4 inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-950",
+        ),
+        Heading(message["subject"]),
+        div(
             div(
-                className="rounded-xl border border-zinc-200 bg-white p-5",
-                children=[
-                    div(
-                        className="flex items-center gap-3",
-                        children=[
-                            Avatar(message["from"], size="sm", className=PLAIN),
-                            div(className="min-w-0 flex-1", children=[
-                                p(message["from"], className="text-sm font-medium text-zinc-950"),
-                                p(f"To you · {message['time']}", className="text-xs text-zinc-500"),
-                            ]),
-                            button(
-                                type="button",
-                                aria_pressed="true" if kept else "false",
-                                on_click=lambda: set_starred(starred - {message["id"]} if kept else starred | {message["id"]}),
-                                className="rounded-md px-2.5 py-1 text-sm font-medium ring-1 "
-                                + ("bg-zinc-900 text-white ring-zinc-900" if kept else "text-zinc-700 ring-zinc-200 hover:bg-zinc-50"),
-                                children=[span("Starred" if kept else "Star")],
-                            ),
-                        ],
-                    ),
-                    p(message["body"], className="mt-5 text-sm leading-relaxed text-zinc-700"),
-                ],
+                Avatar(message["from"], size="sm", className=PLAIN),
+                div(
+                    p(message["from"], className="text-sm font-medium text-zinc-950"),
+                    p(f"To you · {message['time']}", className="text-xs text-zinc-500"),
+                    className="min-w-0 flex-1",
+                ),
+                button(
+                    span("Starred" if kept else "Star"),
+                    type="button",
+                    aria_pressed="true" if kept else "false",
+                    on_click=lambda: set_starred(starred - {message["id"]} if kept else starred | {message["id"]}),
+                    className="rounded-md px-2.5 py-1 text-sm font-medium ring-1 "
+                    + ("bg-zinc-900 text-white ring-zinc-900" if kept else "text-zinc-700 ring-zinc-200 hover:bg-zinc-50"),
+                ),
+                className="flex items-center gap-3",
             ),
-        ],
+            p(message["body"], className="mt-5 text-sm leading-relaxed text-zinc-700"),
+            className="rounded-xl border border-zinc-200 bg-white p-5",
+        ),
+        className="max-w-2xl",
     )
 
 
@@ -196,7 +180,7 @@ def Message(id: str):
 def NotFound():
     path, _ = location()
     page_title(tab("Not found"))
-    return div(children=[Heading("Page not found", f"Nothing lives at {path}."), a("Back to the inbox", href="/", className="text-sm font-medium text-zinc-950 underline")])
+    return div(Heading("Page not found", f"Nothing lives at {path}."), a("Back to the inbox", href="/", className="text-sm font-medium text-zinc-950 underline"))
 
 
 @component
@@ -204,44 +188,41 @@ def MenuLink(label: str, to: str, icon: str, count: int = 0):
     path, _ = location()
     here = path == to or (to == "/" and path.startswith("/messages/"))
     return a(
+        Icon(icon, className="text-zinc-950" if here else "text-zinc-400"),
+        span(label, className="flex-1"),
+        span(str(count), className="text-xs tabular-nums text-zinc-500") if count else None,
         href=to,
         aria_current="page" if here else None,
         aria_label=f"{label}, {count} unread" if count else None,
         className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm font-medium whitespace-nowrap "
         + ("bg-zinc-200/70 text-zinc-950" if here else "text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950"),
-        children=[
-            Icon(icon, className="text-zinc-950" if here else "text-zinc-400"),
-            span(label, className="flex-1"),
-            span(str(count), className="text-xs tabular-nums text-zinc-500") if count else None,
-        ],
     )
 
 
 @component
 def App():
     return div(
+        aside(
+            div(
+                span("R", aria_hidden="true", className="grid size-7 place-items-center rounded-lg bg-zinc-900 text-xs font-semibold text-white"),
+                span("Relay", className="text-sm font-semibold text-zinc-950"),
+                Badge("Beta", tone="slate", className="ml-auto"),
+                className="mb-3 hidden items-center gap-2 px-2.5 md:flex",
+            ),
+            nav(
+                ul(
+                    li(MenuLink("Inbox", "/", "mail", len(unread))),
+                    li(MenuLink("Starred", "/starred", "check")),
+                    li(MenuLink("Sent", "/sent", "arrow-right")),
+                    className="flex gap-1 overflow-x-auto md:flex-col md:gap-0.5",
+                ),
+                aria_label="Mailboxes",
+            ),
+            className="shrink-0 border-b border-zinc-200 p-3 md:w-56 md:border-r md:border-b-0",
+        ),
+        main(
+            Router({"/": Inbox, "/starred": Starred, "/sent": Sent, "/messages/<id>": Message}, not_found=NotFound),
+            className="min-w-0 flex-1 px-4 py-6 sm:px-8",
+        ),
         className="flex min-h-dvh w-full flex-col bg-zinc-50 md:flex-row",
-        children=[
-            aside(
-                className="shrink-0 border-b border-zinc-200 p-3 md:w-56 md:border-r md:border-b-0",
-                children=[
-                    div(className="mb-3 hidden items-center gap-2 px-2.5 md:flex", children=[
-                        span("R", aria_hidden="true", className="grid size-7 place-items-center rounded-lg bg-zinc-900 text-xs font-semibold text-white"),
-                        span("Relay", className="text-sm font-semibold text-zinc-950"),
-                        Badge("Beta", tone="slate", className="ml-auto"),
-                    ]),
-                    nav(aria_label="Mailboxes", children=[
-                        ul(className="flex gap-1 overflow-x-auto md:flex-col md:gap-0.5", children=[
-                            li(MenuLink("Inbox", "/", "mail", len(unread))),
-                            li(MenuLink("Starred", "/starred", "check")),
-                            li(MenuLink("Sent", "/sent", "arrow-right")),
-                        ]),
-                    ]),
-                ],
-            ),
-            main(
-                className="min-w-0 flex-1 px-4 py-6 sm:px-8",
-                children=[Router({"/": Inbox, "/starred": Starred, "/sent": Sent, "/messages/<id>": Message}, not_found=NotFound)],
-            ),
-        ],
     )

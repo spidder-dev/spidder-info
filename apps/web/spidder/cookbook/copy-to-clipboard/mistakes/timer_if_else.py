@@ -18,9 +18,7 @@ def CopyButton():
     over, set_over = state(0)
     showing = copies != over
     return div(
-        children=[
-            Button("Copied!" if showing else "Copy", on_click=lambda: set_copies(copies + 1)),
-            # One timer while "Copied!" shows, none after: a whole list picked with if/else.
-            div(children=[CopiedFor(2, on_done=lambda: set_over(copies), key=copies)] if showing else []),
-        ]
+        Button("Copied!" if showing else "Copy", on_click=lambda: set_copies(copies + 1)),
+        # One timer while "Copied!" shows, none after: a whole list picked with if/else.
+        div(children=[CopiedFor(2, on_done=lambda: set_over(copies), key=copies)] if showing else []),
     )

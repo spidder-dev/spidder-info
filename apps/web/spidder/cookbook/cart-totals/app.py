@@ -35,65 +35,61 @@ def ItemRow(item: dict, on_quantity: Callable[[int], None], on_remove: Callable[
         "disabled:text-zinc-300 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-900"
     )
     return li(
-        className="flex gap-4 py-5",
-        children=[
-            # The product's colour, standing in for its photo.
-            span(className="size-16 shrink-0 rounded-xl ring-1 ring-inset ring-zinc-950/[0.06] " + item["swatch"], aria_hidden="true"),
+        # The product's colour, standing in for its photo.
+        span(className="size-16 shrink-0 rounded-xl ring-1 ring-inset ring-zinc-950/[0.06] " + item["swatch"], aria_hidden="true"),
+        div(
             div(
-                className="flex min-w-0 flex-1 flex-col gap-3",
-                children=[
-                    div(
-                        className="flex items-start justify-between gap-3",
-                        children=[
-                            div(
-                                className="min-w-0",
-                                children=[
-                                    p(item["name"], className="text-sm font-medium text-zinc-900"),
-                                    p(item["detail"], className="mt-0.5 text-xs text-zinc-500"),
-                                ],
-                            ),
-                            p(money(item["price"] * item["quantity"]), className="text-sm font-medium tabular-nums text-zinc-900"),
-                        ],
-                    ),
-                    div(
-                        className="flex items-center gap-3",
-                        children=[
-                            div(
-                                role="group",
-                                aria_label=f"Quantity of {item['name']}",
-                                className="flex items-center overflow-hidden rounded-lg ring-1 ring-zinc-950/10",
-                                children=[
-                                    button(type="button", aria_label="One fewer", disabled=item["quantity"] <= 1,
-                                           on_click=lambda: on_quantity(item["quantity"] - 1), className=step,
-                                           children=[Icon("minus", size="sm")]),
-                                    span(str(item["quantity"]), className="w-8 text-center text-sm tabular-nums text-zinc-900"),
-                                    button(type="button", aria_label="One more", disabled=item["quantity"] >= MAX_EACH,
-                                           on_click=lambda: on_quantity(item["quantity"] + 1), className=step,
-                                           children=[Icon("plus", size="sm")]),
-                                ],
-                            ),
-                            span(f"{money(item['price'])} each", className="hidden text-xs text-zinc-500 sm:inline") if item["quantity"] > 1 else None,
-                            button("Remove", type="button", on_click=on_remove,
-                                   className="ml-auto cursor-pointer text-xs font-medium text-zinc-500 underline-offset-4 hover:text-zinc-900 hover:underline"),
-                        ],
-                    ),
-                ],
+                div(
+                    p(item["name"], className="text-sm font-medium text-zinc-900"),
+                    p(item["detail"], className="mt-0.5 text-xs text-zinc-500"),
+                    className="min-w-0",
+                ),
+                p(money(item["price"] * item["quantity"]), className="text-sm font-medium tabular-nums text-zinc-900"),
+                className="flex items-start justify-between gap-3",
             ),
-        ],
+            div(
+                div(
+                    button(
+                        Icon("minus", size="sm"),
+                        type="button",
+                        aria_label="One fewer",
+                        disabled=item["quantity"] <= 1,
+                        on_click=lambda: on_quantity(item["quantity"] - 1),
+                        className=step,
+                    ),
+                    span(str(item["quantity"]), className="w-8 text-center text-sm tabular-nums text-zinc-900"),
+                    button(
+                        Icon("plus", size="sm"),
+                        type="button",
+                        aria_label="One more",
+                        disabled=item["quantity"] >= MAX_EACH,
+                        on_click=lambda: on_quantity(item["quantity"] + 1),
+                        className=step,
+                    ),
+                    role="group",
+                    aria_label=f"Quantity of {item['name']}",
+                    className="flex items-center overflow-hidden rounded-lg ring-1 ring-zinc-950/10",
+                ),
+                span(f"{money(item['price'])} each", className="hidden text-xs text-zinc-500 sm:inline") if item["quantity"] > 1 else None,
+                button("Remove", type="button", on_click=on_remove,
+                       className="ml-auto cursor-pointer text-xs font-medium text-zinc-500 underline-offset-4 hover:text-zinc-900 hover:underline"),
+                className="flex items-center gap-3",
+            ),
+            className="flex min-w-0 flex-1 flex-col gap-3",
+        ),
+        className="flex gap-4 py-5",
     )
 
 
 @component
 def Placed(count: int, total: int):
     return div(
+        span(Icon("check"), className="mb-2 grid size-11 place-items-center rounded-full bg-emerald-50 text-emerald-600"),
+        h1("Order placed", className="text-base font-semibold text-zinc-950"),
+        p(f"{count} items, {money(total)}. A receipt is on its way.", className="text-sm text-zinc-500"),
         role="status",
         className="flex w-full max-w-md flex-col items-center gap-2 rounded-2xl bg-white px-6 py-10 text-center "
         "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
-        children=[
-            span(className="mb-2 grid size-11 place-items-center rounded-full bg-emerald-50 text-emerald-600", children=[Icon("check")]),
-            h1("Order placed", className="text-base font-semibold text-zinc-950"),
-            p(f"{count} items, {money(total)}. A receipt is on its way.", className="text-sm text-zinc-500"),
-        ],
     )
 
 
@@ -128,83 +124,68 @@ def Cart():
             set_code_error("That code isn't valid. Check the spelling, or try WELCOME10.")
 
     return Placed(count, total) if placed else div(
+        div(
+            div(
+                h1("Your cart", className="text-base font-semibold tracking-tight text-zinc-950"),
+                span(f"{count} {'item' if count == 1 else 'items'}", className="text-sm text-zinc-500 tabular-nums"),
+                className="flex items-baseline justify-between border-b border-zinc-100 py-5",
+            ),
+            ul(
+                [
+                    ItemRow(
+                        item,
+                        on_quantity=lambda quantity: set_quantity(item["id"], quantity),
+                        on_remove=lambda: set_items([other for other in items if other["id"] != item["id"]]),
+                        key=item["id"],
+                    )
+                    for item in items
+                ],
+                className="divide-y divide-zinc-100",
+            )
+            if items
+            else p("Your cart is empty.", className="py-12 text-center text-sm text-zinc-500"),
+            className="rounded-2xl bg-white px-5 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
+            "ring-1 ring-zinc-950/[0.07] sm:px-6",
+        ),
+        div(
+            h2("Summary", className="text-sm font-semibold text-zinc-950"),
+            form(
+                TextField(typed, on_input=set_typed, label="Discount code", placeholder="WELCOME10", error=code_error,
+                          autocomplete="off", className=""),
+                Button("Apply", type="submit", variant="secondary", className="mt-[1.625rem]"),
+                on_submit=apply,
+                className="flex items-start gap-2",
+            )
+            if not code
+            else div(
+                Badge(f"{code} · {offer['label']}", tone="green"),
+                button("Remove", type="button", on_click=lambda: set_code(""),
+                       className="cursor-pointer text-xs font-medium text-zinc-500 hover:text-zinc-900 hover:underline"),
+                className="flex items-center justify-between gap-2",
+            ),
+            div(
+                div(span("Subtotal", className="text-zinc-500"), span(money(subtotal), className="tabular-nums text-zinc-900"), className="flex justify-between"),
+                div(span(f"Discount ({offer['label']})", className="text-zinc-500"), span(money(-discount), className="tabular-nums text-emerald-700"), className="flex justify-between")
+                if discount
+                else None,
+                div(
+                    span("Shipping", className="text-zinc-500"),
+                    span("Free" if shipping == 0 else money(shipping), className="tabular-nums text-zinc-900"),
+                    className="flex justify-between",
+                ),
+                p(f"Add {money(FREE_SHIPPING_FROM - subtotal)} more for free shipping.", className="text-xs text-zinc-500")
+                if shipping and subtotal < FREE_SHIPPING_FROM
+                else None,
+                className="flex flex-col gap-2 border-t border-zinc-100 pt-4 text-sm",
+            ),
+            div(
+                span("Total", className="text-sm font-medium text-zinc-900"),
+                span(money(total), aria_live="polite", className="text-xl font-semibold tracking-tight tabular-nums text-zinc-950"),
+                className="flex items-baseline justify-between border-t border-zinc-100 pt-4",
+            ),
+            Button("Check out", on_click=lambda: set_placed(True), disabled=not items, end_icon="arrow-right", className="w-full"),
+            className="flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
+            "ring-1 ring-zinc-950/[0.07] sm:p-6",
+        ),
         className="grid w-full max-w-4xl items-start gap-6 md:grid-cols-[1fr_20rem]",
-        children=[
-            div(
-                className="rounded-2xl bg-white px-5 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
-                "ring-1 ring-zinc-950/[0.07] sm:px-6",
-                children=[
-                    div(
-                        className="flex items-baseline justify-between border-b border-zinc-100 py-5",
-                        children=[
-                            h1("Your cart", className="text-base font-semibold tracking-tight text-zinc-950"),
-                            span(f"{count} {'item' if count == 1 else 'items'}", className="text-sm text-zinc-500 tabular-nums"),
-                        ],
-                    ),
-                    ul(
-                        className="divide-y divide-zinc-100",
-                        children=[
-                            ItemRow(
-                                item,
-                                on_quantity=lambda quantity: set_quantity(item["id"], quantity),
-                                on_remove=lambda: set_items([other for other in items if other["id"] != item["id"]]),
-                                key=item["id"],
-                            )
-                            for item in items
-                        ],
-                    )
-                    if items
-                    else p("Your cart is empty.", className="py-12 text-center text-sm text-zinc-500"),
-                ],
-            ),
-            div(
-                className="flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
-                "ring-1 ring-zinc-950/[0.07] sm:p-6",
-                children=[
-                    h2("Summary", className="text-sm font-semibold text-zinc-950"),
-                    form(
-                        on_submit=apply,
-                        className="flex items-start gap-2",
-                        children=[
-                            TextField(typed, on_input=set_typed, label="Discount code", placeholder="WELCOME10", error=code_error,
-                                      autocomplete="off", className=""),
-                            Button("Apply", type="submit", variant="secondary", className="mt-[1.625rem]"),
-                        ],
-                    )
-                    if not code
-                    else div(
-                        className="flex items-center justify-between gap-2",
-                        children=[
-                            Badge(f"{code} · {offer['label']}", tone="green"),
-                            button("Remove", type="button", on_click=lambda: set_code(""),
-                                   className="cursor-pointer text-xs font-medium text-zinc-500 hover:text-zinc-900 hover:underline"),
-                        ],
-                    ),
-                    div(
-                        className="flex flex-col gap-2 border-t border-zinc-100 pt-4 text-sm",
-                        children=[
-                            div(className="flex justify-between", children=[span("Subtotal", className="text-zinc-500"), span(money(subtotal), className="tabular-nums text-zinc-900")]),
-                            div(className="flex justify-between", children=[span(f"Discount ({offer['label']})", className="text-zinc-500"), span(money(-discount), className="tabular-nums text-emerald-700")])
-                            if discount
-                            else None,
-                            div(className="flex justify-between", children=[
-                                span("Shipping", className="text-zinc-500"),
-                                span("Free" if shipping == 0 else money(shipping), className="tabular-nums text-zinc-900"),
-                            ]),
-                            p(f"Add {money(FREE_SHIPPING_FROM - subtotal)} more for free shipping.", className="text-xs text-zinc-500")
-                            if shipping and subtotal < FREE_SHIPPING_FROM
-                            else None,
-                        ],
-                    ),
-                    div(
-                        className="flex items-baseline justify-between border-t border-zinc-100 pt-4",
-                        children=[
-                            span("Total", className="text-sm font-medium text-zinc-900"),
-                            span(money(total), aria_live="polite", className="text-xl font-semibold tracking-tight tabular-nums text-zinc-950"),
-                        ],
-                    ),
-                    Button("Check out", on_click=lambda: set_placed(True), disabled=not items, end_icon="arrow-right", className="w-full"),
-                ],
-            ),
-        ],
     )

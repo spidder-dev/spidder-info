@@ -50,9 +50,9 @@ export const forms: Record<string, RecipeReady> = {
       },
       {
         title: "Submit always works, and says what is left",
-        from: "on_submit=submit,",
+        from: "\"Check your details\",",
         to: "else None,",
-        before: 1,
+        before: 2,
         text: "The button is never disabled: a disabled button can't tell anyone, least of all a screen reader user, why it won't work. Pressing it marks the form as tried, which shows every error, and the `Alert` (with `role=\"alert\"`, so it is read out) counts what is left. With nothing left, `done` turns true and the form becomes the welcome.",
       },
       {
@@ -222,7 +222,7 @@ tasks, loading_tasks, tasks_error = fetch(
         fix: `def submit():
     send({"email": email, "password": password})
 
-form(on_submit=submit, children=[...])`,
+form(..., on_submit=submit)`,
       },
       {
         title: "Sending the fields one by one",
@@ -294,7 +294,7 @@ form(on_submit=submit, children=[...])`,
       {
         title: "No results, with a way back",
         from: "else div(",
-        to: "\"Clear search\",",
+        to: "className=\"flex h-full flex-col items-center justify-center gap-2 px-6 text-center\",",
         text: "An empty list says nothing; this says what was searched for, suggests what to try, and offers to start again.",
       },
     ],
@@ -319,13 +319,15 @@ found = [
       {
         title: "Group by team",
         text: "A heading for each team that still has someone in it, in alphabetical order.",
-        code: `div(children=[
-    div([
-        p(team, className="pt-3 text-xs font-semibold uppercase text-zinc-500"),
-        ul([Person(person, wanted, key=person["name"]) for person in found if person["team"] == team]),
-    ], key=team)
-    for team in sorted({person["team"] for person in found})
-])`,
+        code: `div(
+    [
+        div([
+            p(team, className="pt-3 text-xs font-semibold uppercase text-zinc-500"),
+            ul([Person(person, wanted, key=person["name"]) for person in found if person["team"] == team]),
+        ], key=team)
+        for team in sorted({person["team"] for person in found})
+    ],
+)`,
       },
     ],
     pitfalls: [
@@ -421,18 +423,18 @@ found = [
         text: "Make each finished step in the progress line a button that goes back to it. Steps ahead stay text: they haven't been checked yet.",
         code: `@component
 def Steps(current: int, on_pick):
-    return ol(children=[
-        li(
-            children=[
+    return ol(
+        [
+            li(
                 button(title, type="button", on_click=lambda: on_pick(i),
                        className="text-sm text-zinc-500 hover:text-zinc-950 hover:underline")
                 if i < current
                 else span(title, className="text-sm text-zinc-500"),
-            ],
-            key=title,
-        )
-        for i, title in enumerate(STEPS)
-    ])
+                key=title,
+            )
+            for i, title in enumerate(STEPS)
+        ],
+    )
 
 # In NewWorkspace:
 Steps(step, on_pick=go)`,
@@ -463,10 +465,10 @@ def go(to):
         title: "Keeping a step's fields in a variable",
         text: "`fields = TextField(...) if step == 0 else ...` looks like a tidy way to pick the step, but a component's elements can't be kept in a variable: spidder needs to see where each one goes, so it can swap it in place. Write the choice where it is shown.",
         mistake: "step_in_a_variable",
-        fix: `div(children=[
+        fix: `div(
     TextField(name, on_input=set_name, label="Workspace name") if step == 0 else p("Pick a plan"),
     Button("Next", on_click=lambda: set_step(step + 1)),
-])`,
+)`,
       },
       {
         title: "Calling go in on_click",

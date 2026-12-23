@@ -12,10 +12,8 @@ def Login():
         send(email, password)
 
     return form(
+        TextField(email, on_input=set_email, label="Email"),
+        TextField(password, on_input=set_password, label="Password", type="password"),
+        Button("Sign in", type="submit"),
         on_submit=submit,
-        children=[
-            TextField(email, on_input=set_email, label="Email"),
-            TextField(password, on_input=set_password, label="Password", type="password"),
-            Button("Sign in", type="submit"),
-        ],
     )

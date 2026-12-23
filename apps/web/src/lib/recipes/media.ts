@@ -43,7 +43,7 @@ export const media: Record<string, RecipeReady> = {
       {
         title: "A seek bar in chapters",
         from: "# The seek bar: a segment per chapter",
-        to: "className=\"absolute inset-0 w-full cursor-pointer opacity-0\",",
+        to: "className=\"group/bar pointer-events-auto relative flex h-5 items-center rounded has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-white\",",
         text: "Each chapter is a segment as wide as the chapter is long (`flex: <seconds> 1 0%`), filled in red as far as it has played. The segments are only a picture: an ordinary range input lies on top, invisible, so dragging, clicking and the arrow keys all seek, and a screen reader hears \"0:11 of 0:20, Another step\". `has-[input:focus-visible]` draws the focus ring around the whole bar.",
       },
       {

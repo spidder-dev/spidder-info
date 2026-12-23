@@ -81,96 +81,86 @@ def AudioPlaylist():
     control = "grid size-10 cursor-pointer place-items-center rounded-full text-zinc-700 transition hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-zinc-900 disabled:cursor-not-allowed disabled:opacity-40"
 
     return section(
+        # One audio for the track playing, keyed by it, so a new track is a new element that starts
+        # from nothing. Without controls= it is never seen: the buttons below drive it.
+        div(
+            [
+                audio(
+                    src=f"{MEDIA}/{t['id']}.mp3",
+                    preload="metadata",
+                    paused=not playing,
+                    current_time=at,
+                    volume=volume,
+                    on_play=lambda: set_playing(True),
+                    on_pause=lambda: set_playing(False),
+                    on_timeupdate=set_at,
+                    on_loadedmetadata=lambda seconds: set_length(seconds or 0.0),
+                    on_ended=ended,
+                    on_error=set_problem,
+                    key=t["id"],
+                )
+                for t in [track]
+            ],
+        ),
+        p("Now playing" if playing else "Paused", className="text-xs font-medium uppercase tracking-wide text-zinc-500"),
+        h2(track["title"], className="mt-1 text-lg font-semibold text-zinc-900"),
+        p(f"{track['notes']} · track {current + 1} of {len(TRACKS)}", className="text-sm text-zinc-500"),
+        p(problem, role="alert", className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700") if problem else None,
+        div(
+            input(
+                type="range",
+                min=0,
+                max=length,
+                step=0.1,
+                value=at,
+                aria_label="Position",
+                aria_valuetext=f"{clock(at)} of {clock(length)}",
+                on_input=lambda moved: set_at(float(moved)),
+                className="w-full cursor-pointer accent-zinc-900",
+            ),
+            span(f"{clock(at)} / {clock(length)}", className="shrink-0 font-mono text-xs tabular-nums text-zinc-500"),
+            className="mt-4 flex items-center gap-3",
+        ),
+        div(
+            button(Icon(PREVIOUS), aria_label="Previous", on_click=previous, className=control),
+            button(
+                Icon(PAUSE if playing else PLAY),
+                aria_label="Pause" if playing else "Play",
+                on_click=lambda: set_playing(not playing),
+                className="grid size-12 cursor-pointer place-items-center rounded-full bg-zinc-900 text-white transition hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900",
+            ),
+            button(
+                Icon(NEXT),
+                aria_label="Next",
+                disabled=current == last and not repeat,
+                on_click=lambda: play(0 if current == last else current + 1),
+                className=control,
+            ),
+            className="mt-3 flex items-center justify-center gap-2",
+        ),
+        div(
+            Slider(value=volume * 100, on_input=lambda level: set_volume(level / 100), label="Volume", max=100, step=5, suffix="%", className="w-40"),
+            Switch(checked=repeat, on_change=set_repeat, label="Repeat"),
+            className="mt-4 flex items-end justify-between gap-4",
+        ),
+        ol(
+            [
+                li(
+                    button(
+                        span(str(index + 1), className="w-4 font-mono text-xs text-zinc-400"),
+                        span(t["title"], className="flex-1 font-medium"),
+                        span(clock(t["seconds"]), className="font-mono text-xs tabular-nums text-zinc-500"),
+                        aria_label=f"{t['title']}, {clock(t['seconds'])}",
+                        aria_current="true" if index == current else None,
+                        on_click=lambda: play(index),
+                        className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-zinc-900 "
+                        + ("bg-zinc-100 text-zinc-900" if index == current else "text-zinc-700"),
+                    ),
+                    key=t["id"],
+                )
+                for index, t in enumerate(TRACKS)
+            ],
+            className="mt-5 grid gap-1 border-t border-zinc-100 pt-4",
+        ),
         className="w-full max-w-md rounded-2xl bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.06]",
-        children=[
-            # One audio for the track playing, keyed by it, so a new track is a new element that starts
-            # from nothing. Without controls= it is never seen: the buttons below drive it.
-            div(
-                children=[
-                    audio(
-                        src=f"{MEDIA}/{t['id']}.mp3",
-                        preload="metadata",
-                        paused=not playing,
-                        current_time=at,
-                        volume=volume,
-                        on_play=lambda: set_playing(True),
-                        on_pause=lambda: set_playing(False),
-                        on_timeupdate=set_at,
-                        on_loadedmetadata=lambda seconds: set_length(seconds or 0.0),
-                        on_ended=ended,
-                        on_error=set_problem,
-                        key=t["id"],
-                    )
-                    for t in [track]
-                ],
-            ),
-            p("Now playing" if playing else "Paused", className="text-xs font-medium uppercase tracking-wide text-zinc-500"),
-            h2(track["title"], className="mt-1 text-lg font-semibold text-zinc-900"),
-            p(f"{track['notes']} · track {current + 1} of {len(TRACKS)}", className="text-sm text-zinc-500"),
-            p(problem, role="alert", className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700") if problem else None,
-            div(
-                className="mt-4 flex items-center gap-3",
-                children=[
-                    input(
-                        type="range",
-                        min=0,
-                        max=length,
-                        step=0.1,
-                        value=at,
-                        aria_label="Position",
-                        aria_valuetext=f"{clock(at)} of {clock(length)}",
-                        on_input=lambda moved: set_at(float(moved)),
-                        className="w-full cursor-pointer accent-zinc-900",
-                    ),
-                    span(f"{clock(at)} / {clock(length)}", className="shrink-0 font-mono text-xs tabular-nums text-zinc-500"),
-                ],
-            ),
-            div(
-                className="mt-3 flex items-center justify-center gap-2",
-                children=[
-                    button(Icon(PREVIOUS), aria_label="Previous", on_click=previous, className=control),
-                    button(
-                        Icon(PAUSE if playing else PLAY),
-                        aria_label="Pause" if playing else "Play",
-                        on_click=lambda: set_playing(not playing),
-                        className="grid size-12 cursor-pointer place-items-center rounded-full bg-zinc-900 text-white transition hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900",
-                    ),
-                    button(
-                        Icon(NEXT),
-                        aria_label="Next",
-                        disabled=current == last and not repeat,
-                        on_click=lambda: play(0 if current == last else current + 1),
-                        className=control,
-                    ),
-                ],
-            ),
-            div(
-                className="mt-4 flex items-end justify-between gap-4",
-                children=[
-                    Slider(value=volume * 100, on_input=lambda level: set_volume(level / 100), label="Volume", max=100, step=5, suffix="%", className="w-40"),
-                    Switch(checked=repeat, on_change=set_repeat, label="Repeat"),
-                ],
-            ),
-            ol(
-                className="mt-5 grid gap-1 border-t border-zinc-100 pt-4",
-                children=[
-                    li(
-                        key=t["id"],
-                        children=[
-                            button(
-                                span(str(index + 1), className="w-4 font-mono text-xs text-zinc-400"),
-                                span(t["title"], className="flex-1 font-medium"),
-                                span(clock(t["seconds"]), className="font-mono text-xs tabular-nums text-zinc-500"),
-                                aria_label=f"{t['title']}, {clock(t['seconds'])}",
-                                aria_current="true" if index == current else None,
-                                on_click=lambda: play(index),
-                                className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-zinc-900 "
-                                + ("bg-zinc-100 text-zinc-900" if index == current else "text-zinc-700"),
-                            ),
-                        ],
-                    )
-                    for index, t in enumerate(TRACKS)
-                ],
-            ),
-        ],
     )
