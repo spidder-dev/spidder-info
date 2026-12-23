@@ -200,8 +200,9 @@ total(1, 2, 3, scale=2)        # 12
 total(*[1, 2], tip=1)          # 4`}
         />
         <P>
-          A <Strong>component</Strong> doesn&apos;t: its parameters are its props, each checked by name and type where it
-          is used, so <C>*args</C> and <C>**kwargs</C> are refused there. Take a list instead:{" "}
+          A <Strong>component</Strong> is different: its parameters are its props, each checked by name and type where
+          it is used, so <C>**kwargs</C> is refused there, and a <C>*</C> parameter holds elements, its children (see{" "}
+          <A href="/docs/children">Children</A>). For values, take a list:{" "}
           <C>Tags(names=[&quot;new&quot;, &quot;sale&quot;])</C>.
         </P>
         <H3>Functions inside functions</H3>
@@ -305,7 +306,7 @@ sorted(str(k) for k in by_qty)    # ['1', '12', '2']: what you'd get if they had
         <div className="my-6">
           <ErrorTerminal
             errors={[
-              { id: "component_star_args", label: "*args on a component", file: "component_star_args.py", output: starArgs },
+              { id: "component_star_args", label: "*args as values on a component", file: "component_star_args.py", output: starArgs },
               { id: "itertools_count", label: "A sequence that never ends", file: "itertools_count.py", output: count },
               { id: "helper_change", label: "Changing what a helper is given", file: "helper_change.py", output: helperChange },
             ]}
@@ -313,7 +314,9 @@ sorted(str(k) for k in by_qty)    # ['1', '12', '2']: what you'd get if they had
         </div>
         <List>
           <li>
-            <Strong><C>*args</C> on a component.</Strong> Give it a list prop. A helper can take <C>*args</C>.
+            <Strong><C>*args</C> as values on a component.</Strong> On a component, <C>*names</C> holds elements, its
+            children, so it can&apos;t be looped over. For values, give it a list prop. A helper can take{" "}
+            <C>*args</C>.
           </li>
           <li>
             <Strong>A sequence that never ends.</Strong> <C>itertools.count()</C> is refused, because spidder gives{" "}

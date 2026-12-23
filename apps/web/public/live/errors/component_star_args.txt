@@ -1,5 +1,5 @@
-error: unsupported component parameter: `*args`
-  --> component_star_args.py:5:10
+error: `names` holds elements, so it can only be placed in the view, e.g. `div(names)`
+  --> component_star_args.py:6:37
   |
-5 | def Tags(*names):
-  |          ^
+6 |     return ul([li(name) for name in names])
+  |                                     ^

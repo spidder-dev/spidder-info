@@ -1,4 +1,4 @@
-error: `draft[...] = ...` changes `draft`, which this function did not make: Python would change the caller's value too, and spidder never changes a live value in place. Change a copy: `mine = list(draft)` or `mine = {**draft}`
+error: `draft[...] = ...` changes `draft` in place, so the UI never hears about it. Build a new value and pass it to the setter instead: `set_draft({**draft, key: value})`
   --> change_in_place.py:12:9
    |
 12 |         draft[key] = value

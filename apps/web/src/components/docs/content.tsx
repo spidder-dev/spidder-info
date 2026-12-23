@@ -1496,6 +1496,7 @@ input(on_keydown=lambda key: submit() if key == "Enter" else None)`}
                     [<><C key="a">on_keydown</C>, <C key="b">on_keyup</C></>, <>the key&apos;s name, such as <C key="c">&quot;Enter&quot;</C></>],
                     [<><C key="a">on_change</C> on a <C key="b">type=&quot;file&quot;</C> input</>, <>the files picked, a list of dicts with <C key="c">name</C>, <C key="d">size</C> and <C key="e">type</C></>],
                     [<><C key="a">on_drop</C> on any element</>, <>the files dropped on it, the same list (see <A key="b" href="/docs/uploads">Files and uploads</A>)</>],
+                    [<><C key="a">on_scroll</C> on an element that scrolls</>, <>how far down it is scrolled, in pixels (its <C key="b">scrollTop</C>), a number. From 0.20.2</>],
                   ]}
                 />
                 <List>
@@ -1864,7 +1865,7 @@ def counter():
                   rows={[
                     [<C key="a">match</C>, <>Values and <C key="b">None</C>/<C key="c">True</C>/<C key="d">False</C>, sequences with <C key="e">*rest</C> (never a <C key="f">str</C>), mappings with <C key="g">**rest</C>, classes (<C key="h">case int(n):</C>, <C key="i">case Point(x=0, y=y):</C>), <C key="j">|</C>, <C key="k">as</C>, <C key="l">_</C> and <C key="m">if</C> guards. Alternatives that bind different names, and a case that can never be reached, are compile errors, as in Python.</>],
                     ["Generators", <><C key="a">yield</C>, <C key="b">yield from</C>, <C key="c">iter()</C> and <C key="d">next()</C>, with <C key="e">StopIteration</C> and <C key="f">next(it, default)</C>. <C key="g">for</C>, <C key="h">next</C>, <C key="i">in</C>, <C key="j">any</C> and <C key="k">all</C> take a value at a time; <C key="l">list</C>, <C key="m">sum</C>, <C key="n">zip</C> and the rest take all of it, so give those a generator that ends.</>],
-                    [<><C key="a">*args</C>, <C key="b">**kwargs</C>, <C key="c">/</C></>, <>In a helper&apos;s parameters and its calls: <C key="d">total(1, *xs, **options)</C>. A component&apos;s props can&apos;t use them.</>],
+                    [<><C key="a">*args</C>, <C key="b">**kwargs</C>, <C key="c">/</C></>, <>In a helper&apos;s parameters and its calls: <C key="d">total(1, *xs, **options)</C>. On a component, a <C key="e">*</C> parameter holds its children (see <A key="f" href="/docs/children">Children</A>); <C key="g">**kwargs</C> and <C key="h">/</C> can&apos;t be its props.</>],
                     ["Functions inside functions", <>Recursive ones too, with <C key="a">nonlocal</C>. <C key="b">global NAME</C> sets a constant of the file.</>],
                     [<C key="a">with</C>, <><C key="b">with suppress(KeyError):</C> from <C key="c">contextlib</C>, and <C key="d">with</C> on an object of your own with <C key="e">__enter__</C> and <C key="f">__exit__</C> (see <A key="g" href="/docs/classes">Classes</A>).</>],
                   ]}
@@ -2028,8 +2029,9 @@ Badge(f"Count {count}")                        # updates when count changes`}
                 />
                 <P>
                   Python&apos;s own binding rules decide which argument goes where, including keyword-only parameters
-                  after <C>*</C>. A component can&apos;t take <C>*args</C>, <C>**kwargs</C> or positional-only parameters
-                  yet; a <A href="/docs/helpers#more">helper</A> can.
+                  after <C>*</C>. A <C>*</C> parameter, such as <C>*children</C>, holds the elements passed by
+                  position after the others (see <A href="/docs/children">Children</A>). A component can&apos;t take{" "}
+                  <C>**kwargs</C> or positional-only parameters yet; a <A href="/docs/helpers#more">helper</A> can.
                 </P>
 
                 <H3>Try it: a list of components</H3>
@@ -2086,8 +2088,10 @@ Badge(f"Count {count}")                        # updates when count changes`}
                     a value whose type contradicts the hint, such as a list for <C>label: str</C>
                   </li>
                   <li>
-                    elements passed to any parameter other than <C>children</C>, or a lambda to a value prop
+                    elements passed to any parameter other than <C>children</C> or a <C>*</C> one, or a lambda to a
+                    value prop
                   </li>
+                  <li>a parameter named twice, which Python rejects too (from 0.20.4)</li>
                   <li>a state value with the same name as a prop</li>
                 </List>
                 <P>
@@ -2101,20 +2105,41 @@ Badge(f"Count {count}")                        # updates when count changes`}
     body: () => (
       <>
                 <P>
-                  A parameter named <C>children</C> holds elements instead of a value. The component places it wherever
-                  it likes in its view.
+                  A <C>*</C> parameter, such as <C>*children</C>, holds elements instead of a value: it takes the
+                  call&apos;s extra positional arguments, as in Python, so a component takes its children straight in
+                  the brackets, as an element does. The component places them wherever it likes in its view. From
+                  0.20.4.
                 </P>
                 <CodeBlock
                   lang="python"
                   code={`@component
-def Card(title: str, children=None):
+def Card(title: str, *children):
     return div(h2(title), children, className="rounded-xl border p-6")
 
 
-Card("Counter", children=[
+Card(
+    "Counter",
     p(f"Clicked {count} times"),
     button("+1", on_click=lambda: set_count(count + 1)),
-])`}
+)`}
+                />
+                <P>
+                  A parameter named <C>children</C> holds elements too, passed by name:{" "}
+                  <C>{'Card("Counter", children=[...])'}</C>, with <C>def Card(title: str, children=None)</C>. A
+                  component that takes both declares both, and places both:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`GAP = {"sm": "gap-2", "md": "gap-4", "lg": "gap-6"}
+
+
+@component
+def Stack(*items, children=None, gap: str = "md"):
+    return div(items, children, className="flex flex-col " + GAP[gap])
+
+
+Stack(p("a"), p("b"), gap="lg")      # by position
+Stack(children=[p("a"), p("b")])     # by name: both are valid Python, for editors too`}
                 />
                 <List>
                   <li>
@@ -2126,8 +2151,14 @@ Card("Counter", children=[
                     <C>{'p(f"Clicked {count} times")'}</C> updates in place when the caller&apos;s <C>count</C> changes.
                   </li>
                   <li>
-                    <Strong>Only <C>children</C> takes elements as they are.</Strong> Passing elements to any other
-                    parameter is a compile error that says so. For elements built from values the component gives,
+                    <Strong>Python decides where each argument goes.</Strong> The arguments before a <C>*</C> parameter
+                    fill the declared ones first, so in <C>{'Card(p("a"))'}</C>, <C>{'p("a")'}</C> is the{" "}
+                    <C>title</C>, and is refused there. A <C>*children</C> parameter can&apos;t be filled by name, and{" "}
+                    <C>*children, children=None</C> names one parameter twice: each is a compile error that says so.
+                  </li>
+                  <li>
+                    <Strong>Only <C>children</C> or a <C>*</C> parameter takes elements as they are.</Strong> Passing
+                    elements to any other parameter is a compile error that says so. For elements built from values the component gives,
                     such as a button in each row of a list, see{" "}
                     <A href="/docs/builders">Props that build elements</A>.
                   </li>
@@ -3134,14 +3165,27 @@ host = "github"`}
                 </Callout>
                 <H3 id="prerender">Ready-made HTML for public pages</H3>
                 <P>
-                  <C>spidder build --prerender</C> writes each page&apos;s HTML as well: <C>about/index.html</C> for{" "}
-                  <C>/about</C>, and <C>index.html</C> for <C>/</C>. A browser on your machine (Chrome, Chromium, Edge or
-                  Firefox, as <C>spidder test</C> finds one; nothing is downloaded) opens the built app at each path,
-                  waits until nothing on the page has changed for a moment, and saves what it shows. A visitor sees the
-                  page before the JavaScript loads, and search engines and link previews read its text without running
-                  any. <C>prerender = true</C> under <C>[tool.spidder]</C> makes it the default. From 0.16.0.
+                  <C>spidder build</C> (and <C>spidder deploy</C>, which builds) writes each page&apos;s HTML as well:{" "}
+                  <C>about/index.html</C> for <C>/about</C>, and <C>index.html</C> for <C>/</C>. A browser on your
+                  machine (Chrome, Chromium, Edge or Firefox, as <C>spidder test</C> finds one; nothing is downloaded)
+                  opens the built app at each path, waits until nothing on the page has changed for a moment, and saves
+                  what it shows. A visitor sees the page before the JavaScript loads, and search engines and link
+                  previews read its text without running any. On by default from 0.20.2; from 0.16.0 with{" "}
+                  <C>--prerender</C>.
                 </P>
                 <List>
+                  <li>
+                    <Strong>Without a browser</Strong>, the build says so in one line and goes on without the
+                    pages&apos; HTML. To have it fail instead, ask for it: <C>--prerender</C>, or{" "}
+                    <C>prerender = true</C> under <C>[tool.spidder]</C>. <Strong>To turn it off</Strong>,{" "}
+                    <C>--no-prerender</C>, or <C>prerender = false</C>.
+                  </li>
+                  <li>
+                    <Strong>Every build runs the app.</Strong> Code that runs when a page shows, such as{" "}
+                    <C>on_mount</C>, a <C>fetch</C> from another site or an analytics call, runs in that browser on each
+                    build, and a build takes longer: it waits up to 60 seconds for a slow page. If a build must not run
+                    the app, use <C>--no-prerender</C>.
+                  </li>
                   <li>
                     <Strong>Pages with a param</Strong> (<C>/people/&lt;id&gt;</C>) have no HTML of their own: there is no
                     list of ids to make them for. The host shows them the app&apos;s page, as before, and a small script
@@ -3149,8 +3193,14 @@ host = "github"`}
                   </li>
                   <li>
                     <Strong>It is not hydration.</Strong> When the script loads, the app is built again in place of the
-                    HTML, in one step, so nothing flickers. Until then, links work as plain links, but buttons and inputs
-                    do nothing.
+                    HTML, in one step, so nothing flickers. Until then, links work as plain links, and buttons do nothing.
+                  </li>
+                  <li>
+                    <Strong>What a visitor types before then is kept.</Strong> Inputs in the HTML take what is typed,
+                    picked or ticked; when the app is built, each goes into the app&apos;s matching input (by{" "}
+                    <C>id</C>, then <C>name</C>, <C>aria-label</C> or <C>placeholder</C>, then by its place), as if
+                    typed there, so its <C>on_input</C> runs and a search typed early runs. The focus and the cursor stay
+                    where they were. From 0.20.2.
                   </li>
                   <li>
                     <Strong>What the browser shows at build time is what is saved</Strong>, once nothing has changed for
@@ -3313,6 +3363,7 @@ AssertionError: assert '1' == '3'
                     [<C key="a">press(field, &quot;Enter&quot;)</C>, "Presses a key. Enter in a text field sends its form"],
                     [<C key="a">submit(form)</C>, "Sends a form, given the form or anything in it"],
                     [<C key="a">pick(field, &quot;beach.jpg&quot;)</C>, <>Picks files on a file input; see <A key="b" href="#files">Files</A></>],
+                    [<C key="a">scroll(box, 400)</C>, <>Scrolls an element that scrolls to 400 pixels from its top, so its <C key="b">on_scroll</C> hears it. From 0.20.2</>],
                     [<C key="a">fire(video, &quot;ended&quot;)</C>, <>Says what a video, an audio or an image did by itself; see <A key="b" href="#media">Video, audio and images</A></>],
                   ]}
                 />
@@ -4942,8 +4993,11 @@ vim.lsp.enable("spidder")`}
 spidder dev [app.py] [--port N] [--component NAME] [--api URL]
             [--allow-host NAME]                        # serve with live reload
 spidder build [app.py] [--out-dir DIR] [--component NAME] [--no-css]
-              [--base /FOLDER/] [--host HOST] [--source-map]
-              [--split] [--prerender]                  # build dist/ for production
+              [--base /FOLDER/] [--host HOST] [--source-map] [--split]
+              [--prerender | --no-prerender] [--precompress]
+                                                       # build dist/ for production
+spidder preview [--port N] [--out-dir DIR] [--base /FOLDER/]
+                [--allow-host NAME]                    # serve dist/ as a host does
 spidder deploy [app.py] [--host HOST] [--dry-run] [--remote NAME]
                [--branch NAME] [--project NAME] [--domain NAME]
                                                        # build, then put dist/ online
@@ -4989,10 +5043,43 @@ spidder --version`}
                   public site can be read. From 0.9.0.
                 </P>
                 <P>
-                  <C>--split</C> puts each page in a file of its own, loaded the first time it shows, and{" "}
-                  <C>--prerender</C> writes each page&apos;s HTML, made in a browser on your machine. Both can be set
-                  under <C>[tool.spidder]</C>, as <C>split = true</C> and <C>prerender = true</C>. See{" "}
-                  <A href="/docs/pages#split">Pages</A>. From 0.16.0.
+                  <C>--split</C> puts each page in a file of its own, loaded the first time it shows (from 0.16.0). Each
+                  page&apos;s HTML is made in a browser on your machine when the build finds one (by default from
+                  0.20.2): <C>--prerender</C> fails the build without one, and <C>--no-prerender</C> skips it. They can
+                  be set under <C>[tool.spidder]</C>, as <C>split = true</C> and <C>prerender = true</C> or{" "}
+                  <C>false</C>. See <A href="/docs/pages#prerender">Pages</A>.
+                </P>
+                <P>
+                  <C>--precompress</C> writes a <C>.gz</C> copy beside each text file, already compressed as hard as
+                  gzip goes, for a server of your own that sends it, such as nginx with <C>gzip_static on;</C>. The
+                  hosts <C>--host</C> names compress by themselves, so it is off by default; <C>precompress = true</C>{" "}
+                  under <C>[tool.spidder]</C> turns it on. From 0.20.2.
+                </P>
+                <H3 id="preview">spidder preview</H3>
+                <P>
+                  Serves the built folder the way a host serves it, so what you try on your machine is what a visitor
+                  gets, and the browser&apos;s network tab shows the sizes they download. From 0.20.2.
+                </P>
+                <List>
+                  <li>
+                    <Strong>Compressed.</Strong> HTML, JavaScript, CSS, JSON and SVG go out gzipped to a browser that
+                    accepts it, as GitHub Pages, Netlify, Vercel and Cloudflare send them. A plain file server such as{" "}
+                    <C>python3 -m http.server</C> sends them as they are, often three to ten times larger.
+                  </li>
+                  <li>
+                    <Strong>At the app&apos;s folder</Strong>, with <C>--base</C> or <C>base</C>, and{" "}
+                    <Strong>every path</Strong>: a page&apos;s own HTML where the build wrote one, and otherwise the
+                    app&apos;s page, for its <C>Router</C> to show the path.
+                  </li>
+                  <li>
+                    <Strong>Ranges</Strong>, so a video or an audio can seek, as from a host.
+                  </li>
+                </List>
+                <P>
+                  It serves <C>dist/</C> as the last build left it, so build again after a change;{" "}
+                  <C>spidder dev</C> serves your source with live reload. <C>--port</C> picks the port (8080 unless
+                  set), <C>--out-dir</C> another folder, and <C>--allow-host</C> a forwarded address to answer besides
+                  localhost.
                 </P>
                 <H3 id="deploy">spidder deploy</H3>
                 <P>
@@ -5186,7 +5273,7 @@ spidder --version`}
                     such as <C>math.gamma</C> and regex features JavaScript can&apos;t match, such as atomic groups
                   </li>
                   <li>
-                    <C>*args</C> and <C>**kwargs</C> on a component, and the rarer class features listed under{" "}
+                    <C>**kwargs</C> and positional-only parameters on a component, and the rarer class features listed under{" "}
                     <A href="/docs/classes">Classes</A>
                   </li>
                 </List>

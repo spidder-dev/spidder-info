@@ -1,4 +1,4 @@
-error: callback prop `on_click` takes a lambda or another callback prop, e.g. `on_click=lambda: set_count(count + 1)`
+error: `on_click=go(...)` calls `go` once, while the page is being built, not when the event happens. Wrap the call in a lambda, `on_click=lambda: go(...)`, or call it in a `def` and pass that
   --> back_called.py:15:37
    |
 15 |             Button("Back", on_click=go(step - 1), variant="ghost"),
