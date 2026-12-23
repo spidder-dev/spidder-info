@@ -789,11 +789,13 @@ def Person(id: str):
           <C>--host cloudflare</C> since it needs no extra file:
         </P>
         <CodeBlock lang="bash" title="spidder build pages.py --base /live/learn/pages/ --host cloudflare" code={buildOutput.trimEnd()} />
-        <CodeBlock lang="tsx" title="dist/index.html" code={indexHtml.trimEnd()} />
+        <CodeBlock lang="tsx" title="dist/index.html, built with --no-inline" code={indexHtml.trimEnd()} />
         <P>
           The <C>spidder-base</C> tag tells the runtime its folder, and the page loads its files from the folder, not
-          from beside the current address, so it works at <C>/live/learn/pages/people/ada</C> too. To build the same
-          way every time, put both in <C>pyproject.toml</C>:
+          from beside the current address, so it works at <C>/live/learn/pages/people/ada</C> too. The page is shown
+          built with <C>--no-inline</C>: as built above, the smaller pages hold their files instead, as the
+          build&apos;s last lines say (see <Ch slug="release">shipping it</Ch>). To build the same way every time, put
+          both in <C>pyproject.toml</C>:
         </P>
         <CodeBlock
           lang="bash"

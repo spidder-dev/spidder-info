@@ -40,7 +40,7 @@ return current;
 }
 function effect(fn){
 const node={fn,sources:new Set(),disposed:false,catcher:CATCHER,order:++CREATED};
-if(OWNER)OWNER.push(()=>dispose(node));
+if(OWNER)OWNER.push(node);
 run(node);
 return()=>dispose(node);
 }
@@ -69,7 +69,7 @@ disposed:false,
 catcher:CATCHER,
 order:++CREATED,
 };
-if(OWNER)OWNER.push(()=>dispose(node));
+if(OWNER)OWNER.push(node);
 run(node);
 return value;
 }
@@ -162,7 +162,7 @@ fragment.appendChild(anchor);
 let rows=[];
 let warned=false;
 const removeRow=(row)=>{
-row.dispose();
+cleanUp(row.cleanups);
 row.node.remove();
 };
 if(OWNER){
@@ -176,7 +176,7 @@ const reconcile=(items)=>{
 const parent=anchor.parentNode;
 if(items.length===0){
 if(rows.length>1&&parent.childNodes.length===rows.length+1){
-for(const row of rows)row.dispose();
+for(const row of rows)cleanUp(row.cleanups);
 parent.textContent="";
 parent.appendChild(anchor);
 }else{
@@ -206,14 +206,25 @@ if(reused){
 reused.item.set(item);
 return reused;
 }
-return{key,item,node:null,dispose:null,position:-1};
+return{key,item,node:null,cleanups:null,position:-1};
 });
 for(const queue of pool.values())for(const row of queue)removeRow(row);
 for(const row of next){
 if(row.node)continue;
 const item=signal(row.item);
-const[node,dispose]=scope(()=>buildRow(item));
-Object.assign(row,{item,node,dispose});
+const cleanups=[];
+const previous=OWNER;
+OWNER=cleanups;
+try{
+row.node=buildRow(item);
+}catch(error){
+cleanUp(cleanups);
+throw error;
+}finally{
+OWNER=previous;
+}
+row.item=item;
+row.cleanups=cleanups;
 }
 if(rows.length===0){
 const batch=document.createDocumentFragment();
@@ -976,21 +987,25 @@ function scope(fn){
 const cleanups=[];
 const previous=OWNER;
 OWNER=cleanups;
-const dispose=()=>{
-for(const cleanup of cleanups.splice(0))cleanup();
-};
+const stop=()=>cleanUp(cleanups);
 try{
-return[fn(),dispose];
+return[fn(),stop];
 }catch(error){
-dispose();
+stop();
 throw error;
 }finally{
 OWNER=previous;
 }
 }
+function cleanUp(cleanups){
+for(const cleanup of cleanups.splice(0)){
+if(typeof cleanup==="function")cleanup();
+else dispose(cleanup);
+}
+}
 function run(node){
 if(node.disposed)return;
-unsubscribe(node);
+if(node.sources.size)unsubscribe(node);
 const previous=CURRENT;
 CURRENT=node;
 try{
@@ -1186,23 +1201,22 @@ const first=__rt.computed(()=>__rt.pyMin(__rt.pyMax(0,__rt.pySub(__rt.pyInt(__rt
 const built=__rt.computed(()=>__rt.pyEnumerate(__rt.pySlice(items(),first.get(),__rt.pyAdd(__rt.pyAdd(first.get(),fit.get()),__rt.pyMul(2,overscan())),null)).map(([place,item])=>({"item":item,"at":__rt.pyAdd(first.get(),place),"id":(id_field()?__rt.pyAt(item,id_field()):__rt.pyAdd(first.get(),place))})));
 const __show1=__rt.when(()=>count.get(),()=>{
 const __el2=document.createElement("div");
-__rt.effect(()=>__rt.attr(__el2,"class",__rt.mergeClasses(("relative overflow-y-auto overscroll-contain rounded-2xl "+__rt.str(SURFACE)+" "+__rt.str(ACCENT_RING)),className())));
+__rt.effect(()=>__rt.attr(__el2,"class",__rt.mergeClasses(("overscroll-contain rounded-2xl "+__rt.str(SURFACE)+" "+__rt.str(ACCENT_RING)),className())));
 __el2.setAttribute("role","list");
 __rt.effect(()=>__rt.attr(__el2,"aria-label",(label()?label():null)));
 __el2.setAttribute("tabindex","0");
-__rt.effect(()=>__rt.attr(__el2,"style",("height: "+__rt.str(height())+"px")));
+__rt.effect(()=>__rt.attr(__el2,"style",("height: "+__rt.str(height())+"px; overflow-y: auto; position: relative")));
 __el2.addEventListener("scroll",(__e)=>{if(set_top)set_top(__rt.scrolled(__e));});
 const __el3=document.createElement("div");
-__el3.className="relative";
 __el3.setAttribute("role","presentation");
-__rt.effect(()=>__rt.attr(__el3,"style",("height: "+__rt.str(__rt.pyMul(count.get(),row_height()))+"px")));
+__rt.effect(()=>__rt.attr(__el3,"style",("height: "+__rt.str(__rt.pyMul(count.get(),row_height()))+"px; position: relative")));
 const __list4=__rt.each(()=>built.get(),(entry)=>__rt.pyKey(entry,"id"),(entry)=>{
 const __el5=document.createElement("div");
-__el5.className="absolute inset-x-0 flex items-center overflow-hidden border-b border-zinc-950/[0.06] px-4 text-sm text-zinc-700";
+__el5.className="flex items-center overflow-hidden border-b border-zinc-950/[0.06] px-4 text-sm text-zinc-700";
 __el5.setAttribute("role","listitem");
 __rt.effect(()=>__rt.attr(__el5,"aria-setsize",count.get()));
 __rt.effect(()=>__rt.attr(__el5,"aria-posinset",__rt.pyAdd(__rt.pyKey(entry.get(),"at"),1)));
-__rt.effect(()=>__rt.attr(__el5,"style",("top: "+__rt.str(__rt.pyMul(__rt.pyKey(entry.get(),"at"),row_height()))+"px; height: "+__rt.str(row_height())+"px")));
+__rt.effect(()=>__rt.attr(__el5,"style",("position: absolute; left: 0; right: 0; top: "+__rt.str(__rt.pyMul(__rt.pyKey(entry.get(),"at"),row_height()))+"px; height: "+__rt.str(row_height())+"px")));
 const __show6=__rt.when(()=>__rt.truthy(row),()=>{
 const __pick7=__rt.pick(row,[{get:()=>__rt.pyKey(entry.get(),"item")}],()=>{
 const __el8=document.createElement("span");

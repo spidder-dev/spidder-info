@@ -40,7 +40,7 @@ return current;
 }
 function effect(fn){
 const node={fn,sources:new Set(),disposed:false,catcher:CATCHER,order:++CREATED};
-if(OWNER)OWNER.push(()=>dispose(node));
+if(OWNER)OWNER.push(node);
 run(node);
 return()=>dispose(node);
 }
@@ -69,7 +69,7 @@ disposed:false,
 catcher:CATCHER,
 order:++CREATED,
 };
-if(OWNER)OWNER.push(()=>dispose(node));
+if(OWNER)OWNER.push(node);
 run(node);
 return value;
 }
@@ -124,7 +124,7 @@ fragment.appendChild(anchor);
 let rows=[];
 let warned=false;
 const removeRow=(row)=>{
-row.dispose();
+cleanUp(row.cleanups);
 row.node.remove();
 };
 if(OWNER){
@@ -138,7 +138,7 @@ const reconcile=(items)=>{
 const parent=anchor.parentNode;
 if(items.length===0){
 if(rows.length>1&&parent.childNodes.length===rows.length+1){
-for(const row of rows)row.dispose();
+for(const row of rows)cleanUp(row.cleanups);
 parent.textContent="";
 parent.appendChild(anchor);
 }else{
@@ -168,14 +168,25 @@ if(reused){
 reused.item.set(item);
 return reused;
 }
-return{key,item,node:null,dispose:null,position:-1};
+return{key,item,node:null,cleanups:null,position:-1};
 });
 for(const queue of pool.values())for(const row of queue)removeRow(row);
 for(const row of next){
 if(row.node)continue;
 const item=signal(row.item);
-const[node,dispose]=scope(()=>buildRow(item));
-Object.assign(row,{item,node,dispose});
+const cleanups=[];
+const previous=OWNER;
+OWNER=cleanups;
+try{
+row.node=buildRow(item);
+}catch(error){
+cleanUp(cleanups);
+throw error;
+}finally{
+OWNER=previous;
+}
+row.item=item;
+row.cleanups=cleanups;
 }
 if(rows.length===0){
 const batch=document.createDocumentFragment();
@@ -1231,21 +1242,25 @@ function scope(fn){
 const cleanups=[];
 const previous=OWNER;
 OWNER=cleanups;
-const dispose=()=>{
-for(const cleanup of cleanups.splice(0))cleanup();
-};
+const stop=()=>cleanUp(cleanups);
 try{
-return[fn(),dispose];
+return[fn(),stop];
 }catch(error){
-dispose();
+stop();
 throw error;
 }finally{
 OWNER=previous;
 }
 }
+function cleanUp(cleanups){
+for(const cleanup of cleanups.splice(0)){
+if(typeof cleanup==="function")cleanup();
+else dispose(cleanup);
+}
+}
 function run(node){
 if(node.disposed)return;
-unsubscribe(node);
+if(node.sources.size)unsubscribe(node);
 const previous=CURRENT;
 CURRENT=node;
 try{

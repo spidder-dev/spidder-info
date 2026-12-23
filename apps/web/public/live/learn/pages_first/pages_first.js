@@ -29,7 +29,7 @@ return new Signal(initial);
 }
 function effect(fn){
 const node={fn,sources:new Set(),disposed:false,catcher:CATCHER,order:++CREATED};
-if(OWNER)OWNER.push(()=>dispose(node));
+if(OWNER)OWNER.push(node);
 run(node);
 return()=>dispose(node);
 }
@@ -407,21 +407,25 @@ function scope(fn){
 const cleanups=[];
 const previous=OWNER;
 OWNER=cleanups;
-const dispose=()=>{
-for(const cleanup of cleanups.splice(0))cleanup();
-};
+const stop=()=>cleanUp(cleanups);
 try{
-return[fn(),dispose];
+return[fn(),stop];
 }catch(error){
-dispose();
+stop();
 throw error;
 }finally{
 OWNER=previous;
 }
 }
+function cleanUp(cleanups){
+for(const cleanup of cleanups.splice(0)){
+if(typeof cleanup==="function")cleanup();
+else dispose(cleanup);
+}
+}
 function run(node){
 if(node.disposed)return;
-unsubscribe(node);
+if(node.sources.size)unsubscribe(node);
 const previous=CURRENT;
 CURRENT=node;
 try{

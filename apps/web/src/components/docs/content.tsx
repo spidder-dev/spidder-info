@@ -3398,7 +3398,7 @@ AssertionError: assert '1' == '3'
                     [<C key="a">press(field, &quot;Enter&quot;)</C>, "Presses a key. Enter in a text field sends its form"],
                     [<C key="a">submit(form)</C>, "Sends a form, given the form or anything in it"],
                     [<C key="a">pick(field, &quot;beach.jpg&quot;)</C>, <>Picks files on a file input; see <A key="b" href="#files">Files</A></>],
-                    [<C key="a">scroll(box, 400)</C>, <>Scrolls an element that scrolls to 400 pixels from its top, so its <C key="b">on_scroll</C> hears it. From 0.20.2</>],
+                    [<C key="a">scroll(box, 400)</C>, <>Scrolls an element that scrolls to 400 pixels from its top, so its <C key="b">on_scroll</C> hears it. From 0.20.2. A test&apos;s page has no Tailwind, so a box scrolls there only with <C key="c">overflow-y: auto</C> in its <C key="d">style=</C>; from 0.20.7, <C key="e">scroll()</C> fails, saying so, on one that can&apos;t</>],
                     [<C key="a">fire(video, &quot;ended&quot;)</C>, <>Says what a video, an audio or an image did by itself; see <A key="b" href="#media">Video, audio and images</A></>],
                   ]}
                 />
@@ -5030,7 +5030,7 @@ spidder dev [app.py] [--port N] [--component NAME] [--api URL]
             [--allow-host NAME]                        # serve with live reload
 spidder build [app.py] [--out-dir DIR] [--component NAME] [--no-css]
               [--base /FOLDER/] [--host HOST] [--source-map] [--split]
-              [--prerender | --no-prerender] [--precompress]
+              [--prerender | --no-prerender] [--precompress] [--no-inline]
                                                        # build dist/ for production
 spidder preview [--port N] [--out-dir DIR] [--base /FOLDER/]
                 [--allow-host NAME]                    # serve dist/ as a host does
@@ -5090,6 +5090,17 @@ spidder --version`}
                   gzip goes, for a server of your own that sends it, such as nginx with <C>gzip_static on;</C>. The
                   hosts <C>--host</C> names compress by themselves, so it is off by default; <C>precompress = true</C>{" "}
                   under <C>[tool.spidder]</C> turns it on. From 0.20.2.
+                </P>
+                <P>
+                  <Strong>A small page holds its files.</Strong> When a page stays under 14 KB gzipped with{" "}
+                  <C>styles.css</C> and <C>app.js</C> written into it, about what a server sends before it waits to
+                  hear back, the build writes them in, so a phone has the whole app after one round trip instead of
+                  three. On a phone&apos;s network, a 200-row app paints about 300 ms sooner and answers its first
+                  search about 250 ms sooner. A bigger page keeps the files, or takes only the stylesheet when that
+                  alone fits; <C>--split</C>, <C>@js</C> scripts and <C>--source-map</C> keep the bundle apart.{" "}
+                  <C>--no-inline</C>, or <C>inline = false</C> under <C>[tool.spidder]</C>, keeps both apart, for a
+                  Content Security Policy that refuses inline styles, say. The files are written either way. From
+                  0.20.7.
                 </P>
                 <H3 id="preview">spidder preview</H3>
                 <P>

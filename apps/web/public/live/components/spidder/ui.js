@@ -2392,23 +2392,22 @@ export function VirtualList(__props = {}) {
 
   const __show1 = __rt.when(() => count.get(), () => {
     const __el2 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("relative overflow-y-auto overscroll-contain rounded-2xl " + __rt.str(SURFACE) + " " + __rt.str(ACCENT_RING)), className())));
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("overscroll-contain rounded-2xl " + __rt.str(SURFACE) + " " + __rt.str(ACCENT_RING)), className())));
     __el2.setAttribute("role", "list");
     __rt.effect(() => __rt.attr(__el2, "aria-label", (label() ? label() : null)));
     __el2.setAttribute("tabindex", "0");
-    __rt.effect(() => __rt.attr(__el2, "style", ("height: " + __rt.str(height()) + "px")));
+    __rt.effect(() => __rt.attr(__el2, "style", ("height: " + __rt.str(height()) + "px; overflow-y: auto; position: relative")));
     __el2.addEventListener("scroll", (__e) => { if (set_top) set_top(__rt.scrolled(__e)); });
     const __el3 = document.createElement("div");
-    __el3.className = "relative";
     __el3.setAttribute("role", "presentation");
-    __rt.effect(() => __rt.attr(__el3, "style", ("height: " + __rt.str(__rt.pyMul(count.get(), row_height())) + "px")));
+    __rt.effect(() => __rt.attr(__el3, "style", ("height: " + __rt.str(__rt.pyMul(count.get(), row_height())) + "px; position: relative")));
     const __list4 = __rt.each(() => built.get(), (entry) => __rt.pyKey(entry, "id"), (entry) => {
       const __el5 = document.createElement("div");
-      __el5.className = "absolute inset-x-0 flex items-center overflow-hidden border-b border-zinc-950/[0.06] px-4 text-sm text-zinc-700";
+      __el5.className = "flex items-center overflow-hidden border-b border-zinc-950/[0.06] px-4 text-sm text-zinc-700";
       __el5.setAttribute("role", "listitem");
       __rt.effect(() => __rt.attr(__el5, "aria-setsize", count.get()));
       __rt.effect(() => __rt.attr(__el5, "aria-posinset", __rt.pyAdd(__rt.pyKey(entry.get(), "at"), 1)));
-      __rt.effect(() => __rt.attr(__el5, "style", ("top: " + __rt.str(__rt.pyMul(__rt.pyKey(entry.get(), "at"), row_height())) + "px; height: " + __rt.str(row_height()) + "px")));
+      __rt.effect(() => __rt.attr(__el5, "style", ("position: absolute; left: 0; right: 0; top: " + __rt.str(__rt.pyMul(__rt.pyKey(entry.get(), "at"), row_height())) + "px; height: " + __rt.str(row_height()) + "px")));
       const __show6 = __rt.when(() => __rt.truthy(row), () => {
         const __pick7 = __rt.pick(row, [{ get: () => __rt.pyKey(entry.get(), "item") }], () => {
           const __el8 = document.createElement("span");
