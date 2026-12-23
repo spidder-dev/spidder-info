@@ -1,0 +1,5 @@
+error: `p(...)` makes an element, so it cannot be used as a value here. Put it in the view: as a child, `div(p(...))`, in a list of children, `ul([li("a"), li("b")])`, or as a branch, `p(...) if ok else None`
+  --> rows_as_items.py:10:22
+   |
+10 |         VirtualList([p(person["name"], key=person["id"]) for person in PEOPLE], label="Team"),
+   |                      ^

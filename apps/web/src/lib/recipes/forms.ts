@@ -356,7 +356,7 @@ found = [
       { keys: ["Tab"], action: "Into the search box, then to Clear while it has text" },
       { keys: ["Escape"], action: "Empty the search" },
     ],
-    related: ["search-in-url", "api-list", "server-table"],
+    related: ["search-in-url", "long-list", "api-list", "server-table"],
   },
   wizard: {
     exportName: "NewWorkspace",
