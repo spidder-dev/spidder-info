@@ -75,35 +75,29 @@ def when(days: int) -> str:
 def Issue(issue: dict):
     closed = issue["state"] == "closed"
     return li(
-        className="flex gap-3 px-4 py-3.5 hover:bg-zinc-50 sm:px-5",
-        children=[
-            span(
-                role="img",
-                aria_label="Closed" if closed else "Open",
-                className="mt-0.5 shrink-0 text-zinc-400" if closed else "mt-[3px] grid size-3.5 shrink-0 place-items-center rounded-full ring-2 ring-emerald-600",
-                children=[Icon("success", size="sm") if closed else span(className="size-1 rounded-full bg-emerald-600")],
-            ),
+        span(
+            Icon("success", size="sm") if closed else span(className="size-1 rounded-full bg-emerald-600"),
+            role="img",
+            aria_label="Closed" if closed else "Open",
+            className="mt-0.5 shrink-0 text-zinc-400" if closed else "mt-[3px] grid size-3.5 shrink-0 place-items-center rounded-full ring-2 ring-emerald-600",
+        ),
+        div(
             div(
-                className="min-w-0 flex-1",
-                children=[
-                    div(
-                        className="flex flex-wrap items-center gap-x-2 gap-y-1",
-                        children=[
-                            h2(issue["title"], className="text-sm font-medium text-zinc-950"),
-                            Badge(issue["label"], tone=TONES[issue["label"]]),
-                        ],
-                    ),
-                    p(
-                        f"#{issue['number']} · {'closed' if closed else 'opened'} {when(issue['days'])} by {issue['author']}",
-                        className="mt-1 text-xs text-zinc-500",
-                    ),
-                ],
+                h2(issue["title"], className="text-sm font-medium text-zinc-950"),
+                Badge(issue["label"], tone=TONES[issue["label"]]),
+                className="flex flex-wrap items-center gap-x-2 gap-y-1",
             ),
-            span(
-                f"{issue['comments']} comments" if issue["comments"] != 1 else "1 comment",
-                className="hidden shrink-0 self-center text-xs tabular-nums text-zinc-500 sm:block",
+            p(
+                f"#{issue['number']} · {'closed' if closed else 'opened'} {when(issue['days'])} by {issue['author']}",
+                className="mt-1 text-xs text-zinc-500",
             ),
-        ],
+            className="min-w-0 flex-1",
+        ),
+        span(
+            f"{issue['comments']} comments" if issue["comments"] != 1 else "1 comment",
+            className="hidden shrink-0 self-center text-xs tabular-nums text-zinc-500 sm:block",
+        ),
+        className="flex gap-3 px-4 py-3.5 hover:bg-zinc-50 sm:px-5",
     )
 
 
@@ -117,120 +111,105 @@ def Issues():
     filtered = settings != {**DEFAULTS, "state": settings["state"]}
 
     return div(
+        div(
+            div(
+                p("orbit / web", className="text-sm text-zinc-500"),
+                h1("Issues", className="text-xl font-semibold tracking-tight text-zinc-950"),
+            ),
+            a("Clear filters", href="/", className="text-sm font-medium text-zinc-600 underline-offset-4 hover:text-zinc-950 hover:underline")
+            if filtered
+            else None,
+            className="mb-5 flex items-end justify-between gap-4",
+        ),
+        div(
+            div(
+                label("Search issues", for_=box, className="sr-only"),
+                span(Icon("search"), className="pointer-events-none absolute top-2.5 left-3 text-zinc-400"),
+                input(
+                    id=box,
+                    type="search",
+                    # The box shows what the address says; typing changes the address, not a state.
+                    value=query.get("q", ""),
+                    on_input=lambda text: navigate(address(settings, "q", text), replace=True),
+                    placeholder="Search titles…",
+                    autocomplete="off",
+                    className="h-10 w-full rounded-lg bg-white pr-3 pl-9.5 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] "
+                    "ring-1 ring-inset ring-zinc-950/12 placeholder:text-zinc-500 hover:ring-zinc-950/20 focus:outline-4 "
+                    "focus:outline-offset-0 focus:outline-zinc-900/10 focus:ring-zinc-900 [&::-webkit-search-cancel-button]:appearance-none",
+                ),
+                className="relative flex-1",
+            ),
+            div(
+                Select(
+                    settings["label"].capitalize() if settings["label"] != "all" else "All labels",
+                    ["All labels", "Bug", "Feature", "Docs"],
+                    on_change=lambda picked: navigate(address(settings, "label", "all" if picked == "All labels" else picked.lower())),
+                    label="Label",
+                    className="sm:w-36",
+                ),
+                Select(
+                    SORTS[settings["sort"]],
+                    list(SORTS.values()),
+                    on_change=lambda picked: navigate(address(settings, "sort", [key for key, name in SORTS.items() if name == picked][0])),
+                    label="Order",
+                    className="sm:w-40",
+                ),
+                className="grid grid-cols-2 gap-3 sm:flex",
+            ),
+            className="flex flex-col gap-3 sm:flex-row sm:items-end",
+        ),
+        div(
+            nav(
+                [
+                    # Plain links: each is a real address, so it can be opened in a new tab or copied.
+                    a(
+                        span(state.capitalize()),
+                        span(str(counts[state]), className="tabular-nums text-zinc-400"),
+                        href=address(settings, "state", state),
+                        aria_current="page" if state == settings["state"] else None,
+                        aria_label=f"{state.capitalize()}, {counts[state]}",
+                        className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition "
+                        + ("bg-white text-zinc-950 shadow-xs ring-1 ring-zinc-950/10" if state == settings["state"] else "text-zinc-500 hover:text-zinc-950"),
+                        key=state,
+                    )
+                    for state in STATES
+                ],
+                aria_label="Issue state",
+                className="flex gap-1 border-b border-zinc-100 bg-zinc-50/70 px-2 py-1.5",
+            ),
+            ul([Issue(issue, key=issue["number"]) for issue in found], className="divide-y divide-zinc-100")
+            if found
+            else div(
+                p("No issues match.", className="text-sm font-medium text-zinc-950"),
+                p(
+                    span("Try other words, or "),
+                    a("clear the filters", href="/", className="font-medium text-zinc-950 underline underline-offset-4"),
+                    span("."),
+                    className="text-sm text-zinc-500",
+                ),
+                className="flex flex-col items-center gap-1.5 px-6 py-14 text-center",
+            ),
+            className="mt-5 overflow-hidden rounded-xl bg-white ring-1 ring-zinc-950/[0.08] shadow-[0_1px_2px_rgb(24_24_27/0.04)]",
+        ),
+        p(
+            f"{len(found)} issue" if len(found) == 1 else f"{len(found)} issues",
+            aria_live="polite",
+            className="mt-3 text-xs text-zinc-500",
+        ),
         className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-8",
-        children=[
-            div(
-                className="mb-5 flex items-end justify-between gap-4",
-                children=[
-                    div(
-                        children=[
-                            p("orbit / web", className="text-sm text-zinc-500"),
-                            h1("Issues", className="text-xl font-semibold tracking-tight text-zinc-950"),
-                        ]
-                    ),
-                    a("Clear filters", href="/", className="text-sm font-medium text-zinc-600 underline-offset-4 hover:text-zinc-950 hover:underline")
-                    if filtered
-                    else None,
-                ],
-            ),
-            div(
-                className="flex flex-col gap-3 sm:flex-row sm:items-end",
-                children=[
-                    div(
-                        className="relative flex-1",
-                        children=[
-                            label("Search issues", for_=box, className="sr-only"),
-                            span(className="pointer-events-none absolute top-2.5 left-3 text-zinc-400", children=[Icon("search")]),
-                            input(
-                                id=box,
-                                type="search",
-                                # The box shows what the address says; typing changes the address, not a state.
-                                value=query.get("q", ""),
-                                on_input=lambda text: navigate(address(settings, "q", text), replace=True),
-                                placeholder="Search titles…",
-                                autocomplete="off",
-                                className="h-10 w-full rounded-lg bg-white pr-3 pl-9.5 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] "
-                                "ring-1 ring-inset ring-zinc-950/12 placeholder:text-zinc-500 hover:ring-zinc-950/20 focus:outline-4 "
-                                "focus:outline-offset-0 focus:outline-zinc-900/10 focus:ring-zinc-900 [&::-webkit-search-cancel-button]:appearance-none",
-                            ),
-                        ],
-                    ),
-                    div(
-                        className="grid grid-cols-2 gap-3 sm:flex",
-                        children=[
-                            Select(
-                                settings["label"].capitalize() if settings["label"] != "all" else "All labels",
-                                ["All labels", "Bug", "Feature", "Docs"],
-                                on_change=lambda picked: navigate(address(settings, "label", "all" if picked == "All labels" else picked.lower())),
-                                label="Label",
-                                className="sm:w-36",
-                            ),
-                            Select(
-                                SORTS[settings["sort"]],
-                                list(SORTS.values()),
-                                on_change=lambda picked: navigate(address(settings, "sort", [key for key, name in SORTS.items() if name == picked][0])),
-                                label="Order",
-                                className="sm:w-40",
-                            ),
-                        ],
-                    ),
-                ],
-            ),
-            div(
-                className="mt-5 overflow-hidden rounded-xl bg-white ring-1 ring-zinc-950/[0.08] shadow-[0_1px_2px_rgb(24_24_27/0.04)]",
-                children=[
-                    nav(
-                        aria_label="Issue state",
-                        className="flex gap-1 border-b border-zinc-100 bg-zinc-50/70 px-2 py-1.5",
-                        children=[
-                            # Plain links: each is a real address, so it can be opened in a new tab or copied.
-                            a(
-                                href=address(settings, "state", state),
-                                aria_current="page" if state == settings["state"] else None,
-                                aria_label=f"{state.capitalize()}, {counts[state]}",
-                                className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition "
-                                + ("bg-white text-zinc-950 shadow-xs ring-1 ring-zinc-950/10" if state == settings["state"] else "text-zinc-500 hover:text-zinc-950"),
-                                children=[span(state.capitalize()), span(str(counts[state]), className="tabular-nums text-zinc-400")],
-                                key=state,
-                            )
-                            for state in STATES
-                        ],
-                    ),
-                    ul(className="divide-y divide-zinc-100", children=[Issue(issue, key=issue["number"]) for issue in found])
-                    if found
-                    else div(
-                        className="flex flex-col items-center gap-1.5 px-6 py-14 text-center",
-                        children=[
-                            p("No issues match.", className="text-sm font-medium text-zinc-950"),
-                            p(
-                                children=[span("Try other words, or "), a("clear the filters", href="/", className="font-medium text-zinc-950 underline underline-offset-4"), span(".")],
-                                className="text-sm text-zinc-500",
-                            ),
-                        ],
-                    ),
-                ],
-            ),
-            p(
-                f"{len(found)} issue" if len(found) == 1 else f"{len(found)} issues",
-                aria_live="polite",
-                className="mt-3 text-xs text-zinc-500",
-            ),
-        ],
     )
 
 
 @component
 def NotFound():
     return div(
+        h1("No page here", className="text-lg font-semibold text-zinc-950"),
+        a("Go to the issues", href="/", className="text-sm font-medium text-zinc-600 underline underline-offset-4 hover:text-zinc-950"),
         className="mx-auto flex max-w-md flex-col items-center gap-2 px-6 py-24 text-center",
-        children=[
-            h1("No page here", className="text-lg font-semibold text-zinc-950"),
-            a("Go to the issues", href="/", className="text-sm font-medium text-zinc-600 underline underline-offset-4 hover:text-zinc-950"),
-        ],
     )
 
 
 @component
 def App():
     # One page, at /: the router keeps the address in step with the page, and the preview shows it above.
-    return div(className="min-h-full w-full bg-zinc-50", children=[Router({"/": Issues}, not_found=NotFound)])
+    return div(Router({"/": Issues}, not_found=NotFound), className="min-h-full w-full bg-zinc-50")

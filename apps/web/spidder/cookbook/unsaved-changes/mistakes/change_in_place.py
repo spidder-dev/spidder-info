@@ -12,6 +12,6 @@ def Settings():
         draft[key] = value
         set_draft(draft)
 
-    return div(children=[
+    return div(
         TextField(draft["name"], on_input=lambda text: change("name", text), label="Workspace name"),
-    ])
+    )

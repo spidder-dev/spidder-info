@@ -49,47 +49,40 @@ def Orders():
             navigate(f"/orders/{text.strip().lstrip('#')}")
 
     return div(
-        children=[
+        div(
             div(
-                className="mb-6 flex flex-wrap items-end justify-between gap-4",
-                children=[
-                    div(children=[
-                        h1("Orders", className="text-2xl font-semibold tracking-tight text-zinc-950"),
-                        p(f"{len(ORDERS)} orders this week.", className="mt-1 text-sm text-zinc-500"),
-                    ]),
-                    form(
-                        on_submit=jump,
-                        className="flex items-end gap-2",
-                        children=[
-                            TextField(text, on_input=set_text, label="Go to order", placeholder="1046", icon="search"),
-                            Button("Open", type="submit", variant="secondary"),
-                        ],
-                    ),
-                ],
+                h1("Orders", className="text-2xl font-semibold tracking-tight text-zinc-950"),
+                p(f"{len(ORDERS)} orders this week.", className="mt-1 text-sm text-zinc-500"),
             ),
-            ul(
-                className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white shadow-xs",
-                children=[
-                    li(
-                        a(
-                            href=f"/orders/{order['number']}",
-                            aria_label=f"Order #{order['number']}, {order['customer']}, {order['status']}",
-                            className="flex items-center gap-4 px-4 py-3 hover:bg-zinc-50",
-                            children=[
-                                span(f"#{order['number']}", className="w-14 text-sm font-medium tabular-nums text-zinc-950"),
-                                div(className="min-w-0 flex-1", children=[
-                                    p(order["customer"], className="truncate text-sm text-zinc-900"),
-                                    p(order["placed"], className="text-xs text-zinc-500"),
-                                ]),
-                                Badge(order["status"], tone=TONES[order["status"]]),
-                            ],
+            form(
+                TextField(text, on_input=set_text, label="Go to order", placeholder="1046", icon="search"),
+                Button("Open", type="submit", variant="secondary"),
+                on_submit=jump,
+                className="flex items-end gap-2",
+            ),
+            className="mb-6 flex flex-wrap items-end justify-between gap-4",
+        ),
+        ul(
+            [
+                li(
+                    a(
+                        span(f"#{order['number']}", className="w-14 text-sm font-medium tabular-nums text-zinc-950"),
+                        div(
+                            p(order["customer"], className="truncate text-sm text-zinc-900"),
+                            p(order["placed"], className="text-xs text-zinc-500"),
+                            className="min-w-0 flex-1",
                         ),
-                        key=order["number"],
-                    )
-                    for order in ORDERS
-                ],
-            ),
-        ]
+                        Badge(order["status"], tone=TONES[order["status"]]),
+                        href=f"/orders/{order['number']}",
+                        aria_label=f"Order #{order['number']}, {order['customer']}, {order['status']}",
+                        className="flex items-center gap-4 px-4 py-3 hover:bg-zinc-50",
+                    ),
+                    key=order["number"],
+                )
+                for order in ORDERS
+            ],
+            className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white shadow-xs",
+        ),
     )
 
 
@@ -99,42 +92,39 @@ def OrderDetail(order: dict):
     # the error page in place of this one.
     amount = total(order)
     return div(
+        a(
+            Icon("chevron-left", size="sm"),
+            span("All orders"),
+            href="/",
+            className="mb-4 inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-950",
+        ),
+        div(
+            h1(f"Order #{order['number']}", className="text-2xl font-semibold tracking-tight text-zinc-950"),
+            Badge(order["status"], tone=TONES[order["status"]], dot=True),
+            className="flex flex-wrap items-center gap-3",
+        ),
+        p(f"{order['customer']} · placed {order['placed']}", className="mt-1 text-sm text-zinc-500"),
+        div(
+            ul(
+                [
+                    li(
+                        span(f"{item['qty']} × {item['name']}", className="text-zinc-700"),
+                        span(money(item["price"] * item["qty"]), className="tabular-nums text-zinc-900"),
+                        className="flex items-center justify-between gap-4 py-3 text-sm",
+                        key=item["name"],
+                    )
+                    for item in order["items"]
+                ],
+                className="divide-y divide-zinc-100",
+            ),
+            div(
+                span("Total", className="text-sm text-zinc-600"),
+                span(money(amount), className="font-semibold tabular-nums text-zinc-950"),
+                className="flex items-center justify-between border-t border-zinc-200 py-3",
+            ),
+            className="mt-6 rounded-xl border border-zinc-200 bg-white px-5 shadow-xs",
+        ),
         className="max-w-2xl",
-        children=[
-            a(href="/", className="mb-4 inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-950",
-              children=[Icon("chevron-left", size="sm"), span("All orders")]),
-            div(
-                className="flex flex-wrap items-center gap-3",
-                children=[
-                    h1(f"Order #{order['number']}", className="text-2xl font-semibold tracking-tight text-zinc-950"),
-                    Badge(order["status"], tone=TONES[order["status"]], dot=True),
-                ],
-            ),
-            p(f"{order['customer']} · placed {order['placed']}", className="mt-1 text-sm text-zinc-500"),
-            div(
-                className="mt-6 rounded-xl border border-zinc-200 bg-white px-5 shadow-xs",
-                children=[
-                    ul(
-                        className="divide-y divide-zinc-100",
-                        children=[
-                            li(
-                                className="flex items-center justify-between gap-4 py-3 text-sm",
-                                children=[
-                                    span(f"{item['qty']} × {item['name']}", className="text-zinc-700"),
-                                    span(money(item["price"] * item["qty"]), className="tabular-nums text-zinc-900"),
-                                ],
-                                key=item["name"],
-                            )
-                            for item in order["items"]
-                        ],
-                    ),
-                    div(
-                        className="flex items-center justify-between border-t border-zinc-200 py-3",
-                        children=[span("Total", className="text-sm text-zinc-600"), span(money(amount), className="font-semibold tabular-nums text-zinc-950")],
-                    ),
-                ],
-            ),
-        ],
     )
 
 
@@ -149,13 +139,11 @@ def Order(number: str):
 def NotFound():
     path, _ = location()
     return div(
+        span(Icon("search"), className="grid size-11 place-items-center rounded-full bg-zinc-100 text-zinc-500"),
+        h1("Nothing here", className="mt-4 text-xl font-semibold tracking-tight text-zinc-950"),
+        p(f"There's no order or page at {path}. Check the number, or find it in the list.", className="mt-1 max-w-sm text-sm text-zinc-500"),
+        a("Back to orders", href="/", className="mt-5 rounded-lg bg-zinc-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-zinc-800"),
         className="flex flex-col items-center py-14 text-center",
-        children=[
-            span(className="grid size-11 place-items-center rounded-full bg-zinc-100 text-zinc-500", children=[Icon("search")]),
-            h1("Nothing here", className="mt-4 text-xl font-semibold tracking-tight text-zinc-950"),
-            p(f"There's no order or page at {path}. Check the number, or find it in the list.", className="mt-1 max-w-sm text-sm text-zinc-500"),
-            a("Back to orders", href="/", className="mt-5 rounded-lg bg-zinc-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-zinc-800"),
-        ],
     )
 
 
@@ -164,54 +152,42 @@ def Broken(message: str):
     """The router's error page: shown in place of a page that raised, with the error as `message`."""
     path, _ = location()
     return div(
+        span(Icon("warning"), className="grid size-11 place-items-center rounded-full bg-red-50 text-red-600"),
+        h1("This page didn't load", className="mt-4 text-xl font-semibold tracking-tight text-zinc-950"),
+        p("Something went wrong while showing it. The rest of the app still works, and nothing you saved is lost.",
+          className="mt-1 text-sm text-zinc-500"),
+        div(
+            a("Back to orders", href="/", className="rounded-lg bg-zinc-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-zinc-800"),
+            a("Report it", href=f"mailto:support@dispatch.dev?subject={quote('Error on ' + path)}&body={quote(message)}",
+              className="rounded-lg px-3.5 py-2 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-50"),
+            className="mt-5 flex flex-wrap justify-center gap-2",
+        ),
+        details(
+            summary("Technical details", className="cursor-pointer px-4 py-2.5 text-sm font-medium text-zinc-700"),
+            pre(f"{path}\n{message}", className="overflow-x-auto border-t border-zinc-100 px-4 py-3 font-mono text-xs leading-relaxed text-zinc-600"),
+            className="mt-6 w-full rounded-lg border border-zinc-200 bg-white text-left",
+        ),
         role="alert",
         className="mx-auto flex max-w-lg flex-col items-center py-14 text-center",
-        children=[
-            span(className="grid size-11 place-items-center rounded-full bg-red-50 text-red-600", children=[Icon("warning")]),
-            h1("This page didn't load", className="mt-4 text-xl font-semibold tracking-tight text-zinc-950"),
-            p("Something went wrong while showing it. The rest of the app still works, and nothing you saved is lost.",
-              className="mt-1 text-sm text-zinc-500"),
-            div(
-                className="mt-5 flex flex-wrap justify-center gap-2",
-                children=[
-                    a("Back to orders", href="/", className="rounded-lg bg-zinc-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-zinc-800"),
-                    a("Report it", href=f"mailto:support@dispatch.dev?subject={quote('Error on ' + path)}&body={quote(message)}",
-                      className="rounded-lg px-3.5 py-2 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-50"),
-                ],
-            ),
-            details(
-                className="mt-6 w-full rounded-lg border border-zinc-200 bg-white text-left",
-                children=[
-                    summary("Technical details", className="cursor-pointer px-4 py-2.5 text-sm font-medium text-zinc-700"),
-                    pre(f"{path}\n{message}", className="overflow-x-auto border-t border-zinc-100 px-4 py-3 font-mono text-xs leading-relaxed text-zinc-600"),
-                ],
-            ),
-        ],
     )
 
 
 @component
 def App():
     return div(
+        header(
+            div(
+                span("D", aria_hidden="true", className="grid size-7 place-items-center rounded-lg bg-zinc-900 text-xs font-semibold text-white"),
+                a("Dispatch", href="/", className="text-sm font-semibold text-zinc-950"),
+                span("Order desk", className="ml-1 text-sm text-zinc-500"),
+                className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-4 sm:px-6",
+            ),
+            className="border-b border-zinc-200 bg-white",
+        ),
+        main(
+            # error= is the page for a page that raised; not_found= for an address the table doesn't have.
+            Router({"/": Orders, "/orders/<number>": Order}, not_found=NotFound, error=Broken),
+            className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6",
+        ),
         className="flex min-h-dvh w-full flex-col bg-zinc-50",
-        children=[
-            header(
-                className="border-b border-zinc-200 bg-white",
-                children=[
-                    div(
-                        className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-4 sm:px-6",
-                        children=[
-                            span("D", aria_hidden="true", className="grid size-7 place-items-center rounded-lg bg-zinc-900 text-xs font-semibold text-white"),
-                            a("Dispatch", href="/", className="text-sm font-semibold text-zinc-950"),
-                            span("Order desk", className="ml-1 text-sm text-zinc-500"),
-                        ],
-                    )
-                ],
-            ),
-            main(
-                className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6",
-                # error= is the page for a page that raised; not_found= for an address the table doesn't have.
-                children=[Router({"/": Orders, "/orders/<number>": Order}, not_found=NotFound, error=Broken)],
-            ),
-        ],
     )

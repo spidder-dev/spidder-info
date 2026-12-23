@@ -18,15 +18,13 @@ def CopyButton():
     over, set_over = state(0)
     showing = copies != over
     return div(
-        children=[
-            Button("Copied!" if showing else "Copy", on_click=lambda: set_copies(copies + 1)),
-            div(
-                children=[
-                    # A new key for each copy, so each copy gets a timer of its own: but the key
-                    # comes from `copies`, not from `n`, the row's own item.
-                    CopiedFor(2, on_done=lambda: set_over(n), key=copies)
-                    for n in ([copies] if showing else [])
-                ]
-            ),
-        ]
+        Button("Copied!" if showing else "Copy", on_click=lambda: set_copies(copies + 1)),
+        div(
+            [
+                # A new key for each copy, so each copy gets a timer of its own: but the key
+                # comes from `copies`, not from `n`, the row's own item.
+                CopiedFor(2, on_done=lambda: set_over(n), key=copies)
+                for n in ([copies] if showing else [])
+            ],
+        ),
     )

@@ -151,7 +151,7 @@ return div(
       {
         title: "The bar only exists while there is something to save",
         from: "# The bar: only while something differs",
-        to: "if changes",
+        to: "\"transition duration-200 starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none\",",
         text: "The bar sits inside the form, so **Save changes** is a submit button and Enter in a text field saves too. It is a `region` named \"Unsaved changes\", so screen reader users can jump to it from anywhere on the page.",
       },
     ],

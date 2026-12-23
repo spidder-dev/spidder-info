@@ -13,7 +13,9 @@ def Invoice():
                 line[field] = text
         set_lines(lines)
 
-    return div(children=[
-        input(value=line["qty"], on_input=lambda text: change(line["id"], "qty", text), aria_label="Quantity", key=line["id"])
-        for line in lines
-    ])
+    return div(
+        [
+            input(value=line["qty"], on_input=lambda text: change(line["id"], "qty", text), aria_label="Quantity", key=line["id"])
+            for line in lines
+        ],
+    )

@@ -30,7 +30,7 @@ export const structure: Record<string, RecipeReady> = {
       {
         title: "Links are plain links",
         from: "def SideLink(label: str, to: str, icon: str = \"\", on_go=None):",
-        to: "+ (\"bg-zinc-200/70 text-zinc-950\" if current",
+        to: "+ (\"bg-zinc-200/70 text-zinc-950\" if current else \"text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950\"),",
         text: "A sidebar item is an ordinary `a` with an `href`. Once the app has a Router, a click on a link to one of its pages changes the page in place, and Ctrl-click, middle-click and Copy link address still do what they always do. `location()` gives the path as a live value, so every link re-marks itself when it changes: `aria-current=\"page\"` on the page you are on, `\"true\"` on the section it sits in.",
       },
       {
@@ -48,7 +48,7 @@ export const structure: Record<string, RecipeReady> = {
       {
         title: "A 404 page that helps",
         from: "def NotFound():",
-        to: "children=[Icon(\"home\"), span(\"Go to the overview\")],",
+        to: "className=\"flex flex-col items-start py-10\",",
         text: "It says which address it couldn't find, suggests why, and links home. It shows inside the app, so the sidebar beside it still works, and no item is marked.",
       },
       {
@@ -93,16 +93,21 @@ def Project(id: str):
       {
         title: "A menu across the top",
         text: "For an app with a few pages, the same links in a header instead of a sidebar. `SideLink` works as it is; only the layout around it changes.",
-        code: `div(className="min-h-dvh", children=[
-    header(className="flex items-center gap-6 border-b border-zinc-200 px-4 h-14", children=[
+        code: `div(
+    header(
         Workspace(),
-        nav(aria_label="Main", children=[
-            ul(className="flex gap-1",
-               children=[li(SideLink(label, to, icon), key=to) for label, icon, to in MENU]),
-        ]),
-    ]),
-    main(className="px-4 py-6", children=[Router({...}, not_found=NotFound)]),
-])`,
+        nav(
+            ul(
+                [li(SideLink(label, to, icon), key=to) for label, icon, to in MENU],
+                className="flex gap-1",
+            ),
+            aria_label="Main",
+        ),
+        className="flex items-center gap-6 border-b border-zinc-200 px-4 h-14",
+    ),
+    main(Router({...}, not_found=NotFound), className="px-4 py-6"),
+    className="min-h-dvh",
+)`,
       },
     ],
     pitfalls: [
@@ -201,13 +206,11 @@ def Project(id: str):
 send, signing_in, error = post("/api/login", then=lambda answer: signed_in(answer))
 
 form(
+    TextField(email, on_input=set_email, label="Email"),
+    TextField(password, on_input=set_password, label="Password", type="password"),
+    p(error, role="alert") if error else None,
+    Button("Signing in…" if signing_in else "Sign in", type="submit", disabled=signing_in),
     on_submit=lambda: send({"email": email.strip(), "password": password}),
-    children=[
-        TextField(email, on_input=set_email, label="Email"),
-        TextField(password, on_input=set_password, label="Password", type="password"),
-        p(error, role="alert") if error else None,
-        Button("Signing in…" if signing_in else "Sign in", type="submit", disabled=signing_in),
-    ],
 )`,
       },
       {
@@ -297,7 +300,7 @@ def SignInFirst():
       {
         title: "Add from any page",
         from: "def Card(product: dict):",
-        to: "Button(\"Add\", on_click=add,",
+        to: "className=\"flex flex-col\",",
         text: "A card in the catalogue sets the cart directly. Nothing is passed down through the pages and nothing is passed back up: any component can read `cart` and call `set_cart`. It also notes what it added, for the toast.",
       },
       {
@@ -309,7 +312,7 @@ def SignInFirst():
       {
         title: "The count in the header",
         from: "def CartLink():",
-        to: "+ (\"bg-zinc-900 text-white\" if items else",
+        to: "className=\"relative flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-50\",",
         text: "The header sits outside the Router, beside every page. It reads `cart`, so it updates whichever page did the adding. The visible number is hidden from screen readers; the link's name says it in words: \"Cart, 3 items\".",
       },
       {
@@ -320,8 +323,8 @@ def SignInFirst():
       },
       {
         title: "Saying it was added",
-        from: "role=\"status\",",
-        to: "a(\"View cart\", href=\"/cart\"",
+        from: "# Always on the page, so screen readers hear what appears in it.",
+        to: "className=\"mt-3 flex min-h-5 items-center gap-1.5 text-sm text-zinc-600\",",
         text: "The status line is always on the page and fills when you add, so screen readers announce \"Added. 3 in your cart.\" without the focus moving.",
       },
     ],
@@ -423,7 +426,7 @@ items = count(cart)  # in the component`,
       {
         title: "Focus to the heading",
         from: "def Heading(text: str, sub: str = \"\"):",
-        to: "h1(text, id=heading, tabindex=\"-1\"",
+        to: "className=\"mb-5\",",
         text: "Every page draws its heading with this one component. As it mounts, it moves the focus to the `h1`, and a screen reader reads it out: the new page is announced, and Tab goes on from the top of it. `tabindex=\"-1\"` lets the heading take the focus from code without adding a stop to the Tab order; `unique_id` gives it an id no other component has.",
       },
       {
@@ -457,7 +460,7 @@ def Search():
         code: `@component
 def App():
     page_title("Relay")
-    return div(children=[Menu(), Router({...})])`,
+    return div(Menu(), Router({...}))`,
       },
       {
         title: "Announce without moving the focus",
@@ -532,13 +535,13 @@ Button("Mark all read", on_click=lambda: set_unread(set()))`,
       {
         title: "A chart worked out on the page",
         from: "def Bars(values: list, labels: list):",
-        to: "aria_label=\"Revenue by month: \"",
+        to: "aria_label=\"Revenue by month: \" + \", \".join(f\"{labels[i]} {thousands(values[i])}\" for i in range(len(values))),",
         text: "An SVG bar chart from the numbers, scaled to the largest. Screen readers get the numbers themselves, in the chart's name. Only Reports uses it, so split, it goes in Reports' file.",
       },
       {
         title: "A page's state lasts while it shows",
         from: "def Settings():",
-        to: "Switch(alerts, on_change=set_alerts",
+        to: "className=\"max-w-xl\",",
         text: "Its code is kept once loaded, but the page itself is built again on each visit: leave Settings and come back, and the switches are as they started. State that must outlast the page goes at the top of a file.",
       },
     ],
@@ -587,10 +590,10 @@ COLUMNS = [
 
 @component
 def Billing():
-    return div(children=[
+    return div(
         Title("Billing", "Business plan · renews on January 1."),
         Table(COLUMNS, INVOICES, label="Invoices"),
-    ])`,
+    )`,
       },
       {
         title: "Its data when it shows, too",
@@ -598,12 +601,12 @@ def Billing():
         code: `@component
 def Billing():
     invoices, loading, error, reload = fetch("/api/invoices")
-    return div(children=[
+    return div(
         h1("Billing"),
         p(error, role="alert") if error
         else Skeleton(className="h-40") if invoices is None
         else Table(COLUMNS, invoices, label="Invoices"),
-    ])`,
+    )`,
       },
     ],
     pitfalls: [
@@ -664,13 +667,13 @@ def Billing():
       {
         title: "The error page",
         from: "def Broken(message: str):",
-        to: "h1(\"This page didn't load\"",
+        to: "className=\"mx-auto flex max-w-lg flex-col items-center py-14 text-center\",",
         text: "It gets one prop, `message`: the error's type and text, as Python would print them, \"KeyError: 'price'\". `role=\"alert\"` has screen readers announce it. It says what happened in plain words, that the rest still works, and where to go next.",
       },
       {
         title: "Details for whoever fixes it",
         from: "a(\"Report it\", href=f\"mailto:",
-        to: "pre(f\"{path}",
+        to: "className=\"mt-6 w-full rounded-lg border border-zinc-200 bg-white text-left\",",
         text: "The technical part is folded away under a `details`, out of the way but there to copy. **Report it** opens an email with the address and the error already in it; `quote` escapes them for a link.",
       },
       {

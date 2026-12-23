@@ -30,14 +30,13 @@ def problem(error: str) -> str:
 @component
 def Stat(label: str, value: int, icon: str):
     return div(
+        div(
+            span(label),
+            Icon(icon, className="text-zinc-400"),
+            className="flex items-center justify-between text-sm text-zinc-500",
+        ),
+        p(str(value), className="mt-2 text-3xl font-semibold tracking-tight tabular-nums text-zinc-950"),
         className="rounded-xl border border-zinc-200 p-4",
-        children=[
-            div(
-                className="flex items-center justify-between text-sm text-zinc-500",
-                children=[span(label), Icon(icon, className="text-zinc-400")],
-            ),
-            p(str(value), className="mt-2 text-3xl font-semibold tracking-tight tabular-nums text-zinc-950"),
-        ],
     )
 
 
@@ -45,38 +44,34 @@ def Stat(label: str, value: int, icon: str):
 def Dashboard(account: dict, heading: str, on_signed_out: Callable[[], None]):
     leave, leaving, leave_error = post("/api/logout", then=lambda answer: on_signed_out())
     return div(
+        div(
+            Avatar(account["name"], className="bg-none bg-zinc-100 text-zinc-700 shadow-none"),
+            div(
+                # Focus moves here on signing in, so a screen reader says where the user is now.
+                h2(
+                    f"Welcome back, {account['name'].split(' ')[0]}",
+                    id=heading,
+                    tabindex="-1",
+                    className="truncate text-base font-semibold text-zinc-950 outline-none",
+                ),
+                p(account["email"], className="truncate text-sm text-zinc-500"),
+                className="min-w-0 flex-1",
+            ),
+            Button("Sign out", on_click=lambda: leave(), variant="secondary", size="sm", icon="log-out", loading=leaving),
+            className="flex items-center gap-3",
+        ),
+        div(
+            Stat("Due today", account["tasks_due"], "clock"),
+            Stat("Unread", account["unread"], "mail"),
+            className="grid grid-cols-2 gap-3",
+        ),
+        p(
+            span(className="size-1.5 rounded-full bg-emerald-500"),
+            span("Signed in on this device just now"),
+            className="flex items-center gap-2 text-xs text-zinc-500",
+        ),
+        Alert("Couldn't sign you out", f"{leave_error}. Try again.", tone="error") if leave_error else None,
         className="flex w-full max-w-md flex-col gap-5 " + PANEL,
-        children=[
-            div(
-                className="flex items-center gap-3",
-                children=[
-                    Avatar(account["name"], className="bg-none bg-zinc-100 text-zinc-700 shadow-none"),
-                    div(
-                        className="min-w-0 flex-1",
-                        children=[
-                            # Focus moves here on signing in, so a screen reader says where the user is now.
-                            h2(
-                                f"Welcome back, {account['name'].split(' ')[0]}",
-                                id=heading,
-                                tabindex="-1",
-                                className="truncate text-base font-semibold text-zinc-950 outline-none",
-                            ),
-                            p(account["email"], className="truncate text-sm text-zinc-500"),
-                        ],
-                    ),
-                    Button("Sign out", on_click=lambda: leave(), variant="secondary", size="sm", icon="log-out", loading=leaving),
-                ],
-            ),
-            div(
-                className="grid grid-cols-2 gap-3",
-                children=[Stat("Due today", account["tasks_due"], "clock"), Stat("Unread", account["unread"], "mail")],
-            ),
-            p(
-                className="flex items-center gap-2 text-xs text-zinc-500",
-                children=[span(className="size-1.5 rounded-full bg-emerald-500"), span("Signed in on this device just now")],
-            ),
-            Alert("Couldn't sign you out", f"{leave_error}. Try again.", tone="error") if leave_error else None,
-        ],
     )
 
 
@@ -84,19 +79,15 @@ def Dashboard(account: dict, heading: str, on_signed_out: Callable[[], None]):
 def Demo(on_use: Callable[[], None]):
     """The account to try, under the card, and a button that fills it in."""
     return div(
+        p(
+            span("Try "),
+            code(DEMO["email"], className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10"),
+            span(" with "),
+            code(DEMO["password"], className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10"),
+            className="text-center text-sm text-zinc-500",
+        ),
+        Button("Use demo account", on_click=on_use, variant="secondary", size="sm", icon="user"),
         className="mt-6 flex flex-col items-center gap-3",
-        children=[
-            p(
-                className="text-center text-sm text-zinc-500",
-                children=[
-                    span("Try "),
-                    code(DEMO["email"], className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10"),
-                    span(" with "),
-                    code(DEMO["password"], className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10"),
-                ],
-            ),
-            Button("Use demo account", on_click=on_use, variant="secondary", size="sm", icon="user"),
-        ],
     )
 
 
@@ -141,34 +132,28 @@ def Login():
         Dashboard(account, heading=f"{ids}-welcome", on_signed_out=signed_out)
         if account
         else div(
+            div(
+                span("O", aria_hidden="true", className="grid size-10 place-items-center rounded-xl bg-zinc-900 text-base font-semibold text-white shadow-sm"),
+                h1("Sign in to Orbit", className="mt-5 text-xl font-semibold tracking-tight text-zinc-950"),
+                p("Welcome back. Enter your details to continue.", className="mt-1 text-sm text-zinc-500"),
+                className="mb-8 flex flex-col items-center text-center",
+            ),
+            form(
+                TextField(
+                    email, on_input=set_email, label="Email", type="email", autocomplete="username",
+                    error=email_error if tried else "",
+                ),
+                TextField(
+                    password, on_input=set_password, label="Password", type="text" if show else "password",
+                    autocomplete="current-password", id=f"{ids}-password", error=password_error if tried else "",
+                ),
+                Checkbox(show, on_change=set_show, label="Show password"),
+                Alert("Couldn't sign you in", problem(error), tone="error") if error and not signing_in else None,
+                Button("Signing in…" if signing_in else "Sign in", type="submit", loading=signing_in, className="w-full", id=f"{ids}-submit"),
+                on_submit=submit,
+                className="flex flex-col gap-4 " + PANEL,
+            ),
+            Demo(on_use=use_demo),
             className="w-full max-w-sm",
-            children=[
-                div(
-                    className="mb-8 flex flex-col items-center text-center",
-                    children=[
-                        span("O", aria_hidden="true", className="grid size-10 place-items-center rounded-xl bg-zinc-900 text-base font-semibold text-white shadow-sm"),
-                        h1("Sign in to Orbit", className="mt-5 text-xl font-semibold tracking-tight text-zinc-950"),
-                        p("Welcome back. Enter your details to continue.", className="mt-1 text-sm text-zinc-500"),
-                    ],
-                ),
-                form(
-                    on_submit=submit,
-                    className="flex flex-col gap-4 " + PANEL,
-                    children=[
-                        TextField(
-                            email, on_input=set_email, label="Email", type="email", autocomplete="username",
-                            error=email_error if tried else "",
-                        ),
-                        TextField(
-                            password, on_input=set_password, label="Password", type="text" if show else "password",
-                            autocomplete="current-password", id=f"{ids}-password", error=password_error if tried else "",
-                        ),
-                        Checkbox(show, on_change=set_show, label="Show password"),
-                        Alert("Couldn't sign you in", problem(error), tone="error") if error and not signing_in else None,
-                        Button("Signing in…" if signing_in else "Sign in", type="submit", loading=signing_in, className="w-full", id=f"{ids}-submit"),
-                    ],
-                ),
-                Demo(on_use=use_demo),
-            ],
         )
     )

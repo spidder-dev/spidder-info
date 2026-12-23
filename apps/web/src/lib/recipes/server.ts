@@ -41,14 +41,14 @@ export const server: Record<string, RecipeReady> = {
       {
         title: "The view picks by phase",
         from: 'if phase == "loading"',
-        to: 'children=[OrderRow(order, key=order["id"])',
+        to: 'className="divide-y divide-zinc-100",',
         before: 5,
         text: "An element can't be kept in a variable, so the choice is made in the view, as a chain of conditional expressions. Only the branch that shows is on the page; when `phase` changes, spidder swaps that part and leaves the header and the button alone. The placeholder rows are hidden from screen readers, which hear the status line instead.",
       },
       {
         title: "Each row is keyed by its order",
-        from: "children=[OrderRow(order, key=order[\"id\"])",
-        to: "children=[OrderRow(order, key=order[\"id\"])",
+        from: "[OrderRow(order, key=order[\"id\"])",
+        to: "[OrderRow(order, key=order[\"id\"]) for order in orders],",
         text: "When a refresh brings a new order, spidder adds one row at the top and keeps the others, because each row's `key` is its order's id. Without a key, or with the row's position as the key, every row below the new one would be rewritten.",
       },
     ],
@@ -145,9 +145,9 @@ return Card(children=[
       },
       {
         title: "Edit in place",
-        from: "on_submit=submit,",
+        from: "TextField(name, on_input=set_name, label=\"Name\", id=f\"{row}-name\"",
         to: "else div(",
-        before: 1,
+        before: 2,
         text: "Each row has its own `editing`, and shows the form or the contact by it. **Edit** copies the contact into the fields first, so Cancel and then Edit again starts from what the server holds, not from a half-made change.",
       },
       {
@@ -158,8 +158,8 @@ return Card(children=[
       },
       {
         title: "Each row keeps its own state, by key",
-        from: "children=[ContactRow(contact, key=contact[\"id\"]",
-        to: "children=[ContactRow(contact, key=contact[\"id\"]",
+        from: "[ContactRow(contact, key=contact[\"id\"]",
+        to: "[ContactRow(contact, key=contact[\"id\"], on_changed=reload) for contact in contacts],",
         text: "A row's `editing`, its fields and its requests belong to the contact it shows, because `key` is the contact's id. Delete the row above one you are editing, and your half-made change stays with the right contact.",
       },
     ],
@@ -174,7 +174,7 @@ remove, removing, remove_error = delete(
     then=lambda answer: on_changed(),
 )
 
-return li(hidden=gone, className="py-3", children=[...])`,
+return li(..., hidden=gone, className="py-3")`,
       },
       {
         title: "Send only what changed",
@@ -204,10 +204,11 @@ Dialog(
     on_close=lambda: set_asking(False),
     size="sm",
     tone="danger",
-    children=div(className="flex justify-end gap-2", children=[
+    children=div(
         Button("Cancel", variant="secondary", on_click=lambda: set_asking(False)),
         Button("Delete", variant="danger", loading=removing, on_click=lambda: remove()),
-    ]),
+        className="flex justify-end gap-2",
+    ),
 ) if asking else None,`,
       },
     ],
@@ -265,8 +266,8 @@ Dialog(
       {
         title: "A toggle that screen readers understand",
         from: "aria_pressed=",
-        to: 'children=[Heart(liked), span("Like"',
-        before: 2,
+        to: '+ ("bg-rose-50 text-rose-700 ring-rose-200 hover:bg-rose-100"',
+        before: 5,
         text: "`aria-pressed` makes the button a toggle, so a screen reader says \"Like, toggle button, pressed\". The visible label is only a count, so a hidden \"Like\" names the button, and the heart, which is decoration, is hidden from screen readers.",
       },
       {
@@ -288,11 +289,13 @@ Dialog(
 like, liking, like_error = put(f"/api/posts/{post['id']}/like", then=saved)
 
 button(
+    Heart(liked),
+    span("Like", className="sr-only"),
+    span(count_label(likes)),
     type="button",
     aria_pressed="true" if liked else "false",
     disabled=liking,
     on_click=lambda: like({"liked": not liked}),
-    children=[Heart(liked), span("Like", className="sr-only"), span(count_label(likes))],
 )`,
       },
       {
@@ -380,8 +383,8 @@ button(on_click=lambda: like({"liked": not liked}), ...)`,
       },
       {
         title: "The old page stays while the next one loads",
-        from: 'tbody(aria_hidden="true"',
-        to: 'children=[InvoiceRow(invoice, key=invoice["number"])',
+        from: 'tbody([LoadingRow(key=str(n)) for n in range(PAGE_SIZE)]',
+        to: 'className="transition-opacity "',
         text: "Placeholder rows show only before the first answer. After that, while the next page loads, `fetch` keeps the last answer, so the rows stay where they are, dimmed, and the table doesn't jump. `aria-busy` tells screen readers the table is changing.",
       },
       {
@@ -520,7 +523,6 @@ button("Amount", on_click=lambda: set_sort("amount"))`,
         title: "Each card is one plain link",
         from: "href=f\"/products/{product['id']}\"",
         to: "aria_label=f\"{product['name']}",
-        before: 1,
         text: "A real `a` with an `href`, so it opens in a new tab, shows its address on hover and works from the keyboard. One `aria-label` names the whole card, so a screen reader hears \"Felt desk mat, $56.00\" and not each piece of the card.",
       },
     ],
@@ -608,8 +610,8 @@ def Product(id: str):
       },
       {
         title: "Pages keyed by their number",
-        from: "div(children=[Page(n, n == shown",
-        to: "div(children=[Page(n, n == shown",
+        from: "div([Page(n, n == shown",
+        to: "div([Page(n, n == shown, f\"{log}-{n}\", on_more=more, key=str(n)) for n in range(1, shown + 1)]),",
         text: "Page 1 keeps key `1` however many pages follow it, so spidder adds page 3 below and leaves 1 and 2 alone. Only the last page shows the footer, so there's one Load more on screen.",
       },
       {
@@ -638,10 +640,12 @@ def Activity():
         set_cursors(cursors + [cursor])
         focus(f"{log}-{coming}")
 
-    div(children=[
-        Page(n, after, n == len(cursors), f"{log}-{n}", on_more=more, key=after)
-        for n, after in enumerate(cursors, 1)
-    ])`,
+    div(
+        [
+            Page(n, after, n == len(cursors), f"{log}-{n}", on_more=more, key=after)
+            for n, after in enumerate(cursors, 1)
+        ],
+    )`,
       },
       {
         title: "Say how many are left",

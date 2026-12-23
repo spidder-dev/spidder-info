@@ -21,8 +21,6 @@ def Sales():
         set_values(values)
 
     return div(
-        children=[
-            div(className="h-64", use=lambda element: draw_chart(element, labels, values, [], "line")),
-            Button("Add Thursday", on_click=add_day),
-        ]
+        div(className="h-64", use=lambda element: draw_chart(element, labels, values, [], "line")),
+        Button("Add Thursday", on_click=add_day),
     )

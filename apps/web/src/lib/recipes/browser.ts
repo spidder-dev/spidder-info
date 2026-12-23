@@ -58,9 +58,9 @@ def watch(key: str, report: Callable[[Optional[dict]], None]): ...
 
 # In Preferences: the outer div listens for as long as it is on the page.
 return div(
+    ...,
     use=lambda element: watch(store, set_prefs),
     className="w-full max-w-4xl ...",
-    children=[...],
 )`,
       },
       {
@@ -75,17 +75,15 @@ def Welcome():
         save_json("orbit.welcome", {"dismissed": True})
 
     return div(
-        children=[
-            Alert(
-                "Welcome to Orbit",
-                children=[
-                    p("Your inbox, calendar and projects, in one place."),
-                    Button("Got it", on_click=dismiss, size="sm", className="mt-3"),
-                ],
-            )
-            if not dismissed
-            else None,
-        ]
+        Alert(
+            "Welcome to Orbit",
+            children=[
+                p("Your inbox, calendar and projects, in one place."),
+                Button("Got it", on_click=dismiss, size="sm", className="mt-3"),
+            ],
+        )
+        if not dismissed
+        else None,
     )`,
       },
     ],
@@ -182,16 +180,14 @@ def CopyButton(text: str, label: str = "Copy"):
     over, set_over = state(0)
     showing = answer["ok"] and answer["n"] != over
     return span(
-        children=[
-            Button(
-                "Copied!" if showing else label,
-                on_click=lambda: copy_text(text, {"n": answer["n"] + 1}, set_answer),
-                icon="check" if showing else "copy",
-                variant="secondary",
-                size="sm",
-            ),
-            span(children=[CopiedFor(2, on_done=lambda: set_over(n), key=n) for n in ([answer["n"]] if showing else [])]),
-        ]
+        Button(
+            "Copied!" if showing else label,
+            on_click=lambda: copy_text(text, {"n": answer["n"] + 1}, set_answer),
+            icon="check" if showing else "copy",
+            variant="secondary",
+            size="sm",
+        ),
+        span([CopiedFor(2, on_done=lambda: set_over(n), key=n) for n in ([answer["n"]] if showing else [])]),
     )
 
 CopyButton("https://orbit.example/invite/7KQ2", label="Copy invite link")`,
@@ -200,10 +196,10 @@ CopyButton("https://orbit.example/invite/7KQ2", label="Copy invite link")`,
         title: "Say it in a toast",
         text: "spidder.ui's `Toast` has a timer of its own and is read out by screen readers, so it can stand in for both `CopiedFor` and the status line. Keyed by the copy's number, it starts over on each copy too.",
         code: `div(
-    children=[
+    [
         Toast(f"Copied the {names[copied_id]} key.", on_close=lambda: set_over(n), seconds=2, tone="success", key=n)
         for n in ([answer["n"]] if showing else [])
-    ]
+    ],
 )`,
       },
     ],
@@ -273,7 +269,7 @@ for n in ([answer["n"]] if showing else [])`,
       {
         title: "use= draws, and draws again",
         from: "# New lists in",
-        to: "use=lambda element: draw_chart(element, labels, current, previous, \"line\"),",
+        to: "className=\"px-3 pt-3 pb-2 sm:px-4\",",
         text: "`use=` calls the lambda with the element once it is on the page. When `labels`, `current` or `previous` changes, spidder first calls what the last call returned, which destroys that chart, then calls the lambda again. Pick a range and you get a new chart with the new numbers, and nothing left over from the old one.",
       },
       {
@@ -304,16 +300,14 @@ def OrdersNow():
     hour, loading, error, reload = fetch("/api/orders/last-hour")
     every(60, lambda: reload())
     return div(
-        children=[
-            div(
-                className="relative h-48",
-                role="img",
-                aria_label=f"Orders a minute, the last hour: {hour['orders'][-1]} in the last minute.",
-                use=lambda element: draw_chart(element, hour["minutes"], hour["orders"], [], "line"),
-            )
-            if hour
-            else None,
-        ]
+        div(
+            className="relative h-48",
+            role="img",
+            aria_label=f"Orders a minute, the last hour: {hour['orders'][-1]} in the last minute.",
+            use=lambda element: draw_chart(element, hour["minutes"], hour["orders"], [], "line"),
+        )
+        if hour
+        else None,
     )`,
       },
     ],

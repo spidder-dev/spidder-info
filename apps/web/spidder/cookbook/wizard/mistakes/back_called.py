@@ -10,9 +10,7 @@ def NewWorkspace():
         set_step(to)
 
     return div(
-        children=[
-            h2(["Name your workspace", "Pick a plan", "Check and create"][step]),
-            Button("Back", on_click=go(step - 1), variant="ghost"),
-            Button("Next", on_click=lambda: go(step + 1)),
-        ]
+        h2(["Name your workspace", "Pick a plan", "Check and create"][step]),
+        Button("Back", on_click=go(step - 1), variant="ghost"),
+        Button("Next", on_click=lambda: go(step + 1)),
     )

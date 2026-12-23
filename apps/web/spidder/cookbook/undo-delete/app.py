@@ -32,36 +32,30 @@ def icon_for(name: str) -> str:
 @component
 def FileRow(file: dict, on_delete: Callable[[dict], None]):
     return li(
+        span(
+            Icon(icon_for(file["name"])),
+            className="grid size-9 shrink-0 place-items-center rounded-lg bg-zinc-100 text-zinc-600",
+        ),
+        div(
+            p(file["name"], className="truncate text-sm font-medium text-zinc-900"),
+            p(f"{file['size']} · {file['edited']}", className="text-xs text-zinc-500"),
+            className="min-w-0 flex-1",
+        ),
+        div(
+            Avatar(file["owner"], size="sm", className="bg-none bg-zinc-100 text-zinc-700 shadow-none"),
+            span(file["owner"], className="truncate text-sm text-zinc-600"),
+            className="hidden w-40 items-center gap-2 sm:flex",
+        ),
+        button(
+            Icon("trash", size="sm"),
+            type="button",
+            id=f"delete-{file['id']}",
+            aria_label=f"Delete {file['name']}",
+            on_click=lambda: on_delete(file),
+            className="grid size-8 cursor-pointer place-items-center rounded-md text-zinc-400 transition "
+            "hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-zinc-900",
+        ),
         className="group flex items-center gap-3 px-5 py-3 sm:px-6",
-        children=[
-            span(
-                className="grid size-9 shrink-0 place-items-center rounded-lg bg-zinc-100 text-zinc-600",
-                children=[Icon(icon_for(file["name"]))],
-            ),
-            div(
-                className="min-w-0 flex-1",
-                children=[
-                    p(file["name"], className="truncate text-sm font-medium text-zinc-900"),
-                    p(f"{file['size']} · {file['edited']}", className="text-xs text-zinc-500"),
-                ],
-            ),
-            div(
-                className="hidden w-40 items-center gap-2 sm:flex",
-                children=[
-                    Avatar(file["owner"], size="sm", className="bg-none bg-zinc-100 text-zinc-700 shadow-none"),
-                    span(file["owner"], className="truncate text-sm text-zinc-600"),
-                ],
-            ),
-            button(
-                type="button",
-                id=f"delete-{file['id']}",
-                aria_label=f"Delete {file['name']}",
-                on_click=lambda: on_delete(file),
-                className="grid size-8 cursor-pointer place-items-center rounded-md text-zinc-400 transition "
-                "hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-zinc-900",
-                children=[Icon("trash", size="sm")],
-            ),
-        ],
     )
 
 
@@ -70,22 +64,20 @@ def UndoBar(name: str, on_undo: Callable[[], None], on_done: Callable[[], None])
     """The bar that offers Undo. Its timer is its own: when the bar leaves, so does the timer."""
     after(UNDO_SECONDS, lambda: on_done())
     return div(
+        span(Icon("trash", size="sm"), className="text-zinc-400"),
+        p(span("Deleted "), span(name, className="font-medium"), className="min-w-0 flex-1 truncate"),
+        Button("Undo", on_click=on_undo, variant="secondary", size="sm"),
+        button(
+            Icon("x", size="sm"),
+            type="button",
+            aria_label="Dismiss",
+            on_click=on_done,
+            className="grid size-8 cursor-pointer place-items-center rounded-md text-zinc-400 transition "
+            "hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white",
+        ),
         role="status",
         className="fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-md items-center gap-3 rounded-xl bg-zinc-900 py-2.5 pr-2.5 pl-4 "
         "text-sm text-white shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] ring-1 ring-white/10",
-        children=[
-            span(Icon("trash", size="sm"), className="text-zinc-400"),
-            p(className="min-w-0 flex-1 truncate", children=[span("Deleted "), span(name, className="font-medium")]),
-            Button("Undo", on_click=on_undo, variant="secondary", size="sm"),
-            button(
-                type="button",
-                aria_label="Dismiss",
-                on_click=on_done,
-                className="grid size-8 cursor-pointer place-items-center rounded-md text-zinc-400 transition "
-                "hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white",
-                children=[Icon("x", size="sm")],
-            ),
-        ],
     )
 
 
@@ -122,50 +114,40 @@ def Files():
     waiting: Optional[dict] = pending["file"] if pending else None
 
     return div(
+        div(
+            div(
+                span(
+                    Icon("folder"),
+                    className="grid size-10 shrink-0 place-items-center rounded-xl bg-zinc-900 text-white",
+                ),
+                div(
+                    h1("Shared files", className="text-base font-semibold tracking-tight text-zinc-950"),
+                    p(
+                        f"{len(files)} files" + (f" · {gone} deleted" if gone else ""),
+                        className="mt-0.5 text-sm text-zinc-500",
+                    ),
+                ),
+                className="flex items-center gap-3 border-b border-zinc-100 px-5 py-5 sm:px-6",
+            ),
+            ul(
+                [FileRow(file, on_delete=delete, key=file["id"]) for file in files],
+                className="divide-y divide-zinc-100",
+            )
+            if files
+            else div(
+                span(Icon("folder"), className="grid size-10 place-items-center rounded-full bg-zinc-100 text-zinc-500"),
+                p("No files left", className="text-sm font-medium text-zinc-900"),
+                className="flex flex-col items-center gap-2 px-6 py-14 text-center",
+            ),
+            className="overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
+            "ring-1 ring-zinc-950/[0.07]",
+        ),
+        # Keyed by the file, so each delete gets a bar, and a timer, of its own.
+        div(
+            [
+                UndoBar(file["name"], on_undo=undo, on_done=done, key=file["id"])
+                for file in ([waiting] if waiting else [])
+            ],
+        ),
         className="w-full max-w-2xl",
-        children=[
-            div(
-                className="overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
-                "ring-1 ring-zinc-950/[0.07]",
-                children=[
-                    div(
-                        className="flex items-center gap-3 border-b border-zinc-100 px-5 py-5 sm:px-6",
-                        children=[
-                            span(
-                                className="grid size-10 shrink-0 place-items-center rounded-xl bg-zinc-900 text-white",
-                                children=[Icon("folder")],
-                            ),
-                            div(
-                                children=[
-                                    h1("Shared files", className="text-base font-semibold tracking-tight text-zinc-950"),
-                                    p(
-                                        f"{len(files)} files" + (f" · {gone} deleted" if gone else ""),
-                                        className="mt-0.5 text-sm text-zinc-500",
-                                    ),
-                                ],
-                            ),
-                        ],
-                    ),
-                    ul(
-                        className="divide-y divide-zinc-100",
-                        children=[FileRow(file, on_delete=delete, key=file["id"]) for file in files],
-                    )
-                    if files
-                    else div(
-                        className="flex flex-col items-center gap-2 px-6 py-14 text-center",
-                        children=[
-                            span(className="grid size-10 place-items-center rounded-full bg-zinc-100 text-zinc-500", children=[Icon("folder")]),
-                            p("No files left", className="text-sm font-medium text-zinc-900"),
-                        ],
-                    ),
-                ],
-            ),
-            # Keyed by the file, so each delete gets a bar, and a timer, of its own.
-            div(
-                children=[
-                    UndoBar(file["name"], on_undo=undo, on_done=done, key=file["id"])
-                    for file in ([waiting] if waiting else [])
-                ]
-            ),
-        ],
     )
