@@ -19,8 +19,8 @@ export function Member(__props = {}) {
   const error = __rt.signal(null);
   __rt.fetchJson(() => ("/team/" + __rt.str(member_id()) + ".json"), member, loading, error);
 
-  const __c1 = Card({ title: () => "Details", children: () => {
-    const __c2 = AsyncView({ loading: () => loading.get(), error: () => error.get(), children: () => {
+  const __c1 = Card({ title: () => "Details", content: () => {
+    const __c2 = AsyncView({ loading: () => loading.get(), error: () => error.get(), content: () => {
       const __el3 = document.createElement("p");
       __el3.className = "text-sm text-slate-700";
       const __txt4 = document.createTextNode("");
@@ -43,7 +43,7 @@ export function Team() {
 
   const __el1 = document.createElement("div");
   __el1.className = "mx-auto mt-12 flex max-w-lg flex-col gap-6 px-4";
-  const __c2 = Stack({ children: () => {
+  const __c2 = Stack({ content: () => {
     const __frag3 = document.createDocumentFragment();
     const __el4 = document.createElement("h1");
     __el4.className = "text-2xl font-bold";
@@ -55,7 +55,7 @@ export function Team() {
     return __frag3;
   }, horizontal: () => true });
   __el1.appendChild(__c2);
-  const __c7 = AsyncView({ loading: () => loading.get(), error: () => error.get(), children: () => {
+  const __c7 = AsyncView({ loading: () => loading.get(), error: () => error.get(), content: () => {
     const __el8 = document.createElement("ul");
     __el8.className = "flex flex-col gap-1";
     const __list9 = __rt.each(() => team.get(), (person) => __rt.pyKey(person, "id"), (person) => {

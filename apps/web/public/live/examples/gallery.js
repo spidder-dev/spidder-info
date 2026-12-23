@@ -22,7 +22,7 @@ export function Gallery() {
 
   const __el1 = document.createElement("div");
   __el1.className = "mx-auto mt-12 flex max-w-lg flex-col gap-6 px-4";
-  const __c2 = Stack({ children: () => {
+  const __c2 = Stack({ content: () => {
     const __frag3 = document.createDocumentFragment();
     const __el4 = document.createElement("h1");
     __el4.className = "text-2xl font-bold";
@@ -37,8 +37,8 @@ export function Gallery() {
   const __c7 = Tabs({ tabs: () => ["Profile", "Notifications"], selected: () => tab.get(), on_select: (t) => set_tab(t) });
   __el1.appendChild(__c7);
   const __show8 = __rt.when(() => (tab.get() === "Profile"), () => {
-    const __c9 = Card({ title: () => "Profile", children: () => {
-      const __c10 = Stack({ children: () => {
+    const __c9 = Card({ title: () => "Profile", content: () => {
+      const __c10 = Stack({ content: () => {
         const __frag11 = document.createDocumentFragment();
         const __c12 = TextField({ value: () => name.get(), on_input: (v) => (set_name(v), set_saved(false)), label: () => "Name" });
         __frag11.appendChild(__c12);
@@ -52,12 +52,12 @@ export function Gallery() {
     }, description: () => "How others see you." });
     return __c9;
   }, () => {
-    const __c15 = Card({ title: () => "Notifications", children: () => {
-      const __c16 = Stack({ children: () => {
+    const __c15 = Card({ title: () => "Notifications", content: () => {
+      const __c16 = Stack({ content: () => {
         const __frag17 = document.createDocumentFragment();
         const __c18 = Checkbox({ checked: () => newsletter.get(), on_change: (c) => set_newsletter(c), label: () => "Monthly newsletter" });
         __frag17.appendChild(__c18);
-        const __c19 = Stack({ children: () => {
+        const __c19 = Stack({ content: () => {
           const __frag20 = document.createDocumentFragment();
           const __c21 = Switch({ checked: () => alerts.get(), on_change: (c) => set_alerts(c), label: () => "Alerts" });
           __frag20.appendChild(__c21);
@@ -80,7 +80,7 @@ export function Gallery() {
     return __c25;
   }, null);
   __el1.appendChild(__show24);
-  const __c26 = Stack({ children: () => {
+  const __c26 = Stack({ content: () => {
     const __frag27 = document.createDocumentFragment();
     const __c28 = Button({ label: () => "Save", on_click: () => (set_saved(true), set_toast(true)) });
     __frag27.appendChild(__c28);

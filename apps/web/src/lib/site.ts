@@ -8,17 +8,17 @@ export const site = {
   /** Where the site is served. Links shared elsewhere, the sitemap and robots.txt are made from it. */
   url: "https://spidder.in",
   /** The version on PyPI. */
-  version: "0.20.5",
+  version: "0.20.6",
   /** The next release: what is on the compiler's main line but not on PyPI yet. */
-  nextVersion: "0.20.5",
+  nextVersion: "0.20.6",
   /**
    * The chip above the landing page's headline: what the version above
    * shipped. Change it with the version, or it goes on naming an old one.
    */
   latest: {
-    short: "Classes first",
-    long: "An element's classes can go first, in brackets: div[\"flex gap-3\"](...)",
-    href: "/changelog/0.20.5",
+    short: "Page, and content by position",
+    long: "Page: a whole page that looks finished with no classes, and components that take their content by position",
+    href: "/changelog/0.20.6",
   },
   install: "pip install spidder",
   pypi: "https://pypi.org/project/spidder/",
