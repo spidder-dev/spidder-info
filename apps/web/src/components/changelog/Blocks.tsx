@@ -34,7 +34,7 @@ export function Inline({ text }: { text: string }) {
   );
 }
 
-const codeLangs = ["python", "javascript", "tsx", "bash"] as const;
+const codeLangs = ["python", "javascript", "tsx", "bash", "toml"] as const;
 
 export function Blocks({ blocks, nested }: { blocks: Block[]; nested?: boolean }) {
   return (

@@ -27,14 +27,14 @@ const spidderNight: ThemeRegistration = {
   ],
 };
 
-export type Lang = "python" | "javascript" | "tsx" | "bash" | "yaml" | "lua";
+export type Lang = "python" | "javascript" | "tsx" | "bash" | "yaml" | "lua" | "toml";
 
 let highlighter: ReturnType<typeof createHighlighter> | undefined;
 
 function getHighlighter() {
   highlighter ??= createHighlighter({
     themes: [spidderNight],
-    langs: ["python", "javascript", "tsx", "bash", "yaml", "lua"],
+    langs: ["python", "javascript", "tsx", "bash", "yaml", "lua", "toml"],
   });
   return highlighter;
 }

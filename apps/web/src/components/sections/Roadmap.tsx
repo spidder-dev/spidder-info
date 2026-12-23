@@ -164,7 +164,7 @@ const milestones: { phase: string; title: string; body: string; status: Status }
   {
     phase: "0.20",
     title: "Images, video and audio",
-    body: "State plays, pauses and seeks a video or an audio, and their events give the time, the length and what went wrong. spidder test can say what a video, an audio or an image did, and two warnings catch an image without alt and a video that won't autoplay. Forty-one more HTML and SVG elements. Released as 0.20.0, with spidder-ui 0.9.0's Image, AudioPlayer and VideoPlayer.",
+    body: "State plays, pauses and seeks a video or an audio, and their events give the time, the length and what went wrong. spidder test can say what a video, an audio or an image did, and two warnings catch an image without alt and a video that won't autoplay. Forty-one more HTML and SVG elements. Released as 0.20.0, with spidder-ui 0.9.0's Image, AudioPlayer and VideoPlayer. 0.20.1 gives built pages a real title and description, for search results and link previews, and ships with spidder-ui 0.9.2.",
     status: "done",
   },
   {
