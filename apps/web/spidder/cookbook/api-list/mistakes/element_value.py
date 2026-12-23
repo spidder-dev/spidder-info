@@ -9,4 +9,4 @@ def Orders():
         body = p("Loading…")
     else:
         body = ul([li(order["customer"], key=order["id"]) for order in orders])
-    return Card(title="Recent orders", children=[body])
+    return Card("Recent orders", body)

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App</title>
+    <meta property="og:title" content="App" />
+    <meta property="og:type" content="website" />
+    <meta name="spidder-base" content="/live/cookbook/load-pages-on-visit/app/" />
+    <link rel="stylesheet" href="/live/cookbook/load-pages-on-visit/app/styles.css" />
+  </head>
+  <body>
+    <div id="app" data-prerendered="/live/cookbook/load-pages-on-visit/app/settings"><div class="flex min-h-dvh w-full flex-col bg-zinc-50"><header class="border-b border-zinc-200 bg-white"><div class="mx-auto flex h-14 max-w-4xl items-center gap-4 px-4 sm:px-6"><a class="flex items-center gap-2 text-sm font-semibold text-zinc-950" href="/live/cookbook/load-pages-on-visit/app/"><span class="grid size-7 place-items-center rounded-lg bg-zinc-900 text-xs font-semibold text-white" aria-hidden="true">O</span><span class="hidden sm:inline">Orbit</span></a><nav class="min-w-0 flex-1 overflow-x-auto" aria-label="Main"><ul class="flex items-center gap-0.5"><li><a class="block rounded-md px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-zinc-600 hover:text-zinc-950" href="/live/cookbook/load-pages-on-visit/app/">Overview</a></li><li><a class="block rounded-md px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-zinc-600 hover:text-zinc-950" href="/live/cookbook/load-pages-on-visit/app/reports">Reports</a></li><li><a class="block rounded-md px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-zinc-600 hover:text-zinc-950" href="/live/cookbook/load-pages-on-visit/app/billing">Billing</a></li><li><a class="block rounded-md px-2.5 py-1.5 text-sm font-medium whitespace-nowrap bg-zinc-100 text-zinc-950" href="/live/cookbook/load-pages-on-visit/app/settings" aria-current="page">Settings</a></li><!----></ul></nav><span class="w-fit items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset bg-zinc-50 text-zinc-700 ring-zinc-500/20 hidden sm:inline-flex"><!----><span>Business</span></span></div></header><main class="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6"><div class="max-w-xl"><div class="mb-6"><h1 class="text-2xl font-semibold tracking-tight text-zinc-950">Settings</h1><p class="mt-1 text-sm text-zinc-500">What Orbit sends you, and when.</p></div><div class="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-5 shadow-xs"><label class="flex w-fit items-start gap-3" for="switch-sp1-control"><button class="group/switch relative mt-px inline-flex h-6 w-11 shrink-0 items-center cursor-pointer rounded-full p-0.5 transition-colors duration-200 ease-out motion-reduce:transition-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50 forced-colors:border forced-colors:border-[color:CanvasText] forced-colors:p-px bg-accent inset-shadow-[0_1px_2px_rgb(0_0_0/0.25)] forced-colors:forced-color-adjust-none forced-colors:border-[color:CanvasText] forced-colors:bg-[color:CanvasText] justify-end" id="switch-sp1-control" type="button" role="switch" aria-checked="true" aria-label="Weekly summary" aria-describedby="switch-sp1-description"><span class="h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25),0_1px_1px_rgb(0_0_0/0.06)] transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none forced-colors:forced-color-adjust-none forced-colors:bg-[color:Canvas] group-active/switch:w-6"></span></button><span class="flex flex-col gap-0.5 select-none cursor-pointer"><span class="text-sm font-medium text-zinc-900">Weekly summary</span><span class="text-sm text-zinc-500" id="switch-sp1-description">Every Monday, the week's numbers by email.</span><!----></span><!----></label><label class="flex w-fit items-start gap-3" for="switch-sp2-control"><button class="group/switch relative mt-px inline-flex h-6 w-11 shrink-0 items-center cursor-pointer rounded-full p-0.5 transition-colors duration-200 ease-out motion-reduce:transition-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50 forced-colors:border forced-colors:border-[color:CanvasText] forced-colors:p-px bg-zinc-200 inset-shadow-[0_1px_2px_rgb(0_0_0/0.1)] justify-start hover:bg-zinc-300" id="switch-sp2-control" type="button" role="switch" aria-checked="false" aria-label="Revenue alerts" aria-describedby="switch-sp2-description"><span class="h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25),0_1px_1px_rgb(0_0_0/0.06)] transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] group-active/switch:w-6"></span></button><span class="flex flex-col gap-0.5 select-none cursor-pointer"><span class="text-sm font-medium text-zinc-900">Revenue alerts</span><span class="text-sm text-zinc-500" id="switch-sp2-description">When a day's revenue is far from the usual.</span><!----></span><!----></label></div></div><!----></main></div></div>
+    <script>
+      // Made for /live/cookbook/load-pages-on-visit/app/settings: shown for another path, it is not that page.
+      (() => {
+        const app = document.getElementById("app");
+        const here = decodeURIComponent(location.pathname).replace(/\/+$/, "") || "/";
+        if (here !== app.dataset.prerendered) app.replaceChildren();
+      })();
+    </script>
+    <script type="module">
+      import { mount, App } from "/live/cookbook/load-pages-on-visit/app/app.js";
+      const typed = keepTyped(document.getElementById("app"));
+      mount(App, Object.assign(document.getElementById("app"), { textContent: "" }));
+      typed();
+
+      // What a visitor typed before the app's code arrived, put back in the app.
+      function keepTyped(app) {
+        const fields = () => [...app.querySelectorAll("input:not([type=file]), textarea, select")];
+        const ticked = (field) => field.type === "checkbox" || field.type === "radio";
+        const kind = (field) => field.tagName + " " + field.type;
+        const keys = (field) => ["id", "name", "aria-label", "placeholder"]
+          .map((key) => [key, field.getAttribute(key)]).filter(([, value]) => value);
+        // A radio counts once checked: picking one unchecks another, which a
+        // browser sends no event, and an app may take any change as a pick.
+        const changed = (field) => field.type === "radio" ? field.checked && !field.defaultChecked
+          : ticked(field) ? field.checked !== field.defaultChecked
+          : field.tagName === "SELECT" ? [...field.options].some((option) => option.selected !== option.defaultSelected)
+          : field.value !== field.defaultValue;
+        const focused = document.activeElement;
+        const saved = fields().flatMap((field, index) => {
+          if (!changed(field) && field !== focused) return [];
+          let start = null, end = null;
+          try { start = field.selectionStart; end = field.selectionEnd; } catch {}
+          return [{ keys: keys(field), kind: kind(field), index, value: field.value, checked: field.checked,
+                    changed: changed(field), focus: field === focused, start, end }];
+        });
+        const used = new Set();
+        const put = (typed) => {
+          const now = fields();
+          const fits = (field) => field && !used.has(field) && kind(field) === typed.kind
+            && (!ticked(field) || field.value === typed.value);
+          const field = typed.keys.map(([key, value]) => now.find((f) => fits(f) && f.getAttribute(key) === value)).find(Boolean)
+            ?? (fits(now[typed.index]) ? now[typed.index] : null);
+          if (!field) return false;
+          used.add(field);
+          if (typed.changed) {
+            if (ticked(field)) field.checked = typed.checked; else field.value = typed.value;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            if (ticked(field) || field.tagName === "SELECT") field.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (typed.focus) {
+            field.focus();
+            try { if (typed.start !== null) field.setSelectionRange(typed.start, typed.end); } catch {}
+          }
+          return true;
+        };
+        return () => {
+          let left = saved.filter((typed) => !put(typed));
+          if (!left.length) return;
+          const later = new MutationObserver(() => {
+            left = left.filter((typed) => !put(typed));
+            if (!left.length) later.disconnect();
+          });
+          later.observe(app, { childList: true, subtree: true });
+          setTimeout(() => later.disconnect(), 5000);
+        };
+      }
+    </script>
+  </body>
+</html>

@@ -2,16 +2,16 @@ team.py
 
 Team (line 6)
   people  fetched, line 7
-    → which rows the list in <ul> has          line 20  (inside Card's children, inside AsyncView's children)
+    → which rows the list in <ul> has          line 18  (inside Card's children, inside AsyncView's children)
   loading  fetched, line 7
-    → prop `loading` of AsyncView              line 15  (inside Card's children)
+    → prop `loading` of AsyncView              line 14  (inside Card's children)
   error  fetched, line 7
-    → prop `error` of AsyncView                line 15  (inside Card's children)
+    → prop `error` of AsyncView                line 14  (inside Card's children)
   reloaded  state, line 8
     → whether Toast or nothing shows           line 34
-  person  row item of the list in <ul>, line 20
-    → text in <span>                           line 22  (inside Card's children, inside AsyncView's children, in each row)
-    → text in <span>                           line 23  (inside Card's children, inside AsyncView's children, in each row)
+  person  row item of the list in <ul>, line 18
+    → text in <span>                           line 20  (inside Card's children, inside AsyncView's children, in each row)
+    → text in <span>                           line 21  (inside Card's children, inside AsyncView's children, in each row)
 
 1 component · 5 live values · 6 wires
 5 elements and 0 text nodes are built once and never written again.

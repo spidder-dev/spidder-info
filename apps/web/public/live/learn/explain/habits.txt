@@ -23,13 +23,13 @@ HabitRow (line 27)
 Habits (line 45)
   habits  state, line 46
     → prop `subtitle` of Panel                 line 53
-    → which rows the list in <ul> has          line 71  (inside Panel's children)
-    → whether <p> or nothing shows             line 84  (inside Panel's children)
+    → which rows the list in <ul> has          line 70  (inside Panel's children)
+    → whether <p> or nothing shows             line 83  (inside Panel's children)
   show_all  state, line 51
-    → text in <button>                         line 58  (inside Panel's children)
-    → which rows the list in <ul> has          line 71  (inside Panel's children)
-  h  row item of the list in <ul>, line 71
-    → prop `habit` of HabitRow                 line 72  (inside Panel's children, in each row)
+    → text in <button>                         line 57  (inside Panel's children)
+    → which rows the list in <ul> has          line 70  (inside Panel's children)
+  h  row item of the list in <ul>, line 70
+    → prop `habit` of HabitRow                 line 71  (inside Panel's children, in each row)
 
 4 components · 8 live values · 15 wires
 11 elements and 3 text nodes are built once and never written again.

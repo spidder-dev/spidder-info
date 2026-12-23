@@ -5,13 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Video player with chapters · spidder cookbook</title>
     <style>@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;--default-font-family:var(--font-sans)}body{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px;box-sizing:border-box;background:#fafafa}#app{width:100%;display:flex;justify-content:center}</style>
+    <meta property="og:title" content="VideoPlayer" />
+    <meta property="og:type" content="website" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app"><section class="@container w-full max-w-3xl overflow-hidden rounded-2xl @md:rounded-3xl bg-zinc-950 text-white shadow-2xl shadow-zinc-950/30 ring-1 ring-white/10"><div class="group relative bg-black"><video class="block aspect-video w-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white [&amp;::-webkit-media-text-track-container]:[transform:translateY(-4rem)] @md:[&amp;::-webkit-media-text-track-container]:[transform:translateY(-4.5rem)]" poster="https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@c210337e883e083f1863066828ab781e01f89fbd/apps/web/public/media/clock.jpg" crossorigin="anonymous" preload="metadata" playsinline="" tabindex="0" aria-label="Video: a 20-second clock. Space plays and pauses, the arrow keys skip 5 seconds, M mutes."><source src="https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@c210337e883e083f1863066828ab781e01f89fbd/apps/web/public/media/clock.webm" type="video/webm"><source src="https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@c210337e883e083f1863066828ab781e01f89fbd/apps/web/public/media/clock.mp4" type="video/mp4"><track kind="captions" src="https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@c210337e883e083f1863066828ab781e01f89fbd/apps/web/public/media/clock.vtt" srclang="en" label="English" default=""></video><!----><p class="absolute inset-x-6 top-1/2 -translate-y-1/2 rounded-xl bg-black/70 px-4 py-3 text-center text-sm text-white backdrop-blur" role="alert">The video can't be played: its file wasn't found, or its format isn't supported.</p><!----><!----><div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-2 pt-10 pb-1.5 transition-opacity duration-300 @md:px-5 @md:pt-16 @md:pb-3 opacity-100"><div class="group/bar pointer-events-auto relative flex h-5 items-center rounded has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-white"><div class="flex w-full gap-[3px]" aria-hidden="true"><div class="h-1 overflow-hidden rounded-full bg-white/25 transition-[height] group-hover/bar:h-1.5" style="flex: 5 1 0%"><div class="h-full bg-red-500" style="width: 0%"></div></div><div class="h-1 overflow-hidden rounded-full bg-white/25 transition-[height] group-hover/bar:h-1.5" style="flex: 5 1 0%"><div class="h-full bg-red-500" style="width: 0%"></div></div><div class="h-1 overflow-hidden rounded-full bg-white/25 transition-[height] group-hover/bar:h-1.5" style="flex: 5 1 0%"><div class="h-full bg-red-500" style="width: 0%"></div></div><div class="h-1 overflow-hidden rounded-full bg-white/25 transition-[height] group-hover/bar:h-1.5" style="flex: 1 1 0%"><div class="h-full bg-red-500" style="width: 0%"></div></div><!----></div><span class="absolute size-3.5 -translate-x-1/2 scale-0 rounded-full bg-red-500 shadow transition group-hover/bar:scale-100" style="left: 0%" aria-hidden="true"></span><input class="absolute inset-0 w-full cursor-pointer opacity-0" type="range" min="0" max="0" step="0.1" aria-label="Position" aria-valuetext="0:00 of 0:00, A low tone" value="0"></div><div class="pointer-events-auto mt-0.5 flex items-center @md:mt-1 @md:gap-1"><button class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white @md:size-9" aria-label="Play"><svg class="size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path><!----></svg></button><button class="hidden @xs:grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white @md:size-9" aria-label="Back 5 seconds"><svg class="size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><!----></svg></button><button class="hidden @xs:grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white @md:size-9" aria-label="Forward 5 seconds"><svg class="size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><!----></svg></button><div class="flex items-center"><button class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white @md:size-9" aria-label="Mute"><svg class="size-5" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z" fill="currentColor"></path><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button><input class="hidden w-20 cursor-pointer accent-white @md:block" type="range" min="0" max="100" step="5" aria-label="Volume" aria-valuetext="80%" value="80"></div><p class="ml-1 flex min-w-0 flex-1 items-baseline gap-2 text-sm @md:ml-2"><span class="shrink-0 font-mono text-xs tabular-nums text-white/90">0:00 / 0:00</span><span class="hidden truncate text-white/60 @lg:inline">A low tone</span></p><button class="ml-auto flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2 py-1.5 text-xs font-medium text-white @md:px-3 transition focus-visible:outline-2 focus-visible:outline-white bg-white/10 hover:bg-white/20" id="player-sp1-chapters" aria-label="Chapters" aria-expanded="false"><svg class="size-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><!----></svg><span class="hidden @md:inline">Chapters</span></button><select class="ml-1 hidden shrink-0 cursor-pointer appearance-none rounded-full bg-white/10 px-2.5 py-1.5 text-xs font-medium tabular-nums text-white [text-align-last:center] transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white @3xs:block @md:ml-1.5 @md:px-3" aria-label="Speed"><option class="bg-zinc-900" value="0.75">0.75×</option><option class="bg-zinc-900" value="1" selected="">1×</option><option class="bg-zinc-900" value="1.25">1.25×</option><option class="bg-zinc-900" value="1.5">1.5×</option><option class="bg-zinc-900" value="2">2×</option><!----></select></div></div></div></section></div>
     <script type="module">
       import { mount, VideoPlayer } from "./app.js";
-      mount(VideoPlayer, document.getElementById("app"));
+      const typed = keepTyped(document.getElementById("app"));
+      mount(VideoPlayer, Object.assign(document.getElementById("app"), { textContent: "" }));
+      typed();
+
+      // What a visitor typed before the app's code arrived, put back in the app.
+      function keepTyped(app) {
+        const fields = () => [...app.querySelectorAll("input:not([type=file]), textarea, select")];
+        const ticked = (field) => field.type === "checkbox" || field.type === "radio";
+        const kind = (field) => field.tagName + " " + field.type;
+        const keys = (field) => ["id", "name", "aria-label", "placeholder"]
+          .map((key) => [key, field.getAttribute(key)]).filter(([, value]) => value);
+        // A radio counts once checked: picking one unchecks another, which a
+        // browser sends no event, and an app may take any change as a pick.
+        const changed = (field) => field.type === "radio" ? field.checked && !field.defaultChecked
+          : ticked(field) ? field.checked !== field.defaultChecked
+          : field.tagName === "SELECT" ? [...field.options].some((option) => option.selected !== option.defaultSelected)
+          : field.value !== field.defaultValue;
+        const focused = document.activeElement;
+        const saved = fields().flatMap((field, index) => {
+          if (!changed(field) && field !== focused) return [];
+          let start = null, end = null;
+          try { start = field.selectionStart; end = field.selectionEnd; } catch {}
+          return [{ keys: keys(field), kind: kind(field), index, value: field.value, checked: field.checked,
+                    changed: changed(field), focus: field === focused, start, end }];
+        });
+        const used = new Set();
+        const put = (typed) => {
+          const now = fields();
+          const fits = (field) => field && !used.has(field) && kind(field) === typed.kind
+            && (!ticked(field) || field.value === typed.value);
+          const field = typed.keys.map(([key, value]) => now.find((f) => fits(f) && f.getAttribute(key) === value)).find(Boolean)
+            ?? (fits(now[typed.index]) ? now[typed.index] : null);
+          if (!field) return false;
+          used.add(field);
+          if (typed.changed) {
+            if (ticked(field)) field.checked = typed.checked; else field.value = typed.value;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            if (ticked(field) || field.tagName === "SELECT") field.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (typed.focus) {
+            field.focus();
+            try { if (typed.start !== null) field.setSelectionRange(typed.start, typed.end); } catch {}
+          }
+          return true;
+        };
+        return () => {
+          let left = saved.filter((typed) => !put(typed));
+          if (!left.length) return;
+          const later = new MutationObserver(() => {
+            left = left.filter((typed) => !put(typed));
+            if (!left.length) later.disconnect();
+          });
+          later.observe(app, { childList: true, subtree: true });
+          setTimeout(() => later.disconnect(), 5000);
+        };
+      }
     </script>
   </body>
 </html>

@@ -10,8 +10,8 @@ Swatch (line 16)
 
 Studio (line 25)
   color  state, line 26
-    → class of <span>                          line 38  (inside Card's children)
-    → text in <p>                              line 46  (inside Card's children)
+    → class of <span>                          line 37  (inside Card's children)
+    → text in <p>                              line 45  (inside Card's children)
 
 3 components · 3 live values · 4 wires
 7 elements and 1 text node are built once and never written again.

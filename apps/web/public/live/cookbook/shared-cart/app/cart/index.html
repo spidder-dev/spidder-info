@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App</title>
+    <meta property="og:title" content="App" />
+    <meta property="og:type" content="website" />
+    <meta name="spidder-base" content="/live/cookbook/shared-cart/app/" />
+    <link rel="stylesheet" href="/live/cookbook/shared-cart/app/styles.css" />
+  </head>
+  <body>
+    <div id="app" data-prerendered="/live/cookbook/shared-cart/app/cart"><div class="flex min-h-dvh w-full flex-col bg-white"><header class="border-b border-zinc-200"><div class="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6"><a class="text-sm font-semibold tracking-tight text-zinc-950" href="/live/cookbook/shared-cart/app/"><span>Fieldnote</span></a><nav class="flex items-center gap-3" aria-label="Main"><a class="text-sm text-zinc-600 hover:text-zinc-950" href="/live/cookbook/shared-cart/app/">Shop</a><a class="relative flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-50" href="/live/cookbook/shared-cart/app/cart" aria-label="Cart, 0 items"><span>Cart</span><span class="grid h-5 min-w-5 place-items-center rounded-full px-1 text-xs tabular-nums bg-zinc-100 text-zinc-500" aria-hidden="true">0</span></a></nav></div></header><main class="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6"><div class="mx-auto max-w-2xl"><h1 class="text-2xl font-semibold tracking-tight text-zinc-950">Your cart</h1><div class="mt-6 flex flex-col items-center rounded-xl border border-dashed border-zinc-300 px-6 py-14 text-center"><p class="text-sm font-medium text-zinc-900">Your cart is empty</p><p class="mt-1 text-sm text-zinc-500">Add something from any page and it waits here.</p><a class="mt-5 rounded-lg bg-zinc-900 px-3.5 py-2 text-sm font-medium text-white hover:bg-zinc-800" href="/live/cookbook/shared-cart/app/">Browse stationery</a></div><!----></div><!----></main><div><!----></div></div></div>
+    <script>
+      // Made for /live/cookbook/shared-cart/app/cart: shown for another path, it is not that page.
+      (() => {
+        const app = document.getElementById("app");
+        const here = decodeURIComponent(location.pathname).replace(/\/+$/, "") || "/";
+        if (here !== app.dataset.prerendered) app.replaceChildren();
+      })();
+    </script>
+    <script type="module">
+      import { mount, App } from "/live/cookbook/shared-cart/app/app.js";
+      const typed = keepTyped(document.getElementById("app"));
+      mount(App, Object.assign(document.getElementById("app"), { textContent: "" }));
+      typed();
+
+      // What a visitor typed before the app's code arrived, put back in the app.
+      function keepTyped(app) {
+        const fields = () => [...app.querySelectorAll("input:not([type=file]), textarea, select")];
+        const ticked = (field) => field.type === "checkbox" || field.type === "radio";
+        const kind = (field) => field.tagName + " " + field.type;
+        const keys = (field) => ["id", "name", "aria-label", "placeholder"]
+          .map((key) => [key, field.getAttribute(key)]).filter(([, value]) => value);
+        // A radio counts once checked: picking one unchecks another, which a
+        // browser sends no event, and an app may take any change as a pick.
+        const changed = (field) => field.type === "radio" ? field.checked && !field.defaultChecked
+          : ticked(field) ? field.checked !== field.defaultChecked
+          : field.tagName === "SELECT" ? [...field.options].some((option) => option.selected !== option.defaultSelected)
+          : field.value !== field.defaultValue;
+        const focused = document.activeElement;
+        const saved = fields().flatMap((field, index) => {
+          if (!changed(field) && field !== focused) return [];
+          let start = null, end = null;
+          try { start = field.selectionStart; end = field.selectionEnd; } catch {}
+          return [{ keys: keys(field), kind: kind(field), index, value: field.value, checked: field.checked,
+                    changed: changed(field), focus: field === focused, start, end }];
+        });
+        const used = new Set();
+        const put = (typed) => {
+          const now = fields();
+          const fits = (field) => field && !used.has(field) && kind(field) === typed.kind
+            && (!ticked(field) || field.value === typed.value);
+          const field = typed.keys.map(([key, value]) => now.find((f) => fits(f) && f.getAttribute(key) === value)).find(Boolean)
+            ?? (fits(now[typed.index]) ? now[typed.index] : null);
+          if (!field) return false;
+          used.add(field);
+          if (typed.changed) {
+            if (ticked(field)) field.checked = typed.checked; else field.value = typed.value;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            if (ticked(field) || field.tagName === "SELECT") field.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (typed.focus) {
+            field.focus();
+            try { if (typed.start !== null) field.setSelectionRange(typed.start, typed.end); } catch {}
+          }
+          return true;
+        };
+        return () => {
+          let left = saved.filter((typed) => !put(typed));
+          if (!left.length) return;
+          const later = new MutationObserver(() => {
+            left = left.filter((typed) => !put(typed));
+            if (!left.length) later.disconnect();
+          });
+          later.observe(app, { childList: true, subtree: true });
+          setTimeout(() => later.disconnect(), 5000);
+        };
+      }
+    </script>
+  </body>
+</html>

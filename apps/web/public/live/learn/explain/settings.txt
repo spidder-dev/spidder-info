@@ -2,21 +2,21 @@ settings.py
 
 Settings (line 6)
   tab  state, line 7
-    → prop `selected` of Tabs                  line 18  (inside Stack's children)
-    → whether Card or Card shows               line 22
+    → prop `selected` of Tabs                  line 16  (inside Stack's children)
+    → whether Card or Card shows               line 20
   name  state, line 8
-    → prop `value` of TextField                line 27  (while Card shows, inside Card's children, inside Stack's children)
-    → text in <p>                              line 42  (while Alert shows, inside Alert's children)
+    → prop `value` of TextField                line 23  (while Card shows, inside Card's children, inside Stack's children)
+    → text in <p>                              line 36  (while Alert shows, inside Alert's children)
   theme  state, line 9
-    → prop `value` of Select                   line 28  (while Card shows, inside Card's children, inside Stack's children)
+    → prop `value` of Select                   line 24  (while Card shows, inside Card's children, inside Stack's children)
   newsletter  state, line 10
-    → prop `checked` of Checkbox               line 37  (while Card shows, inside Card's children, inside Stack's children)
+    → prop `checked` of Checkbox               line 32  (while Card shows, inside Card's children, inside Stack's children)
   alerts  state, line 11
-    → prop `checked` of Switch                 line 38  (while Card shows, inside Card's children, inside Stack's children)
+    → prop `checked` of Switch                 line 33  (while Card shows, inside Card's children, inside Stack's children)
   saved  state, line 12
-    → prop `label` of Badge                    line 19  (inside Stack's children)
-    → prop `tone` of Badge                     line 19  (inside Stack's children)
-    → whether Alert or nothing shows           line 42
+    → prop `label` of Badge                    line 17  (inside Stack's children)
+    → prop `tone` of Badge                     line 17  (inside Stack's children)
+    → whether Alert or nothing shows           line 36
 
 1 component · 6 live values · 10 wires
 2 elements and 0 text nodes are built once and never written again.

@@ -12,8 +12,8 @@ export function Team() {
 
   const __el1 = document.createElement("div");
   __el1.className = "flex w-[26rem] max-w-full flex-col gap-4 text-zinc-900";
-  const __c2 = Card({ title: () => "Team", children: () => {
-    const __c3 = AsyncView({ loading: () => loading.get(), error: () => error.get(), children: () => {
+  const __c2 = Card({ title: () => "Team", content: () => {
+    const __c3 = AsyncView({ loading: () => loading.get(), error: () => error.get(), content: () => {
       const __el4 = document.createElement("ul");
       __el4.className = "flex flex-col divide-y divide-zinc-100";
       const __list5 = __rt.each(() => people.get(), (person) => __rt.pyKey(person, "id"), (person) => {

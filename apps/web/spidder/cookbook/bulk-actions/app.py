@@ -146,18 +146,16 @@ def Inbox():
         span(f"{count} selected" if count else "", aria_live="polite", className="sr-only"),
         Dialog(
             f"Delete {count} {'ticket' if count == 1 else 'tickets'}?",
-            on_close=lambda: set_confirming(False),
+            lambda: set_confirming(False),
+            div(
+                Button("Cancel", on_click=lambda: set_confirming(False), variant="secondary"),
+                Button("Delete", on_click=delete, variant="danger"),
+                className="flex justify-end gap-2",
+            ),
             description="They go for good, with their replies. This can't be undone.",
             tone="danger",
             icon="trash",
             size="sm",
-            children=[
-                div(
-                    Button("Cancel", on_click=lambda: set_confirming(False), variant="secondary"),
-                    Button("Delete", on_click=delete, variant="danger"),
-                    className="flex justify-end gap-2",
-                ),
-            ],
         )
         if confirming
         else None,

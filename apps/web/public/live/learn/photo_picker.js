@@ -19,7 +19,7 @@ export function PhotoPicker() {
   __el1.appendChild(__c2);
   const __c3 = MultiFilePicker({ files: () => photos.get(), on_change: set_photos, label: () => "Photos", accept: () => "image/*", hint: () => "Images, up to 5 MB each, at most 6", max_size: () => 5000000, max_files: () => 6, view: () => "grid", uploading: () => uploading.get(), progress: () => progress.get(), error: () => __rt.or(error.get(), () => "") });
   __el1.appendChild(__c3);
-  const __c4 = Stack({ children: () => {
+  const __c4 = Stack({ content: () => {
     const __frag5 = document.createDocumentFragment();
     const __c6 = Button({ label: () => "Upload", on_click: () => upload(({"album": "Holiday", "cover": cover.get(), "photos": photos.get()})), disabled: () => (!__rt.truthy(cover.get())), icon: () => "upload", loading: () => uploading.get() });
     __frag5.appendChild(__c6);

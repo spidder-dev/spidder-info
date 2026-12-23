@@ -2,7 +2,7 @@
  * The spidder.ui components, as the components page shows them.
  *
  * Props, types and defaults are copied from the components in github.com/spidder-dev/components (as released in
- * spidder-ui 0.9.2, with spidder 0.20.0). Keep them in step with it: the page states them as fact. `since` is the
+ * spidder-ui 0.11.0, with spidder 0.20.4 or newer). Keep them in step with it: the page states them as fact. `since` is the
  * spidder version that added a component or prop; one equal to `site.nextVersion`, while that is ahead of `site.version`,
  * is not on PyPI yet.
  */
@@ -43,7 +43,18 @@ export type ComponentDoc = {
   wide?: boolean;
 };
 
-const children: Prop = { name: "children", type: "element or list", default: "None", description: "What goes inside." };
+/** The spidder version that has spidder-ui 0.11.0 built in, where the components that hold content take it by position. */
+const CONTENT_SINCE = "0.20.6";
+/** What a component holds, by position after the arguments before it, as an element takes its children. */
+const content = (what = "What goes inside"): Prop => ({
+  name: "*content",
+  type: "elements",
+  default: "()",
+  description: `${what}: the elements after the arguments before it, by position, as an element takes its children.`,
+  since: CONTENT_SINCE,
+});
+/** The same, by name, as before content went by position. */
+const children: Prop = { name: "children", type: "element or list", default: "None", description: "The same, by name: `children=[...]`." };
 
 /** Every component's last prop: your classes, merged over its own (see the page's "Making it yours"). */
 const className = (where = "its outer element"): Prop => ({
@@ -82,6 +93,29 @@ export const componentDocs: Record<string, ComponentDoc> = {
       "While `loading`, it has `aria-busy=\"true\"`, so screen readers know it is working.",
     ],
   },
+  page: {
+    id: "page",
+    name: "Page",
+    alias: "layout, page shell",
+    summary: "A whole page that looks finished with no classes: the title as its heading and the tab's name, and the content in a centred column at a readable width, evenly spaced. Plain text, paragraphs, `h2` headings and lists placed straight in it get a finished look too.",
+    file: "page",
+    exportName: "PageDemo",
+    since: CONTENT_SINCE,
+    props: [
+      { name: "title", type: "str", description: "The page's `h1`, and the browser tab's title, through `page_title()`, so a pre-rendered page carries it too." },
+      content("The page's content, in its column"),
+      children,
+      { name: "lang", type: "str", default: '"en"', description: "The content's language, for screen readers to read it in." },
+      { name: "embedded", type: "bool", default: "False", description: "The same look shown inside another page, as this preview is: a `section` with an `h2`, and the tab's title left alone. An app's own page never needs it." },
+      className("the column"),
+    ],
+    notes: [
+      "The content is the page's `main` landmark, with the title as its `h1`, so screen readers can jump to both.",
+      "Inside a `Router`, each page returns its own `Page(...)`, and the tab shows the title of the page on screen. Around the `Router`, use a `div`, not `main`: each `Page` is the page's `main`, and a page has only one.",
+      "An element's own classes win over the finished look, and nothing inside a component changes.",
+      "Needs spidder 0.20.4 and spidder-ui 0.11.0 (`pip install -U spidder spidder-ui`); spidder 0.20.6 has it built in.",
+    ],
+  },
   card: {
     id: "card",
     name: "Card",
@@ -90,6 +124,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     exportName: "CardDemo",
     props: [
       { name: "title", type: "str", default: '""', description: "The heading. Leave it empty for a card without one." },
+      content(),
       children,
       { name: "description", type: "str", default: '""', description: "A line of grey text under the title." },
       { name: "icon", type: "str", default: '""', description: "An `Icon` name, shown in a tinted tile beside the title.", since: "0.4.0" },
@@ -105,6 +140,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     file: "stack",
     exportName: "StackDemo",
     props: [
+      content(),
       children,
       { name: "gap", type: "str", default: '"md"', description: '`"sm"`, `"md"` or `"lg"`.' },
       { name: "horizontal", type: "bool", default: "False", description: "A row instead of a column. Items are centred and wrap." },
@@ -116,16 +152,17 @@ export const componentDocs: Record<string, ComponentDoc> = {
   tabs: {
     id: "tabs",
     name: "Tabs",
-    summary: "A row of tabs, as a segmented control or underlined. It tells you which one was picked. Pass that tab's content as `children` and it shows in a panel tied to its tab.",
+    summary: "A row of tabs, as a segmented control or underlined. It tells you which one was picked. Pass the selected tab's content after `on_select` and it shows in a panel tied to its tab.",
     file: "tabs",
     exportName: "TabsDemo",
     props: [
       { name: "tabs", type: "list", description: "The tab names, a list of strings." },
       { name: "selected", type: "str", description: "The name of the tab that is selected." },
       { name: "on_select", type: "Callable[[str], None]", description: "Receives the name of the tab clicked." },
+      content('The selected tab\'s content, shown under the row: `Tabs(TABS, tab, set_tab, Profile() if tab == "Profile" else Team())`. Without it, Tabs is the row alone'),
       { name: "variant", type: "str", default: '"pills"', description: '`"pills"`, a segmented control, or `"underline"`.', since: "0.4.0" },
       className("the row of tabs"),
-      { name: "children", type: "element or list", default: "None", description: 'The selected tab\'s content, shown under the row: `children=[Profile() if tab == "Profile" else Team()]`. Without it, Tabs is the row alone.', since: "0.18.1" },
+      { name: "children", type: "element or list", default: "None", description: "The same, by name: `children=[...]`.", since: "0.18.1" },
     ],
     notes: [
       "The row is one stop for the Tab key, on the selected tab. The arrow keys move to the next or previous tab and select it, wrapping round, and Home and End go to the first and last. From 0.18.1.",
@@ -144,6 +181,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     props: [
       { name: "title", type: "str", description: "The heading, and the name screen readers announce." },
       { name: "on_close", type: "Callable[[], None]", description: "Runs on its close button, on Escape and on a click outside it. Hide it here." },
+      content(),
       children,
       { name: "description", type: "str", default: '""', description: "A line of grey text under the title." },
       { name: "size", type: "str", default: '"md"', description: '`"sm"`, `"md"` or `"lg"`: how wide it can grow.' },
@@ -152,7 +190,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
       className("the panel"),
     ],
     notes: [
-      "Show it conditionally and hide it in `on_close`: `Dialog(\"Delete?\", on_close=lambda: set_asking(False), children=...) if asking else None`.",
+      "Show it conditionally and hide it in `on_close`: `Dialog(\"Delete?\", lambda: set_asking(False), p(\"It goes for everyone.\")) if asking else None`. `on_close` comes before the content, so it goes by position too.",
       "It is the browser's own `dialog`, opened with `showModal()`. Focus moves to its panel, so no focus ring shows until Tab is pressed, and when it closes, by any of the three routes, focus goes back to what opened it.",
       "A click inside it doesn't close it. Each way of closing runs `on_close` once.",
       "Its title names it and its description describes it (`aria-labelledby` and `aria-describedby`), so screen readers read both when it opens.",
@@ -591,6 +629,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     exportName: "AlertDemo",
     props: [
       { name: "title", type: "str", description: "The bold first line." },
+      content(),
       children,
       { name: "tone", type: "str", default: '"info"', description: '`"info"`, `"success"`, `"warning"` or `"error"`. Each has its own icon.' },
       { name: "on_close", type: "Callable[[], None]", default: "None", description: 'Adds a close button, named "Dismiss", in the top-right corner, and runs on a click. New in spidder-ui 0.9.1.' },
@@ -724,6 +763,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.18.1",
     props: [
       { name: "text", type: "str", description: "What it says." },
+      content(),
       children,
       { name: "side", type: "str", default: '"top"', description: '`"top"`, `"bottom"`, `"left"` or `"right"`.' },
       { name: "shortcut", type: "str", default: '""', description: 'A key shown after the text, such as `"⌘C"`.' },
@@ -838,6 +878,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     props: [
       { name: "title", type: "str", description: "The heading, and the name screen readers announce." },
       { name: "on_close", type: "Callable[[], None]", description: "Runs on its close button, on Escape and on a click outside it. Hide it here." },
+      content(),
       children,
       { name: "description", type: "str", default: '""', description: "A line of grey text under the title, read out when it opens." },
       { name: "side", type: "str", default: '"right"', description: '`"right"`, `"left"` or `"bottom"`, a sheet with a handle on top.' },
@@ -846,8 +887,8 @@ export const componentDocs: Record<string, ComponentDoc> = {
       className("the panel"),
     ],
     notes: [
-      "Show it conditionally and hide it in `on_close`: `Drawer(\"Edit profile\", on_close=lambda: set_editing(False), children=[...]) if editing else None`.",
-      "End `children` with `DrawerFooter(children=[...])` for its actions, such as Cancel and Save: it stays at the bottom while the rest scrolls. It takes `className` too.",
+      "Show it conditionally and hide it in `on_close`: `Drawer(\"Edit profile\", lambda: set_editing(False), TextField(...)) if editing else None`. `on_close` comes before the content, so it goes by position too.",
+      "End the content with `DrawerFooter(Button(\"Cancel\"), Button(\"Save\"))` for its actions: it stays at the bottom while the rest scrolls. It takes `className` too.",
       "Like `Dialog`, it is the browser's own modal `dialog`: focus stays inside while it is open, the page behind can't be clicked or tabbed to, and focus goes back where it was when it closes.",
     ],
   },
@@ -860,12 +901,13 @@ export const componentDocs: Record<string, ComponentDoc> = {
     props: [
       { name: "loading", type: "bool", description: "The `loading` value from `fetch`." },
       { name: "error", type: "Optional[str]", default: "None", description: "The `error` value from `fetch`." },
-      { name: "children", type: "element or list", default: "None", description: "Shown once the data is here." },
+      content("Shown once the data is here"),
+      children,
       { name: "label", type: "str", default: '"Loading"', description: "The Spinner's label." },
       { name: "on_retry", type: "Callable[[], None]", default: "None", description: "Adds a Try again button to the error. Pass `fetch`'s `reload`.", since: "0.4.0" },
       className("the element around what it shows"),
     ],
-    notes: ["Made for the values `fetch` gives: `data, loading, error, reload = fetch(url)`, then `AsyncView(loading, error, on_retry=reload, children=...)`."],
+    notes: ["Made for the values `fetch` gives: `data, loading, error, reload = fetch(url)`, then `AsyncView(loading, error, ul(...), on_retry=reload)`."],
   },
 };
 
@@ -883,6 +925,7 @@ export const componentsToc = [
   {
     group: "Layout",
     items: [
+      { id: "page", label: "Page" },
       { id: "card", label: "Card" },
       { id: "stack", label: "Stack" },
       { id: "tabs", label: "Tabs" },

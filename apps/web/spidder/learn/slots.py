@@ -4,7 +4,7 @@ from spidder import component, state, div, h3, p, button, span
 
 
 @component
-def Card(title: str, children=None):
+def Card(title: str, *children):
     return div(
         h3(title, className="text-sm font-semibold text-white"),
         div(children, className="mt-3"),
@@ -27,24 +27,22 @@ def Studio():
 
     return Card(
         "Pick a colour",
-        children=[
-            div(
-                Swatch("red", on_pick=lambda c: set_color(c)),
-                Swatch("green", on_pick=lambda c: set_color(c)),
-                Swatch("blue", on_pick=lambda c: set_color(c)),
-                className="flex gap-2",
+        div(
+            Swatch("red", on_pick=lambda c: set_color(c)),
+            Swatch("green", on_pick=lambda c: set_color(c)),
+            Swatch("blue", on_pick=lambda c: set_color(c)),
+            className="flex gap-2",
+        ),
+        div(
+            span(
+                "",
+                className="size-8 rounded-full bg-red-500"
+                if color == "red"
+                else "size-8 rounded-full bg-emerald-500"
+                if color == "green"
+                else "size-8 rounded-full bg-sky-500",
             ),
-            div(
-                span(
-                    "",
-                    className="size-8 rounded-full bg-red-500"
-                    if color == "red"
-                    else "size-8 rounded-full bg-emerald-500"
-                    if color == "green"
-                    else "size-8 rounded-full bg-sky-500",
-                ),
-                p(f"You picked {color}.", className="text-sm text-zinc-300"),
-                className="mt-4 flex items-center gap-3",
-            ),
-        ],
+            p(f"You picked {color}.", className="text-sm text-zinc-300"),
+            className="mt-4 flex items-center gap-3",
+        ),
     )

@@ -10,7 +10,7 @@ export function TabsDemo() {
 
   const __el1 = document.createElement("div");
   __el1.className = "flex w-[24rem] max-w-full flex-col gap-6";
-  const __c2 = Tabs({ tabs: () => ["Overview", "Activity", "Settings"], selected: () => tab.get(), on_select: set_tab, children: () => {
+  const __c2 = Tabs({ tabs: () => ["Overview", "Activity", "Settings"], selected: () => tab.get(), on_select: set_tab, content: () => {
     const __el3 = document.createElement("p");
     __el3.className = "text-sm text-zinc-700";
     const __txt4 = document.createTextNode("");
@@ -19,14 +19,14 @@ export function TabsDemo() {
     return __el3;
   } });
   __el1.appendChild(__c2);
-  const __c5 = Tabs({ tabs: () => ["Overview", "Activity", "Settings"], selected: () => tab.get(), on_select: set_tab, variant: () => "underline", children: () => {
+  const __c5 = Tabs({ tabs: () => ["Overview", "Activity", "Settings"], selected: () => tab.get(), on_select: set_tab, content: () => {
     const __el6 = document.createElement("p");
     __el6.className = "text-sm text-zinc-700";
     const __txt7 = document.createTextNode("");
     __rt.effect(() => { __txt7.data = __rt.str(__rt.pyAt(TEXT, tab.get())); });
     __el6.appendChild(__txt7);
     return __el6;
-  } });
+  }, variant: () => "underline" });
   __el1.appendChild(__c5);
   return __el1;
 }

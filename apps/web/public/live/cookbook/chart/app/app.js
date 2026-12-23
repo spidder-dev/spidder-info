@@ -426,6 +426,12 @@ if(el.type==="checkbox"||el.type==="radio")return el.checked;
 if(el.type==="number"||el.type==="range")return el.value===""?null:Number(el.value);
 return el.value;
 }
+function jsFunction(f){
+if(typeof f==="function"&&/^class\b/.test(Function.prototype.toString.call(f))){
+return(...args)=>new f(...args);
+}
+return f;
+}
 const FILE=Symbol("file");
 function longestIncreasing(values){
 const tails=[];
@@ -1118,7 +1124,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{effect,attr,mergeClasses,str,pyGet,when,each,computed,pyUpper,pyJoin,pySlice,pySplit,pyItem,pyMod,pyFind,len,pyAt,uniqueId,pySub,pyEnumerate,eq,truthy,widgetKeys,value,pyAdd,focus,pyPosition,pyRange,pyAbs,signal,pyMax,pyFloordiv,pyMin,pyMul,sorted,pyKey,pick,pyFormat,pyRound,pyDiv,pySum,pyIndex,floatStr,pyCapitalize,list,use,mount};
+return{jsFunction,effect,attr,mergeClasses,str,pyGet,when,each,computed,pyUpper,pyJoin,pySlice,pySplit,pyItem,pyMod,pyFind,len,pyAt,uniqueId,pySub,pyEnumerate,eq,truthy,widgetKeys,value,pyAdd,focus,pyPosition,pyRange,pyAbs,signal,pyMax,pyFloordiv,pyMin,pyMul,sorted,pyKey,pick,pyFormat,pyRound,pyDiv,pySum,pyIndex,floatStr,pyCapitalize,list,use,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -1345,6 +1351,7 @@ function Tabs(__props={}){
 const tabs=__props.tabs;
 const selected=__props.selected;
 const on_select=__props.on_select;
+const content=__props.content??null;
 const variant=__props.variant??(()=>"pills");
 const className=__props.className??(()=>"");
 const children=__props.children??null;
@@ -1379,8 +1386,10 @@ __rt.attr(__el6,"id",(__rt.str(row)+"-panel"));
 __el6.setAttribute("role","tabpanel");
 __rt.effect(()=>__rt.attr(__el6,"aria-labelledby",(__rt.truthy(at.get())?(__rt.str(row)+"-"+__rt.str(__rt.pyPosition(at.get(),0))):null)));
 __el6.setAttribute("tabindex","0");
-const __slot7=children?children():document.createDocumentFragment();
+const __slot7=content?content():document.createDocumentFragment();
 __el6.appendChild(__slot7);
+const __slot8=children?children():document.createDocumentFragment();
+__el6.appendChild(__slot8);
 __el1.appendChild(__el6);
 return __el1;
 }
@@ -1655,7 +1664,7 @@ const Icon=__m_spidder_ui.Icon;
 const Switch=__m_spidder_ui.Switch;
 const Table=__m_spidder_ui.Table;
 const Tabs=__m_spidder_ui.Tabs;
-const draw_chart=__js1;
+const draw_chart=__rt.jsFunction(__js1);
 const RANGES=({"7 days":({"labels":["Tue 15","Wed 16","Thu 17","Fri 18","Sat 19","Sun 20","Mon 21"],"current":[4400,4590,4520,4670,5070,5160,4260],"previous":[4200,4230,4260,4690,4880,4890,4440],"dates":"Dec 15 – 21","before":"the week before","per":"day"}),"30 days":({"labels":["Nov 22","Nov 23","Nov 24","Nov 25","Nov 26","Nov 27","Nov 28","Nov 29","Nov 30","Dec 1","Dec 2","Dec 3","Dec 4","Dec 5","Dec 6","Dec 7","Dec 8","Dec 9","Dec 10","Dec 11","Dec 12","Dec 13","Dec 14","Dec 15","Dec 16","Dec 17","Dec 18","Dec 19","Dec 20","Dec 21"],"current":[4240,3790,3770,3770,3960,5410,4590,4340,4590,3950,4330,4360,4600,5120,4890,4150,4200,4230,4260,4690,4880,4890,4440,4400,4590,4520,4670,5070,5160,4260],"previous":[3690,3880,3910,2900,3040,3150,3530,3570,4400,3880,3050,3210,3650,3730,3740,4280,3900,3600,3340,3480,3690,3880,4590,4020,3540,3480,3650,3910,4400,4480],"dates":"Nov 22 – Dec 21","before":"the 30 days before","per":"day"}),"12 months":({"labels":["Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],"current":[114300,80300,76500,90300,90000,98500,98700,93500,99400,103000,113300,128500],"previous":[93800,64700,61900,71900,71200,78100,77700,72800,77600,78700,85500,101200],"dates":"Dec 2025 – Nov 2026","before":"the year before","per":"month"})});
 function money(amount){
 return("$"+__rt.pyFormat(amount,",",false));
@@ -1747,7 +1756,7 @@ __rt.effect(()=>{__txt6.data=("Orbit store · "+__rt.str(__rt.pyKey(data.get(),"
 __el5.appendChild(__txt6);
 __el2.appendChild(__el5);
 __el1.appendChild(__el2);
-const __c7=Tabs({tabs:()=>__rt.list(RANGES),selected:()=>picked.get(),on_select:set_picked,variant:()=>"pills",className:()=>"mx-5 mt-4 sm:mx-6",children:()=>{
+const __c7=Tabs({tabs:()=>__rt.list(RANGES),selected:()=>picked.get(),on_select:set_picked,content:()=>{
 const __el8=document.createElement("div");
 __el8.className="flex flex-col";
 const __el9=document.createElement("div");
@@ -1850,7 +1859,7 @@ const __c43=Button({label:()=>(as_table.get()?"Show as a chart":"Show as a table
 __el42.appendChild(__c43);
 __el8.appendChild(__el42);
 return __el8;
-}});
+},variant:()=>"pills",className:()=>"mx-5 mt-4 sm:mx-6"});
 __el1.appendChild(__c7);
 return __el1;
 }

@@ -5,13 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Session timeout warning · spidder cookbook</title>
     <style>@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;--default-font-family:var(--font-sans)}body{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px;box-sizing:border-box;background:#fafafa}#app{width:100%;display:flex;justify-content:center}</style>
+    <meta property="og:title" content="App" />
+    <meta property="og:type" content="website" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app"><div class="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]"><header class="flex items-center gap-3 border-b border-zinc-100 px-5 py-4 sm:px-6"><span class="grid size-9 place-items-center rounded-lg bg-zinc-900 text-white"><svg class="shrink-0 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15a1 1 0 0 0 1 1h15M8.5 16v-4M12.5 16V8M16.5 16v-6"></path></svg></span><div class="min-w-0 flex-1"><h1 class="text-base font-semibold tracking-tight text-zinc-950">Payroll</h1><p class="text-xs text-zinc-500">December run</p></div><span class="hidden items-center gap-1.5 rounded-full bg-zinc-100 px-2.5 py-1 text-xs text-zinc-600 tabular-nums sm:flex"><svg class="shrink-0 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2"></path></svg><span>Signs out in 1:30</span></span><button class="group/button relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition duration-150 ease-out select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50 h-8 rounded-lg px-3 text-xs text-zinc-600 hover:bg-zinc-950/5 hover:text-zinc-950" type="button"><svg class="shrink-0 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"></path></svg><!----><!----><span>Sign out</span><!----></button></header><main class="flex flex-col gap-4 p-5 sm:p-6"><div class="grid grid-cols-3 gap-3"><div class="rounded-xl bg-zinc-50 px-4 py-3 ring-1 ring-zinc-950/[0.05]"><p class="text-xs text-zinc-500">Next run</p><p class="mt-1 text-base font-semibold tabular-nums text-zinc-950">Dec 31</p></div><div class="rounded-xl bg-zinc-50 px-4 py-3 ring-1 ring-zinc-950/[0.05]"><p class="text-xs text-zinc-500">People</p><p class="mt-1 text-base font-semibold tabular-nums text-zinc-950">4</p></div><div class="rounded-xl bg-zinc-50 px-4 py-3 ring-1 ring-zinc-950/[0.05]"><p class="text-xs text-zinc-500">Total</p><p class="mt-1 text-base font-semibold tabular-nums text-zinc-950">$31,580</p></div><!----></div><h2 class="mt-1 text-sm font-semibold text-zinc-950">To approve</h2><ul class="divide-y divide-zinc-100 rounded-xl ring-1 ring-zinc-950/[0.07]"><li class="flex items-center gap-3 px-4 py-3"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-lime-700 to-green-800 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Ada Lovelace" title="Ada Lovelace">AL</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900">Ada Lovelace</p><p class="text-xs text-zinc-500">Engineering · $8,240.00</p></div><button class="group/button relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition duration-150 ease-out select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50 h-8 rounded-lg px-3 text-xs bg-white text-zinc-800 ring-1 ring-zinc-950/10 shadow-[0_1px_2px_rgb(24_24_27/0.06)] hover:bg-zinc-50 hover:text-zinc-950 hover:ring-zinc-950/15 forced-colors:border" type="button"><!----><!----><span>Approve</span><!----></button><!----></li><li class="flex items-center gap-3 px-4 py-3"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-emerald-700 to-teal-800 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Grace Hopper" title="Grace Hopper">GH</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900">Grace Hopper</p><p class="text-xs text-zinc-500">Engineering · $8,910.00</p></div><button class="group/button relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition duration-150 ease-out select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50 h-8 rounded-lg px-3 text-xs bg-white text-zinc-800 ring-1 ring-zinc-950/10 shadow-[0_1px_2px_rgb(24_24_27/0.06)] hover:bg-zinc-50 hover:text-zinc-950 hover:ring-zinc-950/15 forced-colors:border" type="button"><!----><!----><span>Approve</span><!----></button><!----></li><li class="flex items-center gap-3 px-4 py-3"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-zinc-600 to-zinc-900 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Alan Turing" title="Alan Turing">AT</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900">Alan Turing</p><p class="text-xs text-zinc-500">Research · $7,450.00</p></div><button class="group/button relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition duration-150 ease-out select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50 h-8 rounded-lg px-3 text-xs bg-white text-zinc-800 ring-1 ring-zinc-950/10 shadow-[0_1px_2px_rgb(24_24_27/0.06)] hover:bg-zinc-50 hover:text-zinc-950 hover:ring-zinc-950/15 forced-colors:border" type="button"><!----><!----><span>Approve</span><!----></button><!----></li><li class="flex items-center gap-3 px-4 py-3"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-zinc-600 to-zinc-900 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Katherine Johnson" title="Katherine Johnson">KJ</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900">Katherine Johnson</p><p class="text-xs text-zinc-500">Analytics · $6,980.00</p></div><button class="group/button relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition duration-150 ease-out select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50 h-8 rounded-lg px-3 text-xs bg-white text-zinc-800 ring-1 ring-zinc-950/10 shadow-[0_1px_2px_rgb(24_24_27/0.06)] hover:bg-zinc-50 hover:text-zinc-950 hover:ring-zinc-950/15 forced-colors:border" type="button"><!----><!----><span>Approve</span><!----></button><!----></li><!----></ul></main><!----></div><!----></div>
     <script type="module">
       import { mount, App } from "./app.js";
-      mount(App, document.getElementById("app"));
+      const typed = keepTyped(document.getElementById("app"));
+      mount(App, Object.assign(document.getElementById("app"), { textContent: "" }));
+      typed();
+
+      // What a visitor typed before the app's code arrived, put back in the app.
+      function keepTyped(app) {
+        const fields = () => [...app.querySelectorAll("input:not([type=file]), textarea, select")];
+        const ticked = (field) => field.type === "checkbox" || field.type === "radio";
+        const kind = (field) => field.tagName + " " + field.type;
+        const keys = (field) => ["id", "name", "aria-label", "placeholder"]
+          .map((key) => [key, field.getAttribute(key)]).filter(([, value]) => value);
+        // A radio counts once checked: picking one unchecks another, which a
+        // browser sends no event, and an app may take any change as a pick.
+        const changed = (field) => field.type === "radio" ? field.checked && !field.defaultChecked
+          : ticked(field) ? field.checked !== field.defaultChecked
+          : field.tagName === "SELECT" ? [...field.options].some((option) => option.selected !== option.defaultSelected)
+          : field.value !== field.defaultValue;
+        const focused = document.activeElement;
+        const saved = fields().flatMap((field, index) => {
+          if (!changed(field) && field !== focused) return [];
+          let start = null, end = null;
+          try { start = field.selectionStart; end = field.selectionEnd; } catch {}
+          return [{ keys: keys(field), kind: kind(field), index, value: field.value, checked: field.checked,
+                    changed: changed(field), focus: field === focused, start, end }];
+        });
+        const used = new Set();
+        const put = (typed) => {
+          const now = fields();
+          const fits = (field) => field && !used.has(field) && kind(field) === typed.kind
+            && (!ticked(field) || field.value === typed.value);
+          const field = typed.keys.map(([key, value]) => now.find((f) => fits(f) && f.getAttribute(key) === value)).find(Boolean)
+            ?? (fits(now[typed.index]) ? now[typed.index] : null);
+          if (!field) return false;
+          used.add(field);
+          if (typed.changed) {
+            if (ticked(field)) field.checked = typed.checked; else field.value = typed.value;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            if (ticked(field) || field.tagName === "SELECT") field.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (typed.focus) {
+            field.focus();
+            try { if (typed.start !== null) field.setSelectionRange(typed.start, typed.end); } catch {}
+          }
+          return true;
+        };
+        return () => {
+          let left = saved.filter((typed) => !put(typed));
+          if (!left.length) return;
+          const later = new MutationObserver(() => {
+            left = left.filter((typed) => !put(typed));
+            if (!left.length) later.disconnect();
+          });
+          later.observe(app, { childList: true, subtree: true });
+          setTimeout(() => later.disconnect(), 5000);
+        };
+      }
     </script>
   </body>
 </html>

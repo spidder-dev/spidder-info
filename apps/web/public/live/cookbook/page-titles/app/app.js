@@ -612,7 +612,7 @@ const TITLES=[];
 let TITLE_BEFORE="";
 function pageTitle(text){
 const entry={text:""};
-if(TITLES.length===0)TITLE_BEFORE=document.title;
+if(TITLES.length===0)TITLE_BEFORE=pageOwnTitle();
 TITLES.push(entry);
 effect(()=>{
 entry.text=str(text());
@@ -626,6 +626,10 @@ showTitle();
 function showTitle(){
 const title=TITLES.length>0?TITLES[TITLES.length-1].text:TITLE_BEFORE;
 if(document.title!==title)document.title=title;
+}
+function pageOwnTitle(){
+const meta=document.querySelector('meta[name="spidder-title"]');
+return meta?meta.content:document.title;
 }
 function lifetime(stop){
 let alive=true;

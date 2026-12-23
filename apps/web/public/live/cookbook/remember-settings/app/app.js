@@ -242,6 +242,12 @@ if(el.type==="checkbox"||el.type==="radio")return el.checked;
 if(el.type==="number"||el.type==="range")return el.value===""?null:Number(el.value);
 return el.value;
 }
+function jsFunction(f){
+if(typeof f==="function"&&/^class\b/.test(Function.prototype.toString.call(f))){
+return(...args)=>new f(...args);
+}
+return f;
+}
 const FILE=Symbol("file");
 function longestIncreasing(values){
 const tails=[];
@@ -891,7 +897,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{effect,attr,str,pyGet,when,each,uniqueId,computed,pyIsinstance,pyEnumerate,eq,pyKey,or,truthy,value,pyMul,pyDiv,pySub,pyMin,pyMax,floatStr,pyDict,contains,pyDictFrom,list,pyAt,pyCapitalize,signal,len,pyDictOf,pyInt,pyJsonDumps,mount};
+return{jsFunction,effect,attr,str,pyGet,when,each,uniqueId,computed,pyIsinstance,pyEnumerate,eq,pyKey,or,truthy,value,pyMul,pyDiv,pySub,pyMin,pyMax,floatStr,pyDict,contains,pyDictFrom,list,pyAt,pyCapitalize,signal,len,pyDictOf,pyInt,pyJsonDumps,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -1274,9 +1280,9 @@ const RadioGroup=__m_spidder_ui.RadioGroup;
 const Select=__m_spidder_ui.Select;
 const Slider=__m_spidder_ui.Slider;
 const Switch=__m_spidder_ui.Switch;
-const load_json=__js1;
-const save_json=__js2;
-const forget=__js3;
+const load_json=__rt.jsFunction(__js1);
+const save_json=__rt.jsFunction(__js2);
+const forget=__rt.jsFunction(__js3);
 const DEFAULTS=({"theme":"light","density":"comfortable","text_size":14,"start_page":"Inbox","week_start":"Monday","daily_summary":true,"sounds":false});
 const THEMES=[({"value":"light","label":"Light","description":"Dark text on white"}),({"value":"dark","label":"Dark","description":"Light text on near-black"})];
 const DENSITIES=[({"value":"comfortable","label":"Comfortable","description":"Room to breathe"}),({"value":"compact","label":"Compact","description":"More on screen"})];

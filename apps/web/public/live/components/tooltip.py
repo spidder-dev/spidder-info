@@ -19,22 +19,22 @@ def TooltipDemo():
                 children=[
                     Tooltip(
                         "Edit",
+                        button(Icon("edit"), aria_label="Edit", on_click=lambda: set_done("Editing"), className=TOOL),
                         shortcut="E",
-                        children=[button(Icon("edit"), aria_label="Edit", on_click=lambda: set_done("Editing"), className=TOOL)],
                     ),
                     Tooltip(
                         "Copy link",
+                        button(Icon("copy"), aria_label="Copy link", on_click=lambda: set_done("Link copied"), className=TOOL),
                         shortcut="⌘C",
-                        children=[button(Icon("copy"), aria_label="Copy link", on_click=lambda: set_done("Link copied"), className=TOOL)],
                     ),
                     Tooltip(
                         "Download",
-                        children=[button(Icon("download"), aria_label="Download", on_click=lambda: set_done("Downloading"), className=TOOL)],
+                        button(Icon("download"), aria_label="Download", on_click=lambda: set_done("Downloading"), className=TOOL),
                     ),
                     Tooltip(
                         "Move to bin",
+                        button(Icon("trash"), aria_label="Move to bin", on_click=lambda: set_done("Moved to bin"), className=TOOL),
                         shortcut="⌫",
-                        children=[button(Icon("trash"), aria_label="Move to bin", on_click=lambda: set_done("Moved to bin"), className=TOOL)],
                     ),
                 ],
             ),
@@ -43,21 +43,21 @@ def TooltipDemo():
                 children=[
                     Tooltip(
                         "Shown on the left",
+                        button(Icon("chevron-left"), aria_label="Left", className=TOOL),
                         side="left",
                         variant="light",
-                        children=[button(Icon("chevron-left"), aria_label="Left", className=TOOL)],
                     ),
                     Tooltip(
                         "Light, below",
+                        button(Icon("chevron-down"), aria_label="Below", className=TOOL),
                         side="bottom",
                         variant="light",
-                        children=[button(Icon("chevron-down"), aria_label="Below", className=TOOL)],
                     ),
                     Tooltip(
                         "Shown on the right",
+                        button(Icon("chevron-right"), aria_label="Right", className=TOOL),
                         side="right",
                         variant="light",
-                        children=[button(Icon("chevron-right"), aria_label="Right", className=TOOL)],
                     ),
                 ],
             ),

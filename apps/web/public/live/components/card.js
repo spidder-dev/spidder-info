@@ -5,8 +5,8 @@ import { Badge, Button, Card, Stack } from "./spidder/ui.js";
 export function CardDemo() {
   const __el1 = document.createElement("div");
   __el1.className = "grid w-[36rem] max-w-full gap-4 sm:grid-cols-2";
-  const __c2 = Card({ title: () => "Starter", children: () => {
-    const __c3 = Stack({ children: () => {
+  const __c2 = Card({ title: () => "Starter", content: () => {
+    const __c3 = Stack({ content: () => {
       const __frag4 = document.createDocumentFragment();
       const __c5 = Badge({ label: () => "Current plan", tone: () => "green" });
       __frag4.appendChild(__c5);
@@ -22,8 +22,8 @@ export function CardDemo() {
     return __c3;
   }, description: () => "For side projects.", icon: () => "user" });
   __el1.appendChild(__c2);
-  const __c9 = Card({ title: () => "Team", children: () => {
-    const __c10 = Stack({ children: () => {
+  const __c9 = Card({ title: () => "Team", content: () => {
+    const __c10 = Stack({ content: () => {
       const __frag11 = document.createDocumentFragment();
       const __c12 = Badge({ label: () => "Recommended", tone: () => "indigo" });
       __frag11.appendChild(__c12);

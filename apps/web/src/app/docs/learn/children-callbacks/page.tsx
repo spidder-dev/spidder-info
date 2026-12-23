@@ -36,13 +36,13 @@ export default async function Page() {
           buttons. The caller decides what goes inside, and the card decides where it goes.
         </P>
         <Definition term="Children">
-          The parameter named <C>children</C>. It holds elements the caller passes in, and the component places it
-          wherever it likes in its view.
+          The elements a caller passes in, straight in the brackets after the props, as an element takes them. The
+          component takes them with a <C>*children</C> parameter, and places them wherever it likes in its view.
         </Definition>
         <CodeBlock
           lang="python"
           code={`@component
-def Card(title: str, children=None):
+def Card(title: str, *children):
     return div(
         h3(title),
         div(children, className="mt-3"),     # whatever the caller passed goes here
@@ -50,13 +50,16 @@ def Card(title: str, children=None):
     )
 
 
-Card("Counter", children=[
+Card(
+    "Counter",
     p(f"Clicked {count} times"),
     button("+1", on_click=lambda: set_count(count + 1)),
-])`}
+)`}
         />
         <P>
-          The name matters: only a parameter called <C>children</C> holds elements as they are. (A component that needs
+          The <C>*</C> takes every positional argument after the props, as in Python. A parameter named{" "}
+          <C>children</C> holds elements too, passed by name: <C>{'Card("Counter", children=[...])'}</C>, with{" "}
+          <C>def Card(title: str, children=None)</C>. Only these two hold elements as they are. (A component that needs
           different elements for each of its rows, such as a button per row, takes a lambda that builds them instead:{" "}
           <A href={chapterHref("builders")}>chapter {chapterIndex("builders") + 1}</A>.)
         </P>
@@ -81,7 +84,7 @@ Card("Counter", children=[
         <CodeBlock
           lang="python"
           code={`@component
-def Collapsible(title: str, children=None):
+def Collapsible(title: str, *children):
     open_, set_open = state(False)
     return div(
         button(title, on_click=lambda: set_open(not open_)),
@@ -89,7 +92,7 @@ def Collapsible(title: str, children=None):
     )`}
         />
         <Callout kind="note">
-          Passing <C>children=None</C> means the same as leaving it out: nothing is shown.
+          Called with no children, <C>children</C> is empty, and nothing is shown.
         </Callout>
       </Part>
 
@@ -141,7 +144,7 @@ def Studio():
         <CodeBlock
           lang="python"
           code={`@component
-def Dialog(title: str, on_close: Optional[Callable[[], None]] = None, children=None):
+def Dialog(title: str, *children, on_close: Optional[Callable[[], None]] = None):
     return div(h3(title), children, button("Close", on_click=on_close))
 
 
@@ -228,8 +231,8 @@ Dialog("Saved", on_close=lambda: set_open(False))`}
         </div>
         <List>
           <li>
-            <Strong>Elements passed to a value prop.</Strong> Only <C>children</C> holds elements as they are. Rename the
-            parameter <C>children</C>, or pass a value instead. For elements built per row, see{" "}
+            <Strong>Elements passed to a value prop.</Strong> Only <C>*children</C> or <C>children</C> holds elements as
+            they are. Take them there, or pass a value instead. For elements built per row, see{" "}
             <A href={chapterHref("builders")}>Props that build elements</A>.
           </li>
           <li>
@@ -282,8 +285,8 @@ Dialog("Saved", on_close=lambda: set_open(False))`}
         <Recap
           points={[
             <>
-              <Strong>Children</Strong>: a parameter named <C>children</C> holds elements. They are built where the
-              component places them, and still read the caller&apos;s state.
+              <Strong>Children</Strong>: a <C>*children</C> parameter holds the elements passed after the props. They are
+              built where the component places them, and still read the caller&apos;s state.
             </>,
             <>Hidden children are never built, and are disposed when hidden again.</>,
             <>

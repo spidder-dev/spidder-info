@@ -105,17 +105,15 @@ def Session(on_sign_out: Callable[[], None], on_time_out: Callable[[], None]):
         Payroll(),
         Dialog(
             "Still there?",
-            on_close=lambda: set_left(SESSION),
+            lambda: set_left(SESSION),
+            div(
+                Button("Sign out", on_click=on_sign_out, variant="secondary"),
+                Button("Stay signed in", on_click=lambda: set_left(SESSION)),
+                className="flex justify-end gap-2",
+            ),
             description=f"For your security, you'll be signed out in {clock(left)}.",
             icon="clock",
             size="sm",
-            children=[
-                div(
-                    Button("Sign out", on_click=on_sign_out, variant="secondary"),
-                    Button("Stay signed in", on_click=lambda: set_left(SESSION)),
-                    className="flex justify-end gap-2",
-                ),
-            ],
         )
         if warning
         else None,

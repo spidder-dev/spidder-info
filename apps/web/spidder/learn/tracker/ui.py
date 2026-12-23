@@ -4,7 +4,7 @@ from spidder import component, div, h2, p, span
 
 
 @component
-def Panel(title: str, subtitle: str, children=None):
+def Panel(title: str, subtitle: str, *children):
     return div(
         h2(title, className="text-lg font-semibold text-white"),
         p(subtitle, className="text-xs text-zinc-400"),

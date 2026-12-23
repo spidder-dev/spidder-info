@@ -1131,6 +1131,7 @@ return __el1;
 function Dialog(__props={}){
 const title=__props.title;
 const on_close=__props.on_close;
+const content=__props.content??null;
 const children=__props.children??null;
 const description=__props.description??(()=>"");
 const size=__props.size??(()=>"md");
@@ -1196,8 +1197,10 @@ __el15.appendChild(__c16);
 __el4.appendChild(__el15);
 const __el17=document.createElement("div");
 __el17.className="text-sm text-zinc-700";
-const __slot18=children?children():document.createDocumentFragment();
+const __slot18=content?content():document.createDocumentFragment();
 __el17.appendChild(__slot18);
+const __slot19=children?children():document.createDocumentFragment();
+__el17.appendChild(__slot19);
 __el4.appendChild(__el17);
 __el3.appendChild(__el4);
 __el1.appendChild(__el3);
@@ -1345,7 +1348,7 @@ __el1.appendChild(__el2);
 const __c15=Payroll();
 __el1.appendChild(__c15);
 const __show16=__rt.when(()=>warning.get(),()=>{
-const __c17=Dialog({title:()=>"Still there?",on_close:()=>set_left(SESSION),children:()=>{
+const __c17=Dialog({title:()=>"Still there?",on_close:()=>set_left(SESSION),content:()=>{
 const __el18=document.createElement("div");
 __el18.className="flex justify-end gap-2";
 const __c19=Button({label:()=>"Sign out",on_click:on_sign_out,variant:()=>"secondary"});

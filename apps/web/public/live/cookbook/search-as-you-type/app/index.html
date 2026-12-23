@@ -5,13 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Search as you type · spidder cookbook</title>
     <style>@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;--default-font-family:var(--font-sans)}body{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px;box-sizing:border-box;background:#fafafa}#app{width:100%;display:flex;justify-content:center}</style>
+    <meta property="og:title" content="PeopleSearch" />
+    <meta property="og:type" content="website" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app"><div class="w-full max-w-lg"><h1 class="text-xl font-semibold tracking-tight text-zinc-950">Team directory</h1><p class="mt-1 mb-5 text-sm text-zinc-500">Search 10 people by name or role.</p><div class="overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]"><div class="relative flex items-center border-b border-zinc-100"><label class="sr-only" for="search-sp1">Search people</label><span class="pointer-events-none absolute left-4 text-zinc-400"><svg class="shrink-0 size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg></span><input class="h-14 w-full bg-transparent pr-24 pl-12 text-base text-zinc-950 outline-none placeholder:text-zinc-400 focus-visible:bg-zinc-50/60 [&amp;::-webkit-search-cancel-button]:appearance-none" id="search-sp1" type="search" placeholder="Search by name or role…" autocomplete="off" spellcheck="false" value=""><!----></div><div class="h-[26rem] overflow-y-auto p-2"><ul><li class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-zinc-50"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-lime-700 to-green-800 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Ada Lovelace" title="Ada Lovelace">AL</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900"><span><span>Ada Lovelace</span><!----><!----></span></p><p class="truncate text-xs text-zinc-500"><span><span>Engineering lead</span><!----><!----></span></p></div><span class="shrink-0 rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600">Platform</span></li><li class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-zinc-50"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-zinc-600 to-zinc-900 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Alan Turing" title="Alan Turing">AT</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900"><span><span>Alan Turing</span><!----><!----></span></p><p class="truncate text-xs text-zinc-500"><span><span>Research engineer</span><!----><!----></span></p></div><span class="shrink-0 rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600">Research</span></li><li class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-zinc-50"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-amber-700 to-orange-800 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Barbara Liskov" title="Barbara Liskov">BL</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900"><span><span>Barbara Liskov</span><!----><!----></span></p><p class="truncate text-xs text-zinc-500"><span><span>Staff engineer</span><!----><!----></span></p></div><span class="shrink-0 rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600">Platform</span></li><li class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-zinc-50"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-zinc-600 to-zinc-900 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Frances Allen" title="Frances Allen">FA</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900"><span><span>Frances Allen</span><!----><!----></span></p><p class="truncate text-xs text-zinc-500"><span><span>Compiler engineer</span><!----><!----></span></p></div><span class="shrink-0 rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600">Platform</span></li><li class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-zinc-50"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-emerald-700 to-teal-800 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Grace Hopper" title="Grace Hopper">GH</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900"><span><span>Grace Hopper</span><!----><!----></span></p><p class="truncate text-xs text-zinc-500"><span><span>Engineering manager</span><!----><!----></span></p></div><span class="shrink-0 rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600">Tools</span></li><li class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-zinc-50"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-lime-700 to-green-800 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Hedy Lamarr" title="Hedy Lamarr">HL</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900"><span><span>Hedy Lamarr</span><!----><!----></span></p><p class="truncate text-xs text-zinc-500"><span><span>Product designer</span><!----><!----></span></p></div><span class="shrink-0 rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600">Design</span></li><li class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-zinc-50"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-sky-700 to-blue-800 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="John Backus" title="John Backus">JB</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900"><span><span>John Backus</span><!----><!----></span></p><p class="truncate text-xs text-zinc-500"><span><span>Compiler engineer</span><!----><!----></span></p></div><span class="shrink-0 rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600">Tools</span></li><li class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-zinc-50"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-rose-700 to-pink-800 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Karen Spärck Jones" title="Karen Spärck Jones">KS</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900"><span><span>Karen Spärck Jones</span><!----><!----></span></p><p class="truncate text-xs text-zinc-500"><span><span>Search engineer</span><!----><!----></span></p></div><span class="shrink-0 rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600">Research</span></li><li class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-zinc-50"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-zinc-600 to-zinc-900 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Katherine Johnson" title="Katherine Johnson">KJ</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900"><span><span>Katherine Johnson</span><!----><!----></span></p><p class="truncate text-xs text-zinc-500"><span><span>Data analyst</span><!----><!----></span></p></div><span class="shrink-0 rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600">Growth</span></li><li class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-zinc-50"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-sky-700 to-blue-800 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Radia Perlman" title="Radia Perlman">RP</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900"><span><span>Radia Perlman</span><!----><!----></span></p><p class="truncate text-xs text-zinc-500"><span><span>Network engineer</span><!----><!----></span></p></div><span class="shrink-0 rounded-md border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600">Infrastructure</span></li><!----></ul><!----></div><div class="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/70 px-4 py-2.5 text-xs text-zinc-500"><p aria-live="polite">10 people</p><p><kbd class="rounded border border-zinc-200 bg-white px-1 font-sans text-[10px]">Esc</kbd><span> clears the search</span></p></div></div></div></div>
     <script type="module">
       import { mount, PeopleSearch } from "./app.js";
-      mount(PeopleSearch, document.getElementById("app"));
+      const typed = keepTyped(document.getElementById("app"));
+      mount(PeopleSearch, Object.assign(document.getElementById("app"), { textContent: "" }));
+      typed();
+
+      // What a visitor typed before the app's code arrived, put back in the app.
+      function keepTyped(app) {
+        const fields = () => [...app.querySelectorAll("input:not([type=file]), textarea, select")];
+        const ticked = (field) => field.type === "checkbox" || field.type === "radio";
+        const kind = (field) => field.tagName + " " + field.type;
+        const keys = (field) => ["id", "name", "aria-label", "placeholder"]
+          .map((key) => [key, field.getAttribute(key)]).filter(([, value]) => value);
+        // A radio counts once checked: picking one unchecks another, which a
+        // browser sends no event, and an app may take any change as a pick.
+        const changed = (field) => field.type === "radio" ? field.checked && !field.defaultChecked
+          : ticked(field) ? field.checked !== field.defaultChecked
+          : field.tagName === "SELECT" ? [...field.options].some((option) => option.selected !== option.defaultSelected)
+          : field.value !== field.defaultValue;
+        const focused = document.activeElement;
+        const saved = fields().flatMap((field, index) => {
+          if (!changed(field) && field !== focused) return [];
+          let start = null, end = null;
+          try { start = field.selectionStart; end = field.selectionEnd; } catch {}
+          return [{ keys: keys(field), kind: kind(field), index, value: field.value, checked: field.checked,
+                    changed: changed(field), focus: field === focused, start, end }];
+        });
+        const used = new Set();
+        const put = (typed) => {
+          const now = fields();
+          const fits = (field) => field && !used.has(field) && kind(field) === typed.kind
+            && (!ticked(field) || field.value === typed.value);
+          const field = typed.keys.map(([key, value]) => now.find((f) => fits(f) && f.getAttribute(key) === value)).find(Boolean)
+            ?? (fits(now[typed.index]) ? now[typed.index] : null);
+          if (!field) return false;
+          used.add(field);
+          if (typed.changed) {
+            if (ticked(field)) field.checked = typed.checked; else field.value = typed.value;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            if (ticked(field) || field.tagName === "SELECT") field.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (typed.focus) {
+            field.focus();
+            try { if (typed.start !== null) field.setSelectionRange(typed.start, typed.end); } catch {}
+          }
+          return true;
+        };
+        return () => {
+          let left = saved.filter((typed) => !put(typed));
+          if (!left.length) return;
+          const later = new MutationObserver(() => {
+            left = left.filter((typed) => !put(typed));
+            if (!left.length) later.disconnect();
+          });
+          later.observe(app, { childList: true, subtree: true });
+          setTimeout(() => later.disconnect(), 5000);
+        };
+      }
     </script>
   </body>
 </html>

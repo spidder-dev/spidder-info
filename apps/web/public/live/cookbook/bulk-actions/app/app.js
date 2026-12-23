@@ -1071,6 +1071,7 @@ return __el1;
 function Dialog(__props={}){
 const title=__props.title;
 const on_close=__props.on_close;
+const content=__props.content??null;
 const children=__props.children??null;
 const description=__props.description??(()=>"");
 const size=__props.size??(()=>"md");
@@ -1136,8 +1137,10 @@ __el15.appendChild(__c16);
 __el4.appendChild(__el15);
 const __el17=document.createElement("div");
 __el17.className="text-sm text-zinc-700";
-const __slot18=children?children():document.createDocumentFragment();
+const __slot18=content?content():document.createDocumentFragment();
 __el17.appendChild(__slot18);
+const __slot19=children?children():document.createDocumentFragment();
+__el17.appendChild(__slot19);
 __el4.appendChild(__el17);
 __el3.appendChild(__el4);
 __el1.appendChild(__el3);
@@ -1361,7 +1364,7 @@ __rt.effect(()=>{__txt34.data=__rt.str((count.get()?(__rt.str(count.get())+" sel
 __el33.appendChild(__txt34);
 __el1.appendChild(__el33);
 const __show35=__rt.when(()=>confirming.get(),()=>{
-const __c36=Dialog({title:()=>("Delete "+__rt.str(count.get())+" "+__rt.str(((count.get()===1)?"ticket":"tickets"))+"?"),on_close:()=>set_confirming(false),children:()=>{
+const __c36=Dialog({title:()=>("Delete "+__rt.str(count.get())+" "+__rt.str(((count.get()===1)?"ticket":"tickets"))+"?"),on_close:()=>set_confirming(false),content:()=>{
 const __el37=document.createElement("div");
 __el37.className="flex justify-end gap-2";
 const __c38=Button({label:()=>"Cancel",on_click:()=>set_confirming(false),variant:()=>"secondary"});

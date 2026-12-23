@@ -57,8 +57,10 @@ export const server: Record<string, RecipeReady> = {
         title: "Use AsyncView",
         text: "`AsyncView` from spidder.ui shows a spinner while loading, an error with Retry, and its children once the data is there: the same states, in one line, without the placeholder rows.",
         code: `AsyncView(
-    loading and orders is None, error if orders is None else None, on_retry=reload,
-    children=ul([OrderRow(order, key=order["id"]) for order in orders or []]),
+    loading and orders is None,
+    error if orders is None else None,
+    ul([OrderRow(order, key=order["id"]) for order in orders or []]),
+    on_retry=reload,
 )`,
       },
       {
@@ -82,9 +84,10 @@ orders, loading, error, reload = fetch(f"/api/orders?status={status_filter}", re
         mistake: "element_value",
         fix: `phase = "loading" if loading else "list"
 
-return Card(children=[
+return Card(
+    "Recent orders",
     p("Loading…") if phase == "loading" else ul([...]),
-])`,
+)`,
       },
       {
         title: "One name for what fetch gives",
@@ -201,14 +204,14 @@ def submit():
 Button("Delete", on_click=lambda: set_asking(True), variant="ghost", size="sm"),
 Dialog(
     f"Delete {contact['name']}?",
-    on_close=lambda: set_asking(False),
-    size="sm",
-    tone="danger",
-    children=div(
+    lambda: set_asking(False),
+    div(
         Button("Cancel", variant="secondary", on_click=lambda: set_asking(False)),
         Button("Delete", variant="danger", loading=removing, on_click=lambda: remove()),
         className="flex justify-end gap-2",
     ),
+    size="sm",
+    tone="danger",
 ) if asking else None,`,
       },
     ],

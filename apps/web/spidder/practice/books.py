@@ -20,13 +20,13 @@ def BookDetails(book_id: int):
         AsyncView(
             loading,
             error,
-            label="Loading the book",
-            children=div(
+            div(
                 h3(book["title"] if book else "", className="font-semibold text-zinc-900"),
                 span(f"{book['author']}, {book['year']}" if book else "", className="text-xs text-zinc-500"),
                 p(book["summary"] if book else "", className="text-sm leading-relaxed text-zinc-700"),
                 className="flex flex-col gap-1.5",
             ),
+            label="Loading the book",
         ),
         className="rounded-xl bg-zinc-50 p-4",
     )
@@ -70,8 +70,7 @@ def BookFinder():
         AsyncView(
             loading,
             error,
-            label="Loading books",
-            children=p("No books match.", className="py-3 text-center text-sm text-zinc-500")
+            p("No books match.", className="py-3 text-center text-sm text-zinc-500")
             if not shown
             else ul(
                 [
@@ -90,6 +89,7 @@ def BookFinder():
                 ],
                 className="flex flex-col gap-1",
             ),
+            label="Loading books",
         ),
         BookDetails(picked) if picked else p("Pick a book to read about it.", className="text-sm text-zinc-500"),
         className="mx-auto flex w-full max-w-md flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-950/5",

@@ -77,10 +77,8 @@ def Welcome():
     return div(
         Alert(
             "Welcome to Orbit",
-            children=[
-                p("Your inbox, calendar and projects, in one place."),
-                Button("Got it", on_click=dismiss, size="sm", className="mt-3"),
-            ],
+            p("Your inbox, calendar and projects, in one place."),
+            Button("Got it", on_click=dismiss, size="sm", className="mt-3"),
         )
         if not dismissed
         else None,

@@ -61,75 +61,67 @@ def SignInFirst():
 @component
 def Heading(text: str, sub: str):
     return div(
+        h1(text, className="text-2xl font-semibold tracking-tight text-zinc-950"),
+        p(sub, className="mt-1 text-sm text-zinc-500"),
         className="mb-6",
-        children=[
-            h1(text, className="text-2xl font-semibold tracking-tight text-zinc-950"),
-            p(sub, className="mt-1 text-sm text-zinc-500"),
-        ],
     )
 
 
 @component
 def Home():
     return div(
+        Badge("New: reminders that send themselves", tone="slate", className="mb-5"),
+        h1("Send invoices. Get paid on time.", className="text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl"),
+        p(
+            "Ledger keeps every invoice, client and payment in one place, and nudges the people who owe you.",
+            className="mx-auto mt-3 max-w-md text-zinc-500",
+        ),
+        div(
+            a("Open your invoices", href="/invoices",
+              className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800"),
+            a("See pricing", href="/pricing",
+              className="rounded-lg px-4 py-2 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-50"),
+            className="mt-7 flex flex-wrap justify-center gap-3",
+        ),
         className="mx-auto max-w-2xl py-10 text-center sm:py-14",
-        children=[
-            Badge("New: reminders that send themselves", tone="slate", className="mb-5"),
-            h1("Send invoices. Get paid on time.", className="text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl"),
-            p(
-                "Ledger keeps every invoice, client and payment in one place, and nudges the people who owe you.",
-                className="mx-auto mt-3 max-w-md text-zinc-500",
-            ),
-            div(
-                className="mt-7 flex flex-wrap justify-center gap-3",
-                children=[
-                    a("Open your invoices", href="/invoices",
-                      className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800"),
-                    a("See pricing", href="/pricing",
-                      className="rounded-lg px-4 py-2 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-50"),
-                ],
-            ),
-        ],
     )
 
 
 @component
 def Plan(name: str, price: str, points: list, best: bool):
     return div(
+        div(
+            p(name, className="text-sm font-medium text-zinc-950"),
+            Badge("Popular", tone="slate") if best else None,
+            className="flex items-center justify-between",
+        ),
+        p(
+            span(price, className="text-3xl font-semibold tracking-tight text-zinc-950"),
+            span(" / month", className="text-sm text-zinc-500"),
+            className="mt-2",
+        ),
+        ul(
+            [
+                li(Icon("check", size="sm", className="text-zinc-900"), span(point), className="flex items-center gap-2", key=point)
+                for point in points
+            ],
+            className="mt-4 flex flex-col gap-2 text-sm text-zinc-600",
+        ),
         className="flex flex-col rounded-xl border bg-white p-5 shadow-xs "
         + ("border-zinc-900" if best else "border-zinc-200"),
-        children=[
-            div(
-                className="flex items-center justify-between",
-                children=[p(name, className="text-sm font-medium text-zinc-950"), Badge("Popular", tone="slate") if best else None],
-            ),
-            p(children=[span(price, className="text-3xl font-semibold tracking-tight text-zinc-950"), span(" / month", className="text-sm text-zinc-500")],
-              className="mt-2"),
-            ul(
-                className="mt-4 flex flex-col gap-2 text-sm text-zinc-600",
-                children=[
-                    li(className="flex items-center gap-2", children=[Icon("check", size="sm", className="text-zinc-900"), span(point)], key=point)
-                    for point in points
-                ],
-            ),
-        ],
     )
 
 
 @component
 def Pricing():
     return div(
+        Heading("Pricing", "Free while you're small. Public, like this page: no account needed."),
+        div(
+            Plan("Starter", "$0", ["10 invoices a month", "Card and bank payments", "Email reminders"], False),
+            Plan("Business", "$19", ["Unlimited invoices", "Your logo and colours", "Reminders that send themselves"], True),
+            className="grid gap-4 sm:grid-cols-2",
+        ),
         className="mx-auto max-w-2xl",
-        children=[
-            Heading("Pricing", "Free while you're small. Public, like this page: no account needed."),
-            div(
-                className="grid gap-4 sm:grid-cols-2",
-                children=[
-                    Plan("Starter", "$0", ["10 invoices a month", "Card and bank payments", "Email reminders"], False),
-                    Plan("Business", "$19", ["Unlimited invoices", "Your logo and colours", "Reminders that send themselves"], True),
-                ],
-            ),
-        ],
     )
 
 
@@ -137,38 +129,30 @@ def Pricing():
 def InvoiceList():
     owed = sum(invoice["amount"] for invoice in INVOICES if invoice["status"] in ("Sent", "Overdue"))
     return div(
-        children=[
-            Heading("Invoices", f"{money(owed)} outstanding across {len(INVOICES)} invoices."),
-            ul(
-                className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white shadow-xs",
-                children=[
-                    li(
-                        a(
-                            href=f"/invoices/{invoice['id']}",
-                            className="flex items-center gap-4 px-4 py-3 hover:bg-zinc-50",
-                            children=[
-                                div(
-                                    className="min-w-0 flex-1",
-                                    children=[
-                                        p(invoice["client"], className="truncate text-sm font-medium text-zinc-900"),
-                                        p(f"{invoice['id']} · Due {invoice['due']}", className="text-xs text-zinc-500"),
-                                    ],
-                                ),
-                                div(
-                                    className="flex shrink-0 flex-col items-end gap-1 sm:flex-row-reverse sm:items-center sm:gap-4",
-                                    children=[
-                                        span(money(invoice["amount"]), className="text-right text-sm tabular-nums text-zinc-900 sm:w-24"),
-                                        Badge(invoice["status"], tone=TONES[invoice["status"]]),
-                                    ],
-                                ),
-                            ],
+        Heading("Invoices", f"{money(owed)} outstanding across {len(INVOICES)} invoices."),
+        ul(
+            [
+                li(
+                    a(
+                        div(
+                            p(invoice["client"], className="truncate text-sm font-medium text-zinc-900"),
+                            p(f"{invoice['id']} · Due {invoice['due']}", className="text-xs text-zinc-500"),
+                            className="min-w-0 flex-1",
                         ),
-                        key=invoice["id"],
-                    )
-                    for invoice in INVOICES
-                ],
-            ),
-        ]
+                        div(
+                            span(money(invoice["amount"]), className="text-right text-sm tabular-nums text-zinc-900 sm:w-24"),
+                            Badge(invoice["status"], tone=TONES[invoice["status"]]),
+                            className="flex shrink-0 flex-col items-end gap-1 sm:flex-row-reverse sm:items-center sm:gap-4",
+                        ),
+                        href=f"/invoices/{invoice['id']}",
+                        className="flex items-center gap-4 px-4 py-3 hover:bg-zinc-50",
+                    ),
+                    key=invoice["id"],
+                )
+                for invoice in INVOICES
+            ],
+            className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white shadow-xs",
+        ),
     )
 
 
@@ -181,28 +165,26 @@ def Invoices():
 @component
 def InvoiceDetail(invoice: dict):
     return div(
-        className="max-w-xl",
-        children=[
-            a(href="/invoices", className="mb-4 inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-950",
-              children=[Icon("chevron-left", size="sm"), span("All invoices")]),
+        a(
+            Icon("chevron-left", size="sm"),
+            span("All invoices"),
+            href="/invoices",
+            className="mb-4 inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-950",
+        ),
+        div(
             div(
-                className="rounded-xl border border-zinc-200 bg-white p-5 shadow-xs",
-                children=[
-                    div(
-                        className="flex items-start justify-between gap-4",
-                        children=[
-                            div(children=[
-                                h1(invoice["client"], className="text-lg font-semibold tracking-tight text-zinc-950"),
-                                p(f"{invoice['id']} · Due {invoice['due']}", className="mt-0.5 text-sm text-zinc-500"),
-                            ]),
-                            Badge(invoice["status"], tone=TONES[invoice["status"]], dot=True),
-                        ],
-                    ),
-                    p(money(invoice["amount"]), className="mt-6 text-3xl font-semibold tracking-tight tabular-nums text-zinc-950"),
-                    p("Amount due", className="text-sm text-zinc-500"),
-                ],
+                div(
+                    h1(invoice["client"], className="text-lg font-semibold tracking-tight text-zinc-950"),
+                    p(f"{invoice['id']} · Due {invoice['due']}", className="mt-0.5 text-sm text-zinc-500"),
+                ),
+                Badge(invoice["status"], tone=TONES[invoice["status"]], dot=True),
+                className="flex items-start justify-between gap-4",
             ),
-        ],
+            p(money(invoice["amount"]), className="mt-6 text-3xl font-semibold tracking-tight tabular-nums text-zinc-950"),
+            p("Amount due", className="text-sm text-zinc-500"),
+            className="rounded-xl border border-zinc-200 bg-white p-5 shadow-xs",
+        ),
+        className="max-w-xl",
     )
 
 
@@ -215,20 +197,16 @@ def Invoice(id: str):
 @component
 def Settings():
     return div(
-        className="max-w-xl",
-        children=[
-            Heading("Settings", "Your account and how Ledger reaches you."),
+        Heading("Settings", "Your account and how Ledger reaches you."),
+        div(
+            Avatar(account["name"], className=PLAIN),
             div(
-                className="flex items-center gap-4 rounded-xl border border-zinc-200 bg-white p-5 shadow-xs",
-                children=[
-                    Avatar(account["name"], className=PLAIN),
-                    div(children=[
-                        p(account["name"], className="text-sm font-medium text-zinc-950"),
-                        p(account["email"], className="text-sm text-zinc-500"),
-                    ]),
-                ],
+                p(account["name"], className="text-sm font-medium text-zinc-950"),
+                p(account["email"], className="text-sm text-zinc-500"),
             ),
-        ],
+            className="flex items-center gap-4 rounded-xl border border-zinc-200 bg-white p-5 shadow-xs",
+        ),
+        className="max-w-xl",
     ) if account else SignInFirst()
 
 
@@ -258,38 +236,32 @@ def Login():
         focus("sign-in")
 
     return div(
+        div(
+            h1("Sign in to Ledger", className="text-xl font-semibold tracking-tight text-zinc-950"),
+            p("Sign in to see that page." if asked else "Welcome back. Enter your details to continue.",
+              className="mt-1 text-sm text-zinc-500"),
+            className="mb-6 text-center",
+        ),
+        form(
+            TextField(email, on_input=set_email, label="Email", type="email", autocomplete="username"),
+            TextField(password, on_input=set_password, label="Password", type="password", autocomplete="current-password"),
+            Alert("Couldn't sign you in", "That email and password don't match.", tone="error") if wrong else None,
+            Button("Sign in", type="submit", className="w-full", id="sign-in"),
+            on_submit=sign_in,
+            className="flex flex-col gap-4 " + PANEL,
+        ),
+        div(
+            p(
+                span("Try "),
+                span(DEMO["email"], className="font-mono text-zinc-800"),
+                span(" with "),
+                span(DEMO["password"], className="font-mono text-zinc-800"),
+                className="text-center text-xs text-zinc-500",
+            ),
+            Button("Use demo account", on_click=use_demo, variant="secondary", size="sm", icon="user"),
+            className="mt-5 flex flex-col items-center gap-3",
+        ),
         className="mx-auto w-full max-w-sm py-6",
-        children=[
-            div(
-                className="mb-6 text-center",
-                children=[
-                    h1("Sign in to Ledger", className="text-xl font-semibold tracking-tight text-zinc-950"),
-                    p("Sign in to see that page." if asked else "Welcome back. Enter your details to continue.",
-                      className="mt-1 text-sm text-zinc-500"),
-                ],
-            ),
-            form(
-                on_submit=sign_in,
-                className="flex flex-col gap-4 " + PANEL,
-                children=[
-                    TextField(email, on_input=set_email, label="Email", type="email", autocomplete="username"),
-                    TextField(password, on_input=set_password, label="Password", type="password", autocomplete="current-password"),
-                    Alert("Couldn't sign you in", "That email and password don't match.", tone="error") if wrong else None,
-                    Button("Sign in", type="submit", className="w-full", id="sign-in"),
-                ],
-            ),
-            div(
-                className="mt-5 flex flex-col items-center gap-3",
-                children=[
-                    p(
-                        className="text-center text-xs text-zinc-500",
-                        children=[span("Try "), span(DEMO["email"], className="font-mono text-zinc-800"), span(" with "),
-                                  span(DEMO["password"], className="font-mono text-zinc-800")],
-                    ),
-                    Button("Use demo account", on_click=use_demo, variant="secondary", size="sm", icon="user"),
-                ],
-            ),
-        ],
     )
 
 
@@ -297,12 +269,10 @@ def Login():
 def NotFound():
     path, _ = location()
     return div(
+        p("404", className="text-sm font-semibold text-zinc-500"),
+        h1("Page not found", className="mt-1 text-xl font-semibold tracking-tight text-zinc-950"),
+        p(f"Nothing lives at {path}.", className="mt-1 text-sm text-zinc-500"),
         className="py-16 text-center",
-        children=[
-            p("404", className="text-sm font-semibold text-zinc-500"),
-            h1("Page not found", className="mt-1 text-xl font-semibold tracking-tight text-zinc-950"),
-            p(f"Nothing lives at {path}.", className="mt-1 text-sm text-zinc-500"),
-        ],
     )
 
 
@@ -311,11 +281,11 @@ def MenuLink(label: str, to: str):
     path, _ = location()
     here = path == to or (to != "/" and path.startswith(to + "/"))
     return a(
+        span(label),
         href=to,
         aria_current="page" if here else None,
         className="block rounded-md px-2 py-1.5 text-sm font-medium whitespace-nowrap sm:px-2.5 "
         + ("bg-zinc-100 text-zinc-950" if here else "text-zinc-600 hover:text-zinc-950"),
-        children=[span(label)],
     )
 
 
@@ -327,55 +297,50 @@ def App():
         set_account(None)
 
     return div(
-        className="flex min-h-dvh w-full flex-col bg-zinc-50",
-        children=[
-            header(
-                className="border-b border-zinc-200 bg-white",
-                children=[
-                    div(
-                        className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-4 sm:gap-4 sm:px-6",
-                        children=[
-                            a(href="/", className="flex items-center gap-2 text-sm font-semibold text-zinc-950", children=[
-                                span("L", aria_hidden="true", className="grid size-7 place-items-center rounded-lg bg-zinc-900 text-xs font-semibold text-white"),
-                                span("Ledger", className="hidden sm:inline"),
-                            ]),
-                            nav(
-                                aria_label="Main",
-                                className="min-w-0 flex-1 overflow-x-auto",
-                                children=[ul(className="flex items-center gap-0.5", children=[
-                                    # On a phone the logo is the way home, which leaves room for the rest.
-                                    li(MenuLink(label, to), key=to, className="hidden sm:block" if to == "/" else None) for label, to in MENU
-                                ])],
-                            ),
-                            div(
-                                className="flex shrink-0 items-center gap-2",
-                                children=[
-                                    Avatar(account["name"], size="sm", className=PLAIN + " hidden sm:inline-flex"),
-                                    Button("Sign out", on_click=sign_out, variant="ghost", size="sm"),
-                                ],
-                            )
-                            if account
-                            else a("Sign in", href="/login",
-                                   className="shrink-0 rounded-lg bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-zinc-800"),
+        header(
+            div(
+                a(
+                    span("L", aria_hidden="true", className="grid size-7 place-items-center rounded-lg bg-zinc-900 text-xs font-semibold text-white"),
+                    span("Ledger", className="hidden sm:inline"),
+                    href="/",
+                    className="flex items-center gap-2 text-sm font-semibold text-zinc-950",
+                ),
+                nav(
+                    ul(
+                        [
+                            # On a phone the logo is the way home, which leaves room for the rest.
+                            li(MenuLink(label, to), key=to, className="hidden sm:block" if to == "/" else None) for label, to in MENU
                         ],
-                    )
-                ],
-            ),
-            main(
-                className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6",
-                children=[
-                    Router(
-                        {
-                            "/": Home,
-                            "/pricing": Pricing,
-                            "/login": Login,
-                            "/invoices": Invoices,
-                            "/invoices/<id>": Invoice,
-                            "/settings": Settings,
-                        },
-                        not_found=NotFound,
+                        className="flex items-center gap-0.5",
                     ),
-                ],
+                    aria_label="Main",
+                    className="min-w-0 flex-1 overflow-x-auto",
+                ),
+                div(
+                    Avatar(account["name"], size="sm", className=PLAIN + " hidden sm:inline-flex"),
+                    Button("Sign out", on_click=sign_out, variant="ghost", size="sm"),
+                    className="flex shrink-0 items-center gap-2",
+                )
+                if account
+                else a("Sign in", href="/login",
+                       className="shrink-0 rounded-lg bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-zinc-800"),
+                className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-4 sm:gap-4 sm:px-6",
             ),
-        ],
+            className="border-b border-zinc-200 bg-white",
+        ),
+        main(
+            Router(
+                {
+                    "/": Home,
+                    "/pricing": Pricing,
+                    "/login": Login,
+                    "/invoices": Invoices,
+                    "/invoices/<id>": Invoice,
+                    "/settings": Settings,
+                },
+                not_found=NotFound,
+            ),
+            className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6",
+        ),
+        className="flex min-h-dvh w-full flex-col bg-zinc-50",
     )

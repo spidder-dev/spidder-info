@@ -4,7 +4,7 @@ from spidder import component, state, after, div, h2, p, span, button, ul, li
 
 
 @component
-def Panel(title: str, subtitle: str, children=None):
+def Panel(title: str, subtitle: str, *children):
     return div(
         h2(title, className="text-lg font-semibold text-white"),
         p(subtitle, className="text-xs text-zinc-400"),
@@ -61,40 +61,38 @@ def Habits():
     return Panel(
         "Today",
         f"{len([h for h in habits if h['done']])} of {len(habits)} habits done",
-        children=[
-            div(
-                button(
-                    "Show remaining" if show_all else "Show all",
-                    className="rounded-lg border border-white/15 px-3 py-1.5 text-zinc-300",
-                    on_click=lambda: set_show_all(not show_all),
-                ),
-                button(
-                    "New day",
-                    className="rounded-lg border border-white/15 px-3 py-1.5 text-zinc-300",
-                    on_click=lambda: set_habits([{**h, "done": False} for h in habits]),
-                ),
-                className="flex gap-2 text-xs",
+        div(
+            button(
+                "Show remaining" if show_all else "Show all",
+                className="rounded-lg border border-white/15 px-3 py-1.5 text-zinc-300",
+                on_click=lambda: set_show_all(not show_all),
             ),
-            ul(
-                [
-                    HabitRow(
-                        h,
-                        key=h["id"],
-                        on_check=lambda id: (
-                            set_habits(
-                                [{**x, "done": True, "streak": x["streak"] + 1} if x["id"] == id else x for x in habits]
-                            ),
-                            set_cheering(True),
+            button(
+                "New day",
+                className="rounded-lg border border-white/15 px-3 py-1.5 text-zinc-300",
+                on_click=lambda: set_habits([{**h, "done": False} for h in habits]),
+            ),
+            className="flex gap-2 text-xs",
+        ),
+        ul(
+            [
+                HabitRow(
+                    h,
+                    key=h["id"],
+                    on_check=lambda id: (
+                        set_habits(
+                            [{**x, "done": True, "streak": x["streak"] + 1} if x["id"] == id else x for x in habits]
                         ),
-                    )
-                    for h in habits
-                    if show_all or not h["done"]
-                ],
-                className="flex flex-col gap-1.5",
-            ),
-            Cheer("Nice! Your streak grew.", on_done=lambda: set_cheering(False)) if cheering else None,
-            p("Everything is done. See you tomorrow.", className="text-sm text-emerald-300")
-            if not [h for h in habits if not h["done"]]
-            else None,
-        ],
+                        set_cheering(True),
+                    ),
+                )
+                for h in habits
+                if show_all or not h["done"]
+            ],
+            className="flex flex-col gap-1.5",
+        ),
+        Cheer("Nice! Your streak grew.", on_done=lambda: set_cheering(False)) if cheering else None,
+        p("Everything is done. See you tomorrow.", className="text-sm text-emerald-300")
+        if not [h for h in habits if not h["done"]]
+        else None,
     )

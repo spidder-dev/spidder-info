@@ -12,7 +12,7 @@ export function TooltipDemo() {
   __el1.className = "flex flex-col items-center gap-14 py-8";
   const __el2 = document.createElement("div");
   __el2.className = "flex items-center gap-1 rounded-xl bg-white p-1 shadow-sm ring-1 ring-zinc-950/[0.07]";
-  const __c3 = Tooltip({ text: () => "Edit", children: () => {
+  const __c3 = Tooltip({ text: () => "Edit", content: () => {
     const __el4 = document.createElement("button");
     __rt.attr(__el4, "class", TOOL);
     __el4.setAttribute("aria-label", "Edit");
@@ -22,7 +22,7 @@ export function TooltipDemo() {
     return __el4;
   }, shortcut: () => "E" });
   __el2.appendChild(__c3);
-  const __c6 = Tooltip({ text: () => "Copy link", children: () => {
+  const __c6 = Tooltip({ text: () => "Copy link", content: () => {
     const __el7 = document.createElement("button");
     __rt.attr(__el7, "class", TOOL);
     __el7.setAttribute("aria-label", "Copy link");
@@ -32,7 +32,7 @@ export function TooltipDemo() {
     return __el7;
   }, shortcut: () => "⌘C" });
   __el2.appendChild(__c6);
-  const __c9 = Tooltip({ text: () => "Download", children: () => {
+  const __c9 = Tooltip({ text: () => "Download", content: () => {
     const __el10 = document.createElement("button");
     __rt.attr(__el10, "class", TOOL);
     __el10.setAttribute("aria-label", "Download");
@@ -42,7 +42,7 @@ export function TooltipDemo() {
     return __el10;
   } });
   __el2.appendChild(__c9);
-  const __c12 = Tooltip({ text: () => "Move to bin", children: () => {
+  const __c12 = Tooltip({ text: () => "Move to bin", content: () => {
     const __el13 = document.createElement("button");
     __rt.attr(__el13, "class", TOOL);
     __el13.setAttribute("aria-label", "Move to bin");
@@ -55,7 +55,7 @@ export function TooltipDemo() {
   __el1.appendChild(__el2);
   const __el15 = document.createElement("div");
   __el15.className = "flex flex-wrap items-center justify-center gap-3";
-  const __c16 = Tooltip({ text: () => "Shown on the left", children: () => {
+  const __c16 = Tooltip({ text: () => "Shown on the left", content: () => {
     const __el17 = document.createElement("button");
     __rt.attr(__el17, "class", TOOL);
     __el17.setAttribute("aria-label", "Left");
@@ -64,7 +64,7 @@ export function TooltipDemo() {
     return __el17;
   }, side: () => "left", variant: () => "light" });
   __el15.appendChild(__c16);
-  const __c19 = Tooltip({ text: () => "Light, below", children: () => {
+  const __c19 = Tooltip({ text: () => "Light, below", content: () => {
     const __el20 = document.createElement("button");
     __rt.attr(__el20, "class", TOOL);
     __el20.setAttribute("aria-label", "Below");
@@ -73,7 +73,7 @@ export function TooltipDemo() {
     return __el20;
   }, side: () => "bottom", variant: () => "light" });
   __el15.appendChild(__c19);
-  const __c22 = Tooltip({ text: () => "Shown on the right", children: () => {
+  const __c22 = Tooltip({ text: () => "Shown on the right", content: () => {
     const __el23 = document.createElement("button");
     __rt.attr(__el23, "class", TOOL);
     __el23.setAttribute("aria-label", "Right");

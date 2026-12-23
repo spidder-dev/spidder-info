@@ -9,13 +9,17 @@ def StackDemo():
         children=[
             p("horizontal=True, gap=\"sm\"", className="font-mono text-xs text-zinc-500"),
             Stack(
+                Button("One", variant="secondary"),
+                Button("Two", variant="secondary"),
+                Button("Three", variant="secondary"),
                 horizontal=True,
                 gap="sm",
-                children=[Button("One", variant="secondary"), Button("Two", variant="secondary"), Button("Three", variant="secondary")],
             ),
             p("A column, gap=\"md\" (the default)", className="font-mono text-xs text-zinc-500"),
             Stack(
-                children=[Button("One", variant="secondary"), Button("Two", variant="secondary"), Button("Three", variant="secondary")],
+                Button("One", variant="secondary"),
+                Button("Two", variant="secondary"),
+                Button("Three", variant="secondary"),
             ),
         ],
     )

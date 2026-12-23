@@ -11,23 +11,21 @@ def AsyncViewDemo():
         className="flex w-[30rem] max-w-full flex-col gap-4",
         children=[
             Stack(
+                Button("Load the team", variant="secondary", on_click=lambda: set_url("/people.json")),
+                Button("Load a missing file", variant="secondary", on_click=lambda: set_url("/missing.json")),
+                Button("Reload", variant="ghost", on_click=reload),
                 horizontal=True,
                 gap="sm",
-                children=[
-                    Button("Load the team", variant="secondary", on_click=lambda: set_url("/people.json")),
-                    Button("Load a missing file", variant="secondary", on_click=lambda: set_url("/missing.json")),
-                    Button("Reload", variant="ghost", on_click=reload),
-                ],
             ),
             AsyncView(
                 loading,
                 error,
-                label="Loading the team",
-                on_retry=reload,
-                children=ul(
+                ul(
                     className="divide-y divide-zinc-200 text-sm",
                     children=[li(person["name"], key=person["id"], className="py-1.5") for person in people],
                 ),
+                label="Loading the team",
+                on_retry=reload,
             ),
         ],
     )

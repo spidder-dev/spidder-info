@@ -186,7 +186,7 @@ else ul([li(user["name"], key=user["id"]) for user in users])`}
         <CodeBlock
           lang="python"
           code={`team, loading, error = fetch("/api/team")
-AsyncView(loading, error, children=ul([li(p["name"], key=p["id"]) for p in team]))`}
+AsyncView(loading, error, ul([li(p["name"], key=p["id"]) for p in team]))`}
         />
         <P>
           Here it is with the same team list, plus a <C>Toast</C> from the{" "}

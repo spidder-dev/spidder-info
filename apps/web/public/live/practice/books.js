@@ -14,7 +14,7 @@ export function BookDetails(__props = {}) {
 
   const __el1 = document.createElement("div");
   __el1.className = "rounded-xl bg-zinc-50 p-4";
-  const __c2 = AsyncView({ loading: () => loading.get(), error: () => error.get(), children: () => {
+  const __c2 = AsyncView({ loading: () => loading.get(), error: () => error.get(), content: () => {
     const __el3 = document.createElement("div");
     __el3.className = "flex flex-col gap-1.5";
     const __el4 = document.createElement("h3");
@@ -80,7 +80,7 @@ export function BookFinder() {
   });
   __el5.appendChild(__list6);
   __el1.appendChild(__el5);
-  const __c9 = AsyncView({ loading: () => loading.get(), error: () => error.get(), children: () => {
+  const __c9 = AsyncView({ loading: () => loading.get(), error: () => error.get(), content: () => {
     const __show10 = __rt.when(() => (!__rt.truthy(shown.get())), () => {
       const __el11 = document.createElement("p");
       __el11.className = "py-3 text-center text-sm text-zinc-500";

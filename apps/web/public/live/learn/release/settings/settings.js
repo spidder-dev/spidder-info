@@ -754,6 +754,7 @@ return __el1;
 }
 function Card(__props={}){
 const title=__props.title??(()=>"");
+const content=__props.content??null;
 const children=__props.children??null;
 const description=__props.description??(()=>"");
 const icon=__props.icon??(()=>"");
@@ -793,11 +794,14 @@ __el3.appendChild(__el7);
 return __el3;
 },null);
 __el1.appendChild(__show2);
-const __slot13=children?children():document.createDocumentFragment();
+const __slot13=content?content():document.createDocumentFragment();
 __el1.appendChild(__slot13);
+const __slot14=children?children():document.createDocumentFragment();
+__el1.appendChild(__slot14);
 return __el1;
 }
 function Stack(__props={}){
+const content=__props.content??null;
 const children=__props.children??null;
 const gap=__props.gap??(()=>"md");
 const horizontal=__props.horizontal??(()=>false);
@@ -805,8 +809,10 @@ const justify=__props.justify??(()=>"start");
 const className=__props.className??(()=>"");
 const __el1=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el1,"class",("flex "+__rt.str((horizontal()?"flex-row flex-wrap items-center ":"flex-col "))+__rt.str(((gap()==="sm")?"gap-2 ":((gap()==="lg")?"gap-6 ":"gap-4 ")))+__rt.str(((justify()==="end")?"justify-end":((justify()==="center")?"justify-center":((justify()==="between")?"justify-between":"justify-start")))))));
-const __slot2=children?children():document.createDocumentFragment();
+const __slot2=content?content():document.createDocumentFragment();
 __el1.appendChild(__slot2);
+const __slot3=children?children():document.createDocumentFragment();
+__el1.appendChild(__slot3);
 return __el1;
 }
 function TextField(__props={}){
@@ -1040,6 +1046,7 @@ function Tabs(__props={}){
 const tabs=__props.tabs;
 const selected=__props.selected;
 const on_select=__props.on_select;
+const content=__props.content??null;
 const variant=__props.variant??(()=>"pills");
 const className=__props.className??(()=>"");
 const children=__props.children??null;
@@ -1074,13 +1081,16 @@ __rt.attr(__el6,"id",(__rt.str(row)+"-panel"));
 __el6.setAttribute("role","tabpanel");
 __rt.effect(()=>__rt.attr(__el6,"aria-labelledby",(__rt.truthy(at.get())?(__rt.str(row)+"-"+__rt.str(__rt.pyPosition(at.get(),0))):null)));
 __el6.setAttribute("tabindex","0");
-const __slot7=children?children():document.createDocumentFragment();
+const __slot7=content?content():document.createDocumentFragment();
 __el6.appendChild(__slot7);
+const __slot8=children?children():document.createDocumentFragment();
+__el6.appendChild(__slot8);
 __el1.appendChild(__el6);
 return __el1;
 }
 function Alert(__props={}){
 const title=__props.title;
+const content=__props.content??null;
 const children=__props.children??null;
 const tone=__props.tone??(()=>"info");
 const on_close=__props.on_close??null;
@@ -1106,21 +1116,23 @@ __el6.appendChild(__txt7);
 __el5.appendChild(__el6);
 const __el8=document.createElement("div");
 __el8.className="text-zinc-600";
-const __slot9=children?children():document.createDocumentFragment();
+const __slot9=content?content():document.createDocumentFragment();
 __el8.appendChild(__slot9);
+const __slot10=children?children():document.createDocumentFragment();
+__el8.appendChild(__slot10);
 __el5.appendChild(__el8);
 __el1.appendChild(__el5);
-const __show10=__rt.when(()=>__rt.truthy(on_close),()=>{
-const __el11=document.createElement("button");
-__rt.attr(__el11,"class",("absolute top-3 right-3 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:text-zinc-700 "+__rt.str(ACCENT_RING)));
-__el11.setAttribute("type","button");
-__el11.setAttribute("aria-label","Dismiss");
-__el11.addEventListener("click",()=>{if(on_close)on_close();});
-const __c12=Icon({name:()=>"x",size:()=>"sm"});
-__el11.appendChild(__c12);
-return __el11;
+const __show11=__rt.when(()=>__rt.truthy(on_close),()=>{
+const __el12=document.createElement("button");
+__rt.attr(__el12,"class",("absolute top-3 right-3 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:text-zinc-700 "+__rt.str(ACCENT_RING)));
+__el12.setAttribute("type","button");
+__el12.setAttribute("aria-label","Dismiss");
+__el12.addEventListener("click",()=>{if(on_close)on_close();});
+const __c13=Icon({name:()=>"x",size:()=>"sm"});
+__el12.appendChild(__c13);
+return __el12;
 },null);
-__el1.appendChild(__show10);
+__el1.appendChild(__show11);
 return __el1;
 }
 return{ACCENT_RING,SURFACE,ICONS,Icon,Spinner,Button,Badge,Card,Stack,TextField,Checkbox,Switch,Select,Tabs,Alert};
@@ -1151,7 +1163,7 @@ const saved=__rt.signal(false);
 const set_saved=(v)=>saved.set(v);
 const __el1=document.createElement("div");
 __el1.className="flex w-[26rem] max-w-full flex-col gap-4 text-zinc-900";
-const __c2=Stack({children:()=>{
+const __c2=Stack({content:()=>{
 const __frag3=document.createDocumentFragment();
 const __c4=Tabs({tabs:()=>["Profile","Notifications"],selected:()=>tab.get(),on_select:(t)=>set_tab(t)});
 __frag3.appendChild(__c4);
@@ -1161,8 +1173,8 @@ return __frag3;
 },horizontal:()=>true});
 __el1.appendChild(__c2);
 const __show6=__rt.when(()=>(tab.get()==="Profile"),()=>{
-const __c7=Card({title:()=>"Profile",children:()=>{
-const __c8=Stack({children:()=>{
+const __c7=Card({title:()=>"Profile",content:()=>{
+const __c8=Stack({content:()=>{
 const __frag9=document.createDocumentFragment();
 const __c10=TextField({value:()=>name.get(),on_input:(v)=>(set_name(v),set_saved(false)),label:()=>"Name"});
 __frag9.appendChild(__c10);
@@ -1174,8 +1186,8 @@ return __c8;
 },description:()=>"How others see you."});
 return __c7;
 },()=>{
-const __c12=Card({title:()=>"Notifications",children:()=>{
-const __c13=Stack({children:()=>{
+const __c12=Card({title:()=>"Notifications",content:()=>{
+const __c13=Stack({content:()=>{
 const __frag14=document.createDocumentFragment();
 const __c15=Checkbox({checked:()=>newsletter.get(),on_change:(c)=>(set_newsletter(c),set_saved(false)),label:()=>"Monthly newsletter"});
 __frag14.appendChild(__c15);
@@ -1189,7 +1201,7 @@ return __c12;
 });
 __el1.appendChild(__show6);
 const __show17=__rt.when(()=>saved.get(),()=>{
-const __c18=Alert({title:()=>"Saved",children:()=>{
+const __c18=Alert({title:()=>"Saved",content:()=>{
 const __el19=document.createElement("p");
 const __txt20=document.createTextNode("");
 __rt.effect(()=>{__txt20.data=("Thanks, "+__rt.str(name.get())+".");});
@@ -1199,7 +1211,7 @@ return __el19;
 return __c18;
 },null);
 __el1.appendChild(__show17);
-const __c21=Stack({children:()=>{
+const __c21=Stack({content:()=>{
 const __frag22=document.createDocumentFragment();
 const __c23=Button({label:()=>"Save",on_click:()=>set_saved(true)});
 __frag22.appendChild(__c23);

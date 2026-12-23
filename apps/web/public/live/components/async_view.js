@@ -12,7 +12,7 @@ export function AsyncViewDemo() {
 
   const __el1 = document.createElement("div");
   __el1.className = "flex w-[30rem] max-w-full flex-col gap-4";
-  const __c2 = Stack({ children: () => {
+  const __c2 = Stack({ content: () => {
     const __frag3 = document.createDocumentFragment();
     const __c4 = Button({ label: () => "Load the team", on_click: () => set_url("/people.json"), variant: () => "secondary" });
     __frag3.appendChild(__c4);
@@ -23,7 +23,7 @@ export function AsyncViewDemo() {
     return __frag3;
   }, gap: () => "sm", horizontal: () => true });
   __el1.appendChild(__c2);
-  const __c7 = AsyncView({ loading: () => loading.get(), error: () => error.get(), children: () => {
+  const __c7 = AsyncView({ loading: () => loading.get(), error: () => error.get(), content: () => {
     const __el8 = document.createElement("ul");
     __el8.className = "divide-y divide-zinc-200 text-sm";
     const __list9 = __rt.each(() => people.get(), (person) => __rt.pyKey(person, "id"), (person) => {

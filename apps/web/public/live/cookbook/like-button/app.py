@@ -30,13 +30,13 @@ def problem(error: str) -> str:
 @component
 def Heart(filled: bool):
     return svg(
+        path(d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.7 3.1 4.5 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"),
         aria_hidden="true",
         view_box="0 0 24 24",
         className="size-[18px] transition-transform duration-150 "
         + ("scale-110 fill-rose-500 stroke-rose-500" if filled else "fill-none stroke-current"),
         stroke_width="1.8",
         stroke_linejoin="round",
-        children=[path(d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.7 3.1 4.5 6.6-1.7 4.8-9.2 9.4-9.2 9.4z")],
     )
 
 
@@ -57,58 +57,50 @@ def PostCard(post: dict):
     like, liking, like_error = put(f"/api/posts/{post['id']}/like", optimistic=show, then=settle)
 
     return article(
+        div(
+            Avatar(post["author"], size="sm", className=PLAIN),
+            div(
+                p(post["author"], className="truncate text-sm font-medium text-zinc-900"),
+                p(f"{post['role']} · {post['posted']}", className="truncate text-xs text-zinc-500"),
+                className="min-w-0 flex-1",
+            ),
+            className="flex items-center gap-3",
+        ),
+        p(post["text"], className="mt-3 text-sm/6 text-pretty text-zinc-700"),
+        div(
+            button(
+                Heart(liked),
+                span("Like", className="sr-only"),
+                span(count_label(likes)),
+                type="button",
+                aria_pressed="true" if liked else "false",
+                on_click=lambda: like({"liked": not liked}),
+                className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-medium tabular-nums "
+                "ring-1 transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-zinc-950/30 "
+                + ("bg-rose-50 text-rose-700 ring-rose-200 hover:bg-rose-100" if liked else "bg-white text-zinc-700 ring-zinc-200 hover:bg-zinc-50"),
+            ),
+            span(f"{post['replies']} replies", className="text-xs text-zinc-500"),
+            className="mt-3 flex items-center gap-3",
+        ),
+        p(
+            problem(like_error),
+            role="alert",
+            className="mt-3 flex items-center gap-1.5 text-xs font-medium text-red-600",
+        )
+        if like_error
+        else None,
         className="px-5 py-4 sm:px-6",
-        children=[
-            div(
-                className="flex items-center gap-3",
-                children=[
-                    Avatar(post["author"], size="sm", className=PLAIN),
-                    div(
-                        className="min-w-0 flex-1",
-                        children=[
-                            p(post["author"], className="truncate text-sm font-medium text-zinc-900"),
-                            p(f"{post['role']} · {post['posted']}", className="truncate text-xs text-zinc-500"),
-                        ],
-                    ),
-                ],
-            ),
-            p(post["text"], className="mt-3 text-sm/6 text-pretty text-zinc-700"),
-            div(
-                className="mt-3 flex items-center gap-3",
-                children=[
-                    button(
-                        type="button",
-                        aria_pressed="true" if liked else "false",
-                        on_click=lambda: like({"liked": not liked}),
-                        className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-medium tabular-nums "
-                        "ring-1 transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-zinc-950/30 "
-                        + ("bg-rose-50 text-rose-700 ring-rose-200 hover:bg-rose-100" if liked else "bg-white text-zinc-700 ring-zinc-200 hover:bg-zinc-50"),
-                        children=[Heart(liked), span("Like", className="sr-only"), span(count_label(likes))],
-                    ),
-                    span(f"{post['replies']} replies", className="text-xs text-zinc-500"),
-                ],
-            ),
-            p(
-                problem(like_error),
-                role="alert",
-                className="mt-3 flex items-center gap-1.5 text-xs font-medium text-red-600",
-            )
-            if like_error
-            else None,
-        ],
     )
 
 
 @component
 def LoadingPost():
     return div(
+        div(Skeleton("2rem", "2rem", round=True), Skeleton("30%"), className="flex items-center gap-3"),
+        div(Skeleton("100%"), Skeleton("70%"), className="mt-4 flex flex-col gap-2"),
+        Skeleton("4rem", "2rem", className="mt-4 rounded-full"),
         aria_hidden="true",
         className="px-5 py-4 sm:px-6",
-        children=[
-            div(className="flex items-center gap-3", children=[Skeleton("2rem", "2rem", round=True), Skeleton("30%")]),
-            div(className="mt-4 flex flex-col gap-2", children=[Skeleton("100%"), Skeleton("70%")]),
-            Skeleton("4rem", "2rem", className="mt-4 rounded-full"),
-        ],
     )
 
 
@@ -117,37 +109,31 @@ def Feed():
     posts, loading, error, reload = fetch("/api/posts")
 
     return div(
+        div(
+            h1("Team updates", className="text-base font-semibold tracking-tight text-zinc-950"),
+            p("What everyone shipped this week.", className="mt-0.5 text-sm text-zinc-500"),
+            className="border-b border-zinc-100 px-5 py-5 sm:px-6",
+        ),
+        div(
+            [LoadingPost(key=str(n)) for n in range(3)],
+            className="divide-y divide-zinc-100",
+        )
+        if posts is None and not error
+        else div(
+            span(Icon("error", size="lg"), className="mb-1 grid size-10 place-items-center rounded-full bg-red-50 text-red-600"),
+            p("Couldn't load the updates", className="text-sm font-semibold text-zinc-900"),
+            p(error, className="text-sm text-zinc-500"),
+            Button("Try again", on_click=reload, variant="secondary", size="sm", loading=loading, className="mt-3"),
+            role="alert",
+            className="flex flex-col items-center gap-2 px-6 py-14 text-center",
+        )
+        if posts is None
+        else p("Nothing posted yet this week.", className="px-6 py-14 text-center text-sm text-zinc-500")
+        if not posts
+        else div(
+            [PostCard(post, key=post["id"]) for post in posts],
+            className="divide-y divide-zinc-100",
+        ),
         className="w-full max-w-xl overflow-hidden rounded-2xl bg-white "
         "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
-        children=[
-            div(
-                className="border-b border-zinc-100 px-5 py-5 sm:px-6",
-                children=[
-                    h1("Team updates", className="text-base font-semibold tracking-tight text-zinc-950"),
-                    p("What everyone shipped this week.", className="mt-0.5 text-sm text-zinc-500"),
-                ],
-            ),
-            div(
-                className="divide-y divide-zinc-100",
-                children=[LoadingPost(key=str(n)) for n in range(3)],
-            )
-            if posts is None and not error
-            else div(
-                role="alert",
-                className="flex flex-col items-center gap-2 px-6 py-14 text-center",
-                children=[
-                    span(Icon("error", size="lg"), className="mb-1 grid size-10 place-items-center rounded-full bg-red-50 text-red-600"),
-                    p("Couldn't load the updates", className="text-sm font-semibold text-zinc-900"),
-                    p(error, className="text-sm text-zinc-500"),
-                    Button("Try again", on_click=reload, variant="secondary", size="sm", loading=loading, className="mt-3"),
-                ],
-            )
-            if posts is None
-            else p("Nothing posted yet this week.", className="px-6 py-14 text-center text-sm text-zinc-500")
-            if not posts
-            else div(
-                className="divide-y divide-zinc-100",
-                children=[PostCard(post, key=post["id"]) for post in posts],
-            ),
-        ],
     )

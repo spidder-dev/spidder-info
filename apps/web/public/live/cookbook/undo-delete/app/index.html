@@ -5,13 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Delete with undo · spidder cookbook</title>
     <style>@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;--default-font-family:var(--font-sans)}body{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px;box-sizing:border-box;background:#fafafa}#app{width:100%;display:flex;justify-content:center}</style>
+    <meta property="og:title" content="Files" />
+    <meta property="og:type" content="website" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app"><div class="w-full max-w-2xl"><div class="overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]"><div class="flex items-center gap-3 border-b border-zinc-100 px-5 py-5 sm:px-6"><span class="grid size-10 shrink-0 place-items-center rounded-xl bg-zinc-900 text-white"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"></path></svg></span><div><h1 class="text-base font-semibold tracking-tight text-zinc-950">Shared files</h1><p class="mt-0.5 text-sm text-zinc-500">5 files</p></div></div><ul class="divide-y divide-zinc-100"><li class="group flex items-center gap-3 px-5 py-3 sm:px-6"><span class="grid size-9 shrink-0 place-items-center rounded-lg bg-zinc-100 text-zinc-600"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"></path></svg></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900">Q4 board deck.pdf</p><p class="text-xs text-zinc-500">4.2 MB · Edited today</p></div><div class="hidden w-40 items-center gap-2 sm:flex"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-lime-700 to-green-800 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Ada Lovelace" title="Ada Lovelace">AL</span><span class="truncate text-sm text-zinc-600">Ada Lovelace</span></div><button class="grid size-8 cursor-pointer place-items-center rounded-md text-zinc-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-zinc-900" type="button" id="delete-1" aria-label="Delete Q4 board deck.pdf"><svg class="shrink-0 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></li><li class="group flex items-center gap-3 px-5 py-3 sm:px-6"><span class="grid size-9 shrink-0 place-items-center rounded-lg bg-zinc-100 text-zinc-600"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15a1 1 0 0 0 1 1h15M8.5 16v-4M12.5 16V8M16.5 16v-6"></path></svg></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900">Hiring plan 2027.xlsx</p><p class="text-xs text-zinc-500">88 KB · Edited yesterday</p></div><div class="hidden w-40 items-center gap-2 sm:flex"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-emerald-700 to-teal-800 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Grace Hopper" title="Grace Hopper">GH</span><span class="truncate text-sm text-zinc-600">Grace Hopper</span></div><button class="grid size-8 cursor-pointer place-items-center rounded-md text-zinc-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-zinc-900" type="button" id="delete-2" aria-label="Delete Hiring plan 2027.xlsx"><svg class="shrink-0 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></li><li class="group flex items-center gap-3 px-5 py-3 sm:px-6"><span class="grid size-9 shrink-0 place-items-center rounded-lg bg-zinc-100 text-zinc-600"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"></path></svg></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900">Brand guidelines.pdf</p><p class="text-xs text-zinc-500">12.6 MB · Edited Dec 14</p></div><div class="hidden w-40 items-center gap-2 sm:flex"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-zinc-600 to-zinc-900 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Margaret Hamilton" title="Margaret Hamilton">MH</span><span class="truncate text-sm text-zinc-600">Margaret Hamilton</span></div><button class="grid size-8 cursor-pointer place-items-center rounded-md text-zinc-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-zinc-900" type="button" id="delete-3" aria-label="Delete Brand guidelines.pdf"><svg class="shrink-0 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></li><li class="group flex items-center gap-3 px-5 py-3 sm:px-6"><span class="grid size-9 shrink-0 place-items-center rounded-lg bg-zinc-100 text-zinc-600"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"></path></svg></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900">Launch checklist.docx</p><p class="text-xs text-zinc-500">34 KB · Edited Dec 11</p></div><div class="hidden w-40 items-center gap-2 sm:flex"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-lime-700 to-green-800 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Ada Lovelace" title="Ada Lovelace">AL</span><span class="truncate text-sm text-zinc-600">Ada Lovelace</span></div><button class="grid size-8 cursor-pointer place-items-center rounded-md text-zinc-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-zinc-900" type="button" id="delete-4" aria-label="Delete Launch checklist.docx"><svg class="shrink-0 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></li><li class="group flex items-center gap-3 px-5 py-3 sm:px-6"><span class="grid size-9 shrink-0 place-items-center rounded-lg bg-zinc-100 text-zinc-600"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01"></path></svg></span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-zinc-900">Office floor plan.png</p><p class="text-xs text-zinc-500">2.1 MB · Edited Dec 2</p></div><div class="hidden w-40 items-center gap-2 sm:flex"><span class="inline-flex shrink-0 items-center justify-center rounded-full font-semibold ring-2 ring-white size-7 text-[11px] from-zinc-600 to-zinc-900 bg-none bg-zinc-100 text-zinc-700 shadow-none" role="img" aria-label="Alan Turing" title="Alan Turing">AT</span><span class="truncate text-sm text-zinc-600">Alan Turing</span></div><button class="grid size-8 cursor-pointer place-items-center rounded-md text-zinc-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-zinc-900" type="button" id="delete-5" aria-label="Delete Office floor plan.png"><svg class="shrink-0 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></li><!----></ul><!----></div><div><!----></div></div></div>
     <script type="module">
       import { mount, Files } from "./app.js";
-      mount(Files, document.getElementById("app"));
+      const typed = keepTyped(document.getElementById("app"));
+      mount(Files, Object.assign(document.getElementById("app"), { textContent: "" }));
+      typed();
+
+      // What a visitor typed before the app's code arrived, put back in the app.
+      function keepTyped(app) {
+        const fields = () => [...app.querySelectorAll("input:not([type=file]), textarea, select")];
+        const ticked = (field) => field.type === "checkbox" || field.type === "radio";
+        const kind = (field) => field.tagName + " " + field.type;
+        const keys = (field) => ["id", "name", "aria-label", "placeholder"]
+          .map((key) => [key, field.getAttribute(key)]).filter(([, value]) => value);
+        // A radio counts once checked: picking one unchecks another, which a
+        // browser sends no event, and an app may take any change as a pick.
+        const changed = (field) => field.type === "radio" ? field.checked && !field.defaultChecked
+          : ticked(field) ? field.checked !== field.defaultChecked
+          : field.tagName === "SELECT" ? [...field.options].some((option) => option.selected !== option.defaultSelected)
+          : field.value !== field.defaultValue;
+        const focused = document.activeElement;
+        const saved = fields().flatMap((field, index) => {
+          if (!changed(field) && field !== focused) return [];
+          let start = null, end = null;
+          try { start = field.selectionStart; end = field.selectionEnd; } catch {}
+          return [{ keys: keys(field), kind: kind(field), index, value: field.value, checked: field.checked,
+                    changed: changed(field), focus: field === focused, start, end }];
+        });
+        const used = new Set();
+        const put = (typed) => {
+          const now = fields();
+          const fits = (field) => field && !used.has(field) && kind(field) === typed.kind
+            && (!ticked(field) || field.value === typed.value);
+          const field = typed.keys.map(([key, value]) => now.find((f) => fits(f) && f.getAttribute(key) === value)).find(Boolean)
+            ?? (fits(now[typed.index]) ? now[typed.index] : null);
+          if (!field) return false;
+          used.add(field);
+          if (typed.changed) {
+            if (ticked(field)) field.checked = typed.checked; else field.value = typed.value;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            if (ticked(field) || field.tagName === "SELECT") field.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (typed.focus) {
+            field.focus();
+            try { if (typed.start !== null) field.setSelectionRange(typed.start, typed.end); } catch {}
+          }
+          return true;
+        };
+        return () => {
+          let left = saved.filter((typed) => !put(typed));
+          if (!left.length) return;
+          const later = new MutationObserver(() => {
+            left = left.filter((typed) => !put(typed));
+            if (!left.length) later.disconnect();
+          });
+          later.observe(app, { childList: true, subtree: true });
+          setTimeout(() => later.disconnect(), 5000);
+        };
+      }
     </script>
   </body>
 </html>
