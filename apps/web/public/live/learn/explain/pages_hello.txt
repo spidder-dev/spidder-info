@@ -12,9 +12,9 @@ NotFound (line 22)
   no live values: built once, never written again
 
 App (line 30)
-  the URL's path  changes on navigation, line 41
-    → which page the Router shows              line 41
-    → prop `name` of Hello                     line 41  (while `/hello/<name>` shows)
+  the URL's path  changes on navigation, line 39
+    → which page the Router shows              line 39
+    → prop `name` of Hello                     line 39  (while `/hello/<name>` shows)
 
 4 components · 2 live values · 4 wires
 15 elements and 8 text nodes are built once and never written again.

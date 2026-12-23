@@ -27,27 +27,23 @@ def Invoice():
     ])
 
     return div(
+        p(f"Invoice for {customer.title()} ({initials(customer)})", className="font-sans text-base font-semibold"),
+        ul(
+            [
+                li(
+                    span(f"{i}. {item['name']:<8}", className="flex-1 whitespace-pre"),
+                    button("−", on_click=lambda: set_items(change_qty(items, item["name"], -1)), className="size-7 rounded-md border border-white/15 text-white hover:bg-white/10"),
+                    span(f"{item['qty']:>2} × {money(item['price'])}", className="whitespace-pre"),
+                    button("+", on_click=lambda: set_items(change_qty(items, item["name"], 1)), className="size-7 rounded-md border border-white/15 text-white hover:bg-white/10"),
+                    className="flex items-center gap-2 py-2",
+                    key=item["name"],
+                )
+                for i, item in enumerate(items, 1)
+            ],
+            className="divide-y divide-white/10",
+        ),
+        p(f"Subtotal  {money(subtotal(items)):>10}", className="whitespace-pre text-zinc-300"),
+        p(f"Tax {TAX:.0%}   {money(subtotal(items) * TAX):>10}", className="whitespace-pre text-zinc-300"),
+        p(f"Total     {money(subtotal(items) * (1 + TAX)):>10}", className="whitespace-pre font-semibold"),
         className="flex w-[26rem] max-w-full flex-col gap-4 font-mono text-sm",
-        children=[
-            p(f"Invoice for {customer.title()} ({initials(customer)})", className="font-sans text-base font-semibold"),
-            ul(
-                className="divide-y divide-white/10",
-                children=[
-                    li(
-                        className="flex items-center gap-2 py-2",
-                        children=[
-                            span(f"{i}. {item['name']:<8}", className="flex-1 whitespace-pre"),
-                            button("−", on_click=lambda: set_items(change_qty(items, item["name"], -1)), className="size-7 rounded-md border border-white/15 text-white hover:bg-white/10"),
-                            span(f"{item['qty']:>2} × {money(item['price'])}", className="whitespace-pre"),
-                            button("+", on_click=lambda: set_items(change_qty(items, item["name"], 1)), className="size-7 rounded-md border border-white/15 text-white hover:bg-white/10"),
-                        ],
-                        key=item["name"],
-                    )
-                    for i, item in enumerate(items, 1)
-                ],
-            ),
-            p(f"Subtotal  {money(subtotal(items)):>10}", className="whitespace-pre text-zinc-300"),
-            p(f"Tax {TAX:.0%}   {money(subtotal(items) * TAX):>10}", className="whitespace-pre text-zinc-300"),
-            p(f"Total     {money(subtotal(items) * (1 + TAX)):>10}", className="whitespace-pre font-semibold"),
-        ],
     )

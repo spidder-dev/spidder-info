@@ -139,10 +139,10 @@ export default async function HowItWorksPage() {
     `├─ Assign     count, set_count = …          line ${line.state}`,
     `│  └─ Call    state(0)`,
     `└─ Return                                   line ${line.ret}`,
-    `   └─ Call    div(className=…, children=[…])`,
+    `   └─ Call    div(…, className=…)`,
     `      ├─ Call  p(…)                          line ${line.text}`,
     `      │  └─ FString  "Clicks: {count}"`,
-    `      └─ Call  div(className=…, children=[…])`,
+    `      └─ Call  div(…, className=…)`,
     `         ├─ Call  button("+1", on_click=Lambda)     line ${line.plus}`,
     `         └─ Call  button("Reset", on_click=Lambda)  line ${line.reset}`,
   ].join("\n");

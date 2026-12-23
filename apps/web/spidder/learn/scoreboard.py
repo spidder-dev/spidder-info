@@ -13,8 +13,7 @@ def Scoreboard(players: list, action: Callable[[dict], Element] = None):
     # Knows how to show a row, not what you can do with one: the caller's
     # `action` lambda builds the end of each row. None gives the board's own.
     return ul(
-        className="flex flex-col gap-2",
-        children=[
+        [
             li(
                 span(player["name"], className="flex-1 font-medium"),
                 span(f"{player['score']} pts", className="w-14 text-right font-mono text-sm"),
@@ -29,6 +28,7 @@ def Scoreboard(players: list, action: Callable[[dict], Element] = None):
             )
             for player in players
         ],
+        className="flex flex-col gap-2",
     )
 
 

@@ -36,48 +36,42 @@ def FocusTimer():
     percent = round((length - left) / length * 100)
 
     return div(
+        div(
+            h2("Rest" if resting else "Focus", className="text-lg font-semibold text-zinc-900"),
+            # Only on the page while running; its every() starts and stops with it.
+            # A setter changes its value at once, so resting is set last, after the calls that read it.
+            Ticker(
+                on_tick=lambda: set_left(left - 1)
+                if left > 1
+                else (set_left(FOCUS if resting else REST), set_done(done + (0 if resting else 1)), set_resting(not resting)),
+            )
+            if running
+            else span("paused", className="text-xs font-medium text-zinc-400"),
+            className="flex w-full items-center justify-between",
+        ),
+        span(clock(left), className="font-mono text-6xl font-semibold tracking-tight text-zinc-900 tabular-nums"),
+        div(Progress(percent, tone="green" if resting else "accent"), className="w-full"),
+        div(
+            button(
+                "Pause" if running else "Start",
+                className="w-24 rounded-lg bg-zinc-900 py-2 text-sm font-medium text-white",
+                on_click=lambda: set_running(not running),
+            ),
+            button(
+                "Reset",
+                className="rounded-lg bg-zinc-100 px-4 py-2 text-sm text-zinc-700",
+                on_click=lambda: (set_running(False), set_left(length)),
+            ),
+            button(
+                "Skip",
+                className="rounded-lg bg-zinc-100 px-4 py-2 text-sm text-zinc-700",
+                on_click=lambda: (set_left(FOCUS if resting else REST), set_resting(not resting)),
+            ),
+            className="flex gap-2",
+        ),
+        p(
+            f"{done} focus session{'' if done == 1 else 's'} done today.",
+            className="text-sm text-zinc-500",
+        ),
         className="mx-auto flex w-full max-w-sm flex-col items-center gap-5 rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-zinc-950/5",
-        children=[
-            div(
-                className="flex w-full items-center justify-between",
-                children=[
-                    h2("Rest" if resting else "Focus", className="text-lg font-semibold text-zinc-900"),
-                    # Only on the page while running; its every() starts and stops with it.
-                    # A setter changes its value at once, so resting is set last, after the calls that read it.
-                    Ticker(
-                        on_tick=lambda: set_left(left - 1)
-                        if left > 1
-                        else (set_left(FOCUS if resting else REST), set_done(done + (0 if resting else 1)), set_resting(not resting)),
-                    )
-                    if running
-                    else span("paused", className="text-xs font-medium text-zinc-400"),
-                ],
-            ),
-            span(clock(left), className="font-mono text-6xl font-semibold tracking-tight text-zinc-900 tabular-nums"),
-            div(className="w-full", children=[Progress(percent, tone="green" if resting else "accent")]),
-            div(
-                className="flex gap-2",
-                children=[
-                    button(
-                        "Pause" if running else "Start",
-                        className="w-24 rounded-lg bg-zinc-900 py-2 text-sm font-medium text-white",
-                        on_click=lambda: set_running(not running),
-                    ),
-                    button(
-                        "Reset",
-                        className="rounded-lg bg-zinc-100 px-4 py-2 text-sm text-zinc-700",
-                        on_click=lambda: (set_running(False), set_left(length)),
-                    ),
-                    button(
-                        "Skip",
-                        className="rounded-lg bg-zinc-100 px-4 py-2 text-sm text-zinc-700",
-                        on_click=lambda: (set_left(FOCUS if resting else REST), set_resting(not resting)),
-                    ),
-                ],
-            ),
-            p(
-                f"{done} focus session{'' if done == 1 else 's'} done today.",
-                className="text-sm text-zinc-500",
-            ),
-        ],
     )

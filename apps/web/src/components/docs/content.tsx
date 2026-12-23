@@ -827,8 +827,8 @@ entry = "app.py"                  # the file spidder dev and spidder build start
                       <C>state(0)</C> declares a reactive value and returns it with its setter.
                     </li>
                     <li>
-                      Positional arguments are children. <C>children=[...]</C> does the same, and reads better for long
-                      lists.
+                      Positional arguments are children, and keywords such as <C>className=</C> come after them, as
+                      Python puts them. <C>children=[...]</C> does the same.
                     </li>
                     <li>
                       <C>on_click</C> takes a <C>lambda</C> that calls a setter.
@@ -1514,7 +1514,7 @@ def test_shows_the_photo_size():
                   lang="python"
                   code={`input(value=name, on_input=lambda text: set_name(text))
 input(type="checkbox", checked=done, on_change=lambda ticked: set_done(ticked))
-select(value=size, on_change=lambda s: set_size(s), children=[option("Small", value="S"), option("Large", value="L")])
+select(option("Small", value="S"), option("Large", value="L"), value=size, on_change=lambda s: set_size(s))
 input(on_keydown=lambda key: submit() if key == "Enter" else None)`}
                 />
                 <Table
@@ -1559,11 +1559,9 @@ input(on_keydown=lambda key: submit() if key == "Enter" else None)`}
                   lang="python"
                   title="A form that adds a task and clears itself"
                   code={`form(
+    input(value=text, on_input=lambda t: set_text(t)),
+    button("Add", type="submit"),
     on_submit=lambda: (set_todos(todos + [text]), set_text("")) if text else None,
-    children=[
-        input(value=text, on_input=lambda t: set_text(t)),
-        button("Add", type="submit"),
-    ],
 )`}
                 />
                 <P>
@@ -1605,12 +1603,12 @@ from spidder import component, unique_id, div, input, span
 def Field(label: str, value: str, on_input: Callable[[str], None], error: str = ""):
     field = unique_id("field")          # "field-sp1", then "field-sp2"
     error_id = f"{field}-error"
-    return div(children=[
+    return div(
         input(value=value, on_input=on_input, aria_label=label,
               aria_invalid="true" if error else None,
               aria_describedby=error_id if error else None),
         span(error, id=error_id) if error else None,
-    ])`}
+    )`}
                 />
                 <P>
                   Two copies of <C>Field</C> on a page point at two different errors, and a screen reader reads the
@@ -1643,30 +1641,34 @@ TABS = ["Profile", "Billing", "Team"]
 def Settings():
     tabs = unique_id("tabs")
     selected, set_selected = state(0)
-    return div(children=[
-        div(role="tablist", aria_label="Settings", children=[
-            button(
-                name,
-                key=name,
-                id=f"{tabs}-{i}",
-                role="tab",
-                aria_selected="true" if i == selected else "false",
-                aria_controls=f"{tabs}-panel",
-                tabindex="0" if i == selected else "-1",
-                on_click=lambda: set_selected(i),
-                on_keydown=lambda key: (
-                    set_selected((i + 1) % 3),
-                    focus(f"{tabs}-{(i + 1) % 3}"),
-                ) if key == "ArrowRight" else (
-                    set_selected((i + 2) % 3),
-                    focus(f"{tabs}-{(i + 2) % 3}"),
-                ) if key == "ArrowLeft" else None,
-            )
-            for i, name in enumerate(TABS)
-        ]),
+    return div(
+        div(
+            [
+                button(
+                    name,
+                    key=name,
+                    id=f"{tabs}-{i}",
+                    role="tab",
+                    aria_selected="true" if i == selected else "false",
+                    aria_controls=f"{tabs}-panel",
+                    tabindex="0" if i == selected else "-1",
+                    on_click=lambda: set_selected(i),
+                    on_keydown=lambda key: (
+                        set_selected((i + 1) % 3),
+                        focus(f"{tabs}-{(i + 1) % 3}"),
+                    ) if key == "ArrowRight" else (
+                        set_selected((i + 2) % 3),
+                        focus(f"{tabs}-{(i + 2) % 3}"),
+                    ) if key == "ArrowLeft" else None,
+                )
+                for i, name in enumerate(TABS)
+            ],
+            role="tablist",
+            aria_label="Settings",
+        ),
         div(f"{TABS[selected]} settings", id=f"{tabs}-panel", role="tabpanel",
             aria_labelledby=f"{tabs}-{selected}"),
-    ])`}
+    )`}
                 />
                 <P>
                   Focus also has to go somewhere when the element that had it goes away. Without a <C>focus</C>, deleting
@@ -2469,8 +2471,9 @@ user, loading, error, reload = fetch(f"/api/users/{user_id}")`}
 create, creating, create_error = post("/api/todos", then=reload)
 
 form(
+    input(value=text, on_input=lambda t: set_text(t)),
+    button("Add", type="submit", disabled=creating),
     on_submit=lambda: create({"text": text}),
-    children=[input(value=text, on_input=lambda t: set_text(t)), button("Add", type="submit", disabled=creating)],
 )`}
                 />
                 <Table
@@ -2607,11 +2610,11 @@ div(style=f"width: {progress}%")`}
                 <CodeBlock
                   lang="python"
                   code={`div(
+    p("Drop photos here"),
     on_dragenter=lambda: set_over(True),
     on_dragleave=lambda: set_over(False),
     on_drop=lambda dropped: (set_files(files + [f for f in dropped if f["type"].startswith("image/")]), set_over(False)),
     className="border-2 border-dashed " + ("border-blue-500" if over else "border-slate-300"),
-    children=[p("Drop photos here")],
 )`}
                 />
 

@@ -2,23 +2,23 @@ photo_picker.py
 
 PhotoPicker (line 6)
   cover  state, line 7
-    → prop `file` of FilePicker                line 17
-    → prop `disabled` of Button                line 44  (inside Stack's children)
+    → prop `file` of FilePicker                line 15
+    → prop `disabled` of Button                line 42  (inside Stack's children)
   photos  state, line 8
-    → prop `files` of MultiFilePicker          line 27
+    → prop `files` of MultiFilePicker          line 25
   uploading  set by a request, line 10
-    → prop `uploading` of FilePicker           line 17
-    → prop `uploading` of MultiFilePicker      line 27
-    → prop `loading` of Button                 line 44  (inside Stack's children)
-    → prop `disabled` of Button                line 52  (inside Stack's children)
+    → prop `uploading` of FilePicker           line 15
+    → prop `uploading` of MultiFilePicker      line 25
+    → prop `loading` of Button                 line 42  (inside Stack's children)
+    → prop `disabled` of Button                line 50  (inside Stack's children)
   error  set by a request, line 10
-    → prop `error` of MultiFilePicker          line 27
+    → prop `error` of MultiFilePicker          line 25
   answer  set by a request, line 10
-    → whether <p> or nothing shows             line 55
-    → text in <p>                              line 55  (while <p> shows)
+    → whether <p> or nothing shows             line 53
+    → text in <p>                              line 53  (while <p> shows)
   progress  set by a request, line 10
-    → prop `progress` of FilePicker            line 17
-    → prop `progress` of MultiFilePicker       line 27
+    → prop `progress` of FilePicker            line 15
+    → prop `progress` of MultiFilePicker       line 25
 
 1 component · 6 live values · 12 wires
 2 elements and 0 text nodes are built once and never written again.

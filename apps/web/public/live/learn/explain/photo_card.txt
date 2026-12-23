@@ -3,23 +3,23 @@ photo_card.py
 PhotoCard (line 11)
   shown  state, line 12
     → `photo`, computed                        line 15
-    → class of <button>                        line 52  (in each row)
-    → `aria-pressed` of <button>               line 52  (in each row)
+    → class of <button>                        line 47  (in each row)
+    → `aria-pressed` of <button>               line 47  (in each row)
   size  state, line 13
-    → whether <p> or nothing shows             line 29
-    → text in <figcaption>                     line 45
+    → whether <p> or nothing shows             line 25
+    → text in <figcaption>                     line 41
   broken  state, line 14
-    → whether <p> or nothing shows             line 29
-    → whether <p> or nothing shows             line 31
-    → class of <img>                           line 34
+    → whether <p> or nothing shows             line 25
+    → whether <p> or nothing shows             line 27
+    → class of <img>                           line 30
   photo  computed, line 15
-    → `src` of <img>                           line 34
-    → `alt` of <img>                           line 34
-    → text in <figcaption>                     line 45
-  index, name  row item of the list in <div>, line 51
-    → class of <button>                        line 52  (in each row)
-    → `aria-pressed` of <button>               line 52  (in each row)
-    → text in <button>                         line 52  (in each row)
+    → `src` of <img>                           line 30
+    → `alt` of <img>                           line 30
+    → text in <figcaption>                     line 41
+  index, name  row item of the list in <div>, line 46
+    → class of <button>                        line 47  (in each row)
+    → `aria-pressed` of <button>               line 47  (in each row)
+    → text in <button>                         line 47  (in each row)
 
 1 component · 5 live values · 14 wires
 6 elements and 2 text nodes are built once and never written again.

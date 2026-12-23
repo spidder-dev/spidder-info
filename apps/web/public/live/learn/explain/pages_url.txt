@@ -1,10 +1,10 @@
 pages_url.py
 
 Tags (line 15)
-  tag  row item of the list in <ul>, line 21
-    → `href` of <a>                            line 23  (in each row)
-    → text in <a>                              line 23  (in each row)
-    → text in <span>                           line 24  (in each row)
+  tag  row item of the list in <ul>, line 20
+    → `href` of <a>                            line 22  (in each row)
+    → text in <a>                              line 22  (in each row)
+    → text in <span>                           line 23  (in each row)
 
 Tag (line 37)
   name  prop, line 37
@@ -30,9 +30,9 @@ NotFound (line 63)
     · never read
 
 App (line 72)
-  the URL's path  changes on navigation, line 81
-    → which page the Router shows              line 81
-    → prop `name` of Tag                       line 81  (while `/tags/<name>` shows)
+  the URL's path  changes on navigation, line 79
+    → which page the Router shows              line 79
+    → prop `name` of Tag                       line 79  (while `/tags/<name>` shows)
 
 5 components · 9 live values · 13 wires
 23 elements and 9 text nodes are built once and never written again.

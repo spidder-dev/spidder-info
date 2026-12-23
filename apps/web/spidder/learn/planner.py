@@ -70,81 +70,71 @@ def Planner():
             set_keys(keys + [adding])
 
     return div(
-        className="flex w-[32rem] max-w-full flex-col gap-4 text-sm",
-        children=[
-            div(
-                className="flex flex-wrap gap-2",
-                children=[
+        div(
+            [
+                button(
+                    f"{d:%a %d %b %Y}",
+                    on_click=partial(set_day, i),
+                    aria_pressed="true" if i == day else "false",
+                    className="rounded-lg border border-white/15 px-3 py-1.5 text-zinc-200 aria-pressed:border-red-500 aria-pressed:bg-red-600/20",
+                    key=str(i),
+                )
+                for i, d in enumerate(DAYS)
+            ],
+            className="flex flex-wrap gap-2",
+        ),
+        div(
+            input(
+                type="range",
+                min="0",
+                max="23",
+                value=str(hour),
+                on_change=lambda v: pick(int(v)),
+                aria_label="Hour, UTC",
+                className="flex-1 accent-red-600",
+            ),
+            span(f"{hour:02d}:00 UTC", className="w-20 font-mono text-white"),
+            className="flex items-center gap-3",
+        ),
+        div(
+            span("Try"),
+            button("08:00", on_click=partial(pick, 8), className="rounded-md border border-white/15 px-2 py-1 font-mono text-zinc-200"),
+            button("13:00", on_click=partial(pick, 13), className="rounded-md border border-white/15 px-2 py-1 font-mono text-zinc-200"),
+            button("22:00", on_click=partial(pick, 22), className="rounded-md border border-white/15 px-2 py-1 font-mono text-zinc-200"),
+            span(f"· last picked: {', '.join([f'{h:02d}:00' for h in recent]) or 'none yet'}"),
+            className="flex flex-wrap items-center gap-2 text-zinc-400",
+        ),
+        ul(
+            [
+                li(
+                    span("●" if s.awake else "○", className="text-red-500" if s.awake else "text-zinc-600"),
+                    span(s.city, className="flex-1 text-white"),
+                    span(s.time, className="font-mono text-white"),
+                    span(f"{s.name} {s.offset}", className="w-28 font-mono text-zinc-500"),
                     button(
-                        f"{d:%a %d %b %Y}",
-                        on_click=partial(set_day, i),
-                        aria_pressed="true" if i == day else "false",
-                        className="rounded-lg border border-white/15 px-3 py-1.5 text-zinc-200 aria-pressed:border-red-500 aria-pressed:bg-red-600/20",
-                        key=str(i),
-                    )
-                    for i, d in enumerate(DAYS)
-                ],
-            ),
-            div(
-                className="flex items-center gap-3",
-                children=[
-                    input(
-                        type="range",
-                        min="0",
-                        max="23",
-                        value=str(hour),
-                        on_change=lambda v: pick(int(v)),
-                        aria_label="Hour, UTC",
-                        className="flex-1 accent-red-600",
+                        "×",
+                        aria_label=f"Remove {s.city}",
+                        on_click=lambda: set_keys([k for k in keys if city_id(k) != id]),
+                        className="size-7 rounded-md border border-white/15 text-white hover:bg-white/10",
                     ),
-                    span(f"{hour:02d}:00 UTC", className="w-20 font-mono text-white"),
-                ],
+                    className="flex items-center gap-3 py-2",
+                    key=id,
+                )
+                for id, s in slots
+            ],
+            className="divide-y divide-white/10",
+        ),
+        p(f"{awake} of {len(slots)} cities are between 08:00 and 20:00.", className="text-zinc-300"),
+        div(
+            select(
+                [option(key, value=key, key=key) for key in ZONES],
+                value=adding,
+                on_change=set_adding,
+                aria_label="City to add",
+                className="rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 text-white",
             ),
-            div(
-                className="flex flex-wrap items-center gap-2 text-zinc-400",
-                children=[
-                    span("Try"),
-                    button("08:00", on_click=partial(pick, 8), className="rounded-md border border-white/15 px-2 py-1 font-mono text-zinc-200"),
-                    button("13:00", on_click=partial(pick, 13), className="rounded-md border border-white/15 px-2 py-1 font-mono text-zinc-200"),
-                    button("22:00", on_click=partial(pick, 22), className="rounded-md border border-white/15 px-2 py-1 font-mono text-zinc-200"),
-                    span(f"· last picked: {', '.join([f'{h:02d}:00' for h in recent]) or 'none yet'}"),
-                ],
-            ),
-            ul(
-                className="divide-y divide-white/10",
-                children=[
-                    li(
-                        className="flex items-center gap-3 py-2",
-                        children=[
-                            span("●" if s.awake else "○", className="text-red-500" if s.awake else "text-zinc-600"),
-                            span(s.city, className="flex-1 text-white"),
-                            span(s.time, className="font-mono text-white"),
-                            span(f"{s.name} {s.offset}", className="w-28 font-mono text-zinc-500"),
-                            button(
-                                "×",
-                                aria_label=f"Remove {s.city}",
-                                on_click=lambda: set_keys([k for k in keys if city_id(k) != id]),
-                                className="size-7 rounded-md border border-white/15 text-white hover:bg-white/10",
-                            ),
-                        ],
-                        key=id,
-                    )
-                    for id, s in slots
-                ],
-            ),
-            p(f"{awake} of {len(slots)} cities are between 08:00 and 20:00.", className="text-zinc-300"),
-            div(
-                className="flex gap-2",
-                children=[
-                    select(
-                        value=adding,
-                        on_change=set_adding,
-                        aria_label="City to add",
-                        className="rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 text-white",
-                        children=[option(key, value=key, key=key) for key in ZONES],
-                    ),
-                    button("Add", on_click=add, className="rounded-lg bg-red-600 px-4 py-2 font-medium text-white"),
-                ],
-            ),
-        ],
+            button("Add", on_click=add, className="rounded-lg bg-red-600 px-4 py-2 font-medium text-white"),
+            className="flex gap-2",
+        ),
+        className="flex w-[32rem] max-w-full flex-col gap-4 text-sm",
     )

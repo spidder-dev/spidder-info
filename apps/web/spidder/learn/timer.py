@@ -20,19 +20,17 @@ def Timer():
     log, set_log = state([])
 
     return div(
+        Stopwatch(on_event=lambda line: set_log(log + [f"{len(log) + 1}. {line}"]))
+        if shown
+        else p("Hidden. No timer is running.", className="text-sm text-zinc-500"),
+        button(
+            "Hide the stopwatch" if shown else "Show it again",
+            className="sp-live-btn",
+            on_click=lambda: set_shown(not shown),
+        ),
+        ul(
+            [li(line, key=line) for line in log],
+            className="w-full space-y-1 font-mono text-xs text-zinc-400",
+        ),
         className="flex w-96 max-w-full flex-col items-center gap-4",
-        children=[
-            Stopwatch(on_event=lambda line: set_log(log + [f"{len(log) + 1}. {line}"]))
-            if shown
-            else p("Hidden. No timer is running.", className="text-sm text-zinc-500"),
-            button(
-                "Hide the stopwatch" if shown else "Show it again",
-                className="sp-live-btn",
-                on_click=lambda: set_shown(not shown),
-            ),
-            ul(
-                className="w-full space-y-1 font-mono text-xs text-zinc-400",
-                children=[li(line, key=line) for line in log],
-            ),
-        ],
     )

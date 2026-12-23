@@ -2,9 +2,9 @@ keys.py
 
 Keys (line 5)
   text  state, line 6
-    → `value` of <input>                       line 12
+    → `value` of <input>                       line 10
   last  state, line 7
-    → text in <p>                              line 19
+    → text in <p>                              line 17
 
 1 component · 2 live values · 2 wires
 2 elements and 0 text nodes are built once and never written again.

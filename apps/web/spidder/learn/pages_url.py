@@ -17,8 +17,7 @@ def Tags():
         h1("Tags", className="text-2xl font-semibold"),
         p("Each link's address holds its tag, encoded with quote().", className="mt-2 text-zinc-400"),
         ul(
-            className="mt-4 flex flex-col gap-1 text-sm",
-            children=[
+            [
                 li(
                     a(tag, href=tag_path(tag), className="text-red-400 underline"),
                     span(tag_path(tag), className="font-mono text-xs text-zinc-500"),
@@ -27,6 +26,7 @@ def Tags():
                 )
                 for tag in TAGS
             ],
+            className="mt-4 flex flex-col gap-1 text-sm",
         ),
         p("Not encoded, a / splits the tag in two:", className="mt-5 text-sm text-zinc-400"),
         a("UI/UX, as typed", href="/tags/UI/UX", className="text-sm text-red-400 underline"),
@@ -71,13 +71,11 @@ def NotFound():
 @component
 def App():
     return div(
+        nav(
+            a("Tags", href="/", className="text-red-400 underline"),
+            a("Search", href="/search", className="text-red-400 underline"),
+            className="mb-6 flex gap-4 border-b border-white/10 pb-3 text-sm",
+        ),
+        Router({"/": Tags, "/tags/<name>": Tag, "/search": Search}, not_found=NotFound),
         className="min-h-screen bg-zinc-950 p-5 text-zinc-100",
-        children=[
-            nav(
-                a("Tags", href="/", className="text-red-400 underline"),
-                a("Search", href="/search", className="text-red-400 underline"),
-                className="mb-6 flex gap-4 border-b border-white/10 pb-3 text-sm",
-            ),
-            Router({"/": Tags, "/tags/<name>": Tag, "/search": Search}, not_found=NotFound),
-        ],
     )

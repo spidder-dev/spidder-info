@@ -40,15 +40,13 @@ def NotFound():
 @component
 def App():
     return div(
+        nav(
+            a("Home", href="/", className="text-red-400 underline"),
+            a("4", href="/square/4", className="text-red-400 underline"),
+            a("12", href="/square/12", className="text-red-400 underline"),
+            a("ten", href="/square/ten", className="text-red-400 underline"),
+            className="mb-6 flex gap-4 border-b border-white/10 pb-3 text-sm",
+        ),
+        Router({"/": Home, "/square/<n>": Square}, not_found=NotFound, error=Oops),
         className="min-h-screen bg-zinc-950 p-5 text-zinc-100",
-        children=[
-            nav(
-                a("Home", href="/", className="text-red-400 underline"),
-                a("4", href="/square/4", className="text-red-400 underline"),
-                a("12", href="/square/12", className="text-red-400 underline"),
-                a("ten", href="/square/ten", className="text-red-400 underline"),
-                className="mb-6 flex gap-4 border-b border-white/10 pb-3 text-sm",
-            ),
-            Router({"/": Home, "/square/<n>": Square}, not_found=NotFound, error=Oops),
-        ],
     )

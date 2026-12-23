@@ -2,7 +2,7 @@ one_button.py
 
 Clicks (line 6)
   count  state, line 7
-    → text in <p>                              line 12
+    → text in <p>                              line 10
 
 1 component · 1 live value · 1 wire
 2 elements and 0 text nodes are built once and never written again.

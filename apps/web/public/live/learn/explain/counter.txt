@@ -2,8 +2,8 @@ counter.py
 
 Counter (line 5)
   count  state, line 6
-    → text in <p>                              line 11
-    → text in <p>                              line 12
+    → text in <p>                              line 9
+    → text in <p>                              line 10
 
 1 component · 1 live value · 2 wires
 4 elements and 1 text node are built once and never written again.
