@@ -3,3 +3,8 @@ Built dist/ from pages.py:
   styles.css (7.6 KB)
   index.html
   no 404.html, so Cloudflare Pages shows the app at every path
+  index.html (the HTML of /, made in Chrome)
+  people/index.html (the HTML of /people, made in Chrome)
+  people/new/index.html (the HTML of /people/new, made in Chrome)
+  search/index.html (the HTML of /search, made in Chrome)
+  making the pages' HTML in Chrome took 1.5 s (up to 60 s for a slow page; --no-prerender skips it)

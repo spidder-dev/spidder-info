@@ -3,3 +3,5 @@ Built dist/ from pages_errors.py:
   styles.css (6.3 KB)
   index.html
   no 404.html, so Cloudflare Pages shows the app at every path
+  index.html (the HTML of /, made in Chrome)
+  making the pages' HTML in Chrome took 0.6 s (up to 60 s for a slow page; --no-prerender skips it)
