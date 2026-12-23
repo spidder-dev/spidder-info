@@ -2,24 +2,24 @@ docs_media.py
 
 Player (line 10)
   playing  state, line 13
-    → `paused` of <video>                      line 23
-    → text in <button>                         line 46
+    → `paused` of <video>                      line 21
+    → text in <button>                         line 42
   at  state, line 14
-    → `current_time` of <video>                line 23
-    → `value` of <input>                       line 51
-    → text in <span>                           line 61
+    → `current_time` of <video>                line 21
+    → `value` of <input>                       line 47
+    → text in <span>                           line 57
   length  state, line 15
-    → `max` of <input>                         line 51
-    → text in <span>                           line 61
+    → `max` of <input>                         line 47
+    → text in <span>                           line 57
   volume  state, line 16
-    → `volume` of <video>                      line 23
-    → `value` of <input>                       line 68
+    → `volume` of <video>                      line 21
+    → `value` of <input>                       line 62
   speed  state, line 17
-    → `playback_rate` of <video>               line 23
-    → text in <button>                         line 78
+    → `playback_rate` of <video>               line 21
+    → text in <button>                         line 72
   problem  state, line 18
-    → whether <p> or nothing shows             line 85
-    → text in <p>                              line 85  (while <p> shows)
+    → whether <p> or nothing shows             line 79
+    → text in <p>                              line 79  (while <p> shows)
 
 1 component · 6 live values · 13 wires
 11 elements and 1 text node are built once and never written again.

@@ -2,9 +2,9 @@ events.py
 
 Scoreboard (line 5)
   score  state, line 6
-    → text in <p>                              line 12
+    → text in <p>                              line 10
   muted  state, line 7
-    → text in <p>                              line 13
+    → text in <p>                              line 11
 
 1 component · 2 live values · 2 wires
 8 elements and 4 text nodes are built once and never written again.

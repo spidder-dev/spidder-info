@@ -47,37 +47,31 @@ def Importer():
         status = ""
 
     return div(
-        className="flex w-[34rem] max-w-full flex-col gap-4 text-sm",
-        children=[
-            label(
-                on_drop=set_files,
-                className="flex cursor-pointer flex-col items-center gap-1 rounded-xl border border-dashed border-white/20 px-4 py-6 text-center text-zinc-300 hover:border-red-500/60",
-                children=[
-                    span("Drop a CSV here, or choose one"),
-                    span(picked["name"] if picked else "Nothing picked yet", className="font-mono text-xs text-zinc-500"),
-                    input(type="file", accept=".csv,text/csv", on_change=set_files, className="sr-only"),
-                ],
+        label(
+            span("Drop a CSV here, or choose one"),
+            span(picked["name"] if picked else "Nothing picked yet", className="font-mono text-xs text-zinc-500"),
+            input(type="file", accept=".csv,text/csv", on_change=set_files, className="sr-only"),
+            on_drop=set_files,
+            className="flex cursor-pointer flex-col items-center gap-1 rounded-xl border border-dashed border-white/20 px-4 py-6 text-center text-zinc-300 hover:border-red-500/60",
+        ),
+        p(status, className="text-amber-300" if error else "font-mono text-zinc-200") if status else None,
+        table(
+            thead(tr([th(name, key=name) for name in columns])),
+            tbody(
+                [
+                    tr([td(f"{row[name]:.2f}" if name == "amount" else row[name], key=name) for name in columns], key=str(i))
+                    for i, row in enumerate(rows)
+                ]
             ),
-            p(status, className="text-amber-300" if error else "font-mono text-zinc-200") if status else None,
-            table(
-                className="w-full text-left font-mono text-xs text-zinc-300",
-                children=[
-                    thead(tr([th(name, key=name) for name in columns])),
-                    tbody(
-                        [
-                            tr([td(f"{row[name]:.2f}" if name == "amount" else row[name], key=name) for name in columns], key=str(i))
-                            for i, row in enumerate(rows)
-                        ]
-                    ),
-                ],
-            )
-            if rows
-            else None,
-            ul(
-                className="space-y-1 text-amber-300",
-                children=[li(problem, key=problem) for problem in problems],
-            )
-            if problems
-            else None,
-        ],
+            className="w-full text-left font-mono text-xs text-zinc-300",
+        )
+        if rows
+        else None,
+        ul(
+            [li(problem, key=problem) for problem in problems],
+            className="space-y-1 text-amber-300",
+        )
+        if problems
+        else None,
+        className="flex w-[34rem] max-w-full flex-col gap-4 text-sm",
     )

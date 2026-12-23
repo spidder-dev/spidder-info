@@ -2,33 +2,33 @@ player.py
 
 Player (line 12)
   playing  state, line 15
-    → `paused` of <video>                      line 36
-    → text in <button>                         line 61  (while text shows)
+    → `paused` of <video>                      line 34
+    → text in <button>                         line 57  (while text shows)
   at  state, line 16
-    → `current_time` of <video>                line 36
-    → `value` of <input>                       line 70
-    → text in <span>                           line 80
+    → `current_time` of <video>                line 34
+    → `value` of <input>                       line 66
+    → text in <span>                           line 76
   volume  state, line 17
-    → `volume` of <video>                      line 36
-    → `value` of <input>                       line 91
+    → `volume` of <video>                      line 34
+    → `value` of <input>                       line 85
   muted  state, line 18
-    → `muted` of <video>                       line 36
-    → text in <button>                         line 86
-    → `disabled` of <input>                    line 91
+    → `muted` of <video>                       line 34
+    → text in <button>                         line 80
+    → `disabled` of <input>                    line 85
   speed  state, line 19
-    → `playback_rate` of <video>               line 36
-    → `value` of <select>                      line 102
+    → `playback_rate` of <video>               line 34
+    → `value` of <select>                      line 96
   length  state, line 21
-    → `max` of <input>                         line 70
-    → text in <span>                           line 80
+    → `max` of <input>                         line 66
+    → text in <span>                           line 76
   ended  state, line 22
-    → whether text or text shows               line 62
+    → whether text or text shows               line 58
   problem  state, line 23
-    → whether <p> or nothing shows             line 111
-    → text in <p>                              line 111  (while <p> shows)
-  s  row item of the list in <select>, line 103
-    → `value` of <option>                      line 103  (in each row)
-    → text in <option>                         line 103  (in each row)
+    → whether <p> or nothing shows             line 105
+    → text in <p>                              line 105  (while <p> shows)
+  s  row item of the list in <select>, line 97
+    → `value` of <option>                      line 97  (in each row)
+    → text in <option>                         line 97  (in each row)
 
 1 component · 9 live values · 19 wires
 12 elements and 3 text nodes are built once and never written again.

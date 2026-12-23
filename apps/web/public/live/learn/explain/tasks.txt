@@ -8,16 +8,16 @@ Badge (line 7)
 
 TaskRow (line 18)
   task  prop, line 18
-    → class of <span>                          line 22
-    → text in <span>                           line 22
-    → prop `label` of Badge                    line 26
-    → prop `done` of Badge                     line 26
+    → class of <span>                          line 20
+    → text in <span>                           line 20
+    → prop `label` of Badge                    line 22
+    → prop `done` of Badge                     line 22
 
-Tasks (line 39)
-  tasks  state, line 40
-    → which rows the list in <ul> has          line 48
-  task  row item of the list in <ul>, line 48
-    → prop `task` of TaskRow                   line 49  (in each row)
+Tasks (line 35)
+  tasks  state, line 36
+    → which rows the list in <ul> has          line 43
+  task  row item of the list in <ul>, line 43
+    → prop `task` of TaskRow                   line 44  (in each row)
 
 3 components · 5 live values · 8 wires
 4 elements and 1 text node are built once and never written again.

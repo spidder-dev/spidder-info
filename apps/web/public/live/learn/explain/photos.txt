@@ -2,30 +2,30 @@ photos.py
 
 Photos (line 10)
   files  state, line 11
-    → whether <ul> or <p> shows                line 44
-    → which rows the list in <ul> has          line 46  (while <ul> shows)
-    → `disabled` of <button>                   line 76
-    → text in <button>                         line 76
+    → whether <ul> or <p> shows                line 38
+    → which rows the list in <ul> has          line 39  (while <ul> shows)
+    → `disabled` of <button>                   line 66
+    → text in <button>                         line 66
   over  state, line 12
-    → class of <div>                           line 19
+    → class of <div>                           line 17
   album  state, line 13
-    → `value` of <input>                       line 69
+    → `value` of <input>                       line 59
   uploading  set by a request, line 14
-    → `disabled` of <button>                   line 53  (while <ul> shows, in each row)
-    → `disabled` of <button>                   line 76
-    → `disabled` of <button>                   line 82
-    → whether <div> or nothing shows           line 90
+    → `disabled` of <button>                   line 43  (while <ul> shows, in each row)
+    → `disabled` of <button>                   line 66
+    → `disabled` of <button>                   line 72
+    → whether <div> or nothing shows           line 80
   error  set by a request, line 14
-    → whether <p> or nothing shows             line 96
-    → text in <p>                              line 96  (while <p> shows)
+    → whether <p> or nothing shows             line 86
+    → text in <p>                              line 86  (while <p> shows)
   answer  set by a request, line 14
-    → whether <p> or nothing shows             line 97
-    → text in <p>                              line 97  (while <p> shows)
+    → whether <p> or nothing shows             line 87
+    → text in <p>                              line 87  (while <p> shows)
   progress  set by a request, line 14
-    → `style` of <div>                         line 92  (while <div> shows)
-  f  row item of the list in <ul>, line 46
-    → `src` of <img>                           line 51  (while <ul> shows, in each row)
-    → text in <span>                           line 52  (while <ul> shows, in each row)
+    → `style` of <div>                         line 81  (while <div> shows)
+  f  row item of the list in <ul>, line 39
+    → `src` of <img>                           line 41  (while <ul> shows, in each row)
+    → text in <span>                           line 42  (while <ul> shows, in each row)
 
 1 component · 8 live values · 17 wires
 12 elements and 5 text nodes are built once and never written again.

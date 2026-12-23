@@ -59,110 +59,102 @@ def ReadingChart():
     summary = f"{week}: {sum(minutes)} minutes in all, {mean(minutes):.0f} a day on average, the goal of {goal} met on {met} of 7 days"
 
     return div(
-        className="flex w-[30rem] max-w-full flex-col gap-4 text-sm",
-        children=[
-            div(
-                className="flex flex-wrap gap-2",
-                children=[
-                    button(
-                        name,
-                        on_click=lambda: set_week(name),
-                        aria_pressed="true" if name == week else "false",
-                        className="rounded-lg border border-white/15 px-3 py-1.5 text-zinc-200 aria-pressed:border-red-500 aria-pressed:bg-red-600/20",
-                        key=name,
+        div(
+            [
+                button(
+                    name,
+                    on_click=lambda: set_week(name),
+                    aria_pressed="true" if name == week else "false",
+                    className="rounded-lg border border-white/15 px-3 py-1.5 text-zinc-200 aria-pressed:border-red-500 aria-pressed:bg-red-600/20",
+                    key=name,
+                )
+                for name in WEEKS
+            ],
+            className="flex flex-wrap gap-2",
+        ),
+        svg(
+            # The grid and its labels: quiet, so the bars stand out.
+            g(
+                [
+                    g(
+                        [
+                            line(x1=LEFT, x2=WIDTH - RIGHT, y1=y(t), y2=y(t), className="stroke-white/10"),
+                            text(str(t), x=LEFT - 8, y=y(t) + 4, text_anchor="end", className="fill-zinc-500 text-[11px]"),
+                        ],
+                        key=str(t),
                     )
-                    for name in WEEKS
-                ],
+                    for t in ticks
+                ]
             ),
-            svg(
-                view_box=f"0 0 {WIDTH} {HEIGHT}",
-                role="img",
-                aria_label=summary,
-                className="w-full overflow-visible",
-                children=[
-                    # The grid and its labels: quiet, so the bars stand out.
-                    g(
-                        [
-                            g(
-                                [
-                                    line(x1=LEFT, x2=WIDTH - RIGHT, y1=y(t), y2=y(t), className="stroke-white/10"),
-                                    text(str(t), x=LEFT - 8, y=y(t) + 4, text_anchor="end", className="fill-zinc-500 text-[11px]"),
-                                ],
-                                key=str(t),
-                            )
-                            for t in ticks
-                        ]
-                    ),
-                    # One bar per day, red where the goal was met.
-                    g(
-                        [
-                            path(
-                                d=bar_path(x(i), y(m), y(0)),
-                                className="fill-red-500" if m >= goal else "fill-zinc-600",
-                                children=[title(f"{DAYS[i]}: {m} minutes")],
-                                key=DAYS[i],
-                            )
-                            for i, m in enumerate(minutes)
-                            if m > 0
-                        ]
-                    ),
-                    # The best day's value, written on it: one label, not seven.
-                    text(
-                        f"{minutes[best]}",
-                        x=x(best) + BAR / 2,
-                        y=y(minutes[best]) - 6,
-                        text_anchor="middle",
-                        className="fill-white text-[11px] font-medium",
-                    ),
-                    # The goal, as a dashed line across, named in its own margin.
-                    line(
-                        x1=LEFT,
-                        x2=WIDTH - RIGHT,
-                        y1=y(goal),
-                        y2=y(goal),
-                        stroke_dasharray="4 4",
-                        className="stroke-white/60",
-                    ),
-                    text("goal", x=WIDTH - RIGHT + 6, y=y(goal) + 4, className="fill-zinc-300 text-[11px]"),
-                    g(
-                        [
-                            text(day, x=x(i) + BAR / 2, y=HEIGHT - 6, text_anchor="middle", className="fill-zinc-400 text-[11px]", key=day)
-                            for i, day in enumerate(DAYS)
-                        ]
-                    ),
-                ],
+            # One bar per day, red where the goal was met.
+            g(
+                [
+                    path(
+                        title(f"{DAYS[i]}: {m} minutes"),
+                        d=bar_path(x(i), y(m), y(0)),
+                        className="fill-red-500" if m >= goal else "fill-zinc-600",
+                        key=DAYS[i],
+                    )
+                    for i, m in enumerate(minutes)
+                    if m > 0
+                ]
             ),
-            label(
-                className="flex items-center gap-3 text-zinc-300",
-                children=[
-                    span("Goal"),
-                    input(
-                        type="range",
-                        min="5",
-                        max="60",
-                        step="5",
-                        value=str(goal),
-                        on_input=lambda v: set_goal(int(v)),
-                        className="flex-1 accent-red-600",
-                    ),
-                    span(f"{goal} min", className="w-14 font-mono text-white"),
-                ],
+            # The best day's value, written on it: one label, not seven.
+            text(
+                f"{minutes[best]}",
+                x=x(best) + BAR / 2,
+                y=y(minutes[best]) - 6,
+                text_anchor="middle",
+                className="fill-white text-[11px] font-medium",
             ),
-            p(f"Goal met on {met} of 7 days · {mean(minutes):.0f} minutes a day on average", className="text-zinc-300"),
-            button(
-                "Hide the numbers" if as_table else "Show the numbers",
-                on_click=lambda: set_as_table(not as_table),
-                aria_expanded="true" if as_table else "false",
-                className="self-start rounded-lg border border-white/15 px-3 py-1.5 text-xs text-zinc-300",
+            # The goal, as a dashed line across, named in its own margin.
+            line(
+                x1=LEFT,
+                x2=WIDTH - RIGHT,
+                y1=y(goal),
+                y2=y(goal),
+                stroke_dasharray="4 4",
+                className="stroke-white/60",
             ),
-            table(
-                className="w-full text-left font-mono text-zinc-300",
-                children=[
-                    thead(tr(th("Day"), th("Minutes"), th("Goal met"))),
-                    tbody([tr(td(day), td(str(m)), td("yes" if m >= goal else "no"), key=day) for day, m in zip(DAYS, minutes)]),
-                ],
-            )
-            if as_table
-            else None,
-        ],
+            text("goal", x=WIDTH - RIGHT + 6, y=y(goal) + 4, className="fill-zinc-300 text-[11px]"),
+            g(
+                [
+                    text(day, x=x(i) + BAR / 2, y=HEIGHT - 6, text_anchor="middle", className="fill-zinc-400 text-[11px]", key=day)
+                    for i, day in enumerate(DAYS)
+                ]
+            ),
+            view_box=f"0 0 {WIDTH} {HEIGHT}",
+            role="img",
+            aria_label=summary,
+            className="w-full overflow-visible",
+        ),
+        label(
+            span("Goal"),
+            input(
+                type="range",
+                min="5",
+                max="60",
+                step="5",
+                value=str(goal),
+                on_input=lambda v: set_goal(int(v)),
+                className="flex-1 accent-red-600",
+            ),
+            span(f"{goal} min", className="w-14 font-mono text-white"),
+            className="flex items-center gap-3 text-zinc-300",
+        ),
+        p(f"Goal met on {met} of 7 days · {mean(minutes):.0f} minutes a day on average", className="text-zinc-300"),
+        button(
+            "Hide the numbers" if as_table else "Show the numbers",
+            on_click=lambda: set_as_table(not as_table),
+            aria_expanded="true" if as_table else "false",
+            className="self-start rounded-lg border border-white/15 px-3 py-1.5 text-xs text-zinc-300",
+        ),
+        table(
+            thead(tr(th("Day"), th("Minutes"), th("Goal met"))),
+            tbody([tr(td(day), td(str(m)), td("yes" if m >= goal else "no"), key=day) for day, m in zip(DAYS, minutes)]),
+            className="w-full text-left font-mono text-zinc-300",
+        )
+        if as_table
+        else None,
+        className="flex w-[30rem] max-w-full flex-col gap-4 text-sm",
     )

@@ -39,8 +39,7 @@ def People():
         h1("Everyone", className="text-2xl font-semibold"),
         a("Add someone", href="/people/new", className="mt-2 inline-block text-sm text-red-400 underline"),
         ul(
-            className="mt-4 flex flex-col gap-1",
-            children=[
+            [
                 li(
                     a(
                         span(person["name"]),
@@ -52,6 +51,7 @@ def People():
                 )
                 for person in PEOPLE
             ],
+            className="mt-4 flex flex-col gap-1",
         ),
     )
 
@@ -68,13 +68,11 @@ def Person(id: str):
         button(f"Wave ({waves})", on_click=lambda: set_waves(waves + 1),
                className="mt-4 rounded-lg border border-white/15 px-3 py-1.5 text-sm"),
         div(
+            a("Next person", href=f"/people/{person['next']}" if person else "/people",
+              className="text-red-400 underline"),
+            button("Back to everyone", on_click=lambda: navigate("/people"),
+                   className="text-zinc-400 underline"),
             className="mt-6 flex gap-4 text-sm",
-            children=[
-                a("Next person", href=f"/people/{person['next']}" if person else "/people",
-                  className="text-red-400 underline"),
-                button("Back to everyone", on_click=lambda: navigate("/people"),
-                       className="text-zinc-400 underline"),
-            ],
         ),
     )
 
@@ -104,11 +102,11 @@ def Search():
         input(value=q, on_input=lambda text: navigate("?" + urlencode({"q": text}), replace=True), placeholder="Type a name",
               className="mt-4 w-full rounded-lg border border-white/15 bg-transparent px-3 py-2"),
         ul(
-            className="mt-3 flex flex-col gap-1 text-sm",
-            children=[
+            [
                 li(a(person["name"], href=f"/people/{person['id']}", className="underline"), key=person["id"])
                 for person in found
             ],
+            className="mt-3 flex flex-col gap-1 text-sm",
         ),
         p(f"{len(found)} of {len(PEOPLE)}", className="mt-2 text-xs text-zinc-500"),
     )
@@ -135,27 +133,23 @@ def NavLink(label: str, to: str):
 @component
 def App():
     return div(
+        nav(
+            NavLink("Home", "/"),
+            NavLink("People", "/people"),
+            NavLink("Search", "/search"),
+            a("spidder on GitHub", href="https://github.com/spidder-dev/spidder", target="_blank",
+              className="ml-auto text-zinc-500"),
+            className="mb-6 flex gap-4 border-b border-white/10 pb-3 text-sm",
+        ),
+        Router(
+            {
+                "/": Home,
+                "/people": People,
+                "/people/<id>": Person,
+                "/people/new": NewPerson,
+                "/search": Search,
+            },
+            not_found=NotFound,
+        ),
         className="min-h-screen bg-zinc-950 p-5 text-zinc-100",
-        children=[
-            nav(
-                className="mb-6 flex gap-4 border-b border-white/10 pb-3 text-sm",
-                children=[
-                    NavLink("Home", "/"),
-                    NavLink("People", "/people"),
-                    NavLink("Search", "/search"),
-                    a("spidder on GitHub", href="https://github.com/spidder-dev/spidder", target="_blank",
-                      className="ml-auto text-zinc-500"),
-                ],
-            ),
-            Router(
-                {
-                    "/": Home,
-                    "/people": People,
-                    "/people/<id>": Person,
-                    "/people/new": NewPerson,
-                    "/search": Search,
-                },
-                not_found=NotFound,
-            ),
-        ],
     )

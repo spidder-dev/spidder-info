@@ -57,55 +57,50 @@ def Checkout():
         return f"{amount:.2f}"
 
     return div(
-        className="flex w-[26rem] max-w-full flex-col gap-4 text-sm",
-        children=[
-            ul(
-                className="divide-y divide-white/10",
-                children=[
-                    li(
-                        className="flex items-center gap-2 py-2",
-                        children=[
-                            span(item["name"], className="flex-1"),
-                            button(
-                                "−",
-                                aria_label=f"One less {item['name']}",
-                                on_click=lambda: change(item["name"], -1),
-                                className="size-7 rounded-md border border-white/15 text-white hover:bg-white/10",
-                            ),
-                            span(f"{item['qty']} × {money(item['price'])}", className="w-24 text-center font-mono"),
-                            button(
-                                "+",
-                                aria_label=f"One more {item['name']}",
-                                on_click=lambda: change(item["name"], 1),
-                                className="size-7 rounded-md border border-white/15 text-white hover:bg-white/10",
-                            ),
-                        ],
-                        key=item["name"],
-                    )
-                    for item in items
-                ],
-            ),
-            div(
-                className="flex items-center gap-3",
-                children=[
-                    input(
-                        value=code,
-                        on_input=set_code,
-                        placeholder="Code: TEA10 or SAVE5",
-                        aria_label="Discount code",
-                        className="w-44 rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 text-white placeholder:text-zinc-500",
+        ul(
+            [
+                li(
+                    span(item["name"], className="flex-1"),
+                    button(
+                        "−",
+                        aria_label=f"One less {item['name']}",
+                        on_click=lambda: change(item["name"], -1),
+                        className="size-7 rounded-md border border-white/15 text-white hover:bg-white/10",
                     ),
-                    span(note, className="text-zinc-400"),
-                ],
+                    span(f"{item['qty']} × {money(item['price'])}", className="w-24 text-center font-mono"),
+                    button(
+                        "+",
+                        aria_label=f"One more {item['name']}",
+                        on_click=lambda: change(item["name"], 1),
+                        className="size-7 rounded-md border border-white/15 text-white hover:bg-white/10",
+                    ),
+                    className="flex items-center gap-2 py-2",
+                    key=item["name"],
+                )
+                for item in items
+            ],
+            className="divide-y divide-white/10",
+        ),
+        div(
+            input(
+                value=code,
+                on_input=set_code,
+                placeholder="Code: TEA10 or SAVE5",
+                aria_label="Discount code",
+                className="w-44 rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 text-white placeholder:text-zinc-500",
             ),
-            label(
-                className="flex items-center gap-2 text-zinc-300",
-                children=[input(type="checkbox", checked=express, on_change=set_express), "Express delivery (+9.00)"],
-            ),
-            p(
-                f"Subtotal {money(subtotal)} − discount {money(discount)} + shipping {money(shipping)}",
-                className="font-mono text-zinc-400",
-            ),
-            p(f"Total {money(total)}", className="font-mono text-base text-white"),
-        ],
+            span(note, className="text-zinc-400"),
+            className="flex items-center gap-3",
+        ),
+        label(
+            input(type="checkbox", checked=express, on_change=set_express),
+            "Express delivery (+9.00)",
+            className="flex items-center gap-2 text-zinc-300",
+        ),
+        p(
+            f"Subtotal {money(subtotal)} − discount {money(discount)} + shipping {money(shipping)}",
+            className="font-mono text-zinc-400",
+        ),
+        p(f"Total {money(total)}", className="font-mono text-base text-white"),
+        className="flex w-[26rem] max-w-full flex-col gap-4 text-sm",
     )

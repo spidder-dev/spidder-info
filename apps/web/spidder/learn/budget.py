@@ -131,65 +131,59 @@ def Budgeting():
     totals = budget.by_category()
 
     return div(
+        p(
+            f"{len(budget)} expenses · spent {budget.spent} of {budget.limit} · {budget.left} left",
+            className="font-mono text-white",
+        ),
+        ul(
+            [
+                li(
+                    span(expense.what, className="flex-1"),
+                    span(expense.category.value, className="text-zinc-500"),
+                    span(str(expense.amount), className="w-20 text-right font-mono"),
+                    button(
+                        "×",
+                        aria_label=f"Remove {expense.what}",
+                        on_click=lambda: set_budget(budget.removed(expense.id)),
+                        className="size-7 rounded-md border border-white/15 text-white hover:bg-white/10",
+                    ),
+                    className="flex items-center gap-3 py-2",
+                    key=expense.id,
+                )
+                for expense in biggest_first
+            ],
+            className="divide-y divide-white/10",
+        ),
+        p(
+            " · ".join([f"{c.value} {totals[c]}" for c in Category if c in totals]),
+            className="text-zinc-400",
+        ),
+        form(
+            input(
+                value=what,
+                on_input=set_what,
+                placeholder="What",
+                aria_label="What",
+                className="w-32 rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 text-white placeholder:text-zinc-500",
+            ),
+            input(
+                value=amount,
+                on_input=set_amount,
+                placeholder="Amount",
+                aria_label="Amount",
+                className="w-24 rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 font-mono text-white placeholder:text-zinc-500",
+            ),
+            select(
+                [option(c.value, value=c.value, key=c.value) for c in Category],
+                value=category,
+                on_change=set_category,
+                aria_label="Category",
+                className="rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 text-white",
+            ),
+            button("Add", type="submit", className="rounded-lg bg-red-600 px-4 py-2 font-medium text-white"),
+            on_submit=add,
+            className="flex flex-wrap gap-2",
+        ),
+        p(error, className="text-amber-300") if error else None,
         className="flex w-[30rem] max-w-full flex-col gap-4 text-sm",
-        children=[
-            p(
-                f"{len(budget)} expenses · spent {budget.spent} of {budget.limit} · {budget.left} left",
-                className="font-mono text-white",
-            ),
-            ul(
-                className="divide-y divide-white/10",
-                children=[
-                    li(
-                        className="flex items-center gap-3 py-2",
-                        children=[
-                            span(expense.what, className="flex-1"),
-                            span(expense.category.value, className="text-zinc-500"),
-                            span(str(expense.amount), className="w-20 text-right font-mono"),
-                            button(
-                                "×",
-                                aria_label=f"Remove {expense.what}",
-                                on_click=lambda: set_budget(budget.removed(expense.id)),
-                                className="size-7 rounded-md border border-white/15 text-white hover:bg-white/10",
-                            ),
-                        ],
-                        key=expense.id,
-                    )
-                    for expense in biggest_first
-                ],
-            ),
-            p(
-                " · ".join([f"{c.value} {totals[c]}" for c in Category if c in totals]),
-                className="text-zinc-400",
-            ),
-            form(
-                on_submit=add,
-                className="flex flex-wrap gap-2",
-                children=[
-                    input(
-                        value=what,
-                        on_input=set_what,
-                        placeholder="What",
-                        aria_label="What",
-                        className="w-32 rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 text-white placeholder:text-zinc-500",
-                    ),
-                    input(
-                        value=amount,
-                        on_input=set_amount,
-                        placeholder="Amount",
-                        aria_label="Amount",
-                        className="w-24 rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 font-mono text-white placeholder:text-zinc-500",
-                    ),
-                    select(
-                        value=category,
-                        on_change=set_category,
-                        aria_label="Category",
-                        className="rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 text-white",
-                        children=[option(c.value, value=c.value, key=c.value) for c in Category],
-                    ),
-                    button("Add", type="submit", className="rounded-lg bg-red-600 px-4 py-2 font-medium text-white"),
-                ],
-            ),
-            p(error, className="text-amber-300") if error else None,
-        ],
     )

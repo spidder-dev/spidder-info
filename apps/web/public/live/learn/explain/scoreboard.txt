@@ -2,11 +2,11 @@ scoreboard.py
 
 Scoreboard (line 12)
   players  prop, line 12
-    → which rows the list in <ul> has          line 17
-  player  row item of the list in <ul>, line 17
+    → which rows the list in <ul> has          line 16
+  player  row item of the list in <ul>, line 16
+    → text in <span>                           line 18  (in each row)
     → text in <span>                           line 19  (in each row)
-    → text in <span>                           line 20  (in each row)
-    → argument 1 of `action`                   line 22  (in each row, while what `action` builds shows)
+    → argument 1 of `action`                   line 21  (in each row, while what `action` builds shows)
 
 Game (line 36)
   players  state, line 37

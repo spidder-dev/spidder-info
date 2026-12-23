@@ -2,49 +2,49 @@ account.py
 
 Field (line 9)
   name  prop, line 9
-    → text in <label>                          line 15
+    → text in <label>                          line 13
   value  prop, line 9
-    → `value` of <input>                       line 16
+    → `value` of <input>                       line 14
   error  prop, line 9
-    → `aria-invalid` of <input>                line 16
-    → `aria-describedby` of <input>            line 16
-    → whether <span> or nothing shows          line 24
-    → text in <span>                           line 24  (while <span> shows)
+    → `aria-invalid` of <input>                line 14
+    → `aria-describedby` of <input>            line 14
+    → whether <span> or nothing shows          line 22
+    → text in <span>                           line 22  (while <span> shows)
   error_id  computed, line 11
-    → `aria-describedby` of <input>            line 16
-    → `id` of <span>                           line 24  (while <span> shows)
+    → `aria-describedby` of <input>            line 14
+    → `id` of <span>                           line 22  (while <span> shows)
 
-Profile (line 30)
-  name  state, line 31
-    → prop `value` of Field                    line 36
-    → prop `error` of Field                    line 36
-  email  state, line 32
-    → prop `value` of Field                    line 37
-    → prop `error` of Field                    line 37
+Profile (line 28)
+  name  state, line 29
+    → prop `value` of Field                    line 32
+    → prop `error` of Field                    line 32
+  email  state, line 30
+    → prop `value` of Field                    line 33
+    → prop `error` of Field                    line 33
 
-Team (line 43)
-  members  state, line 45
-    → which rows the list in <ul> has          line 51
-  text  state, line 46
-    → `value` of <input>                       line 73
-  m  row item of the list in <ul>, line 51
-    → text in <span>                           line 56  (in each row)
-    → `aria-label` of <button>                 line 57  (in each row)
+Team (line 39)
+  members  state, line 41
+    → which rows the list in <ul> has          line 45
+  text  state, line 42
+    → `value` of <input>                       line 62
+  m  row item of the list in <ul>, line 45
+    → text in <span>                           line 47  (in each row)
+    → `aria-label` of <button>                 line 48  (in each row)
 
-Account (line 89)
-  selected  state, line 91
-    → class of <button>                        line 100  (in each row)
-    → `aria-selected` of <button>              line 100  (in each row)
-    → `tabindex` of <button>                   line 100  (in each row)
-    → class of <div>                           line 122
-    → class of <div>                           line 129
-  i, name  row item of the list in <div>, line 99
-    → class of <button>                        line 100  (in each row)
-    → `id` of <button>                         line 100  (in each row)
-    → `aria-selected` of <button>              line 100  (in each row)
-    → `aria-controls` of <button>              line 100  (in each row)
-    → `tabindex` of <button>                   line 100  (in each row)
-    → text in <button>                         line 100  (in each row)
+Account (line 79)
+  selected  state, line 81
+    → class of <button>                        line 85  (in each row)
+    → `aria-selected` of <button>              line 85  (in each row)
+    → `tabindex` of <button>                   line 85  (in each row)
+    → class of <div>                           line 110
+    → class of <div>                           line 117
+  i, name  row item of the list in <div>, line 84
+    → class of <button>                        line 85  (in each row)
+    → `id` of <button>                         line 85  (in each row)
+    → `aria-selected` of <button>              line 85  (in each row)
+    → `aria-controls` of <button>              line 85  (in each row)
+    → `tabindex` of <button>                   line 85  (in each row)
+    → text in <button>                         line 85  (in each row)
 
 4 components · 11 live values · 27 wires
 11 elements and 2 text nodes are built once and never written again.

@@ -36,55 +36,48 @@ def ContactFinder():
     )
 
     return div(
+        h2("Contacts", className="text-lg font-semibold text-zinc-900"),
+        input(
+            value=query,
+            on_input=set_query,
+            placeholder="Search by name",
+            className="rounded-lg border border-zinc-300 px-3 py-2 text-sm",
+        ),
+        div(
+            select(
+                [option(c, value=c, key=c) for c in CITIES],
+                value=city,
+                on_change=set_city,
+                className="flex-1 rounded-lg border border-zinc-300 px-2 py-2 text-sm",
+            ),
+            select(
+                option("Sort by name", value="name"),
+                option("Sort by city", value="city"),
+                value=sort_by,
+                on_change=set_sort_by,
+                className="rounded-lg border border-zinc-300 px-2 py-2 text-sm",
+            ),
+            className="flex gap-2",
+        ),
+        span(f"{len(found)} of {len(CONTACTS)}", className="text-xs text-zinc-500"),
+        p(f"No one called “{query}” here.", className="py-4 text-center text-sm text-zinc-500")
+        if not found
+        else ul(
+            [
+                li(
+                    Avatar(c["name"], size="sm"),
+                    div(
+                        span(c["name"], className="text-sm font-medium text-zinc-900"),
+                        span(c["role"], className="text-xs text-zinc-500"),
+                        className="flex flex-1 flex-col",
+                    ),
+                    span(c["city"], className="text-xs text-zinc-500"),
+                    key=c["id"],
+                    className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-zinc-50",
+                )
+                for c in found
+            ],
+            className="flex flex-col gap-1",
+        ),
         className="mx-auto flex w-full max-w-md flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-950/5",
-        children=[
-            h2("Contacts", className="text-lg font-semibold text-zinc-900"),
-            input(
-                value=query,
-                on_input=set_query,
-                placeholder="Search by name",
-                className="rounded-lg border border-zinc-300 px-3 py-2 text-sm",
-            ),
-            div(
-                className="flex gap-2",
-                children=[
-                    select(
-                        value=city,
-                        on_change=set_city,
-                        className="flex-1 rounded-lg border border-zinc-300 px-2 py-2 text-sm",
-                        children=[option(c, value=c, key=c) for c in CITIES],
-                    ),
-                    select(
-                        value=sort_by,
-                        on_change=set_sort_by,
-                        className="rounded-lg border border-zinc-300 px-2 py-2 text-sm",
-                        children=[option("Sort by name", value="name"), option("Sort by city", value="city")],
-                    ),
-                ],
-            ),
-            span(f"{len(found)} of {len(CONTACTS)}", className="text-xs text-zinc-500"),
-            p(f"No one called “{query}” here.", className="py-4 text-center text-sm text-zinc-500")
-            if not found
-            else ul(
-                className="flex flex-col gap-1",
-                children=[
-                    li(
-                        key=c["id"],
-                        className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-zinc-50",
-                        children=[
-                            Avatar(c["name"], size="sm"),
-                            div(
-                                className="flex flex-1 flex-col",
-                                children=[
-                                    span(c["name"], className="text-sm font-medium text-zinc-900"),
-                                    span(c["role"], className="text-xs text-zinc-500"),
-                                ],
-                            ),
-                            span(c["city"], className="text-xs text-zinc-500"),
-                        ],
-                    )
-                    for c in found
-                ],
-            ),
-        ],
     )

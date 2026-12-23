@@ -2,7 +2,7 @@ hero_counter.py
 
 Counter (line 5)
   count  state, line 6
-    → text in <p>                              line 12
+    → text in <p>                              line 10
 
 1 component · 1 live value · 1 wire
 5 elements and 2 text nodes are built once and never written again.

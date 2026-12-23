@@ -7,21 +7,21 @@ Cart (line 7)
     → `visible`, computed                      line 19
   query  state, line 13
     → `visible`, computed                      line 19
-    → `value` of <input>                       line 24
-    → text in <p>                              line 55  (while <p> shows)
+    → `value` of <input>                       line 22
+    → text in <p>                              line 51  (while <p> shows)
   count  computed, line 16
-    → text in <p>                              line 56
+    → text in <p>                              line 52
   total  computed, line 17
     → `tax`, computed                          line 18
-    → text in <p>                              line 56
+    → text in <p>                              line 52
   tax  computed, line 18
-    → text in <p>                              line 56
+    → text in <p>                              line 52
   visible  computed, line 19
-    → whether <ul> or <p> shows                line 30
-    → which rows the list in <ul> has          line 32  (while <ul> shows)
-  item  row item of the list in <ul>, line 32
-    → text in <span>                           line 36  (while <ul> shows, in each row)
-    → text in <span>                           line 42  (while <ul> shows, in each row)
+    → whether <ul> or <p> shows                line 28
+    → which rows the list in <ul> has          line 29  (while <ul> shows)
+  item  row item of the list in <ul>, line 29
+    → text in <span>                           line 31  (while <ul> shows, in each row)
+    → text in <span>                           line 37  (while <ul> shows, in each row)
 
 1 component · 7 live values · 14 wires
 10 elements and 3 text nodes are built once and never written again.

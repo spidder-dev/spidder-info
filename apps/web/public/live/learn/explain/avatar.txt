@@ -2,24 +2,24 @@ avatar.py
 
 Avatar (line 5)
   photo  state, line 6
-    → whether <img> or <div> shows             line 17
-    → `src` of <img>                           line 17  (while <img> shows)
-    → whether <p> or <p> shows                 line 35
-    → text in <p>                              line 35  (while <p> shows)
-    → `disabled` of <button>                   line 38
+    → whether <img> or <div> shows             line 13
+    → `src` of <img>                           line 13  (while <img> shows)
+    → whether <p> or <p> shows                 line 29
+    → text in <p>                              line 29  (while <p> shows)
+    → `disabled` of <button>                   line 32
   uploading  set by a request, line 8
-    → `disabled` of <button>                   line 38
-    → text in <button>                         line 38
-    → whether <div> or nothing shows           line 45
+    → `disabled` of <button>                   line 32
+    → text in <button>                         line 32
+    → whether <div> or nothing shows           line 39
   error  set by a request, line 8
-    → whether <p> or nothing shows             line 51
-    → text in <p>                              line 51  (while <p> shows)
+    → whether <p> or nothing shows             line 45
+    → text in <p>                              line 45  (while <p> shows)
   answer  set by a request, line 8
-    → whether <p> or nothing shows             line 52
-    → text in <p>                              line 52  (while <p> shows)
+    → whether <p> or nothing shows             line 46
+    → text in <p>                              line 46  (while <p> shows)
   progress  set by a request, line 8
-    → text in <button>                         line 38
-    → `style` of <div>                         line 47  (while <div> shows)
+    → text in <button>                         line 32
+    → `style` of <div>                         line 40  (while <div> shows)
 
 1 component · 5 live values · 14 wires
 10 elements and 3 text nodes are built once and never written again.

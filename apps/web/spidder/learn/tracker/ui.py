@@ -6,12 +6,10 @@ from spidder import component, div, h2, p, span
 @component
 def Panel(title: str, subtitle: str, children=None):
     return div(
+        h2(title, className="text-lg font-semibold text-white"),
+        p(subtitle, className="text-xs text-zinc-400"),
+        div(children, className="mt-4 flex flex-col gap-3"),
         className="w-[22rem] max-w-full rounded-2xl border border-white/10 bg-zinc-900 p-5",
-        children=[
-            h2(title, className="text-lg font-semibold text-white"),
-            p(subtitle, className="text-xs text-zinc-400"),
-            div(children, className="mt-4 flex flex-col gap-3"),
-        ],
     )
 
 

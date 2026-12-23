@@ -17,21 +17,17 @@ def Badge(label: str, done: bool):
 @component
 def TaskRow(task: dict, on_toggle: Callable[[int], None]):
     return li(
-        className="flex items-center justify-between gap-4 rounded-lg border border-white/10 px-3 py-2 text-sm",
-        children=[
-            span(task["text"], className="text-zinc-500 line-through" if task["done"] else "text-zinc-200"),
-            div(
-                className="flex items-center gap-3",
-                children=[
-                    Badge("done" if task["done"] else "open", task["done"]),
-                    button(
-                        "Toggle",
-                        className="text-xs text-zinc-400 underline hover:text-white",
-                        on_click=lambda: on_toggle(task["id"]),
-                    ),
-                ],
+        span(task["text"], className="text-zinc-500 line-through" if task["done"] else "text-zinc-200"),
+        div(
+            Badge("done" if task["done"] else "open", task["done"]),
+            button(
+                "Toggle",
+                className="text-xs text-zinc-400 underline hover:text-white",
+                on_click=lambda: on_toggle(task["id"]),
             ),
-        ],
+            className="flex items-center gap-3",
+        ),
+        className="flex items-center justify-between gap-4 rounded-lg border border-white/10 px-3 py-2 text-sm",
     )
 
 
@@ -44,8 +40,7 @@ def Tasks():
     ])
 
     return ul(
-        className="flex w-80 max-w-full flex-col gap-2",
-        children=[
+        [
             TaskRow(
                 task,
                 key=task["id"],
@@ -55,4 +50,5 @@ def Tasks():
             )
             for task in tasks
         ],
+        className="flex w-80 max-w-full flex-col gap-2",
     )

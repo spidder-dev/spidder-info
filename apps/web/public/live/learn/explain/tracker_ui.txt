@@ -2,15 +2,15 @@ ui.py
 
 Panel (line 7)
   title  prop, line 7
-    → text in <h2>                             line 11
+    → text in <h2>                             line 9
   subtitle  prop, line 7
-    → text in <p>                              line 12
+    → text in <p>                              line 10
 
-Streak (line 19)
-  days  prop, line 19
-    → text in <span>                           line 20
-  done  prop, line 19
-    → class of <span>                          line 20
+Streak (line 17)
+  days  prop, line 17
+    → text in <span>                           line 18
+  done  prop, line 17
+    → class of <span>                          line 18
 
 2 components · 4 live values · 4 wires
 4 elements and 0 text nodes are built once and never written again.
