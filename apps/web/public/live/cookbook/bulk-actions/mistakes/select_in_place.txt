@@ -1,4 +1,4 @@
-error: `selected.add()` changes `selected`, which this function did not make: Python would change the caller's value too, and spidder never changes a live value in place. Change a copy: `mine = set(selected)`
+error: `selected.add(...)` changes the value in place, so the UI never hears about it. Build a new value and pass it to the setter instead: `set_selected(selected | {item})`
   --> select_in_place.py:12:13
    |
 12 |             selected.add(id)

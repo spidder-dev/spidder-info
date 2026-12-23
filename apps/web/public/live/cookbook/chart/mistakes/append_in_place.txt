@@ -1,4 +1,4 @@
-error: `labels.append()` changes `labels`, which this function did not make: Python would change the caller's value too, and spidder never changes a live value in place. Change a copy: `mine = list(labels)`
+error: `labels.append(...)` changes the value in place, so the UI never hears about it. Build a new value and pass it to the setter instead: `set_labels(labels + [item])`
   --> append_in_place.py:18:9
    |
 18 |         labels.append("Thu")

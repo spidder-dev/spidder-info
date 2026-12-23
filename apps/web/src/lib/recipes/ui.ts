@@ -294,7 +294,7 @@ Button("Close", on_click=lambda: close({"ids": sorted(selected)}), loading=closi
     pitfalls: [
       {
         title: "Adding to the set you have",
-        text: "`selected.add(id)` changes the set the page is showing, so nothing would know to update. The compiler refuses it and says to change a copy; `selected | {id}` is that copy in one step.",
+        text: "`selected.add(id)` changes the set the page is showing, so nothing would know to update. The compiler refuses it and says to build a new value and pass it to the setter; `selected | {id}` is that value in one step.",
         mistake: "select_in_place",
         fix: `set_selected(selected | {id} if on else selected - {id})`,
       },

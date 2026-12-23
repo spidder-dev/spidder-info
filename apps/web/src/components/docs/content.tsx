@@ -2130,9 +2130,12 @@ Card(
                 </P>
                 <CodeBlock
                   lang="python"
-                  code={`@component
+                  code={`GAP = {"sm": "gap-2", "md": "gap-4", "lg": "gap-6"}
+
+
+@component
 def Stack(*items, children=None, gap: str = "md"):
-    return div(items, children, className=f"flex flex-col gap-{gap}")
+    return div(items, children, className="flex flex-col " + GAP[gap])
 
 
 Stack(p("a"), p("b"), gap="lg")      # by position
