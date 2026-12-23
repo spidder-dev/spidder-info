@@ -395,7 +395,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
       'Screen readers hear each row\'s place, "37 of 5,000", and the list\'s `label`. The list takes the focus, with the accent ring, so the arrow keys, Page Up, Page Down, Home and End scroll it.',
       "Only the rows in view are on the page, so find in page (Ctrl+F) finds only those, and a pre-rendered page holds the first screenful. For a list that must be searchable by the browser, or read in full without the app, use a plain list or `Table` with `page_size`.",
       "Every row is the same height. Text that might wrap needs `truncate`, or a `row_height` with room for it.",
-      'Test it with `scroll(box, 400)` from `spidder.testing`, which scrolls the list as a person would, so its rows change.',
+      'Test it with `scroll(box, 400)` from `spidder.testing`, which scrolls the list as a person would, so its rows change. In a test from spidder-ui 0.11.1, built in from spidder 0.20.7: before it, the list took its scrolling from Tailwind classes, which a test\'s page doesn\'t have.',
       "Needs spidder 0.20.2 and spidder-ui 0.10.0 (`pip install -U spidder spidder-ui`); spidder 0.20.3 has it built in.",
     ],
   },

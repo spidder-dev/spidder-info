@@ -1,6 +1,6 @@
-from spidder.testing import fill, render
+from spidder.testing import fill, render, scroll
 
-from app import Directory
+from app import PEOPLE, Directory
 
 
 def rows(screen):
@@ -16,6 +16,15 @@ def test_builds_only_the_rows_in_view():
     assert "Ada Lovelace" in first.text
     # Each row says where it is in the whole list, for screen readers.
     assert first.attr("aria-posinset") == "1" and first.attr("aria-setsize") == "5000"
+
+
+def test_scrolling_builds_the_rows_it_reaches():
+    screen = render(Directory())
+    scroll(screen.find(role="list", name="Team"), 4000 * 56)
+    assert any(PEOPLE[4000]["name"] in row for row in rows(screen))
+    assert not any("Ada Lovelace" in row for row in rows(screen))
+    # Still a screenful, now around person 4,000.
+    assert len(rows(screen)) < 20
 
 
 def test_search_narrows_and_counts():

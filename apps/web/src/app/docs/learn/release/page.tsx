@@ -208,12 +208,22 @@ compiled app.py -> dist/release/app.js (release, ${sizes.tracker.releaseRaw} byt
             rows={[
               [<C key="a">app.js</C>, "The release bundle, exactly as in the steps above"],
               [<C key="a">styles.css</C>, "The CSS for the Tailwind classes your files use, and no others"],
-              [<C key="a">index.html</C>, "A page that loads both and mounts your app"],
+              [<C key="a">index.html</C>, <>A page that loads both and mounts your app, or holds both when it&apos;s small, as the last line above says</>],
               [<>anything in <C key="a">public/</C></>, "Images and other files, copied as they are"],
             ]}
           />
-          <P>The page is short enough to read whole. It mounts the entry file&apos;s last component:</P>
-          <CodeBlock lang="tsx" title="dist/index.html" code={indexHtml.trimEnd()} />
+          <P>
+            Built with <C>--no-inline</C>, which keeps the two files apart, the page is short enough to read whole. It
+            mounts the entry file&apos;s last component:
+          </P>
+          <CodeBlock lang="tsx" title="dist/index.html, built with --no-inline" code={indexHtml.trimEnd()} />
+          <P>
+            As built above, the tracker&apos;s page stays under 14 KB gzipped with <C>styles.css</C> and{" "}
+            <C>app.js</C> written into it, about what a server sends before it waits to hear back, so the build writes
+            them in: a <C>&lt;style&gt;</C> in place of the stylesheet&apos;s link, and the bundle in the last script.
+            A phone then has the whole app after one round trip instead of three. A bigger page keeps the files apart,
+            and the files are written either way (from 0.20.7).
+          </P>
         </Step>
         <Step n={3} title="Where the CSS comes from">
           <P>

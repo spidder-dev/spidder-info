@@ -184,7 +184,10 @@ mkdir -p "$build"
 scratch="$(mktemp -d)"
 cp -r "$here/spidder/learn/tracker/." "$scratch/"
 (cd "$scratch" && "$repo/target/debug/spidder" build app.py) >"$build/tracker.txt"
-cp "$scratch/dist/index.html" "$build/index.html.txt"
+# The page the chapter reads whole is built with --no-inline, which keeps styles.css and app.js apart: as built above,
+# a page this small holds them both (from 0.20.7), and would be mostly minified CSS and code.
+(cd "$scratch" && "$repo/target/debug/spidder" build app.py --no-inline --out-dir apart >/dev/null)
+cp "$scratch/apart/index.html" "$build/index.html.txt"
 rm -rf "$scratch"
 
 # The pages chapter's apps, each built as a site in a folder of its own, the way `spidder build --base` makes one. They
@@ -199,11 +202,14 @@ for app in pages_first pages_hello pages pages_errors pages_url; do
   cp "$here/spidder/learn/$app.py" "$scratch/"
   (cd "$scratch" && "$repo/target/debug/spidder" build "$app.py" --base "/live/learn/$app/" --host cloudflare) \
     >"$build/$app.txt"
+  # The page shown in the chapter, with its files apart, as above. The demo itself is the build as it is.
+  (cd "$scratch" && "$repo/target/debug/spidder" build "$app.py" --base "/live/learn/$app/" --host cloudflare \
+    --no-inline --out-dir apart >/dev/null)
+  cp "$scratch/apart/index.html" "$build/$app-index.html.txt"
   cp -r "$scratch/dist" "$dir"
   # The list of the files the build wrote, for the next build to remove: this folder is made anew each time.
   rm -f "$dir/.spidder-files"
   rm -rf "$scratch"
-  cp "$dir/index.html" "$build/$app-index.html.txt"
   python3 - "$dir/index.html" "$dir/frame.html" "/live/learn/$app" <<'PY'
 import sys
 page = open(sys.argv[1]).read()

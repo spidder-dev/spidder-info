@@ -8,17 +8,17 @@ export const site = {
   /** Where the site is served. Links shared elsewhere, the sitemap and robots.txt are made from it. */
   url: "https://spidder.in",
   /** The version on PyPI. */
-  version: "0.20.6",
+  version: "0.20.7",
   /** The next release: what is on the compiler's main line but not on PyPI yet. */
-  nextVersion: "0.20.6",
+  nextVersion: "0.20.7",
   /**
    * The chip above the landing page's headline: what the version above
    * shipped. Change it with the version, or it goes on naming an old one.
    */
   latest: {
-    short: "Page, and content by position",
-    long: "Page: a whole page that looks finished with no classes, and components that take their content by position",
-    href: "/changelog/0.20.6",
+    short: "One round trip for small pages",
+    long: "A small page holds its stylesheet and code, so a phone has the app after one round trip",
+    href: "/changelog/0.20.7",
   },
   install: "pip install spidder",
   pypi: "https://pypi.org/project/spidder/",
