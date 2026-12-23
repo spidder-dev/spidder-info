@@ -4,6 +4,172 @@ What changed in each release of spidder on
 [PyPI](https://pypi.org/project/spidder/). Install or upgrade with
 `pip install -U spidder`.
 
+## Unreleased
+
+### Changed
+
+- **The README's first example and the app `spidder new` makes use the
+  short form** (#261): children straight in the brackets,
+  `div(h1(...), button(...))`, with `className=` last. The README's
+  counter is 8 lines instead of 15, then shown again with classes. The
+  new app's welcome page and counter look exactly as before; the
+  counter's code it shows is the short form too.
+
+## 0.20.4
+
+Components take their content by position, as plain elements do:
+`Card("Plan", p("a"), p("b"))`, with a `*children` parameter. The first
+step to short apps that look finished; spidder-ui's components and a
+`Page` come next. And two errors that say what Python would: a
+parameter named twice, and a list spread into children.
+
+### Added
+
+- **Components take children by position** (#255). A `*` parameter such
+  as `*children` takes the call's extra positional arguments, as in
+  Python, and holds elements and text like `children`:
+  `def Card(title: str, *children)` is called as
+  `Card("Plan", p("Up to 5 people"), p("Email support"))`, the short form
+  plain elements already had. A component can declare both,
+  `def Stack(*items, children=None, gap="md")`, so `Stack(p("a"), p("b"))`
+  and `Stack(children=[...])` both work and both stay valid Python for
+  editors; the content by position comes first. As in Python,
+  `children=` can't fill a `*children` parameter: the error says to pass
+  them by position. `**kwargs` and `/` are still not supported in a
+  component's signature.
+
+### Fixed
+
+- **A parameter named twice is a compile error**, as Python's "duplicate
+  argument" is (#257). `def Stack(*children, children=None)` compiled
+  before; now the error points at the second `children` and says to name
+  the `*` parameter differently: `*items, children=None`. The same goes
+  for a helper or a method, `def shout(text, text)`.
+- **A list spread into children says to pass the list itself** (#257).
+  `ul(*[li(n) for n in names])`, or `Card("T", *rows)` for a component
+  with `*children`, got the general "spread a list inside a list"; now it
+  says to drop the `*`: the list itself places each of its elements, in
+  order.
+
+## 0.20.3
+
+`VirtualList` built in: spidder-ui 0.10.0, a long list that builds only
+the rows in view. And three errors that now say what happened at
+compile time, or work: a class from `@js`, `preview()` given every file,
+and a callback prop given a call.
+
+### Changed
+
+- **The built-in `spidder.ui` is spidder-ui 0.10.0**, and spidder needs
+  `spidder-ui>=0.10.0` (#250). It brings `VirtualList`: a long list that
+  builds only the rows in view, so 5,000 rows cost what a screenful
+  does. On a phone, the benchmark's 5,000-person list is usable in 1.0 s
+  with it, against 2.2 s as a plain list. It reads `on_scroll`'s value,
+  which came in 0.20.2.
+
+### Fixed
+
+- **A JavaScript class from `@js` is made with `new`** (#247). Calling
+  Chart.js's `Chart` or Leaflet's `Map` from Python failed with "Class
+  constructor cannot be invoked without 'new'"; calling a class now
+  makes an object, as in Python, and a function is called as before.
+- **`preview(files)`, given every file an input picked, fails to
+  compile** (#244), showing `preview(files[0])`, and a preview for each
+  file. It compiled, then raised `TypeError` once a file was picked.
+- **A callback prop given a call says what happened** (#249):
+  `Button("Back", on_click=go(step - 1))` calls `go` once, while the
+  page is built, so the error says to wrap it in a lambda or call it in
+  a `def`, as an element's event does. The general message lists a
+  `def` of the component's too.
+- **A `def` handler that changes a state in place says to call the
+  setter** (#251). `lines.append(3)` in a `def` handler, on the
+  component's state, now gets the words a lambda gets: build a new value
+  and pass it to the setter. So do `draft[key] = value`,
+  `draft[key] += value`, `del draft[key]` and `random.shuffle(rows)`,
+  each with the new value to pass.
+
+## 0.20.2
+
+Pages pre-rendered by default, keeping what a visitor types before the
+code loads; `spidder preview`, to try a build as a host serves it;
+`on_scroll` that gives the scroll position, for lists that build only
+the rows in view (spidder-ui's coming `VirtualList`); and two new checks
+for state in handlers.
+
+### Added
+
+- **`spidder preview`** (#240) serves the built folder the way a host
+  serves it: text files gzipped to a browser that accepts it, the app at
+  its `--base` folder, a page's own HTML at its path and the app's page at
+  any other. A plain file server such as `python3 -m http.server` sends
+  files as they are, often several times larger, so a build looked slower
+  there than on a host. It answers `Range` requests as hosts do (#241), so
+  a video can be seeked. The README's tip to use one is gone.
+- **`spidder build --precompress`** (#240), or `precompress = true`,
+  writes a gzipped copy beside each text file (`app.js.gz`), for a server
+  that sends such copies as they are, such as nginx with `gzip_static on`.
+  Off by default: the hosts `--host` names compress by themselves.
+- **`on_scroll` gives how far the element is scrolled** (#245), in pixels
+  (its `scrollTop`), as `on_timeupdate` gives a video's time: a list that
+  shows only the rows in view works out which those are from it. It gave
+  nothing before.
+- **`scroll(box, 400)` in `spidder.testing`** (#245) scrolls an element
+  that scrolls, as a person would, so a test can check what its
+  `on_scroll` does. The handler hears it once, as in a browser; past the
+  bottom it stops there; a box already there hears nothing; an element
+  with nothing to scroll fails the test, saying so.
+- **A warning when a handler reads a state after calling its setter**
+  (#242). A state is live, so after `set_count(count + 1)` the next read of
+  `count` gives the new value, where a Python name would still hold the
+  old one. `spidder check`, `spidder dev` and the editor say so
+  (`read-after-set`), and how to keep the old value.
+
+### Changed
+
+- **Pages are pre-rendered by default** (#239). `spidder build` and
+  `spidder deploy` write each page's HTML, made in a browser on your
+  machine, whenever they find one, as `--prerender` did: a visitor sees the
+  page before the JavaScript loads, and search engines and link previews
+  read it. Without a browser, the build says so in one line and goes on as
+  before. `--no-prerender`, or `prerender = false` under `[tool.spidder]`,
+  turns it off; `--prerender`, or `prerender = true`, makes a build without
+  a browser fail, and any other value is warned about. A build now takes
+  longer by the time the browser takes, which its last line says; a browser
+  that is installed but can't run is noticed at once, not after 60 seconds.
+  **Every build now runs the app in a browser**: code that runs when a page
+  shows, such as `on_mount`, a `fetch` from another site or an analytics
+  call, runs on each build, and what it fetched then is in the saved HTML
+  until the script loads. `--no-prerender` stops that.
+- **`step += 1` on a state in a handler fails to compile** (#243), naming
+  the setter to call: `set_step(step + 1)`. As Python scopes it, it made
+  `step` a local of the function, so the handler failed with
+  `UnboundLocalError` when it ran.
+- **The gzipped sizes a build lists are measured by spidder itself**
+  (#240), so they show on Windows too, which has no `gzip` program to
+  measure with.
+
+### Fixed
+
+- **What a visitor types into a pre-rendered page before its code loads is
+  kept** (#239). The app replaced the page's inputs with its own, empty
+  ones, so a search typed early was lost. Now each value, tick and choice
+  (of radios, the one picked) goes into the app's matching input as if
+  typed there, so its `on_input` or `on_change` runs, and the focus and the
+  cursor stay where they were. Inputs that show later, as with `--split`,
+  are matched as they show.
+- **A pre-rendered input shows the app's value** (#239). A value, tick or
+  choice set from state was missing from the saved HTML: a `select` showed
+  its first option until the app loaded.
+- **A video in `public/` can be seeked under `spidder dev`** (#241). Its
+  files were always sent whole, with `200`, and Chrome treats a video whose
+  server ignores `Range` as one that can't be seeked: setting
+  `currentTime` left it at 0. A `Range` request now gets `206` and just
+  those bytes (`416` past the end), as on a host. `spidder test` serves
+  `public/` the same way.
+- **Captions, audio and fonts have their content types** (#241): `.vtt`,
+  `.ogg`, `.wav`, `.m4a`, `.ttf` and `.otf` were sent as
+  `application/octet-stream`.
+
 ## 0.20.1
 
 A real page title and description for built apps, and spidder-ui 0.9.2

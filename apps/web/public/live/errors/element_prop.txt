@@ -1,4 +1,4 @@
-error: `body` takes a value, not elements. Only a parameter named `children` can hold elements
+error: `body` takes a value, not elements. Only a parameter named `children`, or a `*` parameter such as `*children`, can hold elements
   --> element_prop.py:11:33
    |
 11 |     return Card("Welcome", body=p("Hello"))
