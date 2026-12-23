@@ -15,18 +15,13 @@ def TabsDemo():
     return div(
         className="flex w-[24rem] max-w-full flex-col gap-6",
         children=[
+            Tabs(["Overview", "Activity", "Settings"], tab, set_tab, p(TEXT[tab], className="text-sm text-zinc-700")),
             Tabs(
                 ["Overview", "Activity", "Settings"],
-                selected=tab,
-                on_select=set_tab,
-                children=[p(TEXT[tab], className="text-sm text-zinc-700")],
-            ),
-            Tabs(
-                ["Overview", "Activity", "Settings"],
-                selected=tab,
-                on_select=set_tab,
+                tab,
+                set_tab,
+                p(TEXT[tab], className="text-sm text-zinc-700"),
                 variant="underline",
-                children=[p(TEXT[tab], className="text-sm text-zinc-700")],
             ),
         ],
     )

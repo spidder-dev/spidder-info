@@ -18,36 +18,34 @@ def Habits():
     return Panel(
         "Today",
         f"{len([h for h in habits if h['done']])} of {len(habits)} habits done",
-        children=[
-            div(
-                button(
-                    "Show remaining" if show_all else "Show all",
-                    className="rounded-lg border border-white/15 px-3 py-1.5 text-zinc-300",
-                    on_click=lambda: set_show_all(not show_all),
-                ),
-                button(
-                    "New day",
-                    className="rounded-lg border border-white/15 px-3 py-1.5 text-zinc-300",
-                    on_click=lambda: set_habits([{**h, "done": False} for h in habits]),
-                ),
-                className="flex gap-2 text-xs",
+        div(
+            button(
+                "Show remaining" if show_all else "Show all",
+                className="rounded-lg border border-white/15 px-3 py-1.5 text-zinc-300",
+                on_click=lambda: set_show_all(not show_all),
             ),
-            ul(
-                [
-                    HabitRow(
-                        h,
-                        key=h["id"],
-                        on_check=lambda id: set_habits(
-                            [{**x, "done": True, "streak": x["streak"] + 1} if x["id"] == id else x for x in habits]
-                        ),
-                    )
-                    for h in habits
-                    if show_all or not h["done"]
-                ],
-                className="flex flex-col gap-1.5",
+            button(
+                "New day",
+                className="rounded-lg border border-white/15 px-3 py-1.5 text-zinc-300",
+                on_click=lambda: set_habits([{**h, "done": False} for h in habits]),
             ),
-            p("Everything is done. See you tomorrow.", className="text-sm text-emerald-300")
-            if not [h for h in habits if not h["done"]]
-            else None,
-        ],
+            className="flex gap-2 text-xs",
+        ),
+        ul(
+            [
+                HabitRow(
+                    h,
+                    key=h["id"],
+                    on_check=lambda id: set_habits(
+                        [{**x, "done": True, "streak": x["streak"] + 1} if x["id"] == id else x for x in habits]
+                    ),
+                )
+                for h in habits
+                if show_all or not h["done"]
+            ],
+            className="flex flex-col gap-1.5",
+        ),
+        p("Everything is done. See you tomorrow.", className="text-sm text-emerald-300")
+        if not [h for h in habits if not h["done"]]
+        else None,
     )

@@ -419,10 +419,11 @@ def App():
         ),
         Drawer(
             "Orbit",
-            on_close=lambda: set_drawer(False),
+            lambda: set_drawer(False),
+            div(SideNav(on_go=lambda: set_drawer(False)), className="-mx-2.5 flex-1"),
+            Me(),
             side="left",
             size="sm",
-            children=[div(SideNav(on_go=lambda: set_drawer(False)), className="-mx-2.5 flex-1"), Me()],
         )
         if drawer
         else None,

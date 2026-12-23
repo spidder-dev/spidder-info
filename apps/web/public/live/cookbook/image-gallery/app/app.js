@@ -758,6 +758,7 @@ return __el1;
 function Dialog(__props={}){
 const title=__props.title;
 const on_close=__props.on_close;
+const content=__props.content??null;
 const children=__props.children??null;
 const description=__props.description??(()=>"");
 const size=__props.size??(()=>"md");
@@ -823,8 +824,10 @@ __el15.appendChild(__c16);
 __el4.appendChild(__el15);
 const __el17=document.createElement("div");
 __el17.className="text-sm text-zinc-700";
-const __slot18=children?children():document.createDocumentFragment();
+const __slot18=content?content():document.createDocumentFragment();
 __el17.appendChild(__slot18);
+const __slot19=children?children():document.createDocumentFragment();
+__el17.appendChild(__slot19);
 __el4.appendChild(__el17);
 __el3.appendChild(__el4);
 __el1.appendChild(__el3);
@@ -958,7 +961,7 @@ return __el4;
 __el2.appendChild(__list3);
 __el1.appendChild(__el2);
 const __show9=__rt.when(()=>(showing.get()>=0),()=>{
-const __c10=Dialog({title:()=>__rt.pyKey(__rt.pyAt(PHOTOS,showing.get()),"title"),on_close:()=>set_showing(-1),children:()=>{
+const __c10=Dialog({title:()=>__rt.pyKey(__rt.pyAt(PHOTOS,showing.get()),"title"),on_close:()=>set_showing(-1),content:()=>{
 const __frag11=document.createDocumentFragment();
 const __el12=document.createElement("div");
 const __list13=__rt.each(()=>[__rt.pyAt(PHOTOS,showing.get())],(photo)=>__rt.pyKey(photo,"id"),(photo)=>{

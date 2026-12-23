@@ -9,17 +9,12 @@ def AlertDemo():
     return div(
         className="flex w-[26rem] max-w-full flex-col gap-3",
         children=[
-            Alert("Heads up", children=p("A new version is available.")),
-            Alert(
-                "Saved",
-                tone="success",
-                on_close=lambda: set_saved(False),
-                children=p("Your changes are live."),
-            )
+            Alert("Heads up", p("A new version is available.")),
+            Alert("Saved", p("Your changes are live."), tone="success", on_close=lambda: set_saved(False))
             if saved
             else None,
             Button("Show it again", variant="ghost", on_click=lambda: set_saved(True)) if not saved else None,
-            Alert("Storage almost full", tone="warning", children=p("You have used 90% of your space.")),
-            Alert("Payment failed", tone="error", children=p("Check your card details.")),
+            Alert("Storage almost full", p("You have used 90% of your space."), tone="warning"),
+            Alert("Payment failed", p("Check your card details."), tone="error"),
         ],
     )

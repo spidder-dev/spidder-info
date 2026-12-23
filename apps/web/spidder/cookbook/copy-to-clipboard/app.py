@@ -89,16 +89,14 @@ def KeyRow(key_info: dict, copied: bool, refused: bool, on_copy: Callable[[dict]
         div(
             Alert(
                 "Your browser didn't let the page copy",
-                children=[
-                    p("Select the key below and press Ctrl+C, or ⌘C on a Mac."),
-                    input(
-                        value=key_info["value"],
-                        readonly=True,
-                        aria_label=f"{key_info['name']} key",
-                        className="mt-2 w-full rounded-md bg-white px-2.5 py-1.5 font-mono text-[13px] text-zinc-900 "
-                        "ring-1 ring-zinc-950/10 focus-visible:outline-2 focus-visible:outline-zinc-900",
-                    ),
-                ],
+                p("Select the key below and press Ctrl+C, or ⌘C on a Mac."),
+                input(
+                    value=key_info["value"],
+                    readonly=True,
+                    aria_label=f"{key_info['name']} key",
+                    className="mt-2 w-full rounded-md bg-white px-2.5 py-1.5 font-mono text-[13px] text-zinc-900 "
+                    "ring-1 ring-zinc-950/10 focus-visible:outline-2 focus-visible:outline-zinc-900",
+                ),
                 tone="warning",
             )
             if refused

@@ -47,63 +47,57 @@ def amount(line: dict) -> float:
 def Line(line: dict, n: int, flagged: bool, only: bool, on_change, on_remove, ids: str):
     """One line of the invoice: what it is, how many, the price of one, and what they come to."""
     return div(
+        div(
+            input(
+                id=f"{ids}-item-{line['id']}",
+                value=line["item"],
+                on_input=lambda text: on_change(line["id"], "item", text),
+                placeholder="What it is for",
+                aria_label=f"Line {n}, description",
+                aria_invalid="true" if flagged else None,
+                className=CELL + (" ring-red-300 focus:ring-red-500" if flagged else ""),
+            ),
+            className="col-span-4 sm:col-span-1",
+        ),
+        input(
+            value=line["qty"],
+            on_input=lambda text: on_change(line["id"], "qty", text),
+            inputmode="decimal",
+            aria_label=f"Line {n}, quantity",
+            className=CELL + " text-right tabular-nums",
+        ),
+        input(
+            value=line["price"],
+            on_input=lambda text: on_change(line["id"], "price", text),
+            inputmode="decimal",
+            aria_label=f"Line {n}, price of one",
+            className=CELL + " text-right tabular-nums",
+        ),
+        p(
+            money(amount(line)),
+            className="text-right text-sm font-medium tabular-nums text-zinc-950",
+        ),
+        button(
+            Icon("trash", size="sm"),
+            type="button",
+            aria_label=f"Remove line {n}",
+            disabled=only,
+            on_click=lambda: on_remove(line["id"]),
+            className="grid size-9 place-items-center justify-self-end rounded-md text-zinc-400 transition hover:bg-zinc-100 "
+            "hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-zinc-900 disabled:pointer-events-none disabled:opacity-30",
+        ),
         role="group",
         aria_label=f"Line {n}",
         className=ROW + " border-b border-zinc-100 py-3 sm:py-2",
-        children=[
-            div(
-                className="col-span-4 sm:col-span-1",
-                children=[
-                    input(
-                        id=f"{ids}-item-{line['id']}",
-                        value=line["item"],
-                        on_input=lambda text: on_change(line["id"], "item", text),
-                        placeholder="What it is for",
-                        aria_label=f"Line {n}, description",
-                        aria_invalid="true" if flagged else None,
-                        className=CELL + (" ring-red-300 focus:ring-red-500" if flagged else ""),
-                    ),
-                ],
-            ),
-            input(
-                value=line["qty"],
-                on_input=lambda text: on_change(line["id"], "qty", text),
-                inputmode="decimal",
-                aria_label=f"Line {n}, quantity",
-                className=CELL + " text-right tabular-nums",
-            ),
-            input(
-                value=line["price"],
-                on_input=lambda text: on_change(line["id"], "price", text),
-                inputmode="decimal",
-                aria_label=f"Line {n}, price of one",
-                className=CELL + " text-right tabular-nums",
-            ),
-            p(
-                money(amount(line)),
-                className="text-right text-sm font-medium tabular-nums text-zinc-950",
-            ),
-            button(
-                type="button",
-                aria_label=f"Remove line {n}",
-                disabled=only,
-                on_click=lambda: on_remove(line["id"]),
-                className="grid size-9 place-items-center justify-self-end rounded-md text-zinc-400 transition hover:bg-zinc-100 "
-                "hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-zinc-900 disabled:pointer-events-none disabled:opacity-30",
-                children=[Icon("trash", size="sm")],
-            ),
-        ],
     )
 
 
 @component
 def Total(term: str, value: str, strong: bool = False):
     return div(
+        span(term, className="font-medium text-zinc-950" if strong else "text-zinc-500"),
+        span(value, className="tabular-nums " + ("font-semibold text-zinc-950" if strong else "text-zinc-700")),
         className="flex items-center justify-between gap-8 " + ("border-t border-zinc-200 pt-3 text-base" if strong else "text-sm"),
-        children=[
-            span(term, className="font-medium text-zinc-950" if strong else "text-zinc-500"),
-            span(value, className="tabular-nums " + ("font-semibold text-zinc-950" if strong else "text-zinc-700")),
-        ],
     )
 
 
@@ -143,85 +137,69 @@ def Invoice():
 
     # A div, not a form: Enter in a box shouldn't send the whole invoice.
     return div(
+        div(
+            div(
+                div(
+                    h1("Invoice INV-0042", className="text-lg font-semibold tracking-tight text-zinc-950"),
+                    Badge("Sent" if sent else "Draft", tone="green" if sent else "slate"),
+                    className="flex items-center gap-2",
+                ),
+                p("Northwind Traders · Due 31 January", className="mt-0.5 text-sm text-zinc-500"),
+            ),
+            p(
+                span("Amount due", className="block text-xs text-zinc-500"),
+                span(money(subtotal + tax), className="block text-lg font-semibold tabular-nums text-zinc-950"),
+                className="sm:text-right",
+            ),
+            className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-100 px-5 py-5 sm:px-7",
+        ),
+        div(
+            # Column headings for the eye; each box has its own label for a screen reader.
+            div(
+                span("Description", className="hidden sm:block"),
+                span("Qty", className="sm:text-right"),
+                span("Price", className="sm:text-right"),
+                span("Amount", className="text-right"),
+                span(""),
+                aria_hidden="true",
+                className=ROW + " border-b border-zinc-100 pt-4 pb-2 text-xs font-medium text-zinc-500",
+            ),
+            div(
+                [
+                    Line(line, n + 1, tried and line["id"] in blank, len(lines) == 1, on_change=change, on_remove=remove, ids=ids, key=line["id"])
+                    for n, line in enumerate(lines)
+                ],
+            ),
+            div(
+                button(
+                    Icon("plus", size="sm"),
+                    span("Add line"),
+                    id=f"{ids}-add",
+                    type="button",
+                    on_click=add,
+                    className="inline-flex items-center gap-1.5 self-start rounded-md px-2 py-1.5 text-sm font-medium text-zinc-700 "
+                    "transition hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-zinc-900",
+                ),
+                div(
+                    Total("Subtotal", money(subtotal)),
+                    Total(f"Tax ({round(TAX * 100)}%)", money(tax)),
+                    Total("Total", money(subtotal + tax), strong=True),
+                    className="flex flex-col gap-2 sm:w-64",
+                ),
+                className="flex flex-col-reverse gap-5 py-5 sm:flex-row sm:items-start sm:justify-between",
+            ),
+            className="px-5 sm:px-7",
+        ),
+        div(
+            p(
+                f"{len(blank)} line needs a description." if len(blank) == 1 else f"{len(blank)} lines need a description.",
+                role="alert",
+                className="flex items-center gap-1.5 text-sm font-medium text-red-600",
+            )
+            if tried and blank
+            else p(f"{len(lines)} line" if len(lines) == 1 else f"{len(lines)} lines", className="text-sm text-zinc-500"),
+            Button("Sent to Northwind" if sent else "Send invoice", on_click=send, icon="check" if sent else "mail", variant="secondary" if sent else "primary"),
+            className="flex flex-col gap-3 rounded-b-2xl border-t border-zinc-100 bg-zinc-50/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7",
+        ),
         className="w-full max-w-2xl rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
-        children=[
-            div(
-                className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-100 px-5 py-5 sm:px-7",
-                children=[
-                    div(
-                        children=[
-                            div(
-                                className="flex items-center gap-2",
-                                children=[
-                                    h1("Invoice INV-0042", className="text-lg font-semibold tracking-tight text-zinc-950"),
-                                    Badge("Sent" if sent else "Draft", tone="green" if sent else "slate"),
-                                ],
-                            ),
-                            p("Northwind Traders · Due 31 January", className="mt-0.5 text-sm text-zinc-500"),
-                        ]
-                    ),
-                    p(
-                        children=[span("Amount due", className="block text-xs text-zinc-500"), span(money(subtotal + tax), className="block text-lg font-semibold tabular-nums text-zinc-950")],
-                        className="sm:text-right",
-                    ),
-                ],
-            ),
-            div(
-                className="px-5 sm:px-7",
-                children=[
-                    # Column headings for the eye; each box has its own label for a screen reader.
-                    div(
-                        aria_hidden="true",
-                        className=ROW + " border-b border-zinc-100 pt-4 pb-2 text-xs font-medium text-zinc-500",
-                        children=[
-                            span("Description", className="hidden sm:block"),
-                            span("Qty", className="sm:text-right"),
-                            span("Price", className="sm:text-right"),
-                            span("Amount", className="text-right"),
-                            span(""),
-                        ],
-                    ),
-                    div(
-                        children=[
-                            Line(line, n + 1, tried and line["id"] in blank, len(lines) == 1, on_change=change, on_remove=remove, ids=ids, key=line["id"])
-                            for n, line in enumerate(lines)
-                        ]
-                    ),
-                    div(
-                        className="flex flex-col-reverse gap-5 py-5 sm:flex-row sm:items-start sm:justify-between",
-                        children=[
-                            button(
-                                id=f"{ids}-add",
-                                type="button",
-                                on_click=add,
-                                className="inline-flex items-center gap-1.5 self-start rounded-md px-2 py-1.5 text-sm font-medium text-zinc-700 "
-                                "transition hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-zinc-900",
-                                children=[Icon("plus", size="sm"), span("Add line")],
-                            ),
-                            div(
-                                className="flex flex-col gap-2 sm:w-64",
-                                children=[
-                                    Total("Subtotal", money(subtotal)),
-                                    Total(f"Tax ({round(TAX * 100)}%)", money(tax)),
-                                    Total("Total", money(subtotal + tax), strong=True),
-                                ],
-                            ),
-                        ],
-                    ),
-                ],
-            ),
-            div(
-                className="flex flex-col gap-3 rounded-b-2xl border-t border-zinc-100 bg-zinc-50/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7",
-                children=[
-                    p(
-                        f"{len(blank)} line needs a description." if len(blank) == 1 else f"{len(blank)} lines need a description.",
-                        role="alert",
-                        className="flex items-center gap-1.5 text-sm font-medium text-red-600",
-                    )
-                    if tried and blank
-                    else p(f"{len(lines)} line" if len(lines) == 1 else f"{len(lines)} lines", className="text-sm text-zinc-500"),
-                    Button("Sent to Northwind" if sent else "Send invoice", on_click=send, icon="check" if sent else "mail", variant="secondary" if sent else "primary"),
-                ],
-            ),
-        ],
     )

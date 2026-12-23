@@ -8,7 +8,7 @@ export function AlertDemo() {
 
   const __el1 = document.createElement("div");
   __el1.className = "flex w-[26rem] max-w-full flex-col gap-3";
-  const __c2 = Alert({ title: () => "Heads up", children: () => {
+  const __c2 = Alert({ title: () => "Heads up", content: () => {
     const __el3 = document.createElement("p");
     const __txt4 = document.createTextNode("A new version is available.");
     __el3.appendChild(__txt4);
@@ -16,7 +16,7 @@ export function AlertDemo() {
   } });
   __el1.appendChild(__c2);
   const __show5 = __rt.when(() => saved.get(), () => {
-    const __c6 = Alert({ title: () => "Saved", children: () => {
+    const __c6 = Alert({ title: () => "Saved", content: () => {
       const __el7 = document.createElement("p");
       const __txt8 = document.createTextNode("Your changes are live.");
       __el7.appendChild(__txt8);
@@ -30,14 +30,14 @@ export function AlertDemo() {
     return __c10;
   }, null);
   __el1.appendChild(__show9);
-  const __c11 = Alert({ title: () => "Storage almost full", children: () => {
+  const __c11 = Alert({ title: () => "Storage almost full", content: () => {
     const __el12 = document.createElement("p");
     const __txt13 = document.createTextNode("You have used 90% of your space.");
     __el12.appendChild(__txt13);
     return __el12;
   }, tone: () => "warning" });
   __el1.appendChild(__c11);
-  const __c14 = Alert({ title: () => "Payment failed", children: () => {
+  const __c14 = Alert({ title: () => "Payment failed", content: () => {
     const __el15 = document.createElement("p");
     const __txt16 = document.createTextNode("Check your card details.");
     __el15.appendChild(__txt16);

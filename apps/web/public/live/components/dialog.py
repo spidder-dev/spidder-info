@@ -21,26 +21,26 @@ def DialogDemo():
                 "The project is gone." if deleted else "Escape, the × or a click outside close it.",
                 className="text-sm text-zinc-500",
             ),
+            # The content goes by position, so `on_close` does too: Python allows
+            # no positional argument after a keyword one.
             Dialog(
                 "Delete this project?",
-                description="Its 12 tasks go with it. This cannot be undone.",
-                on_close=lambda: set_asking(False),
-                size="sm",
-                icon="trash",
-                tone="danger",
-                children=Stack(
+                lambda: set_asking(False),
+                Stack(
+                    Button("Cancel", variant="secondary", on_click=lambda: set_asking(False)),
+                    Button(
+                        "Delete",
+                        variant="danger",
+                        on_click=lambda: (set_deleted(True), set_asking(False)),
+                    ),
                     horizontal=True,
                     justify="end",
                     gap="sm",
-                    children=[
-                        Button("Cancel", variant="secondary", on_click=lambda: set_asking(False)),
-                        Button(
-                            "Delete",
-                            variant="danger",
-                            on_click=lambda: (set_deleted(True), set_asking(False)),
-                        ),
-                    ],
                 ),
+                description="Its 12 tasks go with it. This cannot be undone.",
+                size="sm",
+                icon="trash",
+                tone="danger",
             )
             if asking
             else None,

@@ -8,12 +8,12 @@ export function ClassNameDemo() {
 
   const __el1 = document.createElement("div");
   __el1.className = "grid w-[40rem] max-w-full gap-4 sm:grid-cols-2";
-  const __c2 = Card({ title: () => "As it comes", children: () => {
-    const __c3 = Stack({ children: () => {
+  const __c2 = Card({ title: () => "As it comes", content: () => {
+    const __c3 = Stack({ content: () => {
       const __frag4 = document.createDocumentFragment();
       const __c5 = TextField({ value: () => email.get(), on_input: set_email, placeholder: () => "you@example.com" });
       __frag4.appendChild(__c5);
-      const __c6 = Stack({ children: () => {
+      const __c6 = Stack({ content: () => {
         const __frag7 = document.createDocumentFragment();
         const __c8 = Button({ label: () => "Subscribe" });
         __frag7.appendChild(__c8);
@@ -27,12 +27,12 @@ export function ClassNameDemo() {
     return __c3;
   }, description: () => "No className." });
   __el1.appendChild(__c2);
-  const __c10 = Card({ title: () => "Made yours", children: () => {
-    const __c11 = Stack({ children: () => {
+  const __c10 = Card({ title: () => "Made yours", content: () => {
+    const __c11 = Stack({ content: () => {
       const __frag12 = document.createDocumentFragment();
       const __c13 = TextField({ value: () => email.get(), on_input: set_email, placeholder: () => "you@example.com", className: () => "h-12 rounded-full px-5" });
       __frag12.appendChild(__c13);
-      const __c14 = Stack({ children: () => {
+      const __c14 = Stack({ content: () => {
         const __frag15 = document.createDocumentFragment();
         const __c16 = Button({ label: () => "Subscribe", className: () => "bg-emerald-600 rounded-full px-6" });
         __frag15.appendChild(__c16);

@@ -34,7 +34,7 @@ export function DrawerDemo() {
   __el5.appendChild(__txt6);
   __el1.appendChild(__el5);
   const __show7 = __rt.when(() => editing.get(), () => {
-    const __c8 = Drawer({ title: () => "Edit profile", on_close: () => set_editing(false), children: () => {
+    const __c8 = Drawer({ title: () => "Edit profile", on_close: () => set_editing(false), content: () => {
       const __frag9 = document.createDocumentFragment();
       const __el10 = document.createElement("div");
       __el10.className = "flex flex-col gap-5 pb-6";
@@ -45,7 +45,7 @@ export function DrawerDemo() {
       const __c13 = Switch({ checked: () => public$.get(), on_change: set_public, label: () => "Public profile", description: () => "Anyone with the link can see it." });
       __el10.appendChild(__c13);
       __frag9.appendChild(__el10);
-      const __c14 = DrawerFooter({ children: () => {
+      const __c14 = DrawerFooter({ content: () => {
         const __frag15 = document.createDocumentFragment();
         const __c16 = Button({ label: () => "Cancel", on_click: () => set_editing(false), variant: () => "ghost" });
         __frag15.appendChild(__c16);
@@ -60,7 +60,7 @@ export function DrawerDemo() {
   }, null);
   __el1.appendChild(__show7);
   const __show18 = __rt.when(() => sharing.get(), () => {
-    const __c19 = Drawer({ title: () => "Share", on_close: () => set_sharing(false), children: () => {
+    const __c19 = Drawer({ title: () => "Share", on_close: () => set_sharing(false), content: () => {
       const __el20 = document.createElement("div");
       __el20.className = "grid grid-cols-4 gap-2";
       const __list21 = __rt.each(() => SHARE, null, (__item0) => {

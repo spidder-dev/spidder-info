@@ -36,19 +36,17 @@ def PhotoPicker():
             error=error or "",
         ),
         Stack(
+            Button(
+                "Upload",
+                icon="upload",
+                loading=uploading,
+                # A form value that is None would go as the text "None", so wait for a cover.
+                disabled=not cover,
+                on_click=lambda: upload({"album": "Holiday", "cover": cover, "photos": photos}),
+            ),
+            Button("Cancel", variant="secondary", disabled=not uploading, on_click=lambda: upload.cancel()),
             horizontal=True,
             gap="sm",
-            children=[
-                Button(
-                    "Upload",
-                    icon="upload",
-                    loading=uploading,
-                    # A form value that is None would go as the text "None", so wait for a cover.
-                    disabled=not cover,
-                    on_click=lambda: upload({"album": "Holiday", "cover": cover, "photos": photos}),
-                ),
-                Button("Cancel", variant="secondary", disabled=not uploading, on_click=lambda: upload.cancel()),
-            ],
         ),
         p(f"Saved {len(answer['saved'])} to {answer['album']}.", className="text-sm text-emerald-700") if answer else None,
         className="flex w-[28rem] max-w-full flex-col gap-5 text-zinc-900",

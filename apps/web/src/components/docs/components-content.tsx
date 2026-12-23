@@ -241,12 +241,12 @@ def Signup():
 
     return Card(
         "Join the beta",
-        description="We'll email you when it's ready.",
-        children=div(
+        div(
             TextField(email, on_input=set_email, label="Email"),
             Button("Sign up", on_click=lambda: set_email("")),
             className="flex flex-col gap-3",
         ),
+        description="We'll email you when it's ready.",
     )
 `}
                 />

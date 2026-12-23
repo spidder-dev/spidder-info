@@ -3,13 +3,13 @@ app.py
 Habits (line 10)
   habits  state, line 11
     → prop `subtitle` of Panel                 line 18
-    → which rows the list in <ul> has          line 36  (inside Panel's children)
-    → whether <p> or nothing shows             line 49  (inside Panel's children)
+    → which rows the list in <ul> has          line 35  (inside Panel's children)
+    → whether <p> or nothing shows             line 48  (inside Panel's children)
   show_all  state, line 16
-    → text in <button>                         line 23  (inside Panel's children)
-    → which rows the list in <ul> has          line 36  (inside Panel's children)
-  h  row item of the list in <ul>, line 36
-    → prop `habit` of HabitRow                 line 37  (inside Panel's children, in each row)
+    → text in <button>                         line 22  (inside Panel's children)
+    → which rows the list in <ul> has          line 35  (inside Panel's children)
+  h  row item of the list in <ul>, line 35
+    → prop `habit` of HabitRow                 line 36  (inside Panel's children, in each row)
 
 1 component · 3 live values · 6 wires
 5 elements and 2 text nodes are built once and never written again.

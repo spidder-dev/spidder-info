@@ -10,7 +10,7 @@ export function StackDemo() {
   const __txt3 = document.createTextNode("horizontal=True, gap=\"sm\"");
   __el2.appendChild(__txt3);
   __el1.appendChild(__el2);
-  const __c4 = Stack({ children: () => {
+  const __c4 = Stack({ content: () => {
     const __frag5 = document.createDocumentFragment();
     const __c6 = Button({ label: () => "One", variant: () => "secondary" });
     __frag5.appendChild(__c6);
@@ -26,7 +26,7 @@ export function StackDemo() {
   const __txt10 = document.createTextNode("A column, gap=\"md\" (the default)");
   __el9.appendChild(__txt10);
   __el1.appendChild(__el9);
-  const __c11 = Stack({ children: () => {
+  const __c11 = Stack({ content: () => {
     const __frag12 = document.createDocumentFragment();
     const __c13 = Button({ label: () => "One", variant: () => "secondary" });
     __frag12.appendChild(__c13);

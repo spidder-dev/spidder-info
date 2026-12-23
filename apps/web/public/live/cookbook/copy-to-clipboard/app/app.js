@@ -355,6 +355,12 @@ if(el.type==="checkbox"||el.type==="radio")return el.checked;
 if(el.type==="number"||el.type==="range")return el.value===""?null:Number(el.value);
 return el.value;
 }
+function jsFunction(f){
+if(typeof f==="function"&&/^class\b/.test(Function.prototype.toString.call(f))){
+return(...args)=>new f(...args);
+}
+return f;
+}
 const FILE=Symbol("file");
 function longestIncreasing(values){
 const tails=[];
@@ -800,7 +806,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{effect,attr,mergeClasses,str,pyGet,when,each,truthy,pyPosition,pyRsplit,pyAdd,pyMul,pySlice,after,pyKey,signal,computed,and,eq,pyDictFrom,pyAt,mount};
+return{jsFunction,effect,attr,mergeClasses,str,pyGet,when,each,truthy,pyPosition,pyRsplit,pyAdd,pyMul,pySlice,after,pyKey,signal,computed,and,eq,pyDictFrom,pyAt,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -956,6 +962,7 @@ return __el1;
 }
 function Alert(__props={}){
 const title=__props.title;
+const content=__props.content??null;
 const children=__props.children??null;
 const tone=__props.tone??(()=>"info");
 const on_close=__props.on_close??null;
@@ -981,21 +988,23 @@ __el6.appendChild(__txt7);
 __el5.appendChild(__el6);
 const __el8=document.createElement("div");
 __el8.className="text-zinc-600";
-const __slot9=children?children():document.createDocumentFragment();
+const __slot9=content?content():document.createDocumentFragment();
 __el8.appendChild(__slot9);
+const __slot10=children?children():document.createDocumentFragment();
+__el8.appendChild(__slot10);
 __el5.appendChild(__el8);
 __el1.appendChild(__el5);
-const __show10=__rt.when(()=>__rt.truthy(on_close),()=>{
-const __el11=document.createElement("button");
-__rt.attr(__el11,"class",("absolute top-3 right-3 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:text-zinc-700 "+__rt.str(ACCENT_RING)));
-__el11.setAttribute("type","button");
-__el11.setAttribute("aria-label","Dismiss");
-__el11.addEventListener("click",()=>{if(on_close)on_close();});
-const __c12=Icon({name:()=>"x",size:()=>"sm"});
-__el11.appendChild(__c12);
-return __el11;
+const __show11=__rt.when(()=>__rt.truthy(on_close),()=>{
+const __el12=document.createElement("button");
+__rt.attr(__el12,"class",("absolute top-3 right-3 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:text-zinc-700 "+__rt.str(ACCENT_RING)));
+__el12.setAttribute("type","button");
+__el12.setAttribute("aria-label","Dismiss");
+__el12.addEventListener("click",()=>{if(on_close)on_close();});
+const __c13=Icon({name:()=>"x",size:()=>"sm"});
+__el12.appendChild(__c13);
+return __el12;
 },null);
-__el1.appendChild(__show10);
+__el1.appendChild(__show11);
 return __el1;
 }
 return{ACCENT_RING,ICONS,Icon,Spinner,Button,Badge,Alert};
@@ -1005,7 +1014,7 @@ const Alert=__m_spidder_ui.Alert;
 const Badge=__m_spidder_ui.Badge;
 const Button=__m_spidder_ui.Button;
 const Icon=__m_spidder_ui.Icon;
-const copy_text=__js1;
+const copy_text=__rt.jsFunction(__js1);
 const KEYS=[({"id":"live","name":"Production","value":"orb_live_51Hc8RtLq2xZ9wVb3fA0kE7m","tone":"green","badge":"Live","about":"Created Nov 3 by Ada Lovelace · used 2 minutes ago"}),({"id":"test","name":"Testing","value":"orb_test_4eC39HqLyjWDarjtT1zdp7dc","tone":"slate","badge":"Test","about":"Created Oct 12 by Grace Hopper · used yesterday"}),({"id":"hook","name":"Webhook signing secret","value":"orb_hook_8sJ2kQ0mVb7nX4cP1tL9yR3","tone":"slate","badge":"Webhooks","about":"Checks that events come from us · never shown in logs"})];
 const COPIED_SECONDS=2;
 function masked(value){
@@ -1060,7 +1069,7 @@ const __show12=__rt.when(()=>refused(),()=>{
 const __el13=document.createElement("div");
 __el13.className="mt-3";
 const __show14=__rt.when(()=>refused(),()=>{
-const __c15=Alert({title:()=>"Your browser didn't let the page copy",children:()=>{
+const __c15=Alert({title:()=>"Your browser didn't let the page copy",content:()=>{
 const __frag16=document.createDocumentFragment();
 const __el17=document.createElement("p");
 const __txt18=document.createTextNode("Select the key below and press Ctrl+C, or ⌘C on a Mac.");

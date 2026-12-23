@@ -24,8 +24,8 @@ export function DialogDemo() {
   __el5.appendChild(__txt6);
   __el1.appendChild(__el5);
   const __show7 = __rt.when(() => asking.get(), () => {
-    const __c8 = Dialog({ title: () => "Delete this project?", on_close: () => set_asking(false), children: () => {
-      const __c9 = Stack({ children: () => {
+    const __c8 = Dialog({ title: () => "Delete this project?", on_close: () => set_asking(false), content: () => {
+      const __c9 = Stack({ content: () => {
         const __frag10 = document.createDocumentFragment();
         const __c11 = Button({ label: () => "Cancel", on_click: () => set_asking(false), variant: () => "secondary" });
         __frag10.appendChild(__c11);

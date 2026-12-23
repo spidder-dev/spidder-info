@@ -89,12 +89,10 @@ def describe(data: dict) -> str:
 @component
 def Stat(label: str, value: str, note: str):
     return div(
+        p(label, className="text-xs font-medium text-zinc-500"),
+        p(value, className="mt-1 text-xl font-semibold tracking-tight text-zinc-950 tabular-nums"),
+        p(note, className="mt-0.5 truncate text-xs text-zinc-500"),
         className="min-w-0 px-5 py-4 sm:px-6",
-        children=[
-            p(label, className="text-xs font-medium text-zinc-500"),
-            p(value, className="mt-1 text-xl font-semibold tracking-tight text-zinc-950 tabular-nums"),
-            p(note, className="mt-0.5 truncate text-xs text-zinc-500"),
-        ],
     )
 
 
@@ -102,8 +100,9 @@ def Stat(label: str, value: str, note: str):
 def Key(label: str, dashed: bool):
     line = "border-t-2 border-dashed border-zinc-400" if dashed else "border-t-2 border-zinc-900"
     return span(
+        span(className=f"w-4 {line}"),
+        span(label),
         className="inline-flex items-center gap-2 text-xs text-zinc-600",
-        children=[span(className=f"w-4 {line}"), span(label)],
     )
 
 
@@ -129,123 +128,97 @@ def Revenue():
     ]
 
     return div(
+        div(
+            h1("Revenue", className="text-base font-semibold tracking-tight text-zinc-950"),
+            p(f"Orbit store · {data['dates']}", className="mt-0.5 text-sm text-zinc-500"),
+            className="px-5 pt-5 sm:px-6",
+        ),
+        Tabs(
+            list(RANGES),
+            picked,
+            set_picked,
+            div(
+                div(
+                    div(
+                        p("Total", className="text-xs font-medium text-zinc-500"),
+                        div(
+                            span(
+                                money(sum(current)),
+                                className="text-xl font-semibold tracking-tight text-zinc-950 tabular-nums",
+                            ),
+                            span(
+                                Icon("trending-up" if moved >= 0 else "trending-down", size=14),
+                                span(f"{moved:+.1f}%"),
+                                className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-medium "
+                                + ("bg-emerald-50 text-emerald-700" if moved >= 0 else "bg-red-50 text-red-700"),
+                            ),
+                            className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1",
+                        ),
+                        p(f"against {data['before']}", className="mt-0.5 text-xs text-zinc-500"),
+                        className="col-span-2 border-b border-zinc-100 px-5 py-4 sm:col-span-1 sm:border-b-0 sm:px-6",
+                    ),
+                    Stat(
+                        f"Average a {data['per']}",
+                        money(round(sum(current) / len(current))),
+                        f"over {len(current)} {data['per']}s",
+                    ),
+                    Stat(f"Best {data['per']}", money(max(current)), when(data, peak(current))),
+                    className="grid grid-cols-2 border-y border-zinc-100 sm:grid-cols-3 sm:divide-x sm:divide-zinc-100",
+                ),
+                div(
+                    div(
+                        Key("This period", dashed=False) if not as_table else None,
+                        Key("Period before", dashed=True) if compare and not as_table else None,
+                        className="flex flex-wrap items-center gap-x-4 gap-y-1",
+                    ),
+                    Switch(compare, on_change=set_compare, label="Compare with the period before"),
+                    className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 pt-4 sm:px-6",
+                ),
+                # New lists in `labels`, `current` or `previous` draw the chart again: spidder calls
+                # what the last draw returned, which takes that chart down, then this.
+                div(
+                    div(
+                        className="relative h-64",
+                        role="img",
+                        aria_label=describe(data),
+                        use=lambda element: draw_chart(element, labels, current, previous, "line"),
+                    )
+                    if not as_table
+                    else None,
+                    className="px-3 pt-3 pb-2 sm:px-4",
+                )
+                if not as_table
+                else None,
+                div(
+                    Table(
+                        columns,
+                        rows,
+                        cell=lambda row, column: span(money(row[column]), className="tabular-nums")
+                        if column != "when"
+                        else None,
+                        label=f"Revenue, {data['dates']}",
+                        page_size=5,
+                    )
+                    if as_table
+                    else None,
+                    className="px-5 pt-4 pb-5 sm:px-6",
+                )
+                if as_table
+                else None,
+                div(
+                    Button(
+                        "Show as a chart" if as_table else "Show as a table",
+                        on_click=lambda: set_as_table(not as_table),
+                        variant="ghost",
+                        size="sm",
+                    ),
+                    className="border-t border-zinc-100 px-3 py-2 sm:px-4",
+                ),
+                className="flex flex-col",
+            ),
+            variant="pills",
+            className="mx-5 mt-4 sm:mx-6",
+        ),
         className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white "
         "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
-        children=[
-            div(
-                className="px-5 pt-5 sm:px-6",
-                children=[
-                    h1("Revenue", className="text-base font-semibold tracking-tight text-zinc-950"),
-                    p(f"Orbit store · {data['dates']}", className="mt-0.5 text-sm text-zinc-500"),
-                ],
-            ),
-            Tabs(
-                list(RANGES),
-                picked,
-                on_select=set_picked,
-                variant="pills",
-                className="mx-5 mt-4 sm:mx-6",
-                children=[
-                    div(
-                        className="flex flex-col",
-                        children=[
-                            div(
-                                className="grid grid-cols-2 border-y border-zinc-100 sm:grid-cols-3 sm:divide-x sm:divide-zinc-100",
-                                children=[
-                                    div(
-                                        className="col-span-2 border-b border-zinc-100 px-5 py-4 sm:col-span-1 sm:border-b-0 sm:px-6",
-                                        children=[
-                                            p("Total", className="text-xs font-medium text-zinc-500"),
-                                            div(
-                                                className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1",
-                                                children=[
-                                                    span(
-                                                        money(sum(current)),
-                                                        className="text-xl font-semibold tracking-tight text-zinc-950 tabular-nums",
-                                                    ),
-                                                    span(
-                                                        className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-medium "
-                                                        + ("bg-emerald-50 text-emerald-700" if moved >= 0 else "bg-red-50 text-red-700"),
-                                                        children=[
-                                                            Icon("trending-up" if moved >= 0 else "trending-down", size=14),
-                                                            span(f"{moved:+.1f}%"),
-                                                        ],
-                                                    ),
-                                                ],
-                                            ),
-                                            p(f"against {data['before']}", className="mt-0.5 text-xs text-zinc-500"),
-                                        ],
-                                    ),
-                                    Stat(
-                                        f"Average a {data['per']}",
-                                        money(round(sum(current) / len(current))),
-                                        f"over {len(current)} {data['per']}s",
-                                    ),
-                                    Stat(f"Best {data['per']}", money(max(current)), when(data, peak(current))),
-                                ],
-                            ),
-                            div(
-                                className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 pt-4 sm:px-6",
-                                children=[
-                                    div(
-                                        className="flex flex-wrap items-center gap-x-4 gap-y-1",
-                                        children=[
-                                            Key("This period", dashed=False) if not as_table else None,
-                                            Key("Period before", dashed=True) if compare and not as_table else None,
-                                        ],
-                                    ),
-                                    Switch(compare, on_change=set_compare, label="Compare with the period before"),
-                                ],
-                            ),
-                            # New lists in `labels`, `current` or `previous` draw the chart again: spidder calls
-                            # what the last draw returned, which takes that chart down, then this.
-                            div(
-                                className="px-3 pt-3 pb-2 sm:px-4",
-                                children=[
-                                    div(
-                                        className="relative h-64",
-                                        role="img",
-                                        aria_label=describe(data),
-                                        use=lambda element: draw_chart(element, labels, current, previous, "line"),
-                                    )
-                                    if not as_table
-                                    else None,
-                                ],
-                            )
-                            if not as_table
-                            else None,
-                            div(
-                                className="px-5 pt-4 pb-5 sm:px-6",
-                                children=[
-                                    Table(
-                                        columns,
-                                        rows,
-                                        cell=lambda row, column: span(money(row[column]), className="tabular-nums")
-                                        if column != "when"
-                                        else None,
-                                        label=f"Revenue, {data['dates']}",
-                                        page_size=5,
-                                    )
-                                    if as_table
-                                    else None,
-                                ],
-                            )
-                            if as_table
-                            else None,
-                            div(
-                                className="border-t border-zinc-100 px-3 py-2 sm:px-4",
-                                children=[
-                                    Button(
-                                        "Show as a chart" if as_table else "Show as a table",
-                                        on_click=lambda: set_as_table(not as_table),
-                                        variant="ghost",
-                                        size="sm",
-                                    ),
-                                ],
-                            ),
-                        ],
-                    ),
-                ],
-            ),
-        ],
     )

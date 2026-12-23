@@ -22,7 +22,7 @@ TIMEZONES = ["America/New_York", "America/Los_Angeles", "Europe/London", "Europe
 
 
 @component
-def Section(title: str, description: str, children=None):
+def Section(title: str, description: str, *children):
     return div(
         div(
             h2(title, className="text-sm font-semibold text-zinc-950"),
@@ -67,31 +67,25 @@ def Settings():
                 Section(
                     "General",
                     "How the workspace appears to its members.",
-                    children=[
-                        TextField(draft["name"], on_input=lambda text: change("name", text), label="Workspace name",
-                                  id="workspace-name", error=name_error),
-                        TextField(draft["slug"], on_input=lambda text: change("slug", text.lower().replace(" ", "-")),
-                                  label="Address", hint=f"orbit.app/{draft['slug']}"),
-                    ],
+                    TextField(draft["name"], on_input=lambda text: change("name", text), label="Workspace name",
+                              id="workspace-name", error=name_error),
+                    TextField(draft["slug"], on_input=lambda text: change("slug", text.lower().replace(" ", "-")),
+                              label="Address", hint=f"orbit.app/{draft['slug']}"),
                 ),
                 Section(
                     "Region",
                     "Used for dates, reminders and reports.",
-                    children=[
-                        Select(draft["timezone"], TIMEZONES, on_change=lambda zone: change("timezone", zone), label="Time zone"),
-                        RadioGroup(["Monday", "Sunday"], draft["week"], on_change=lambda day: change("week", day),
-                                   label="Week starts on", variant="cards", columns=2),
-                    ],
+                    Select(draft["timezone"], TIMEZONES, on_change=lambda zone: change("timezone", zone), label="Time zone"),
+                    RadioGroup(["Monday", "Sunday"], draft["week"], on_change=lambda day: change("week", day),
+                               label="Week starts on", variant="cards", columns=2),
                 ),
                 Section(
                     "Notifications",
                     "What we email you about.",
-                    children=[
-                        Switch(draft["mentions"], on_change=lambda on: change("mentions", on), label="Mentions",
-                               description="When someone mentions you in a comment."),
-                        Switch(draft["digest"], on_change=lambda on: change("digest", on), label="Weekly digest",
-                               description="A summary of the week, every Friday."),
-                    ],
+                    Switch(draft["mentions"], on_change=lambda on: change("mentions", on), label="Mentions",
+                           description="When someone mentions you in a comment."),
+                    Switch(draft["digest"], on_change=lambda on: change("digest", on), label="Weekly digest",
+                           description="A summary of the week, every Friday."),
                 ),
                 className="divide-y divide-zinc-100",
             ),

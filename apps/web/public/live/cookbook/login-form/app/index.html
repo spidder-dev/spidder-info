@@ -5,14 +5,71 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Log in, then on to the dashboard · spidder cookbook</title>
     <style>@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;--default-font-family:var(--font-sans)}body{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px;box-sizing:border-box;background:#fafafa}#app{width:100%;display:flex;justify-content:center}</style>
+    <meta property="og:title" content="Login" />
+    <meta property="og:type" content="website" />
     <link rel="stylesheet" href="./styles.css" />
     <script src="/live/cookbook/login-form/app/standin.js"></script>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app"><div class="w-full max-w-sm"><div class="mb-8 flex flex-col items-center text-center"><span class="grid size-10 place-items-center rounded-xl bg-zinc-900 text-base font-semibold text-white shadow-sm" aria-hidden="true">O</span><h1 class="mt-5 text-xl font-semibold tracking-tight text-zinc-950">Sign in to Orbit</h1><p class="mt-1 text-sm text-zinc-500">Welcome back. Enter your details to continue.</p></div><form class="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] sm:p-8"><label class="group/field flex flex-col gap-1.5"><span class="text-sm font-medium text-zinc-800">Email</span><!----><div class="relative flex items-center"><!----><input class="h-10 w-full rounded-lg bg-white px-3 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset transition duration-150 forced-colors:border placeholder:text-zinc-500 focus:outline-4 focus:outline-offset-0 ring-zinc-950/12 hover:ring-zinc-950/20 focus:ring-accent focus:outline-accent/10" type="email" autocomplete="username" placeholder="" aria-label="Email" value=""></div><!----><!----></label><label class="group/field flex flex-col gap-1.5"><span class="text-sm font-medium text-zinc-800">Password</span><!----><div class="relative flex items-center"><!----><input class="h-10 w-full rounded-lg bg-white px-3 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset transition duration-150 forced-colors:border placeholder:text-zinc-500 focus:outline-4 focus:outline-offset-0 ring-zinc-950/12 hover:ring-zinc-950/20 focus:ring-accent focus:outline-accent/10" id="login-sp1-password" type="password" autocomplete="current-password" placeholder="" aria-label="Password"></div><!----><!----></label><label class="group flex w-fit items-start gap-3 select-none cursor-pointer"><input class="peer sr-only" type="checkbox" aria-label="Show password"><span class="mt-px flex size-[18px] shrink-0 items-center justify-center rounded-[6px] transition duration-150 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent/50 motion-reduce:transition-none forced-colors:border forced-colors:border-[color:CanvasText] group-active:scale-90 bg-white text-transparent ring-1 ring-zinc-950/15 shadow-[0_1px_2px_rgb(24_24_27/0.05)] group-hover:ring-accent/40"><span class="transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] scale-0 -rotate-45 opacity-0"><svg class="shrink-0 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></span><span class="flex flex-col gap-0.5"><span class="text-sm font-medium text-zinc-900">Show password</span><!----></span></label><!----><button class="group/button relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition duration-150 ease-out select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50 h-9 rounded-lg px-3.5 text-sm bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-md shadow-accent/25 hover:shadow-lg hover:shadow-accent/30 forced-colors:border before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-full motion-reduce:before:hidden w-full" id="login-sp1-submit" type="submit"><!----><!----><span>Sign in</span><!----></button></form><div class="mt-6 flex flex-col items-center gap-3"><p class="text-center text-sm text-zinc-500"><span>Try </span><code class="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10">ada@example.com</code><span> with </span><code class="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10">analytical</code></p><button class="group/button relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition duration-150 ease-out select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50 h-8 rounded-lg px-3 text-xs bg-white text-zinc-800 ring-1 ring-zinc-950/10 shadow-[0_1px_2px_rgb(24_24_27/0.06)] hover:bg-zinc-50 hover:text-zinc-950 hover:ring-zinc-950/15 forced-colors:border" type="button"><svg class="shrink-0 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0"></path></svg><!----><!----><span>Use demo account</span><!----></button></div></div><!----></div>
     <script type="module">
       import { mount, Login } from "./app.js";
-      mount(Login, document.getElementById("app"));
+      const typed = keepTyped(document.getElementById("app"));
+      mount(Login, Object.assign(document.getElementById("app"), { textContent: "" }));
+      typed();
+
+      // What a visitor typed before the app's code arrived, put back in the app.
+      function keepTyped(app) {
+        const fields = () => [...app.querySelectorAll("input:not([type=file]), textarea, select")];
+        const ticked = (field) => field.type === "checkbox" || field.type === "radio";
+        const kind = (field) => field.tagName + " " + field.type;
+        const keys = (field) => ["id", "name", "aria-label", "placeholder"]
+          .map((key) => [key, field.getAttribute(key)]).filter(([, value]) => value);
+        // A radio counts once checked: picking one unchecks another, which a
+        // browser sends no event, and an app may take any change as a pick.
+        const changed = (field) => field.type === "radio" ? field.checked && !field.defaultChecked
+          : ticked(field) ? field.checked !== field.defaultChecked
+          : field.tagName === "SELECT" ? [...field.options].some((option) => option.selected !== option.defaultSelected)
+          : field.value !== field.defaultValue;
+        const focused = document.activeElement;
+        const saved = fields().flatMap((field, index) => {
+          if (!changed(field) && field !== focused) return [];
+          let start = null, end = null;
+          try { start = field.selectionStart; end = field.selectionEnd; } catch {}
+          return [{ keys: keys(field), kind: kind(field), index, value: field.value, checked: field.checked,
+                    changed: changed(field), focus: field === focused, start, end }];
+        });
+        const used = new Set();
+        const put = (typed) => {
+          const now = fields();
+          const fits = (field) => field && !used.has(field) && kind(field) === typed.kind
+            && (!ticked(field) || field.value === typed.value);
+          const field = typed.keys.map(([key, value]) => now.find((f) => fits(f) && f.getAttribute(key) === value)).find(Boolean)
+            ?? (fits(now[typed.index]) ? now[typed.index] : null);
+          if (!field) return false;
+          used.add(field);
+          if (typed.changed) {
+            if (ticked(field)) field.checked = typed.checked; else field.value = typed.value;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            if (ticked(field) || field.tagName === "SELECT") field.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (typed.focus) {
+            field.focus();
+            try { if (typed.start !== null) field.setSelectionRange(typed.start, typed.end); } catch {}
+          }
+          return true;
+        };
+        return () => {
+          let left = saved.filter((typed) => !put(typed));
+          if (!left.length) return;
+          const later = new MutationObserver(() => {
+            left = left.filter((typed) => !put(typed));
+            if (!left.length) later.disconnect();
+          });
+          later.observe(app, { childList: true, subtree: true });
+          setTimeout(() => later.disconnect(), 5000);
+        };
+      }
     </script>
   </body>
 </html>

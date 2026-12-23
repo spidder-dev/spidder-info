@@ -9,6 +9,12 @@ export const ICONS = ({"check": "M5 12.5l4.5 4.5L19 7.5", "x": "M6 6l12 12M18 6L
 
 export const AVATAR_TONES = ["bg-linear-to-br from-zinc-600 to-zinc-900", "bg-linear-to-br from-emerald-700 to-teal-800", "bg-linear-to-br from-amber-700 to-orange-800", "bg-linear-to-br from-sky-700 to-blue-800", "bg-linear-to-br from-rose-700 to-pink-800", "bg-linear-to-br from-lime-700 to-green-800"];
 
+export const _COLUMN = "mx-auto w-full max-w-2xl px-6 py-12 sm:py-16";
+
+export const _HEADING = "text-3xl font-semibold tracking-tight text-balance text-zinc-950";
+
+export const _CONTENT = "mt-6 flex flex-col gap-4 text-sm leading-relaxed text-zinc-600 [:where(&>h2)]:pt-4 [:where(&>h2)]:text-lg [:where(&>h2)]:font-semibold [:where(&>h2)]:text-zinc-950 [:where(&>ul,&>ol)]:overflow-hidden [:where(&>ul,&>ol)]:rounded-xl [:where(&>ul,&>ol)]:border [:where(&>ul,&>ol)]:border-zinc-950/10 [:where(&>ul,&>ol)]:bg-white [:where(&>ul,&>ol)]:shadow-sm [:where(&>ol)]:list-inside [:where(&>ol)]:list-decimal [:where(&>ul>li,&>ol>li)]:px-4 [:where(&>ul>li,&>ol>li)]:py-2.5 [:where(&>ul>li,&>ol>li)]:text-zinc-700 [:where(&>ul>li+li,&>ol>li+li)]:border-t [:where(&>ul>li+li,&>ol>li+li)]:border-zinc-950/5 [:where(&>ul>li>strong,&>ol>li>strong)]:font-medium [:where(&>ul>li>strong,&>ol>li>strong)]:text-zinc-950";
+
 export const _THUMB = "[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-150 [&::-webkit-slider-thumb]:ease-[cubic-bezier(.34,1.56,.64,1)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:transition-transform [&::-moz-range-thumb]:duration-150 [&::-moz-range-thumb]:ease-[cubic-bezier(.34,1.56,.64,1)] focus-visible:[&::-webkit-slider-thumb]:outline-3 focus-visible:[&::-webkit-slider-thumb]:outline-offset-2 focus-visible:[&::-webkit-slider-thumb]:outline-accent/50 focus-visible:[&::-moz-range-thumb]:outline-3 focus-visible:[&::-moz-range-thumb]:outline-offset-2 focus-visible:[&::-moz-range-thumb]:outline-accent/50 motion-reduce:[&::-webkit-slider-thumb]:transition-none motion-reduce:[&::-moz-range-thumb]:transition-none forced-colors:[&::-webkit-slider-thumb]:forced-color-adjust-none forced-colors:[&::-webkit-slider-thumb]:bg-[color:Canvas] forced-colors:[&::-webkit-slider-thumb]:shadow-[0_0_0_2px_CanvasText] forced-colors:[&::-moz-range-thumb]:forced-color-adjust-none forced-colors:[&::-moz-range-thumb]:bg-[color:Canvas] forced-colors:[&::-moz-range-thumb]:shadow-[0_0_0_2px_CanvasText] ";
 
 export const _PLACE = ({"top": "bottom-full left-1/2 mb-2 -translate-x-1/2 origin-bottom", "bottom": "top-full left-1/2 mt-2 -translate-x-1/2 origin-top", "left": "right-full top-1/2 mr-2 -translate-y-1/2 origin-right", "right": "left-full top-1/2 ml-2 -translate-y-1/2 origin-left"});
@@ -563,6 +569,7 @@ export function Image(__props = {}) {
 
 export function Card(__props = {}) {
   const title = __props.title ?? (() => "");
+  const content = __props.content ?? null;
   const children = __props.children ?? null;
   const description = __props.description ?? (() => "");
   const icon = __props.icon ?? (() => "");
@@ -603,12 +610,15 @@ export function Card(__props = {}) {
     return __el3;
   }, null);
   __el1.appendChild(__show2);
-  const __slot13 = children ? children() : document.createDocumentFragment();
+  const __slot13 = content ? content() : document.createDocumentFragment();
   __el1.appendChild(__slot13);
+  const __slot14 = children ? children() : document.createDocumentFragment();
+  __el1.appendChild(__slot14);
   return __el1;
 }
 
 export function Stack(__props = {}) {
+  const content = __props.content ?? null;
   const children = __props.children ?? null;
   const gap = __props.gap ?? (() => "md");
   const horizontal = __props.horizontal ?? (() => false);
@@ -617,8 +627,94 @@ export function Stack(__props = {}) {
 
   const __el1 = document.createElement("div");
   __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("flex " + __rt.str((horizontal() ? "flex-row flex-wrap items-center " : "flex-col ")) + __rt.str(((gap() === "sm") ? "gap-2 " : ((gap() === "lg") ? "gap-6 " : "gap-4 "))) + __rt.str(((justify() === "end") ? "justify-end" : ((justify() === "center") ? "justify-center" : ((justify() === "between") ? "justify-between" : "justify-start"))))), className())));
-  const __slot2 = children ? children() : document.createDocumentFragment();
+  const __slot2 = content ? content() : document.createDocumentFragment();
   __el1.appendChild(__slot2);
+  const __slot3 = children ? children() : document.createDocumentFragment();
+  __el1.appendChild(__slot3);
+  return __el1;
+}
+
+export function Page(__props = {}) {
+  const title = __props.title;
+  const content = __props.content ?? null;
+  const children = __props.children ?? null;
+  const lang = __props.lang ?? (() => "en");
+  const embedded = __props.embedded ?? (() => false);
+  const className = __props.className ?? (() => "");
+
+  const __show1 = __rt.when(() => embedded(), () => {
+    const __c2 = _EmbeddedPage({ title: () => title(), content: () => {
+      const __slot3 = content ? content() : document.createDocumentFragment();
+      return __slot3;
+    }, children: () => {
+      const __slot4 = children ? children() : document.createDocumentFragment();
+      return __slot4;
+    }, lang: () => lang(), className: () => className() });
+    return __c2;
+  }, () => {
+    const __c5 = _FullPage({ title: () => title(), content: () => {
+      const __slot6 = content ? content() : document.createDocumentFragment();
+      return __slot6;
+    }, children: () => {
+      const __slot7 = children ? children() : document.createDocumentFragment();
+      return __slot7;
+    }, lang: () => lang(), className: () => className() });
+    return __c5;
+  });
+  return __show1;
+}
+
+export function _FullPage(__props = {}) {
+  const title = __props.title;
+  const content = __props.content ?? null;
+  const children = __props.children ?? null;
+  const lang = __props.lang ?? (() => "en");
+  const className = __props.className ?? (() => "");
+
+  __rt.pageTitle(() => title());
+
+  const __el1 = document.createElement("main");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(_COLUMN, className())));
+  __rt.effect(() => __rt.attr(__el1, "lang", lang()));
+  const __el2 = document.createElement("h1");
+  __rt.attr(__el2, "class", _HEADING);
+  const __txt3 = document.createTextNode("");
+  __rt.effect(() => { __txt3.data = __rt.str(title()); });
+  __el2.appendChild(__txt3);
+  __el1.appendChild(__el2);
+  const __el4 = document.createElement("div");
+  __rt.attr(__el4, "class", _CONTENT);
+  const __slot5 = content ? content() : document.createDocumentFragment();
+  __el4.appendChild(__slot5);
+  const __slot6 = children ? children() : document.createDocumentFragment();
+  __el4.appendChild(__slot6);
+  __el1.appendChild(__el4);
+  return __el1;
+}
+
+export function _EmbeddedPage(__props = {}) {
+  const title = __props.title;
+  const content = __props.content ?? null;
+  const children = __props.children ?? null;
+  const lang = __props.lang ?? (() => "en");
+  const className = __props.className ?? (() => "");
+
+  const __el1 = document.createElement("section");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(_COLUMN, className())));
+  __rt.effect(() => __rt.attr(__el1, "lang", lang()));
+  const __el2 = document.createElement("h2");
+  __rt.attr(__el2, "class", _HEADING);
+  const __txt3 = document.createTextNode("");
+  __rt.effect(() => { __txt3.data = __rt.str(title()); });
+  __el2.appendChild(__txt3);
+  __el1.appendChild(__el2);
+  const __el4 = document.createElement("div");
+  __rt.attr(__el4, "class", _CONTENT);
+  const __slot5 = content ? content() : document.createDocumentFragment();
+  __el4.appendChild(__slot5);
+  const __slot6 = children ? children() : document.createDocumentFragment();
+  __el4.appendChild(__slot6);
+  __el1.appendChild(__el4);
   return __el1;
 }
 
@@ -1269,6 +1365,7 @@ export function Tabs(__props = {}) {
   const tabs = __props.tabs;
   const selected = __props.selected;
   const on_select = __props.on_select;
+  const content = __props.content ?? null;
   const variant = __props.variant ?? (() => "pills");
   const className = __props.className ?? (() => "");
   const children = __props.children ?? null;
@@ -1305,14 +1402,17 @@ export function Tabs(__props = {}) {
   __el6.setAttribute("role", "tabpanel");
   __rt.effect(() => __rt.attr(__el6, "aria-labelledby", (__rt.truthy(at.get()) ? (__rt.str(row) + "-" + __rt.str(__rt.pyPosition(at.get(), 0))) : null)));
   __el6.setAttribute("tabindex", "0");
-  const __slot7 = children ? children() : document.createDocumentFragment();
+  const __slot7 = content ? content() : document.createDocumentFragment();
   __el6.appendChild(__slot7);
+  const __slot8 = children ? children() : document.createDocumentFragment();
+  __el6.appendChild(__slot8);
   __el1.appendChild(__el6);
   return __el1;
 }
 
 export function Alert(__props = {}) {
   const title = __props.title;
+  const content = __props.content ?? null;
   const children = __props.children ?? null;
   const tone = __props.tone ?? (() => "info");
   const on_close = __props.on_close ?? null;
@@ -1339,21 +1439,23 @@ export function Alert(__props = {}) {
   __el5.appendChild(__el6);
   const __el8 = document.createElement("div");
   __el8.className = "text-zinc-600";
-  const __slot9 = children ? children() : document.createDocumentFragment();
+  const __slot9 = content ? content() : document.createDocumentFragment();
   __el8.appendChild(__slot9);
+  const __slot10 = children ? children() : document.createDocumentFragment();
+  __el8.appendChild(__slot10);
   __el5.appendChild(__el8);
   __el1.appendChild(__el5);
-  const __show10 = __rt.when(() => __rt.truthy(on_close), () => {
-    const __el11 = document.createElement("button");
-    __rt.attr(__el11, "class", ("absolute top-3 right-3 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:text-zinc-700 " + __rt.str(ACCENT_RING)));
-    __el11.setAttribute("type", "button");
-    __el11.setAttribute("aria-label", "Dismiss");
-    __el11.addEventListener("click", () => { if (on_close) on_close(); });
-    const __c12 = Icon({ name: () => "x", size: () => "sm" });
-    __el11.appendChild(__c12);
-    return __el11;
+  const __show11 = __rt.when(() => __rt.truthy(on_close), () => {
+    const __el12 = document.createElement("button");
+    __rt.attr(__el12, "class", ("absolute top-3 right-3 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:text-zinc-700 " + __rt.str(ACCENT_RING)));
+    __el12.setAttribute("type", "button");
+    __el12.setAttribute("aria-label", "Dismiss");
+    __el12.addEventListener("click", () => { if (on_close) on_close(); });
+    const __c13 = Icon({ name: () => "x", size: () => "sm" });
+    __el12.appendChild(__c13);
+    return __el12;
   }, null);
-  __el1.appendChild(__show10);
+  __el1.appendChild(__show11);
   return __el1;
 }
 
@@ -1421,6 +1523,7 @@ export function Toast(__props = {}) {
 
 export function Tooltip(__props = {}) {
   const text = __props.text;
+  const content = __props.content ?? null;
   const children = __props.children ?? null;
   const side = __props.side ?? (() => "top");
   const shortcut = __props.shortcut ?? (() => "");
@@ -1436,36 +1539,39 @@ export function Tooltip(__props = {}) {
   __el1.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); ((key === "Escape") ? set_dismissed(true) : undefined); });
   __el1.addEventListener("mouseenter", () => set_dismissed(false));
   __el1.addEventListener("focusin", () => set_dismissed(false));
-  const __slot2 = children ? children() : document.createDocumentFragment();
+  const __slot2 = content ? content() : document.createDocumentFragment();
   __el1.appendChild(__slot2);
-  const __el3 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el3, "class", __rt.mergeClasses(("pointer-events-none absolute z-50 hidden invisible w-max max-w-64 items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs/5 font-medium opacity-0 transition-[opacity,translate,scale,visibility,display] transition-discrete duration-150 ease-out scale-95 starting:invisible! starting:opacity-0! starting:scale-95! motion-reduce:transition-none forced-colors:border before:absolute before:-inset-2 before:content-[''] " + __rt.str(__rt.pyAt(_PLACE, side())) + " " + __rt.str(__rt.pyAt(_FROM, side())) + __rt.str((dismissed.get() ? " " : " group-hover/tip:pointer-events-auto group-hover/tip:flex group-hover/tip:visible group-hover/tip:opacity-100 group-hover/tip:scale-100 group-hover/tip:delay-300 group-has-[:focus-visible]/tip:flex group-has-[:focus-visible]/tip:visible group-has-[:focus-visible]/tip:opacity-100 group-has-[:focus-visible]/tip:scale-100 ")) + __rt.str((dark.get() ? "bg-zinc-900 text-white shadow-lg shadow-zinc-950/20" : "bg-white text-zinc-700 ring-1 ring-zinc-950/10 shadow-lg shadow-zinc-950/10"))), className())));
-  __el3.setAttribute("role", "tooltip");
+  const __slot3 = children ? children() : document.createDocumentFragment();
+  __el1.appendChild(__slot3);
   const __el4 = document.createElement("span");
-  const __txt5 = document.createTextNode("");
-  __rt.effect(() => { __txt5.data = __rt.str(text()); });
-  __el4.appendChild(__txt5);
-  __el3.appendChild(__el4);
-  const __show6 = __rt.when(() => shortcut(), () => {
-    const __el7 = document.createElement("kbd");
-    __rt.effect(() => __rt.attr(__el7, "class", ("rounded-md px-1.5 font-sans text-[11px] tracking-wide " + __rt.str((dark.get() ? "bg-white/10 text-zinc-300" : "bg-zinc-100 text-zinc-600")))));
-    __el7.setAttribute("aria-hidden", "true");
-    const __txt8 = document.createTextNode("");
-    __rt.effect(() => { __txt8.data = __rt.str(shortcut()); });
-    __el7.appendChild(__txt8);
-    return __el7;
+  __rt.effect(() => __rt.attr(__el4, "class", __rt.mergeClasses(("pointer-events-none absolute z-50 hidden invisible w-max max-w-64 items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs/5 font-medium opacity-0 transition-[opacity,translate,scale,visibility,display] transition-discrete duration-150 ease-out scale-95 starting:invisible! starting:opacity-0! starting:scale-95! motion-reduce:transition-none forced-colors:border before:absolute before:-inset-2 before:content-[''] " + __rt.str(__rt.pyAt(_PLACE, side())) + " " + __rt.str(__rt.pyAt(_FROM, side())) + __rt.str((dismissed.get() ? " " : " group-hover/tip:pointer-events-auto group-hover/tip:flex group-hover/tip:visible group-hover/tip:opacity-100 group-hover/tip:scale-100 group-hover/tip:delay-300 group-has-[:focus-visible]/tip:flex group-has-[:focus-visible]/tip:visible group-has-[:focus-visible]/tip:opacity-100 group-has-[:focus-visible]/tip:scale-100 ")) + __rt.str((dark.get() ? "bg-zinc-900 text-white shadow-lg shadow-zinc-950/20" : "bg-white text-zinc-700 ring-1 ring-zinc-950/10 shadow-lg shadow-zinc-950/10"))), className())));
+  __el4.setAttribute("role", "tooltip");
+  const __el5 = document.createElement("span");
+  const __txt6 = document.createTextNode("");
+  __rt.effect(() => { __txt6.data = __rt.str(text()); });
+  __el5.appendChild(__txt6);
+  __el4.appendChild(__el5);
+  const __show7 = __rt.when(() => shortcut(), () => {
+    const __el8 = document.createElement("kbd");
+    __rt.effect(() => __rt.attr(__el8, "class", ("rounded-md px-1.5 font-sans text-[11px] tracking-wide " + __rt.str((dark.get() ? "bg-white/10 text-zinc-300" : "bg-zinc-100 text-zinc-600")))));
+    __el8.setAttribute("aria-hidden", "true");
+    const __txt9 = document.createTextNode("");
+    __rt.effect(() => { __txt9.data = __rt.str(shortcut()); });
+    __el8.appendChild(__txt9);
+    return __el8;
   }, null);
-  __el3.appendChild(__show6);
-  const __el9 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el9, "class", ("absolute size-2 rotate-45 " + __rt.str(__rt.pyAt(_ARROW, side())) + __rt.str((dark.get() ? " border-transparent bg-zinc-900" : " border-zinc-950/10 bg-white")))));
-  __el3.appendChild(__el9);
-  __el1.appendChild(__el3);
+  __el4.appendChild(__show7);
+  const __el10 = document.createElement("span");
+  __rt.effect(() => __rt.attr(__el10, "class", ("absolute size-2 rotate-45 " + __rt.str(__rt.pyAt(_ARROW, side())) + __rt.str((dark.get() ? " border-transparent bg-zinc-900" : " border-zinc-950/10 bg-white")))));
+  __el4.appendChild(__el10);
+  __el1.appendChild(__el4);
   return __el1;
 }
 
 export function AsyncView(__props = {}) {
   const loading = __props.loading;
   const error = __props.error ?? (() => null);
+  const content = __props.content ?? null;
   const children = __props.children ?? null;
   const label = __props.label ?? (() => "Loading");
   const on_retry = __props.on_retry ?? null;
@@ -1499,8 +1605,10 @@ export function AsyncView(__props = {}) {
       return __c6;
     }, () => {
       const __el12 = document.createElement("div");
-      const __slot13 = children ? children() : document.createDocumentFragment();
+      const __slot13 = content ? content() : document.createDocumentFragment();
       __el12.appendChild(__slot13);
+      const __slot14 = children ? children() : document.createDocumentFragment();
+      __el12.appendChild(__slot14);
       return __el12;
     });
     return __show5;
@@ -1512,6 +1620,7 @@ export function AsyncView(__props = {}) {
 export function Dialog(__props = {}) {
   const title = __props.title;
   const on_close = __props.on_close;
+  const content = __props.content ?? null;
   const children = __props.children ?? null;
   const description = __props.description ?? (() => "");
   const size = __props.size ?? (() => "md");
@@ -1578,8 +1687,10 @@ export function Dialog(__props = {}) {
   __el4.appendChild(__el15);
   const __el17 = document.createElement("div");
   __el17.className = "text-sm text-zinc-700";
-  const __slot18 = children ? children() : document.createDocumentFragment();
+  const __slot18 = content ? content() : document.createDocumentFragment();
   __el17.appendChild(__slot18);
+  const __slot19 = children ? children() : document.createDocumentFragment();
+  __el17.appendChild(__slot19);
   __el4.appendChild(__el17);
   __el3.appendChild(__el4);
   __el1.appendChild(__el3);
@@ -1761,6 +1872,7 @@ export function DatePicker(__props = {}) {
 export function Drawer(__props = {}) {
   const title = __props.title;
   const on_close = __props.on_close;
+  const content = __props.content ?? null;
   const children = __props.children ?? null;
   const description = __props.description ?? (() => "");
   const side = __props.side ?? (() => "right");
@@ -1826,22 +1938,27 @@ export function Drawer(__props = {}) {
   __el3.appendChild(__el6);
   const __el15 = document.createElement("div");
   __el15.className = "flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pb-6 text-sm text-zinc-700 has-[>[data-drawer-footer]]:pb-0";
-  const __slot16 = children ? children() : document.createDocumentFragment();
+  const __slot16 = content ? content() : document.createDocumentFragment();
   __el15.appendChild(__slot16);
+  const __slot17 = children ? children() : document.createDocumentFragment();
+  __el15.appendChild(__slot17);
   __el3.appendChild(__el15);
   __el1.appendChild(__el3);
   return __el1;
 }
 
 export function DrawerFooter(__props = {}) {
+  const content = __props.content ?? null;
   const children = __props.children ?? null;
   const className = __props.className ?? (() => "");
 
   const __el1 = document.createElement("div");
   __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("sticky bottom-0 -mx-6 mt-auto flex items-center justify-end gap-2 border-t border-zinc-950/[0.06] bg-white/90 px-6 py-4 backdrop-blur-md", className())));
   __el1.setAttribute("data-drawer-footer", "");
-  const __slot2 = children ? children() : document.createDocumentFragment();
+  const __slot2 = content ? content() : document.createDocumentFragment();
   __el1.appendChild(__slot2);
+  const __slot3 = children ? children() : document.createDocumentFragment();
+  __el1.appendChild(__slot3);
   return __el1;
 }
 

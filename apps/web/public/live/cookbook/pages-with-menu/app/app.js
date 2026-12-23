@@ -1437,6 +1437,7 @@ return __el1;
 function Drawer(__props={}){
 const title=__props.title;
 const on_close=__props.on_close;
+const content=__props.content??null;
 const children=__props.children??null;
 const description=__props.description??(()=>"");
 const side=__props.side??(()=>"right");
@@ -1500,8 +1501,10 @@ __el6.appendChild(__el13);
 __el3.appendChild(__el6);
 const __el15=document.createElement("div");
 __el15.className="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pb-6 text-sm text-zinc-700 has-[>[data-drawer-footer]]:pb-0";
-const __slot16=children?children():document.createDocumentFragment();
+const __slot16=content?content():document.createDocumentFragment();
 __el15.appendChild(__slot16);
+const __slot17=children?children():document.createDocumentFragment();
+__el15.appendChild(__slot17);
 __el3.appendChild(__el15);
 __el1.appendChild(__el3);
 return __el1;
@@ -2387,7 +2390,7 @@ const __c6=Me();
 __el2.appendChild(__c6);
 __el1.appendChild(__el2);
 const __show7=__rt.when(()=>drawer.get(),()=>{
-const __c8=Drawer({title:()=>"Orbit",on_close:()=>set_drawer(false),children:()=>{
+const __c8=Drawer({title:()=>"Orbit",on_close:()=>set_drawer(false),content:()=>{
 const __frag9=document.createDocumentFragment();
 const __el10=document.createElement("div");
 __el10.className="-mx-2.5 flex-1";

@@ -59,55 +59,41 @@ def ContactRow(contact: dict, on_changed: Callable[[], None]):
             save({"name": name.strip(), "email": email.strip()})
 
     return li(
-        className="px-5 py-3 sm:px-6 " + ("bg-zinc-50/80" if editing else ""),
-        children=[
-            form(
-                on_submit=submit,
-                className="flex flex-col gap-3",
-                children=[
-                    div(
-                        className="grid gap-3 sm:grid-cols-2",
-                        children=[
-                            TextField(name, on_input=set_name, label="Name", id=f"{row}-name", error="" if name.strip() else "Enter a name."),
-                            TextField(email, on_input=set_email, label="Email", type="email", error="" if email_ok(email) else "Enter an email like ada@example.com."),
-                        ],
-                    ),
-                    div(
-                        className="flex justify-end gap-2",
-                        children=[
-                            Button("Cancel", on_click=cancel, variant="ghost", size="sm"),
-                            Button("Save", type="submit", size="sm", icon="check", loading=saving),
-                        ],
-                    ),
-                ],
-            )
-            if editing
-            else div(
-                # Focus comes back here after Cancel or Save, so the next Tab reaches Edit again.
-                id=row,
-                tabindex="-1",
-                className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50",
-                children=[
-                    Avatar(contact["name"], size="sm", className="bg-none bg-zinc-100 text-zinc-700 shadow-none"),
-                    div(
-                        className="min-w-40 flex-1",
-                        children=[
-                            p(contact["name"], className="truncate text-sm font-medium text-zinc-900"),
-                            p(contact["email"], className="truncate text-xs text-zinc-500"),
-                        ],
-                    ),
-                    # On a narrow screen the buttons wrap under the name, rather than squeeze it.
-                    div(
-                        className="ml-auto flex gap-1",
-                        children=[
-                            Button("Edit", on_click=edit, variant="ghost", size="sm", icon="edit"),
-                            Button("Delete", on_click=lambda: remove(), variant="ghost", size="sm", icon="trash", loading=removing),
-                        ],
-                    ),
-                ],
+        form(
+            div(
+                TextField(name, on_input=set_name, label="Name", id=f"{row}-name", error="" if name.strip() else "Enter a name."),
+                TextField(email, on_input=set_email, label="Email", type="email", error="" if email_ok(email) else "Enter an email like ada@example.com."),
+                className="grid gap-3 sm:grid-cols-2",
             ),
-            p(problem(error), role="alert", className="mt-2 text-xs font-medium text-red-600") if error else None,
-        ],
+            div(
+                Button("Cancel", on_click=cancel, variant="ghost", size="sm"),
+                Button("Save", type="submit", size="sm", icon="check", loading=saving),
+                className="flex justify-end gap-2",
+            ),
+            on_submit=submit,
+            className="flex flex-col gap-3",
+        )
+        if editing
+        else div(
+            Avatar(contact["name"], size="sm", className="bg-none bg-zinc-100 text-zinc-700 shadow-none"),
+            div(
+                p(contact["name"], className="truncate text-sm font-medium text-zinc-900"),
+                p(contact["email"], className="truncate text-xs text-zinc-500"),
+                className="min-w-40 flex-1",
+            ),
+            # On a narrow screen the buttons wrap under the name, rather than squeeze it.
+            div(
+                Button("Edit", on_click=edit, variant="ghost", size="sm", icon="edit"),
+                Button("Delete", on_click=lambda: remove(), variant="ghost", size="sm", icon="trash", loading=removing),
+                className="ml-auto flex gap-1",
+            ),
+            # Focus comes back here after Cancel or Save, so the next Tab reaches Edit again.
+            id=row,
+            tabindex="-1",
+            className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50",
+        ),
+        p(problem(error), role="alert", className="mt-2 text-xs font-medium text-red-600") if error else None,
+        className="px-5 py-3 sm:px-6 " + ("bg-zinc-50/80" if editing else ""),
     )
 
 
@@ -138,70 +124,60 @@ def Contacts():
             create({"name": name.strip(), "email": email.strip()})
 
     return div(
+        div(
+            div(
+                h1("Contacts", className="text-base font-semibold tracking-tight text-zinc-950"),
+                span(str(len(contacts)), className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium tabular-nums text-zinc-600")
+                if contacts
+                else None,
+                className="flex items-center gap-2",
+            ),
+            p("Add someone, or edit and delete the people already here.", className="mt-0.5 mb-5 text-sm text-zinc-500"),
+            form(
+                TextField(name, on_input=set_name, label="Name", placeholder="Ada Lovelace", error=name_error if tried else ""),
+                TextField(
+                    email, on_input=set_email, label="Email", type="email", placeholder="ada@example.com",
+                    error=email_error if tried else "",
+                ),
+                # Lined up with the boxes, under the labels.
+                Button("Add contact", type="submit", icon="plus", loading=creating, className="sm:mt-[1.625rem]"),
+                p(problem(create_error), role="alert", className="text-xs font-medium text-red-600 sm:col-span-3")
+                if create_error
+                else None,
+                on_submit=submit,
+                className="grid items-start gap-3 sm:grid-cols-[1fr_1fr_auto]",
+            ),
+            className="border-b border-zinc-100 px-5 pt-5 pb-6 sm:px-6",
+        ),
+        p(f"Couldn't load the contacts ({error}).", role="alert", className="px-6 py-12 text-center text-sm text-red-600")
+        if error and contacts is None
+        else p("Loading…", className="px-6 py-12 text-center text-sm text-zinc-500")
+        if contacts is None
+        else div(
+            span(Icon("users"), className="grid size-10 place-items-center rounded-full bg-zinc-100 text-zinc-500"),
+            p("No contacts yet", className="text-sm font-medium text-zinc-900"),
+            p("Add the first one above.", className="text-sm text-zinc-500"),
+            className="flex flex-col items-center gap-2 px-6 py-12 text-center",
+        )
+        if not contacts
+        else ul(
+            [ContactRow(contact, key=contact["id"], on_changed=reload) for contact in contacts],
+            className="divide-y divide-zinc-100",
+        ),
+        span(f"{len(contacts)} contacts" if contacts else "", aria_live="polite", className="sr-only"),
+        # The new contact goes at the end of the list, which may be out of sight: this says it is there.
+        div(
+            [
+                Toast(
+                    f"{note['name']} is in your contacts.",
+                    title="Contact added",
+                    tone="success",
+                    on_close=lambda: set_just_added({"n": just_added["n"], "name": ""}),
+                    key=note["n"],
+                )
+                for note in ([just_added] if just_added["name"] else [])
+            ],
+        ),
         className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white "
         "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
-        children=[
-            div(
-                className="border-b border-zinc-100 px-5 pt-5 pb-6 sm:px-6",
-                children=[
-                    div(
-                        className="flex items-center gap-2",
-                        children=[
-                            h1("Contacts", className="text-base font-semibold tracking-tight text-zinc-950"),
-                            span(str(len(contacts)), className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium tabular-nums text-zinc-600")
-                            if contacts
-                            else None,
-                        ],
-                    ),
-                    p("Add someone, or edit and delete the people already here.", className="mt-0.5 mb-5 text-sm text-zinc-500"),
-                    form(
-                        on_submit=submit,
-                        className="grid items-start gap-3 sm:grid-cols-[1fr_1fr_auto]",
-                        children=[
-                            TextField(name, on_input=set_name, label="Name", placeholder="Ada Lovelace", error=name_error if tried else ""),
-                            TextField(
-                                email, on_input=set_email, label="Email", type="email", placeholder="ada@example.com",
-                                error=email_error if tried else "",
-                            ),
-                            # Lined up with the boxes, under the labels.
-                            Button("Add contact", type="submit", icon="plus", loading=creating, className="sm:mt-[1.625rem]"),
-                            p(problem(create_error), role="alert", className="text-xs font-medium text-red-600 sm:col-span-3")
-                            if create_error
-                            else None,
-                        ],
-                    ),
-                ],
-            ),
-            p(f"Couldn't load the contacts ({error}).", role="alert", className="px-6 py-12 text-center text-sm text-red-600")
-            if error and contacts is None
-            else p("Loading…", className="px-6 py-12 text-center text-sm text-zinc-500")
-            if contacts is None
-            else div(
-                className="flex flex-col items-center gap-2 px-6 py-12 text-center",
-                children=[
-                    span(className="grid size-10 place-items-center rounded-full bg-zinc-100 text-zinc-500", children=[Icon("users")]),
-                    p("No contacts yet", className="text-sm font-medium text-zinc-900"),
-                    p("Add the first one above.", className="text-sm text-zinc-500"),
-                ],
-            )
-            if not contacts
-            else ul(
-                className="divide-y divide-zinc-100",
-                children=[ContactRow(contact, key=contact["id"], on_changed=reload) for contact in contacts],
-            ),
-            span(f"{len(contacts)} contacts" if contacts else "", aria_live="polite", className="sr-only"),
-            # The new contact goes at the end of the list, which may be out of sight: this says it is there.
-            div(
-                children=[
-                    Toast(
-                        f"{note['name']} is in your contacts.",
-                        title="Contact added",
-                        tone="success",
-                        on_close=lambda: set_just_added({"n": just_added["n"], "name": ""}),
-                        key=note["n"],
-                    )
-                    for note in ([just_added] if just_added["name"] else [])
-                ]
-            ),
-        ],
     )

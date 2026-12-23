@@ -17,9 +17,9 @@ export function Projects() {
 
   const __el1 = document.createElement("div");
   __el1.className = "mx-auto mt-12 flex max-w-2xl flex-col gap-6 px-4";
-  const __c2 = Stack({ children: () => {
+  const __c2 = Stack({ content: () => {
     const __frag3 = document.createDocumentFragment();
-    const __c4 = Stack({ children: () => {
+    const __c4 = Stack({ content: () => {
       const __frag5 = document.createDocumentFragment();
       const __el6 = document.createElement("h1");
       __el6.className = "text-2xl font-semibold tracking-tight";
@@ -44,8 +44,8 @@ export function Projects() {
   __el11.appendChild(__txt12);
   __el1.appendChild(__el11);
   const __show13 = __rt.when(() => confirming.get(), () => {
-    const __c14 = Dialog({ title: () => "Delete all projects?", on_close: () => set_confirming(false), children: () => {
-      const __c15 = Stack({ children: () => {
+    const __c14 = Dialog({ title: () => "Delete all projects?", on_close: () => set_confirming(false), content: () => {
+      const __c15 = Stack({ content: () => {
         const __frag16 = document.createDocumentFragment();
         const __c17 = Button({ label: () => "Cancel", on_click: () => set_confirming(false), variant: () => "secondary" });
         __frag16.appendChild(__c17);

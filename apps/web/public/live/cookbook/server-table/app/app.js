@@ -1253,6 +1253,7 @@ function Tabs(__props={}){
 const tabs=__props.tabs;
 const selected=__props.selected;
 const on_select=__props.on_select;
+const content=__props.content??null;
 const variant=__props.variant??(()=>"pills");
 const className=__props.className??(()=>"");
 const children=__props.children??null;
@@ -1287,8 +1288,10 @@ __rt.attr(__el6,"id",(__rt.str(row)+"-panel"));
 __el6.setAttribute("role","tabpanel");
 __rt.effect(()=>__rt.attr(__el6,"aria-labelledby",(__rt.truthy(at.get())?(__rt.str(row)+"-"+__rt.str(__rt.pyPosition(at.get(),0))):null)));
 __el6.setAttribute("tabindex","0");
-const __slot7=children?children():document.createDocumentFragment();
+const __slot7=content?content():document.createDocumentFragment();
 __el6.appendChild(__slot7);
+const __slot8=children?children():document.createDocumentFragment();
+__el6.appendChild(__slot8);
 __el1.appendChild(__el6);
 return __el1;
 }

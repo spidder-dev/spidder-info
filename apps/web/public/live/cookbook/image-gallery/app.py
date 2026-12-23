@@ -39,44 +39,38 @@ def Photo(photo: dict):
     failed, set_failed = state(False)
     loading = not size and not failed
     return figure(
+        div(
+            div(className="absolute inset-0 animate-pulse bg-zinc-200", aria_hidden="true") if loading else None,
+            p(
+                "This photo couldn't be loaded.",
+                role="alert",
+                className="absolute inset-0 grid place-items-center text-sm text-zinc-500",
+            )
+            if failed
+            else None,
+            img(
+                src=full_size(photo),
+                srcset=f"{thumbnail(photo)} 400w, {full_size(photo)} 1200w",
+                sizes="(min-width: 768px) 640px, 100vw",
+                width=1200,
+                height=800,
+                alt=photo["alt"],
+                on_load=set_size,
+                on_error=lambda: set_failed(True),
+                className="relative size-full object-cover transition-opacity duration-300 "
+                + ("opacity-0" if loading or failed else "opacity-100"),
+            ),
+            className="relative aspect-[3/2] overflow-hidden rounded-xl bg-zinc-100",
+        ),
+        figcaption(
+            span(photo["alt"], className="text-zinc-600"),
+            span(
+                f"{size['width']} × {size['height']}" if size else "Loading…" if not failed else "",
+                className="shrink-0 font-mono text-xs tabular-nums text-zinc-400",
+            ),
+            className="flex items-baseline justify-between gap-4 text-sm",
+        ),
         className="flex flex-col gap-3",
-        children=[
-            div(
-                className="relative aspect-[3/2] overflow-hidden rounded-xl bg-zinc-100",
-                children=[
-                    div(className="absolute inset-0 animate-pulse bg-zinc-200", aria_hidden="true") if loading else None,
-                    p(
-                        "This photo couldn't be loaded.",
-                        role="alert",
-                        className="absolute inset-0 grid place-items-center text-sm text-zinc-500",
-                    )
-                    if failed
-                    else None,
-                    img(
-                        src=full_size(photo),
-                        srcset=f"{thumbnail(photo)} 400w, {full_size(photo)} 1200w",
-                        sizes="(min-width: 768px) 640px, 100vw",
-                        width=1200,
-                        height=800,
-                        alt=photo["alt"],
-                        on_load=set_size,
-                        on_error=lambda: set_failed(True),
-                        className="relative size-full object-cover transition-opacity duration-300 "
-                        + ("opacity-0" if loading or failed else "opacity-100"),
-                    ),
-                ],
-            ),
-            figcaption(
-                className="flex items-baseline justify-between gap-4 text-sm",
-                children=[
-                    span(photo["alt"], className="text-zinc-600"),
-                    span(
-                        f"{size['width']} × {size['height']}" if size else "Loading…" if not failed else "",
-                        className="shrink-0 font-mono text-xs tabular-nums text-zinc-400",
-                    ),
-                ],
-            ),
-        ],
     )
 
 
@@ -99,54 +93,46 @@ def ImageGallery():
             step(1)
 
     return section(
+        ul(
+            [
+                li(
+                    button(
+                        img(
+                            src=thumbnail(photo),
+                            srcset=f"{thumbnail(photo)} 400w, {full_size(photo)} 1200w",
+                            sizes="(min-width: 640px) 220px, 50vw",
+                            width=400,
+                            height=267,
+                            loading="lazy",
+                            alt="",
+                            className="aspect-[3/2] w-full rounded-lg object-cover transition duration-200 group-hover:scale-[1.03]",
+                        ),
+                        span(photo["title"], className="mt-1.5 block text-left text-sm font-medium text-zinc-700"),
+                        aria_label=f"Open {photo['title']}",
+                        on_click=lambda: set_showing(index),
+                        className="group block w-full cursor-pointer rounded-xl p-1 transition hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-zinc-900 [&_img]:overflow-hidden",
+                    ),
+                    key=photo["id"],
+                )
+                for index, photo in enumerate(PHOTOS)
+            ],
+            className="grid grid-cols-2 gap-3 sm:grid-cols-3",
+        ),
+        Dialog(
+            PHOTOS[showing]["title"],
+            lambda: set_showing(-1),
+            div([Photo(photo, key=photo["id"]) for photo in [PHOTOS[showing]]]),
+            div(
+                Button("Previous", on_click=lambda: step(-1), variant="secondary", icon="chevron-left"),
+                span(f"{showing + 1} / {count}", aria_hidden="true", className="font-mono text-sm tabular-nums text-zinc-500"),
+                Button("Next", on_click=lambda: step(1), variant="secondary", end_icon="chevron-right"),
+                className="flex items-center justify-between gap-2",
+            ),
+            description=f"{showing + 1} of {count}. The arrow keys go to the photo before and after.",
+            size="lg",
+        )
+        if showing >= 0
+        else None,
         on_keydown=key,
         className="w-full max-w-2xl",
-        children=[
-            ul(
-                className="grid grid-cols-2 gap-3 sm:grid-cols-3",
-                children=[
-                    li(
-                        key=photo["id"],
-                        children=[
-                            button(
-                                img(
-                                    src=thumbnail(photo),
-                                    srcset=f"{thumbnail(photo)} 400w, {full_size(photo)} 1200w",
-                                    sizes="(min-width: 640px) 220px, 50vw",
-                                    width=400,
-                                    height=267,
-                                    loading="lazy",
-                                    alt="",
-                                    className="aspect-[3/2] w-full rounded-lg object-cover transition duration-200 group-hover:scale-[1.03]",
-                                ),
-                                span(photo["title"], className="mt-1.5 block text-left text-sm font-medium text-zinc-700"),
-                                aria_label=f"Open {photo['title']}",
-                                on_click=lambda: set_showing(index),
-                                className="group block w-full cursor-pointer rounded-xl p-1 transition hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-zinc-900 [&_img]:overflow-hidden",
-                            ),
-                        ],
-                    )
-                    for index, photo in enumerate(PHOTOS)
-                ],
-            ),
-            Dialog(
-                PHOTOS[showing]["title"],
-                on_close=lambda: set_showing(-1),
-                description=f"{showing + 1} of {count}. The arrow keys go to the photo before and after.",
-                size="lg",
-                children=[
-                    div(children=[Photo(photo, key=photo["id"]) for photo in [PHOTOS[showing]]]),
-                    div(
-                        className="flex items-center justify-between gap-2",
-                        children=[
-                            Button("Previous", on_click=lambda: step(-1), variant="secondary", icon="chevron-left"),
-                            span(f"{showing + 1} / {count}", aria_hidden="true", className="font-mono text-sm tabular-nums text-zinc-500"),
-                            Button("Next", on_click=lambda: step(1), variant="secondary", end_icon="chevron-right"),
-                        ],
-                    ),
-                ],
-            )
-            if showing >= 0
-            else None,
-        ],
     )

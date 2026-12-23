@@ -18,7 +18,7 @@ export function Settings() {
 
   const __el1 = document.createElement("div");
   __el1.className = "flex w-[26rem] max-w-full flex-col gap-4 text-zinc-900";
-  const __c2 = Stack({ children: () => {
+  const __c2 = Stack({ content: () => {
     const __frag3 = document.createDocumentFragment();
     const __c4 = Tabs({ tabs: () => ["Profile", "Notifications"], selected: () => tab.get(), on_select: (t) => set_tab(t) });
     __frag3.appendChild(__c4);
@@ -28,8 +28,8 @@ export function Settings() {
   }, horizontal: () => true });
   __el1.appendChild(__c2);
   const __show6 = __rt.when(() => (tab.get() === "Profile"), () => {
-    const __c7 = Card({ title: () => "Profile", children: () => {
-      const __c8 = Stack({ children: () => {
+    const __c7 = Card({ title: () => "Profile", content: () => {
+      const __c8 = Stack({ content: () => {
         const __frag9 = document.createDocumentFragment();
         const __c10 = TextField({ value: () => name.get(), on_input: (v) => (set_name(v), set_saved(false)), label: () => "Name" });
         __frag9.appendChild(__c10);
@@ -41,8 +41,8 @@ export function Settings() {
     }, description: () => "How others see you." });
     return __c7;
   }, () => {
-    const __c12 = Card({ title: () => "Notifications", children: () => {
-      const __c13 = Stack({ children: () => {
+    const __c12 = Card({ title: () => "Notifications", content: () => {
+      const __c13 = Stack({ content: () => {
         const __frag14 = document.createDocumentFragment();
         const __c15 = Checkbox({ checked: () => newsletter.get(), on_change: (c) => (set_newsletter(c), set_saved(false)), label: () => "Monthly newsletter" });
         __frag14.appendChild(__c15);
@@ -56,7 +56,7 @@ export function Settings() {
   });
   __el1.appendChild(__show6);
   const __show17 = __rt.when(() => saved.get(), () => {
-    const __c18 = Alert({ title: () => "Saved", children: () => {
+    const __c18 = Alert({ title: () => "Saved", content: () => {
       const __el19 = document.createElement("p");
       const __txt20 = document.createTextNode("");
       __rt.effect(() => { __txt20.data = ("Thanks, " + __rt.str(name.get()) + "."); });
@@ -66,7 +66,7 @@ export function Settings() {
     return __c18;
   }, null);
   __el1.appendChild(__show17);
-  const __c21 = Stack({ children: () => {
+  const __c21 = Stack({ content: () => {
     const __frag22 = document.createDocumentFragment();
     const __c23 = Button({ label: () => "Save", on_click: () => set_saved(true) });
     __frag22.appendChild(__c23);

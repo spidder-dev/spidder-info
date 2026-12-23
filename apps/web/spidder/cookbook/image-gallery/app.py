@@ -120,18 +120,16 @@ def ImageGallery():
         ),
         Dialog(
             PHOTOS[showing]["title"],
-            on_close=lambda: set_showing(-1),
+            lambda: set_showing(-1),
+            div([Photo(photo, key=photo["id"]) for photo in [PHOTOS[showing]]]),
+            div(
+                Button("Previous", on_click=lambda: step(-1), variant="secondary", icon="chevron-left"),
+                span(f"{showing + 1} / {count}", aria_hidden="true", className="font-mono text-sm tabular-nums text-zinc-500"),
+                Button("Next", on_click=lambda: step(1), variant="secondary", end_icon="chevron-right"),
+                className="flex items-center justify-between gap-2",
+            ),
             description=f"{showing + 1} of {count}. The arrow keys go to the photo before and after.",
             size="lg",
-            children=[
-                div([Photo(photo, key=photo["id"]) for photo in [PHOTOS[showing]]]),
-                div(
-                    Button("Previous", on_click=lambda: step(-1), variant="secondary", icon="chevron-left"),
-                    span(f"{showing + 1} / {count}", aria_hidden="true", className="font-mono text-sm tabular-nums text-zinc-500"),
-                    Button("Next", on_click=lambda: step(1), variant="secondary", end_icon="chevron-right"),
-                    className="flex items-center justify-between gap-2",
-                ),
-            ],
         )
         if showing >= 0
         else None,

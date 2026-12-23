@@ -1160,6 +1160,7 @@ return __el1;
 }
 function Alert(__props={}){
 const title=__props.title;
+const content=__props.content??null;
 const children=__props.children??null;
 const tone=__props.tone??(()=>"info");
 const on_close=__props.on_close??null;
@@ -1185,21 +1186,23 @@ __el6.appendChild(__txt7);
 __el5.appendChild(__el6);
 const __el8=document.createElement("div");
 __el8.className="text-zinc-600";
-const __slot9=children?children():document.createDocumentFragment();
+const __slot9=content?content():document.createDocumentFragment();
 __el8.appendChild(__slot9);
+const __slot10=children?children():document.createDocumentFragment();
+__el8.appendChild(__slot10);
 __el5.appendChild(__el8);
 __el1.appendChild(__el5);
-const __show10=__rt.when(()=>__rt.truthy(on_close),()=>{
-const __el11=document.createElement("button");
-__rt.attr(__el11,"class",("absolute top-3 right-3 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:text-zinc-700 "+__rt.str(ACCENT_RING)));
-__el11.setAttribute("type","button");
-__el11.setAttribute("aria-label","Dismiss");
-__el11.addEventListener("click",()=>{if(on_close)on_close();});
-const __c12=Icon({name:()=>"x",size:()=>"sm"});
-__el11.appendChild(__c12);
-return __el11;
+const __show11=__rt.when(()=>__rt.truthy(on_close),()=>{
+const __el12=document.createElement("button");
+__rt.attr(__el12,"class",("absolute top-3 right-3 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:text-zinc-700 "+__rt.str(ACCENT_RING)));
+__el12.setAttribute("type","button");
+__el12.setAttribute("aria-label","Dismiss");
+__el12.addEventListener("click",()=>{if(on_close)on_close();});
+const __c13=Icon({name:()=>"x",size:()=>"sm"});
+__el12.appendChild(__c13);
+return __el12;
 },null);
-__el1.appendChild(__show10);
+__el1.appendChild(__show11);
 return __el1;
 }
 return{ACCENT_RING,ICONS,AVATAR_TONES,Icon,Spinner,Button,Avatar,TextField,Checkbox,Alert};
@@ -1408,7 +1411,7 @@ const __el10=document.createElement("form");
 __el10.className="flex flex-col gap-4";
 __el10.addEventListener("submit",(__e)=>{__e.preventDefault();if(submit)submit();});
 const __show11=__rt.when(()=>(tried.get()&&count.get()),()=>{
-const __c12=Alert({title:()=>"Check your details",children:()=>{
+const __c12=Alert({title:()=>"Check your details",content:()=>{
 const __txt13=document.createTextNode("");
 __rt.effect(()=>{__txt13.data=(__rt.str(count.get())+" "+__rt.str(((count.get()===1)?"field needs":"fields need"))+" your attention.");});
 return __txt13;

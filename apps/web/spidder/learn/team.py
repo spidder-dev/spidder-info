@@ -10,13 +10,11 @@ def Team():
     return div(
         Card(
             "Team",
-            description="Loaded from /learn-data/people.json",
             # A Spinner while loading, an Alert on error, the list once it is here.
-            children=AsyncView(
+            AsyncView(
                 loading,
                 error,
-                label="Loading the team",
-                children=ul(
+                ul(
                     [
                         li(
                             span(person["name"], className="font-medium"),
@@ -28,7 +26,9 @@ def Team():
                     ],
                     className="flex flex-col divide-y divide-zinc-100",
                 ),
+                label="Loading the team",
             ),
+            description="Loaded from /learn-data/people.json",
         ),
         Button("Reload", variant="secondary", on_click=lambda: (reload(), set_reloaded(True))),
         Toast("Reloaded the team", on_close=lambda: set_reloaded(False), seconds=2, tone="success")
