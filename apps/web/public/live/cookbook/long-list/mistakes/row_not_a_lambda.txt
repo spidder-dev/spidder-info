@@ -1,0 +1,5 @@
+error: `row` builds elements, so it takes a lambda that returns them (or `None`), e.g. `row=lambda row: span(row["name"])`, or a prop like it passed on
+  --> row_not_a_lambda.py:15:33
+   |
+15 |         VirtualList(PEOPLE, row=Person, id_field="id", label="Team"),
+   |                                 ^

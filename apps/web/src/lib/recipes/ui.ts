@@ -675,4 +675,115 @@ taken = nights_taken if nights_taken else []`,
     ],
     related: ["cart-totals", "dependent-dropdowns", "wizard"],
   },
+  "long-list": {
+    exportName: "Directory",
+    intro:
+      "Five thousand people with a search. `VirtualList` builds only the rows on screen, seventeen of them, and moves them as the list scrolls, so the list shows at once and a search answers at once, even on a phone. Each row says where it is in the whole list, so a screen reader hears \"37 of 5,000\". Scroll it, or click into it and press End: the rows you see are the only ones ever built.",
+    uses: [
+      { label: "VirtualList", href: "/components/virtual-list" },
+      { label: "TextField", href: "/components/text-field" },
+      { label: "Avatar", href: "/components/avatar" },
+      { label: "state", href: "/docs/state" },
+      { label: "Computed values", href: "/docs/computed" },
+    ],
+    frameHeight: 620,
+    keyLines: [
+      {
+        title: "Five thousand people, made once",
+        from: "PEOPLE = [",
+        to: "for i in range(5000)",
+        text: "Fifty first names and a hundred last names make 5,000 people, each with an `id`. The list is made once, when the module loads. In an app of yours it comes from a file or a `fetch`.",
+      },
+      {
+        title: "The search works out a new list",
+        from: "wanted = query.strip().lower()",
+        to: "found = [person for person in PEOPLE",
+        text: "As in [Search as you type](/cookbook/search-as-you-type), `found` is computed from `query`. Over 5,000 people that is quick: the slow part of a long list is building its rows, and `VirtualList` builds only those in view.",
+      },
+      {
+        title: "Only the rows in view are built",
+        from: "VirtualList(",
+        to: "className=\"mt-3 rounded-xl border border-zinc-200 bg-white\",",
+        text: "`VirtualList` takes the items and a `row` lambda that gives the elements for one. It builds the rows that fit in `height`, and a few more above and below, and builds the next ones as the list scrolls. `row_height` is every row's height, which is how it knows where each row is without building it. `id_field` keeps a row with its person when the list changes around it, and `label` names the list for screen readers.",
+      },
+      {
+        title: "Every row the same height",
+        from: "def Person(person: dict):",
+        to: "className=\"flex h-full items-center gap-3 px-3\",",
+        text: "A row has `row_height` pixels and no more, so its text is `truncate`d rather than wrapped onto a second line. `h-full` fills the row, so the avatar and names sit in its middle.",
+      },
+      {
+        title: "A count that is read out",
+        from: "# Read out when it changes",
+        to: "aria_live=\"polite\",",
+        text: "`aria_live=\"polite\"` makes screen readers read the count when it changes, so someone typing hears how many are left without leaving the box.",
+      },
+    ],
+    variations: [
+      {
+        title: "People from the server",
+        text: "`fetch` gives `None` until the list arrives, so `people or []` is an empty list until then. `AsyncView` shows dots while it loads and the error with **Try again** if it fails.",
+        code: `people, loading, error, reload = fetch("/api/people")
+found = [person for person in people or [] if wanted in person["name"].lower() or wanted in person["role"].lower()]
+
+AsyncView(
+    loading and people is None,
+    error,
+    VirtualList(found, row=lambda person: Person(person), row_height=56, id_field="id", label="Team"),
+    on_retry=reload,
+)`,
+      },
+      {
+        title: "Rows you can pick",
+        text: "A row can hold a button. The lambda reads `picked`, so the row of the person picked shows it, and so does a row built later, when the list scrolls to it.",
+        code: `picked, set_picked = state(-1)
+
+VirtualList(
+    found,
+    row=lambda person: button(
+        person["name"],
+        aria_pressed="true" if person["id"] == picked else "false",
+        on_click=lambda: set_picked(person["id"]),
+        className="h-full w-full text-left aria-pressed:font-semibold",
+    ),
+    row_height=44,
+    id_field="id",
+    label="Team",
+)`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Building every row yourself",
+        text: "`VirtualList` takes the items, not their elements: built elements would be all 5,000 rows, the very thing it saves. Pass the list, and a `row` lambda it calls for the rows in view.",
+        mistake: "rows_as_items",
+        fix: `VirtualList(PEOPLE, row=lambda person: p(person["name"]), id_field="id", label="Team")`,
+      },
+      {
+        title: "Passing the component as row",
+        text: "`row` gives the elements for one item, so it takes a lambda that calls the component with the item, not the component itself.",
+        mistake: "row_not_a_lambda",
+        fix: `VirtualList(PEOPLE, row=lambda person: Person(person), id_field="id", label="Team")`,
+      },
+      {
+        title: "Find in page sees only the rows on screen",
+        text: "Only the rows in view are on the page, so the browser's own find (Ctrl+F, or Cmd+F) finds a name only once it has been scrolled to. That is why the list has a search of its own. A list that must be found by the browser, or read in full without the app, should be a plain list or a `Table` with pages.",
+      },
+      {
+        title: "Pre-rendered HTML holds the first screenful",
+        text: "A build writes each page's HTML for search engines, link previews and the moment before the script loads. For this list that is the first screenful of rows, not all 5,000. If every row must be in the HTML, for a search engine to read, use a plain list.",
+      },
+      {
+        title: "Rows that grow",
+        text: "Every row is `row_height` tall. Text that wraps, or a row that opens to show more, would spill into the next row: truncate the text, or give `row_height` room for the tallest row.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "Into the search box, then to the list" },
+      { keys: ["↑", "↓"], action: "Scroll the list a little" },
+      { keys: ["Page Up", "Page Down"], action: "Scroll the list a screenful" },
+      { keys: ["Home", "End"], action: "Go to the first or the last person" },
+    ],
+    related: ["search-as-you-type", "server-table", "load-more"],
+  },
 };
