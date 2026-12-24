@@ -21,7 +21,7 @@ export function VirtualListDemo() {
   const __c2 = TextField({ value: () => query.get(), on_input: set_query, label: () => "Search", placeholder: () => "Name or role" });
   __el1.appendChild(__c2);
   const __el3 = document.createElement("p");
-  __el3.className = "text-sm text-zinc-500";
+  __el3.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt4 = document.createTextNode("");
   __rt.effect(() => { __txt4.data = (__rt.str(__rt.len(found.get())) + " of " + __rt.str(__rt.len(PEOPLE)) + " people, only the rows in view built"); });
   __el3.appendChild(__txt4);
@@ -31,13 +31,13 @@ export function VirtualListDemo() {
       const __el6 = document.createElement("div");
       __el6.className = "flex w-full items-baseline justify-between gap-3";
       const __el7 = document.createElement("span");
-      __el7.className = "truncate font-medium text-zinc-950";
+      __el7.className = "truncate font-medium text-zinc-950 dark:text-zinc-50";
       const __txt8 = document.createTextNode("");
       __rt.effect(() => { __txt8.data = __rt.str(__rt.pyKey(person.get(), "name")); });
       __el7.appendChild(__txt8);
       __el6.appendChild(__el7);
       const __el9 = document.createElement("span");
-      __el9.className = "shrink-0 text-zinc-500";
+      __el9.className = "shrink-0 text-zinc-500 dark:text-zinc-400";
       const __txt10 = document.createTextNode("");
       __rt.effect(() => { __txt10.data = __rt.str(__rt.pyKey(person.get(), "role")); });
       __el9.appendChild(__txt10);

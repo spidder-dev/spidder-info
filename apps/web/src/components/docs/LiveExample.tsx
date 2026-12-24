@@ -2,6 +2,8 @@
 
 import { useCallback, useState } from "react";
 import { LiveSpidder } from "@/components/live/LiveSpidder";
+import { PreviewThemeSwitch } from "@/components/live/PreviewThemeSwitch";
+import { usePreviewTheme } from "@/lib/preview-theme";
 
 /** A compiled module running in the docs, with a running count of the DOM writes it makes. */
 export function LiveExample({
@@ -18,7 +20,10 @@ export function LiveExample({
   title: string;
   /** `src` is a release bundle, with its own runtime inside. */
   bundle?: boolean;
-  /** Show the demo on a light page, for components styled for one (spidder.ui). */
+  /**
+   * Show the demo on a page of its own colour, for spidder.ui's components: light, or dark with the switch in the
+   * header. Without it the demo sits on the site's dark frame.
+   */
   light?: boolean;
   /** Show the running count of DOM writes. Off where the count isn't the point. */
   showWrites?: boolean;
@@ -30,6 +35,7 @@ export function LiveExample({
 }) {
   const [writes, setWrites] = useState(0);
   const onWrite = useCallback(() => setWrites((w) => w + 1), []);
+  const dark = usePreviewTheme() === "dark";
 
   return (
     <div className="keep-dark my-6 overflow-hidden rounded-xl border border-venom/25 bg-ink-900 shadow-[0_30px_80px_-40px_rgba(228,12,28,0.45)]">
@@ -41,16 +47,22 @@ export function LiveExample({
           </span>
           <span className="truncate">{title}</span>
         </span>
-        {showWrites && (
-          <span className="shrink-0 font-mono text-[11.5px] text-silk-3 tabular-nums">
-            {writes} DOM {writes === 1 ? "write" : "writes"}
-          </span>
-        )}
+        <span className="flex shrink-0 items-center gap-3">
+          {showWrites && (
+            <span className="font-mono text-[11.5px] text-silk-3 tabular-nums">
+              {writes} DOM {writes === 1 ? "write" : "writes"}
+            </span>
+          )}
+          {light && <PreviewThemeSwitch />}
+        </span>
       </div>
       <div
         className={
           // `transform` makes this the containing block for position: fixed, so a Toast appears in the frame.
-          light
+          // `spidder-dark` turns on the components' dark: classes inside this box only (globals.css).
+          light && dark
+            ? "spidder-dark flex min-h-[220px] transform-gpu items-center justify-center bg-zinc-950 px-6 py-12 text-zinc-100 [color-scheme:dark]"
+            : light
             ? "flex min-h-[220px] transform-gpu items-center justify-center bg-zinc-50 px-6 py-12 text-zinc-900"
             : "flex min-h-[220px] transform-gpu items-center justify-center bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:18px_18px] px-6 py-12"
         }

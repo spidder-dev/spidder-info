@@ -13,6 +13,6 @@ def SelectDemo():
             Select(size, ["Small", "Medium", "Large"], on_change=set_size, label="Size"),
             Select(country, ["India", "Japan", "Peru"], on_change=set_country, label="Country",
                    placeholder="Pick a country"),
-            p(f"You picked {size}." + (f" Country: {country}." if country else ""), className="text-sm text-zinc-500"),
+            p(f"You picked {size}." + (f" Country: {country}." if country else ""), className="text-sm text-zinc-500 dark:text-zinc-400"),
         ],
     )

@@ -13,7 +13,7 @@ export function PaginationDemo() {
   const __c2 = Pagination({ page: () => page.get(), pages: () => 12, on_change: set_page });
   __el1.appendChild(__c2);
   const __el3 = document.createElement("p");
-  __el3.className = "text-sm text-zinc-500";
+  __el3.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt4 = document.createTextNode("");
   __rt.effect(() => { __txt4.data = ("Showing page " + __rt.str(page.get()) + " of 12"); });
   __el3.appendChild(__txt4);

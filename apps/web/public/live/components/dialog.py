@@ -19,7 +19,7 @@ def DialogDemo():
             Button("Undo", variant="ghost", on_click=lambda: set_deleted(False)) if deleted else None,
             p(
                 "The project is gone." if deleted else "Escape, the × or a click outside close it.",
-                className="text-sm text-zinc-500",
+                className="text-sm text-zinc-500 dark:text-zinc-400",
             ),
             # The content goes by position, so `on_close` does too: Python allows
             # no positional argument after a keyword one.

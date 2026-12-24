@@ -23,7 +23,7 @@ def DrawerDemo():
                     Button("Share", variant="secondary", icon="upload", on_click=lambda: set_sharing(True)),
                 ],
             ),
-            p(note if note else "A side panel, and a floating sheet from the bottom.", className="text-sm text-zinc-500"),
+            p(note if note else "A side panel, and a floating sheet from the bottom.", className="text-sm text-zinc-500 dark:text-zinc-400"),
             Drawer(
                 "Edit profile",
                 lambda: set_editing(False),
@@ -53,11 +53,11 @@ def DrawerDemo():
                             type="button",
                             on_click=lambda: (set_sharing(False), set_note(f"{label} picked.")),
                             className="flex flex-col items-center gap-2 rounded-2xl p-3 text-xs font-medium "
-                            "text-zinc-600 transition hover:bg-zinc-950/[0.04] focus-visible:outline-3 "
+                            "text-zinc-600 dark:text-zinc-400 transition hover:bg-zinc-950/[0.04] dark:hover:bg-white/5 focus-visible:outline-3 "
                             "focus-visible:outline-offset-2 focus-visible:outline-accent/50",
                             children=[
                                 span(
-                                    className="grid size-12 place-items-center rounded-full bg-zinc-100 text-zinc-700",
+                                    className="grid size-12 place-items-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300",
                                     children=[Icon(icon)],
                                 ),
                                 span(label),

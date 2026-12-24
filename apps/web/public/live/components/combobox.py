@@ -23,7 +23,7 @@ def ComboboxDemo():
                 className="flex flex-col gap-2",
                 children=[
                     Combobox(COUNTRIES, country, on_change=set_country, label="Country", placeholder="Search countries…"),
-                    p(f"Shipping to {country}.", className="text-sm text-zinc-500"),
+                    p(f"Shipping to {country}.", className="text-sm text-zinc-500 dark:text-zinc-400"),
                 ],
             ),
             div(
@@ -38,7 +38,7 @@ def ComboboxDemo():
                         empty="No framework found.",
                         variant="button",
                     ),
-                    p(f"You picked {framework}." if framework else "Nothing picked yet.", className="text-sm text-zinc-500"),
+                    p(f"You picked {framework}." if framework else "Nothing picked yet.", className="text-sm text-zinc-500 dark:text-zinc-400"),
                 ],
             ),
         ],

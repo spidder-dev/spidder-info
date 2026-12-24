@@ -11,7 +11,7 @@ export function CardDemo() {
       const __c5 = Badge({ label: () => "Current plan", tone: () => "green" });
       __frag4.appendChild(__c5);
       const __el6 = document.createElement("p");
-      __el6.className = "text-sm text-zinc-700";
+      __el6.className = "text-sm text-zinc-700 dark:text-zinc-300";
       const __txt7 = document.createTextNode("3 projects · 1 GB storage");
       __el6.appendChild(__txt7);
       __frag4.appendChild(__el6);
@@ -28,7 +28,7 @@ export function CardDemo() {
       const __c12 = Badge({ label: () => "Recommended", tone: () => "indigo" });
       __frag11.appendChild(__c12);
       const __el13 = document.createElement("p");
-      __el13.className = "text-sm text-zinc-700";
+      __el13.className = "text-sm text-zinc-700 dark:text-zinc-300";
       const __txt14 = document.createTextNode("Unlimited projects · 100 GB");
       __el13.appendChild(__txt14);
       __frag11.appendChild(__el13);

@@ -273,7 +273,10 @@ for(const narrower of CLASS_COVERS[group]??[])taken.add(variants+narrower);
 const kept=String(ours??"").split(/\s+/).filter((cls)=>{
 if(!cls)return false;
 const[variants,group]=classGroup(cls);
-return!group||!taken.has(variants+group);
+if(!group)return true;
+if(taken.has(variants+group))return false;
+const anyTheme=variants.replace(/(^|:)dark:/g,"$1");
+return anyTheme===variants||!taken.has(anyTheme+group);
 });
 return[...kept,...theirs].join(" ");
 }
@@ -987,7 +990,7 @@ return{uniqueId,effect,attr,mergeClasses,str,when,computed,pyMul,pyDiv,pySub,pyM
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
-const _THUMB="[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-150 [&::-webkit-slider-thumb]:ease-[cubic-bezier(.34,1.56,.64,1)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:transition-transform [&::-moz-range-thumb]:duration-150 [&::-moz-range-thumb]:ease-[cubic-bezier(.34,1.56,.64,1)] focus-visible:[&::-webkit-slider-thumb]:outline-3 focus-visible:[&::-webkit-slider-thumb]:outline-offset-2 focus-visible:[&::-webkit-slider-thumb]:outline-accent/50 focus-visible:[&::-moz-range-thumb]:outline-3 focus-visible:[&::-moz-range-thumb]:outline-offset-2 focus-visible:[&::-moz-range-thumb]:outline-accent/50 motion-reduce:[&::-webkit-slider-thumb]:transition-none motion-reduce:[&::-moz-range-thumb]:transition-none forced-colors:[&::-webkit-slider-thumb]:forced-color-adjust-none forced-colors:[&::-webkit-slider-thumb]:bg-[color:Canvas] forced-colors:[&::-webkit-slider-thumb]:shadow-[0_0_0_2px_CanvasText] forced-colors:[&::-moz-range-thumb]:forced-color-adjust-none forced-colors:[&::-moz-range-thumb]:bg-[color:Canvas] forced-colors:[&::-moz-range-thumb]:shadow-[0_0_0_2px_CanvasText] ";
+const _THUMB="[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white dark:[&::-webkit-slider-thumb]:bg-zinc-900 [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-150 [&::-webkit-slider-thumb]:ease-[cubic-bezier(.34,1.56,.64,1)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white dark:[&::-moz-range-thumb]:bg-zinc-900 [&::-moz-range-thumb]:transition-transform [&::-moz-range-thumb]:duration-150 [&::-moz-range-thumb]:ease-[cubic-bezier(.34,1.56,.64,1)] focus-visible:[&::-webkit-slider-thumb]:outline-3 focus-visible:[&::-webkit-slider-thumb]:outline-offset-2 focus-visible:[&::-webkit-slider-thumb]:outline-accent/50 focus-visible:[&::-moz-range-thumb]:outline-3 focus-visible:[&::-moz-range-thumb]:outline-offset-2 focus-visible:[&::-moz-range-thumb]:outline-accent/50 motion-reduce:[&::-webkit-slider-thumb]:transition-none motion-reduce:[&::-moz-range-thumb]:transition-none forced-colors:[&::-webkit-slider-thumb]:forced-color-adjust-none forced-colors:[&::-webkit-slider-thumb]:bg-[color:Canvas] forced-colors:[&::-webkit-slider-thumb]:shadow-[0_0_0_2px_CanvasText] forced-colors:[&::-moz-range-thumb]:forced-color-adjust-none forced-colors:[&::-moz-range-thumb]:bg-[color:Canvas] forced-colors:[&::-moz-range-thumb]:shadow-[0_0_0_2px_CanvasText] ";
 function Switch(__props={}){
 const checked=__props.checked;
 const on_change=__props.on_change;
@@ -1000,7 +1003,7 @@ const __el1=document.createElement("label");
 __rt.effect(()=>__rt.attr(__el1,"class",__rt.mergeClasses(("flex w-fit items-start gap-3"+__rt.str((disabled()?" cursor-not-allowed opacity-50":""))),className())));
 __rt.attr(__el1,"for",(__rt.str(switch$)+"-control"));
 const __el2=document.createElement("button");
-__rt.effect(()=>__rt.attr(__el2,"class",("group/switch relative mt-px inline-flex h-6 w-11 shrink-0 items-center "+__rt.str((disabled()?"cursor-not-allowed ":"cursor-pointer "))+"rounded-full p-0.5 transition-colors duration-200 ease-out motion-reduce:transition-none "+__rt.str(ACCENT_RING)+" "+"forced-colors:border forced-colors:border-[color:CanvasText] forced-colors:p-px "+__rt.str((checked()?"bg-accent inset-shadow-[0_1px_2px_rgb(0_0_0/0.25)] forced-colors:forced-color-adjust-none forced-colors:border-[color:CanvasText] forced-colors:bg-[color:CanvasText] justify-end":("bg-zinc-200 inset-shadow-[0_1px_2px_rgb(0_0_0/0.1)] justify-start"+__rt.str((disabled()?"":" hover:bg-zinc-300"))))))));
+__rt.effect(()=>__rt.attr(__el2,"class",("group/switch relative mt-px inline-flex h-6 w-11 shrink-0 items-center "+__rt.str((disabled()?"cursor-not-allowed ":"cursor-pointer "))+"rounded-full p-0.5 transition-colors duration-200 ease-out motion-reduce:transition-none "+__rt.str(ACCENT_RING)+" "+"forced-colors:border forced-colors:border-[color:CanvasText] forced-colors:p-px "+__rt.str((checked()?"bg-accent inset-shadow-[0_1px_2px_rgb(0_0_0/0.25)] forced-colors:forced-color-adjust-none forced-colors:border-[color:CanvasText] forced-colors:bg-[color:CanvasText] justify-end":("bg-zinc-200 dark:bg-zinc-700 inset-shadow-[0_1px_2px_rgb(0_0_0/0.1)] justify-start"+__rt.str((disabled()?"":" hover:bg-zinc-300 dark:hover:bg-zinc-600"))))))));
 __rt.attr(__el2,"id",(__rt.str(switch$)+"-control"));
 __el2.setAttribute("type","button");
 __el2.setAttribute("role","switch");
@@ -1010,21 +1013,21 @@ __rt.effect(()=>__rt.attr(__el2,"aria-describedby",((description()&&label())?(__
 __rt.effect(()=>__rt.attr(__el2,"disabled",disabled()));
 __el2.addEventListener("click",()=>((!disabled())?on_change((!checked())):undefined));
 const __el3=document.createElement("span");
-__rt.effect(()=>__rt.attr(__el3,"class",("h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25),0_1px_1px_rgb(0_0_0/0.06)] transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none forced-colors:forced-color-adjust-none "+__rt.str((checked()?"forced-colors:bg-[color:Canvas]":"forced-colors:bg-[color:CanvasText]"))+__rt.str((disabled()?"":" group-active/switch:w-6")))));
+__rt.effect(()=>__rt.attr(__el3,"class",("h-5 w-5 rounded-full bg-white dark:bg-zinc-900 shadow-[0_1px_3px_rgb(0_0_0/0.25),0_1px_1px_rgb(0_0_0/0.06)] transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none forced-colors:forced-color-adjust-none "+__rt.str((checked()?"forced-colors:bg-[color:Canvas]":"forced-colors:bg-[color:CanvasText]"))+__rt.str((disabled()?"":" group-active/switch:w-6")))));
 __el2.appendChild(__el3);
 __el1.appendChild(__el2);
 const __show4=__rt.when(()=>label(),()=>{
 const __el5=document.createElement("span");
 __rt.effect(()=>__rt.attr(__el5,"class",("flex flex-col gap-0.5 select-none "+__rt.str((disabled()?"cursor-not-allowed":"cursor-pointer")))));
 const __el6=document.createElement("span");
-__el6.className="text-sm font-medium text-zinc-900";
+__el6.className="text-sm font-medium text-zinc-900 dark:text-zinc-100";
 const __txt7=document.createTextNode("");
 __rt.effect(()=>{__txt7.data=__rt.str(label());});
 __el6.appendChild(__txt7);
 __el5.appendChild(__el6);
 const __show8=__rt.when(()=>description(),()=>{
 const __el9=document.createElement("span");
-__el9.className="text-sm text-zinc-500";
+__el9.className="text-sm text-zinc-500 dark:text-zinc-400";
 __rt.attr(__el9,"id",(__rt.str(switch$)+"-description"));
 const __txt10=document.createTextNode("");
 __rt.effect(()=>{__txt10.data=__rt.str(description());});
@@ -1060,13 +1063,13 @@ const __el3=document.createElement("label");
 __el3.className="flex items-center justify-between text-sm";
 __rt.attr(__el3,"for",slider);
 const __el4=document.createElement("span");
-__el4.className="font-medium text-zinc-800";
+__el4.className="font-medium text-zinc-800 dark:text-zinc-200";
 const __txt5=document.createTextNode("");
 __rt.effect(()=>{__txt5.data=__rt.str(label());});
 __el4.appendChild(__txt5);
 __el3.appendChild(__el4);
 const __el6=document.createElement("span");
-__el6.className="text-zinc-500 tabular-nums";
+__el6.className="text-zinc-500 dark:text-zinc-400 tabular-nums";
 __el6.setAttribute("aria-hidden","true");
 const __txt7=document.createTextNode("");
 __rt.effect(()=>{__txt7.data=(__rt.str(value())+__rt.str(suffix()));});
@@ -1078,7 +1081,7 @@ __el1.appendChild(__show2);
 const __el8=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el8,"class",("relative flex items-center "+__rt.str((thick.get()?"h-6":"h-[18px]")))));
 const __el9=document.createElement("div");
-__rt.effect(()=>__rt.attr(__el9,"class",("absolute inset-x-0 overflow-hidden rounded-full forced-colors:border forced-colors:border-[color:CanvasText] "+__rt.str((thick.get()?"h-6 bg-zinc-950/[0.06] inset-shadow-[0_1px_2px_rgb(24_24_27/0.1)]":"h-1.5 bg-zinc-950/[0.08] inset-shadow-[0_1px_1px_rgb(24_24_27/0.08)]")))));
+__rt.effect(()=>__rt.attr(__el9,"class",("absolute inset-x-0 overflow-hidden rounded-full forced-colors:border forced-colors:border-[color:CanvasText] "+__rt.str((thick.get()?"h-6 bg-zinc-950/[0.06] dark:bg-white/[0.07] inset-shadow-[0_1px_2px_rgb(24_24_27/0.1)]":"h-1.5 bg-zinc-950/[0.08] dark:bg-white/10 inset-shadow-[0_1px_1px_rgb(24_24_27/0.08)]")))));
 const __el10=document.createElement("div");
 __el10.className="h-full rounded-full bg-accent bg-linear-to-b from-white/15 to-transparent forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:bg-none";
 __rt.effect(()=>__rt.attr(__el10,"style",("width: calc("+__rt.str(part.get())+"% + "+__rt.floatStr(reach.get())+"px)")));

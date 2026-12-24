@@ -34,6 +34,6 @@ def RadioGroupDemo():
                 ],
             ),
             RadioGroup(PLANS, plan, on_change=set_plan, label="Plan", variant="cards", columns=3),
-            p(f"{size}, {shipping} delivery, {plan} plan.", className="text-sm text-zinc-500"),
+            p(f"{size}, {shipping} delivery, {plan} plan.", className="text-sm text-zinc-500 dark:text-zinc-400"),
         ],
     )

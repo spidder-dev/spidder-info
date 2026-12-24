@@ -4,6 +4,70 @@ What changed in each release of spidder on
 [PyPI](https://pypi.org/project/spidder/). Install or upgrade with
 `pip install -U spidder`.
 
+## Unreleased
+
+### Changed
+
+- **The built-in `spidder.ui` is spidder-ui 0.13.0**, and spidder needs
+  `spidder-ui>=0.13.0`. Every component has a dark look, shown when the
+  page is dark, and `ThemeToggle()` is a ready-made switch: a moon on a
+  light page, a sun on a dark one. Light looks as before.
+
+## 0.22.1
+
+One fix for restyling a component on a dark page, ahead of spidder-ui's
+dark styles, which need it. No app code needs to change:
+`pip install -U spidder`.
+
+### Fixed
+
+- **`className=` replaces a component's dark look too** (#288). A class of
+  yours with no `dark:` is meant for both themes, so
+  `Card(className="bg-amber-50")` now stays amber on a dark page instead
+  of turning the component's dark grey. A `dark:` class of yours,
+  `dark:bg-amber-950`, replaces only the dark one, as before.
+
+## 0.22.0
+
+Dark mode. A page can now be shown light or dark, and its visitor can
+choose: `set_theme("dark")` in a handler, `theme()` to read it, and
+Tailwind's `dark:` classes for the look. The choice is kept for the next
+visit and applied before the page is drawn, so a dark page never flashes
+white. Pages stay light unless the app says otherwise.
+
+### Added
+
+- **Dark mode** (#282). `theme()` is `"light"` or `"dark"`, and what reads
+  it follows it. `set_theme("light" | "dark" | "auto")` in a handler shows
+  it at once and keeps it in the browser, for this app, so the next visit
+  starts in it; `"auto"` follows the device while the page is open, and
+  the app's other tabs follow a choice. A short script at the top of each
+  page's head, from `spidder build` and `spidder dev`, sets `data-theme`
+  and CSS `color-scheme` on `<html>` before the first paint.
+- **The `theme` setting**: `theme = "auto"` (or `"dark"`) under
+  `[tool.spidder]` is what a page shows until its visitor chooses. Light by
+  default; any other value is an error that names the three.
+- **`render(App(), theme="dark")`** in `spidder.testing`. A test starts
+  light otherwise, whatever the setting or the machine says.
+- **The accent on a dark page** (#285). spidder.ui's default near-black
+  accent turns near-white there, with near-black on it, so a primary
+  button stands out; its soft and text shades are mixed against the dark.
+  An `accent` setting keeps its colour in dark.
+
+### Changed
+
+- **`dark:` classes apply when the page shows dark**, set by `theme` or
+  `set_theme()`, not whenever the device is dark. An app that used `dark:`
+  to follow the device gets that back with `theme = "auto"`. An app that
+  defines its own `theme` or `set_theme` (a state, a helper, a prop) keeps
+  it: spidder's are used only where the app has none.
+
+### Not yet
+
+- spidder.ui's components have no dark styles yet; they come in a coming
+  spidder-ui release. Images, logos and what `@js` widgets draw don't
+  change with the theme.
+
 ## 0.21.0
 
 Charts, in Python. `spidder.ui` now draws thirteen kinds, from

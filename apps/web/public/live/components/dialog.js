@@ -18,7 +18,7 @@ export function DialogDemo() {
   }, null);
   __el1.appendChild(__show3);
   const __el5 = document.createElement("p");
-  __el5.className = "text-sm text-zinc-500";
+  __el5.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt6 = document.createTextNode("");
   __rt.effect(() => { __txt6.data = __rt.str((deleted.get() ? "The project is gone." : "Escape, the × or a click outside close it.")); });
   __el5.appendChild(__txt6);

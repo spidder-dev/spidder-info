@@ -15,7 +15,7 @@ export function SelectDemo() {
   const __c3 = Select({ value: () => country.get(), options: () => ["India", "Japan", "Peru"], on_change: set_country, label: () => "Country", placeholder: () => "Pick a country" });
   __el1.appendChild(__c3);
   const __el4 = document.createElement("p");
-  __el4.className = "text-sm text-zinc-500";
+  __el4.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt5 = document.createTextNode("");
   __rt.effect(() => { __txt5.data = __rt.str((("You picked " + __rt.str(size.get()) + ".") + (country.get() ? (" Country: " + __rt.str(country.get()) + ".") : ""))); });
   __el4.appendChild(__txt5);

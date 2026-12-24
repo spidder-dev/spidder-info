@@ -26,7 +26,7 @@ export function AvatarDemo() {
     const __c10 = Avatar({ name: () => name.get(), size: () => "sm" });
     __el9.appendChild(__c10);
     const __el11 = document.createElement("span");
-    __el11.className = "text-sm text-zinc-700";
+    __el11.className = "text-sm text-zinc-700 dark:text-zinc-300";
     const __txt12 = document.createTextNode("");
     __rt.effect(() => { __txt12.data = __rt.str(name.get()); });
     __el11.appendChild(__txt12);

@@ -15,7 +15,7 @@ export function DatePickerDemo() {
   const __c3 = DatePicker({ value: () => due.get(), on_change: set_due, label: () => "Due date" });
   __el2.appendChild(__c3);
   const __el4 = document.createElement("p");
-  __el4.className = "text-sm text-zinc-500";
+  __el4.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt5 = document.createTextNode("");
   __rt.effect(() => { __txt5.data = __rt.str((due.get() ? ("Due " + __rt.str(due.get()) + ".") : "No due date yet.")); });
   __el4.appendChild(__txt5);
@@ -26,7 +26,7 @@ export function DatePickerDemo() {
   const __c7 = DatePicker({ value: () => trip.get(), on_change: set_trip, label: () => "Check-in", min: () => "2026-12-10", max: () => "2027-03-31", monday_first: () => true, variant: () => "inline" });
   __el6.appendChild(__c7);
   const __el8 = document.createElement("p");
-  __el8.className = "text-sm text-zinc-500";
+  __el8.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt9 = document.createTextNode("");
   __rt.effect(() => { __txt9.data = ("Check-in on " + __rt.str(trip.get()) + "."); });
   __el8.appendChild(__txt9);

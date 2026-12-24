@@ -40,7 +40,7 @@ export function FilePickerDemo() {
   __el2.appendChild(__c5);
   const __show9 = __rt.when(() => (sent.get() && (!__rt.truthy(__rt.or(photo.get(), () => photos.get())))), () => {
     const __el10 = document.createElement("p");
-    __el10.className = "text-sm font-medium text-emerald-700";
+    __el10.className = "text-sm font-medium text-emerald-700 dark:text-emerald-300";
     __el10.setAttribute("role", "status");
     const __txt11 = document.createTextNode("");
     __rt.effect(() => { __txt11.data = __rt.str(sent.get()); });
@@ -48,7 +48,7 @@ export function FilePickerDemo() {
     return __el10;
   }, () => {
     const __el12 = document.createElement("p");
-    __el12.className = "text-xs text-zinc-500";
+    __el12.className = "text-xs text-zinc-500 dark:text-zinc-400";
     const __txt13 = document.createTextNode("Upload pretends to send the profile photo and the photos.");
     __el12.appendChild(__txt13);
     return __el12;

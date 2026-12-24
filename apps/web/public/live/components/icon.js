@@ -9,11 +9,11 @@ export function IconDemo() {
   __el1.className = "grid w-[34rem] max-w-full grid-cols-4 gap-2 sm:grid-cols-6";
   const __list2 = __rt.each(() => NAMES, (name) => name, (name) => {
     const __el3 = document.createElement("div");
-    __el3.className = "flex flex-col items-center gap-2 rounded-lg bg-white px-1 py-3 text-zinc-700 ring-1 ring-zinc-950/5";
+    __el3.className = "flex flex-col items-center gap-2 rounded-lg bg-white dark:bg-zinc-900 px-1 py-3 text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-950/5 dark:ring-white/10";
     const __c4 = Icon({ name: () => name.get(), size: () => "lg" });
     __el3.appendChild(__c4);
     const __el5 = document.createElement("span");
-    __el5.className = "text-[11px] text-zinc-500";
+    __el5.className = "text-[11px] text-zinc-500 dark:text-zinc-400";
     const __txt6 = document.createTextNode("");
     __rt.effect(() => { __txt6.data = __rt.str(name.get()); });
     __el5.appendChild(__txt6);

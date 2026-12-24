@@ -22,7 +22,7 @@ export function SkeletonDemo() {
   __el6.className = "flex flex-1 flex-col gap-2";
   const __show7 = __rt.when(() => loaded.get(), () => {
     const __el8 = document.createElement("p");
-    __el8.className = "text-sm font-medium text-zinc-900";
+    __el8.className = "text-sm font-medium text-zinc-900 dark:text-zinc-100";
     const __txt9 = document.createTextNode("Ada Lovelace");
     __el8.appendChild(__txt9);
     return __el8;
@@ -33,7 +33,7 @@ export function SkeletonDemo() {
   __el6.appendChild(__show7);
   const __show11 = __rt.when(() => loaded.get(), () => {
     const __el12 = document.createElement("p");
-    __el12.className = "text-sm text-zinc-500";
+    __el12.className = "text-sm text-zinc-500 dark:text-zinc-400";
     const __txt13 = document.createTextNode("Wrote the first program");
     __el12.appendChild(__txt13);
     return __el12;

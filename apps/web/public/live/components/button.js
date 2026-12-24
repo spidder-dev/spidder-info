@@ -59,7 +59,7 @@ export function ButtonDemo() {
   }, gap: () => "sm", horizontal: () => true });
   __el1.appendChild(__c18);
   const __el24 = document.createElement("p");
-  __el24.className = "text-sm text-zinc-500";
+  __el24.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt25 = document.createTextNode("");
   __rt.effect(() => { __txt25.data = ("Clicks: " + __rt.str(clicks.get())); });
   __el24.appendChild(__txt25);

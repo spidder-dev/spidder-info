@@ -43,6 +43,23 @@
 /* `light-page:` applies whenever the page is light, including to a .keep-dark panel itself. */
 @custom-variant light-page (&:where([data-theme="light"] *));
 
+/* `dark:` is for the live previews, not the site: spidder.ui's components and the recipes carry dark: classes,
+   and they apply inside a preview switched to dark (`.spidder-dark`, see lib/preview-theme.ts), whatever the
+   site's own theme or the device's. A spidder build keys them to <html data-theme="dark"> instead. */
+@custom-variant dark (&:where(.spidder-dark, .spidder-dark *));
+
+/* The accent's dark shades, copied from the dark block of THEME in the compiler's
+   crates/spidder-compiler/src/cli/tailwind.rs. Keep them in step. The default near-black accent turns
+   near-white; an accent picked with the AccentPicker keeps its colour, with white on it, as an `accent`
+   setting does in a build. */
+.spidder-dark {
+  --color-accent: var(--spidder-picked-accent, oklch(98.5% 0 0));
+  --color-accent-contrast: var(--spidder-picked-contrast, oklch(21% 0.006 285.885));
+  --color-accent-light: color-mix(in oklab, var(--color-accent) 82%, black);
+  --color-accent-soft: color-mix(in oklab, var(--color-accent) 14%, oklch(21% 0.006 285.885));
+  --color-accent-ink: color-mix(in oklab, var(--color-accent) 60%, white);
+}
+
 @theme {
   --color-ink-950: #050507;
   --color-ink-900: #09090c;

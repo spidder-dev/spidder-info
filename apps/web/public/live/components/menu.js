@@ -13,7 +13,7 @@ export function MenuDemo() {
   const __c2 = Menu({ label: () => "Actions", items: () => ITEMS, on_select: set_picked });
   __el1.appendChild(__c2);
   const __el3 = document.createElement("p");
-  __el3.className = "text-sm text-zinc-500";
+  __el3.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt4 = document.createTextNode("");
   __rt.effect(() => { __txt4.data = __rt.str((picked.get() ? ("You picked " + __rt.str(picked.get()) + ".") : "Open it, then try the arrow keys.")); });
   __el3.appendChild(__txt4);

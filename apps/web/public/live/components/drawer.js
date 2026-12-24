@@ -28,7 +28,7 @@ export function DrawerDemo() {
   __el2.appendChild(__c4);
   __el1.appendChild(__el2);
   const __el5 = document.createElement("p");
-  __el5.className = "text-sm text-zinc-500";
+  __el5.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt6 = document.createTextNode("");
   __rt.effect(() => { __txt6.data = __rt.str((note.get() ? note.get() : "A side panel, and a floating sheet from the bottom.")); });
   __el5.appendChild(__txt6);
@@ -65,11 +65,11 @@ export function DrawerDemo() {
       __el20.className = "grid grid-cols-4 gap-2";
       const __list21 = __rt.each(() => SHARE, null, (__item0) => {
         const __el22 = document.createElement("button");
-        __el22.className = "flex flex-col items-center gap-2 rounded-2xl p-3 text-xs font-medium text-zinc-600 transition hover:bg-zinc-950/[0.04] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
+        __el22.className = "flex flex-col items-center gap-2 rounded-2xl p-3 text-xs font-medium text-zinc-600 dark:text-zinc-400 transition hover:bg-zinc-950/[0.04] dark:hover:bg-white/5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
         __el22.setAttribute("type", "button");
         __el22.addEventListener("click", () => (set_sharing(false), set_note((__rt.str(__item0.get().at(1)) + " picked."))));
         const __el23 = document.createElement("span");
-        __el23.className = "grid size-12 place-items-center rounded-full bg-zinc-100 text-zinc-700";
+        __el23.className = "grid size-12 place-items-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300";
         const __c24 = Icon({ name: () => __item0.get().at(0) });
         __el23.appendChild(__c24);
         __el22.appendChild(__el23);

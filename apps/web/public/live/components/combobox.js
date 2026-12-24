@@ -19,7 +19,7 @@ export function ComboboxDemo() {
   const __c3 = Combobox({ options: () => COUNTRIES, value: () => country.get(), on_change: set_country, label: () => "Country", placeholder: () => "Search countries…" });
   __el2.appendChild(__c3);
   const __el4 = document.createElement("p");
-  __el4.className = "text-sm text-zinc-500";
+  __el4.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt5 = document.createTextNode("");
   __rt.effect(() => { __txt5.data = ("Shipping to " + __rt.str(country.get()) + "."); });
   __el4.appendChild(__txt5);
@@ -30,7 +30,7 @@ export function ComboboxDemo() {
   const __c7 = Combobox({ options: () => FRAMEWORKS, value: () => framework.get(), on_change: set_framework, label: () => "Framework", placeholder: () => "Pick a framework…", empty: () => "No framework found.", variant: () => "button" });
   __el6.appendChild(__c7);
   const __el8 = document.createElement("p");
-  __el8.className = "text-sm text-zinc-500";
+  __el8.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt9 = document.createTextNode("");
   __rt.effect(() => { __txt9.data = __rt.str((framework.get() ? ("You picked " + __rt.str(framework.get()) + ".") : "Nothing picked yet.")); });
   __el8.appendChild(__txt9);

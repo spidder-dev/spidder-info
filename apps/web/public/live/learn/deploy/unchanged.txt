@@ -1,7 +1,7 @@
 Serving from /notes/, as GitHub Pages serves https://you.github.io/notes/: --base sets another folder
 Built dist/ from app.py:
   app.js (7.2 KB, 2.6 KB gzipped)
-  styles.css (5.7 KB)
+  styles.css (6.3 KB)
   index.html
   index.html (the HTML of /, made in Chrome)
   making the pages' HTML in Chrome took 0.6 s (up to 60 s for a slow page; --no-prerender skips it)

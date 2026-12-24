@@ -60,9 +60,9 @@ def FilePickerDemo():
                         ],
                     ),
                     # Until another file is picked.
-                    p(sent, role="status", className="text-sm font-medium text-emerald-700")
+                    p(sent, role="status", className="text-sm font-medium text-emerald-700 dark:text-emerald-300")
                     if sent and not (photo or photos)
-                    else p("Upload pretends to send the profile photo and the photos.", className="text-xs text-zinc-500"),
+                    else p("Upload pretends to send the profile photo and the photos.", className="text-xs text-zinc-500 dark:text-zinc-400"),
                     # FileThumbnail on its own, as the rows of a list of your own.
                     div(
                         className="flex flex-wrap gap-2",

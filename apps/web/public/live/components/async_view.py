@@ -21,7 +21,7 @@ def AsyncViewDemo():
                 loading,
                 error,
                 ul(
-                    className="divide-y divide-zinc-200 text-sm",
+                    className="divide-y divide-zinc-200 dark:divide-zinc-800 text-sm",
                     children=[li(person["name"], key=person["id"], className="py-1.5") for person in people],
                 ),
                 label="Loading the team",

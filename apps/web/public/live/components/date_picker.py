@@ -14,7 +14,7 @@ def DatePickerDemo():
                 className="flex flex-col gap-2",
                 children=[
                     DatePicker(due, on_change=set_due, label="Due date"),
-                    p(f"Due {due}." if due else "No due date yet.", className="text-sm text-zinc-500"),
+                    p(f"Due {due}." if due else "No due date yet.", className="text-sm text-zinc-500 dark:text-zinc-400"),
                 ],
             ),
             div(
@@ -29,7 +29,7 @@ def DatePickerDemo():
                         monday_first=True,
                         variant="inline",
                     ),
-                    p(f"Check-in on {trip}.", className="text-sm text-zinc-500"),
+                    p(f"Check-in on {trip}.", className="text-sm text-zinc-500 dark:text-zinc-400"),
                 ],
             ),
         ],

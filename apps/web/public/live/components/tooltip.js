@@ -2,7 +2,7 @@
 import * as __rt from "./runtime.js";
 import { Icon, Tooltip } from "./spidder/ui.js";
 
-export const TOOL = "grid size-9 place-items-center rounded-lg text-zinc-600 transition hover:bg-zinc-950/5 hover:text-zinc-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
+export const TOOL = "grid size-9 place-items-center rounded-lg text-zinc-600 dark:text-zinc-400 transition hover:bg-zinc-950/5 dark:hover:bg-white/[0.06] hover:text-zinc-900 dark:hover:text-zinc-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
 
 export function TooltipDemo() {
   const done = __rt.devState("TooltipDemo.done", "");
@@ -11,7 +11,7 @@ export function TooltipDemo() {
   const __el1 = document.createElement("div");
   __el1.className = "flex flex-col items-center gap-14 py-8";
   const __el2 = document.createElement("div");
-  __el2.className = "flex items-center gap-1 rounded-xl bg-white p-1 shadow-sm ring-1 ring-zinc-950/[0.07]";
+  __el2.className = "flex items-center gap-1 rounded-xl bg-white dark:bg-zinc-900 p-1 shadow-sm ring-1 ring-zinc-950/[0.07] dark:ring-white/10";
   const __c3 = Tooltip({ text: () => "Edit", content: () => {
     const __el4 = document.createElement("button");
     __rt.attr(__el4, "class", TOOL);
@@ -84,7 +84,7 @@ export function TooltipDemo() {
   __el15.appendChild(__c22);
   __el1.appendChild(__el15);
   const __el25 = document.createElement("p");
-  __el25.className = "text-sm text-zinc-500";
+  __el25.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt26 = document.createTextNode("");
   __rt.effect(() => { __txt26.data = __rt.str((done.get() ? done.get() : "Hover or Tab to a button.")); });
   __el25.appendChild(__txt26);
