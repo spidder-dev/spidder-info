@@ -1,0 +1,9 @@
+article.py
+
+Article (line 5)
+  dark  computed, line 6
+    → text in <button>                         line 10
+
+1 component · 1 live value · 1 wire
+9 elements and 5 text nodes are built once and never written again.
+When a value changes, only its wires are written. No component re-runs.

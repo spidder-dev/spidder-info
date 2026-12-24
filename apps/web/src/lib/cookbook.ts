@@ -110,6 +110,7 @@ const list: Omit<Recipe, "ready">[] = [
   { id: "video-player", number: 33, title: "Video player with chapters", summary: "Your own controls, a chapter list that jumps and follows, and keys to play, skip and mute.", category: "media", level: "Intermediate" },
   { id: "audio-playlist", number: 34, title: "Audio playlist", summary: "Previous, next and a track list, the next track at the end, and Repeat.", category: "media", level: "Intermediate" },
   { id: "image-gallery", number: 35, title: "Image gallery with a lightbox", summary: "Thumbnails sized by srcset and loaded lazily, opening large with arrow keys.", category: "media", level: "Beginner" },
+  { id: "light-dark-switch", number: 36, title: "A light/dark switch", summary: "Pick Light or Dark from a picture of each, or the sun-and-moon button, and the choice is kept for the next visit.", category: "ui", level: "Beginner" },
 ];
 
 /** What a ready recipe adds to its line in the list. */

@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        const key = "spidder-theme:Article", setting = "light";
+        const device = matchMedia("(prefers-color-scheme: dark)");
+        let chosen = null;
+        const show = () => {
+          let choice = chosen;
+          try { choice ??= localStorage.getItem(key); } catch {}
+          if (!["light", "dark", "auto"].includes(choice)) choice = setting;
+          const shown = choice === "auto" ? (device.matches ? "dark" : "light") : choice;
+          const root = document.documentElement;
+          root.dataset.theme = shown;
+          root.style.colorScheme = shown;
+          dispatchEvent(new Event("spidder-theme"));
+        };
+        window.__spidderTheme = (choice) => {
+          chosen = choice;
+          try { localStorage.setItem(key, choice); } catch {}
+          show();
+        };
+        device.addEventListener("change", show);
+        // The app open in another tab chose.
+        addEventListener("storage", (event) => {
+          if (event.key === key) { chosen = null; show(); }
+        });
+        show();
+      })();
+    </script>
+    <script>try{if(parent!==window)__spidderTheme(localStorage.getItem("spidder-site-preview-theme")==="dark"?"dark":"light")}catch(e){}</script>
+    <title>Field Notes · spidder tutorial</title>
+    <style>@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;--default-font-family:var(--font-sans)}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#fafafa}html[data-theme=dark] body{background:#09090b}</style>
+    <meta property="og:title" content="Article" />
+    <meta property="og:type" content="website" />
+    <style>
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--spidder-angle:0deg}}}@layer theme{:root,:host{--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-zinc-50:oklch(98.5% 0 none);--color-zinc-200:oklch(92% .004 286.32);--color-zinc-300:oklch(87.1% .006 286.286);--color-zinc-400:oklch(70.5% .015 286.067);--color-zinc-500:oklch(55.2% .016 285.938);--color-zinc-600:oklch(44.2% .017 285.786);--color-zinc-700:oklch(37% .013 285.805);--color-zinc-800:oklch(27.4% .006 286.033);--color-zinc-900:oklch(21% .006 285.885);--color-zinc-950:oklch(14.1% .005 285.823);--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--font-weight-semibold:600;--tracking-tight:-.025em;--radius-lg:.5rem;--radius-2xl:1rem;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono);--color-accent:oklch(21% .006 285.885)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.mt-1{margin-top:var(--spacing)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-6{margin-top:calc(var(--spacing) * 6)}.flex{display:flex}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.items-center{align-items:center}.justify-between{justify-content:space-between}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-lg{border-radius:var(--radius-lg)}.border-l-2{border-left-style:var(--tw-border-style);border-left-width:2px}.border-zinc-300{border-color:var(--color-zinc-300)}.bg-white{background-color:var(--color-white)}.p-6{padding:calc(var(--spacing) * 6)}.px-3{padding-inline:calc(var(--spacing) * 3)}.py-1\.5{padding-block:calc(var(--spacing) * 1.5)}.pl-4{padding-left:calc(var(--spacing) * 4)}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.leading-7{--tw-leading:calc(var(--spacing) * 7);line-height:calc(var(--spacing) * 7)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.text-zinc-500{color:var(--color-zinc-500)}.text-zinc-600{color:var(--color-zinc-600)}.text-zinc-700{color:var(--color-zinc-700)}.text-zinc-950{color:var(--color-zinc-950)}.italic{font-style:italic}.ring-1{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-zinc-200{--tw-ring-color:var(--color-zinc-200)}.ring-zinc-950\/\[0\.07\]{--tw-ring-color:#09090b12}@supports (color:color-mix(in lab, red, red)){.ring-zinc-950\/\[0\.07\]{--tw-ring-color:color-mix(in oklab, var(--color-zinc-950) 7.0%, transparent)}}@media (hover:hover){.hover\:bg-zinc-50:hover{background-color:var(--color-zinc-50)}}.dark\:border-zinc-600:where([data-theme=dark],[data-theme=dark] *){border-color:var(--color-zinc-600)}.dark\:bg-zinc-900:where([data-theme=dark],[data-theme=dark] *){background-color:var(--color-zinc-900)}.dark\:text-zinc-50:where([data-theme=dark],[data-theme=dark] *){color:var(--color-zinc-50)}.dark\:text-zinc-300:where([data-theme=dark],[data-theme=dark] *){color:var(--color-zinc-300)}.dark\:text-zinc-400:where([data-theme=dark],[data-theme=dark] *){color:var(--color-zinc-400)}.dark\:ring-white\/10:where([data-theme=dark],[data-theme=dark] *){--tw-ring-color:#ffffff1a}@supports (color:color-mix(in lab, red, red)){.dark\:ring-white\/10:where([data-theme=dark],[data-theme=dark] *){--tw-ring-color:color-mix(in oklab, var(--color-white) 10%, transparent)}}.dark\:ring-zinc-700:where([data-theme=dark],[data-theme=dark] *){--tw-ring-color:var(--color-zinc-700)}@media (hover:hover){.dark\:hover\:bg-zinc-800:where([data-theme=dark],[data-theme=dark] *):hover{background-color:var(--color-zinc-800)}}}@property --spidder-angle{syntax:"<angle>";inherits:false;initial-value:0deg}[data-theme=dark]{--color-accent:oklch(98.5% 0 0);--color-accent-contrast:oklch(21% .006 285.885);--color-accent-light:#141416}@supports (color:color-mix(in lab, red, red)){[data-theme=dark]{--color-accent-light:color-mix(in oklab, var(--color-accent) 82%, black)}}[data-theme=dark]{--color-accent-soft:#18181b}@supports (color:color-mix(in lab, red, red)){[data-theme=dark]{--color-accent-soft:color-mix(in oklab, var(--color-accent) 14%, oklch(21% .006 285.885))}}[data-theme=dark]{--color-accent-ink:#747476}@supports (color:color-mix(in lab, red, red)){[data-theme=dark]{--color-accent-ink:color-mix(in oklab, var(--color-accent) 60%, white)}}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}</style>
+  </head>
+  <body>
+    <div id="app"><div class="w-full max-w-md rounded-2xl bg-white p-6 ring-1 ring-zinc-950/[0.07] dark:bg-zinc-900 dark:ring-white/10"><header class="flex items-center justify-between"><span class="font-semibold text-zinc-950 dark:text-zinc-50">Field Notes</span><button class="rounded-lg px-3 py-1.5 text-sm text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-50 dark:text-zinc-300 dark:ring-zinc-700 dark:hover:bg-zinc-800">Dark</button></header><article class="mt-6"><h1 class="text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">Reading after dark</h1><p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">4 min read</p><p class="mt-4 leading-7 text-zinc-700 dark:text-zinc-300">A white page at night is a lamp pointed at your eyes. A dark one is easier to read in a dark room, and the same page by day is easier to read light.</p><blockquote class="mt-4 border-l-2 border-zinc-300 pl-4 text-zinc-600 italic dark:border-zinc-600 dark:text-zinc-400">Dark text on white by day, light text on near-black by night.</blockquote></article></div></div>
+    <script type="module">
+      const { mount, Article } = await (async()=>{const __rt=(()=>{
+let CURRENT=null;
+let OWNER=null;
+let CATCHER=null;
+const REPORTED=new WeakSet();
+const QUEUE=[];
+let flushing=false;
+let CREATED=0;
+class Signal{
+constructor(value){
+this.value=value;
+this.subscribers=new Set();
+}
+get(){
+if(CURRENT){
+this.subscribers.add(CURRENT);
+CURRENT.sources.add(this.subscribers);
+}
+return this.value;
+}
+set(next){
+if(Object.is(this.value,next))return;
+this.value=next;
+for(const sub of this.subscribers)schedule(sub);
+}
+}
+function signal(initial){
+return new Signal(initial);
+}
+class Computed extends Signal{
+constructor(){
+super(undefined);
+this.failure=null;
+}
+get(){
+const current=super.get();
+if(this.failure)throw this.failure;
+return current;
+}
+}
+function effect(fn){
+const node={fn,sources:new Set(),disposed:false,catcher:CATCHER,order:++CREATED};
+if(OWNER)OWNER.push(node);
+run(node);
+return()=>dispose(node);
+}
+function computed(fn){
+const value=new Computed();
+let last;
+let first=true;
+const node={
+fn(){
+let next;
+try{
+next=fn();
+}catch(error){
+value.failure=error;
+first=true;
+value.set({});
+throw error;
+}
+value.failure=null;
+if(first||!eq(last,next))value.set(next);
+first=false;
+last=next;
+},
+sources:new Set(),
+disposed:false,
+catcher:CATCHER,
+order:++CREATED,
+};
+if(OWNER)OWNER.push(node);
+run(node);
+return value;
+}
+function untrack(fn){
+const previous=CURRENT;
+CURRENT=null;
+try{
+return fn();
+}finally{
+CURRENT=previous;
+}
+}
+function mount(component,target,props={}){
+const[node,dispose]=scope(()=>untrack(()=>component(props)));
+const nodes=node.nodeType===11?[...node.childNodes]:[node];
+target.appendChild(node);
+return()=>{
+dispose();
+for(const child of nodes)child.remove();
+};
+}
+let THEME=null;
+function themeSignal(){
+if(!THEME){
+THEME=new Signal(shownTheme());
+addEventListener("spidder-theme",()=>THEME.set(shownTheme()));
+}
+return THEME;
+}
+function shownTheme(){
+return document.documentElement.dataset.theme==="dark"?"dark":"light";
+}
+function theme(){
+return themeSignal().get();
+}
+function setTheme(choice){
+if(choice!=="light"&&choice!=="dark"&&choice!=="auto"){
+throw pyError("ValueError",`set_theme() takes "light", "dark" or "auto", not ${repr(choice)}`);
+}
+if(typeof window.__spidderTheme==="function"){
+window.__spidderTheme(choice);
+}else{
+const dark=choice==="dark"||(choice==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+showTheme(dark?"dark":"light");
+}
+themeSignal().set(shownTheme());
+return null;
+}
+function showTheme(shown){
+const root=document.documentElement;
+root.dataset.theme=shown;
+root.style.colorScheme=shown;
+if(THEME)THEME.set(shown);
+}
+function value(event){
+if(event.type==="keydown"||event.type==="keyup")return event.key;
+const el=event.target;
+if(el.type==="checkbox"||el.type==="radio")return el.checked;
+if(el.type==="number"||el.type==="range")return el.value===""?null:Number(el.value);
+return el.value;
+}
+const FILE=Symbol("file");
+const NOT_DICT=Symbol("not a dict");
+const isDict=(value)=>
+value!==null&&typeof value==="object"&&!Array.isArray(value)&&value[NOT_DICT]===undefined;
+const isIterator=(value)=>value!=null&&value[NOT_DICT]==="iterator";
+const RECORD=Symbol("record");
+const isRecord=(value)=>value!==null&&typeof value==="object"&&value[RECORD]!==undefined;
+class PySet{
+constructor(items=[]){
+this.items=new Map();
+for(const item of items)this.add(item);
+}
+add(item){
+const key=hashKey(item);
+if(!this.items.has(key))this.items.set(key,item);
+}
+has(item){
+return this.items.has(hashKey(item));
+}
+delete(item){
+return this.items.delete(hashKey(item));
+}
+get size(){
+return this.items.size;
+}
+values(){
+return[...this.items.values()];
+}
+}
+PySet.prototype[NOT_DICT]="set";
+function hashKey(value){
+if(value===null||value===undefined)return"N";
+if(typeof value==="boolean"||typeof value==="number")return"n:"+Number(value);
+if(typeof value==="string")return"s:"+value;
+if(isTuple(value))return"t:"+JSON.stringify(value.map(hashKey));
+throw pyError("TypeError",`unhashable type: '${typeOf(value)}'`);
+}
+const isSet=(value)=>value instanceof PySet;
+function set(items){
+return new PySet(items);
+}
+const TUPLE=Symbol("tuple");
+const isTuple=(value)=>Array.isArray(value)&&value[TUPLE]===true;
+const typeName=(value)=>
+value===null||value===undefined
+?"NoneType"
+:Array.isArray(value)
+?isTuple(value)?"tuple":"list"
+:value instanceof PySet
+?"set"
+:isRecord(value)
+?Object.getPrototypeOf(value).constructor.name
+:isIterator(value)
+?"generator"
+:isDict(value)
+?"dict"
+:{string:"str",number:"int",boolean:"bool"}[typeof value]??typeof value;
+function eq(a,b){
+if(a===b)return true;
+if(Array.isArray(a)){
+return Array.isArray(b)&&isTuple(a)===isTuple(b)&&a.length===b.length&&a.every((x,i)=>eq(x,b[i]));
+}
+if(isRecord(a)){
+return isRecord(b)&&Object.getPrototypeOf(a)===Object.getPrototypeOf(b)&&
+a[RECORD].fields.every((field)=>eq(a[field],b[field]));
+}
+if(isSet(a))return isSet(b)&&a.size===b.size&&a.values().every((item)=>b.has(item));
+if(isDict(a)){
+if(!isDict(b)||a[FILE]!==b[FILE])return false;
+const keys=Object.keys(a);
+return keys.length===Object.keys(b).length&&
+keys.every((key)=>Object.hasOwn(b,key)&&eq(a[key],b[key]));
+}
+return false;
+}
+function str(value){
+if(value===true)return"True";
+if(value===false)return"False";
+if(value===null||value===undefined)return"None";
+if(Array.isArray(value)||isDict(value)||isSet(value)||isRecord(value))return repr(value);
+if(typeof value==="number"){
+if(!Number.isFinite(value))return value>0?"inf":value<0?"-inf":"nan";
+if(value%1&&Math.abs(value)<1e-4)return value.toExponential().replace(/e-(\d)$/,"e-0$1");
+}
+return String(value);
+}
+function repr(value){
+if(typeof value==="string"){
+const quote=value.includes("'")&&!value.includes('"')?'"':"'";
+let body=value
+.replace(/\\/g,"\\\\")
+.replace(/\n/g,"\\n")
+.replace(/\r/g,"\\r")
+.replace(/\t/g,"\\t");
+if(quote==="'")body=body.replace(/'/g,"\\'");
+return quote+body+quote;
+}
+if(isTuple(value))return"("+value.map(repr).join(", ")+(value.length===1?",)":")");
+if(isRecord(value)){
+const fields=value[RECORD].fields.map((field)=>`${field}=${repr(value[field])}`);
+return`${typeOf(value)}(${fields.join(", ")})`;
+}
+if(isSet(value))return value.size===0?"set()":"{"+value.values().map(repr).join(", ")+"}";
+if(Array.isArray(value))return"["+value.map(repr).join(", ")+"]";
+if(isDict(value)){
+return"{"+Object.entries(value).map(([k,v])=>`${repr(k)}: ${repr(v)}`).join(", ")+"}";
+}
+return str(value);
+}
+function pyError(name,message){
+const error=new Error(message);
+error.name=name;
+return error;
+}
+const typeOf=(value)=>
+typeof value==="number"&&!Number.isInteger(value)?"float":typeName(value);
+function scope(fn){
+const cleanups=[];
+const previous=OWNER;
+OWNER=cleanups;
+const stop=()=>cleanUp(cleanups);
+try{
+return[fn(),stop];
+}catch(error){
+stop();
+throw error;
+}finally{
+OWNER=previous;
+}
+}
+function cleanUp(cleanups){
+for(const cleanup of cleanups.splice(0)){
+if(typeof cleanup==="function")cleanup();
+else dispose(cleanup);
+}
+}
+function run(node){
+if(node.disposed)return;
+if(node.sources.size)unsubscribe(node);
+const previous=CURRENT;
+CURRENT=node;
+try{
+node.fn();
+}catch(error){
+report(error);
+node.catcher?.(error);
+}finally{
+CURRENT=previous;
+}
+}
+function report(error){
+const object=typeof error==="object"&&error!==null;
+if(object&&REPORTED.has(error))return;
+if(object)REPORTED.add(error);
+(globalThis.reportError??console.error)(error);
+}
+function unsubscribe(node){
+for(const subscribers of node.sources)subscribers.delete(node);
+node.sources.clear();
+}
+function dispose(node){
+node.disposed=true;
+unsubscribe(node);
+}
+function schedule(node){
+if(node.queued)return;
+node.queued=true;
+heapPush(node);
+if(flushing)return;
+flushing=true;
+queueMicrotask(flush);
+}
+function flush(){
+while(QUEUE.length){
+const node=heapPop();
+node.queued=false;
+run(node);
+}
+flushing=false;
+}
+function heapPush(node){
+let at=QUEUE.push(node)-1;
+for(let up;at&&QUEUE[(up=(at-1)>>1)].order>node.order;at=up)QUEUE[at]=QUEUE[up];
+QUEUE[at]=node;
+}
+function heapPop(){
+const top=QUEUE[0];
+const last=QUEUE.pop();
+let at=0;
+for(let child=1;child<QUEUE.length;at=child,child=2*at+1){
+if(QUEUE[child+1]?.order<QUEUE[child].order)child++;
+if(QUEUE[child].order>=last.order)break;
+QUEUE[at]=QUEUE[child];
+}
+if(QUEUE.length)QUEUE[at]=last;
+return top;
+}
+return{computed,theme,setTheme,effect,str,mount,signal};
+})();
+const __m_app=(()=>{
+function Article(){
+const dark=__rt.computed(()=>(__rt.theme()==="dark"));
+const __el1=document.createElement("div");
+__el1.className="w-full max-w-md rounded-2xl bg-white p-6 ring-1 ring-zinc-950/[0.07] dark:bg-zinc-900 dark:ring-white/10";
+const __el2=document.createElement("header");
+__el2.className="flex items-center justify-between";
+const __el3=document.createElement("span");
+__el3.className="font-semibold text-zinc-950 dark:text-zinc-50";
+const __txt4=document.createTextNode("Field Notes");
+__el3.appendChild(__txt4);
+__el2.appendChild(__el3);
+const __el5=document.createElement("button");
+__el5.className="rounded-lg px-3 py-1.5 text-sm text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-50 dark:text-zinc-300 dark:ring-zinc-700 dark:hover:bg-zinc-800";
+__el5.addEventListener("click",()=>__rt.setTheme((dark.get()?"light":"dark")));
+const __txt6=document.createTextNode("");
+__rt.effect(()=>{__txt6.data=__rt.str((dark.get()?"Light":"Dark"));});
+__el5.appendChild(__txt6);
+__el2.appendChild(__el5);
+__el1.appendChild(__el2);
+const __el7=document.createElement("article");
+__el7.className="mt-6";
+const __el8=document.createElement("h1");
+__el8.className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50";
+const __txt9=document.createTextNode("Reading after dark");
+__el8.appendChild(__txt9);
+__el7.appendChild(__el8);
+const __el10=document.createElement("p");
+__el10.className="mt-1 text-sm text-zinc-500 dark:text-zinc-400";
+const __txt11=document.createTextNode("4 min read");
+__el10.appendChild(__txt11);
+__el7.appendChild(__el10);
+const __el12=document.createElement("p");
+__el12.className="mt-4 leading-7 text-zinc-700 dark:text-zinc-300";
+const __txt13=document.createTextNode("A white page at night is a lamp pointed at your eyes. A dark one is easier to read in a dark room, and the same page by day is easier to read light.");
+__el12.appendChild(__txt13);
+__el7.appendChild(__el12);
+const __el14=document.createElement("blockquote");
+__el14.className="mt-4 border-l-2 border-zinc-300 pl-4 text-zinc-600 italic dark:border-zinc-600 dark:text-zinc-400";
+const __txt15=document.createTextNode("Dark text on white by day, light text on near-black by night.");
+__el14.appendChild(__txt15);
+__el7.appendChild(__el14);
+__el1.appendChild(__el7);
+return __el1;
+}
+return{Article};
+})();
+const __x_Article=__m_app.Article;
+const __x_mount=__rt.mount;
+const __x_signal=__rt.signal;
+const __x_effect=__rt.effect;
+return{Article:__x_Article,mount:__x_mount,signal:__x_signal,effect:__x_effect}})();
+      const typed = keepTyped(document.getElementById("app"));
+      mount(Article, Object.assign(document.getElementById("app"), { textContent: "" }));
+      typed();
+
+      // What a visitor typed before the app's code arrived, put back in the app.
+      function keepTyped(app) {
+        const fields = () => [...app.querySelectorAll("input:not([type=file]), textarea, select")];
+        const ticked = (field) => field.type === "checkbox" || field.type === "radio";
+        const kind = (field) => field.tagName + " " + field.type;
+        const keys = (field) => ["id", "name", "aria-label", "placeholder"]
+          .map((key) => [key, field.getAttribute(key)]).filter(([, value]) => value);
+        // A radio counts once checked: picking one unchecks another, which a
+        // browser sends no event, and an app may take any change as a pick.
+        const changed = (field) => field.type === "radio" ? field.checked && !field.defaultChecked
+          : ticked(field) ? field.checked !== field.defaultChecked
+          : field.tagName === "SELECT" ? [...field.options].some((option) => option.selected !== option.defaultSelected)
+          : field.value !== field.defaultValue;
+        const focused = document.activeElement;
+        const saved = fields().flatMap((field, index) => {
+          if (!changed(field) && field !== focused) return [];
+          let start = null, end = null;
+          try { start = field.selectionStart; end = field.selectionEnd; } catch {}
+          return [{ keys: keys(field), kind: kind(field), index, value: field.value, checked: field.checked,
+                    changed: changed(field), focus: field === focused, start, end }];
+        });
+        const used = new Set();
+        const put = (typed) => {
+          const now = fields();
+          const fits = (field) => field && !used.has(field) && kind(field) === typed.kind
+            && (!ticked(field) || field.value === typed.value);
+          const field = typed.keys.map(([key, value]) => now.find((f) => fits(f) && f.getAttribute(key) === value)).find(Boolean)
+            ?? (fits(now[typed.index]) ? now[typed.index] : null);
+          if (!field) return false;
+          used.add(field);
+          if (typed.changed) {
+            if (ticked(field)) field.checked = typed.checked; else field.value = typed.value;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            if (ticked(field) || field.tagName === "SELECT") field.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (typed.focus) {
+            field.focus();
+            try { if (typed.start !== null) field.setSelectionRange(typed.start, typed.end); } catch {}
+          }
+          return true;
+        };
+        return () => {
+          let left = saved.filter((typed) => !put(typed));
+          if (!left.length) return;
+          const later = new MutationObserver(() => {
+            left = left.filter((typed) => !put(typed));
+            if (!left.length) later.disconnect();
+          });
+          later.observe(app, { childList: true, subtree: true });
+          setTimeout(() => later.disconnect(), 5000);
+        };
+      }
+    </script>
+  </body>
+</html>

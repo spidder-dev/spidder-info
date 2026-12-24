@@ -190,6 +190,13 @@ export const chapters = [
     minutes: 12,
   },
   {
+    slug: "dark-mode",
+    title: "Dark mode",
+    summary: "Give a page a dark look with dark: classes, let its visitors switch with set_theme(), and test both themes.",
+    concepts: ["theme()", "set_theme()", "dark:", "ThemeToggle"],
+    minutes: 12,
+  },
+  {
     slug: "builders",
     title: "Props that build elements",
     summary: "Put your own buttons in every row of someone else's list: a prop that takes a lambda, and Table's cell=.",
