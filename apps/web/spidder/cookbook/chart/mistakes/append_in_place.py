@@ -1,26 +1,19 @@
 """A chart from your data: a point added to the list in place."""
 
-from spidder import component, js, state, div
-from spidder.ui import Button
-
-
-@js("https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@eafa55e54820e2bc18e3065742016f71bdf5a37d/apps/web/spidder/cookbook/chart/chart.js", name="drawChart")
-def draw_chart(element, labels: list, current: list, previous: list, kind: str): ...
+from spidder import component, state, div
+from spidder.ui import Button, LineChart
 
 
 @component
 def Sales():
-    labels, set_labels = state(["Mon", "Tue", "Wed"])
-    values, set_values = state([4200, 4590, 4520])
+    days, set_days = state([{"day": "Mon", "revenue": 4200}, {"day": "Tue", "revenue": 4590}, {"day": "Wed", "revenue": 4520}])
 
     def add_day():
-        # The same lists, changed: nothing new for the chart to be drawn from.
-        labels.append("Thu")
-        values.append(4670)
-        set_labels(labels)
-        set_values(values)
+        # The same list, changed: nothing new for the chart to be drawn from.
+        days.append({"day": "Thu", "revenue": 4670})
+        set_days(days)
 
     return div(
-        div(className="h-64", use=lambda element: draw_chart(element, labels, values, [], "line")),
+        LineChart(days, x="day", y="revenue", label="Revenue", prefix="$"),
         Button("Add Thursday", on_click=add_day),
     )

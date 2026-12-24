@@ -234,24 +234,17 @@ for n in ([answer["n"]] if showing else [])`,
   chart: {
     exportName: "Revenue",
     intro:
-      "A shop's revenue as a line chart drawn by **Chart.js**, a JavaScript library, through `@js`. Pick **7 days**, **30 days** or **12 months** and the chart is drawn again with that range's numbers, under totals worked out in Python. Turn on **Compare with the period before** and the previous period is drawn behind as a dashed line. A canvas has nothing in it to read out, so the chart also says what it shows in words for screen readers, and **Show as a table** gives the exact numbers. The recipe's `chart.js` is about eighty lines that hand the numbers to Chart.js and return a function that takes the chart down. This recipe loads it from the cookbook's repository, and Chart.js from jsDelivr: about 70 KB gzipped, on top of the size given under the preview. In your own app, save it beside app.py and write `@js(\"./chart.js\", name=\"drawChart\")`.",
+      "A shop's revenue as a line chart: `spidder.ui`'s **LineChart**, drawn in Python with no JavaScript library. Pick **7 days**, **30 days** or **12 months** and it shows that range's numbers, under totals worked out in Python. Turn on **Compare with the period before** and the previous period is drawn behind it, in grey. The chart is summed up in a sentence, the arrow keys read it point by point, and its **Table** button shows the same numbers.",
     uses: [
-      { label: "@js", href: "/docs/javascript" },
-      { label: "use=", href: "/docs/learn/javascript" },
-      { label: "Charts", href: "/docs/learn/charts" },
-      { label: "Computed values", href: "/docs/computed" },
+      { label: "LineChart", href: "/components/line-chart" },
+      { label: "Stat", href: "/components/stat" },
       { label: "Tabs", href: "/components/tabs" },
       { label: "Switch", href: "/components/switch" },
-      { label: "Table", href: "/components/table" },
+      { label: "Computed values", href: "/docs/computed" },
+      { label: "Charts", href: "/docs/learn/charts" },
     ],
     frameHeight: 760,
     keyLines: [
-      {
-        title: "One function, declared in Python",
-        from: "name=\"drawChart\")",
-        to: "def draw_chart(",
-        text: "Chart.js is a big library with a class at its heart, made with `new Chart(...)`. A small function in chart.js does that, and the declaration says what it takes, so calls to it are checked. `element` has no type: it is the element `use=` hands over.",
-      },
       {
         title: "The numbers are plain Python",
         from: "def change(current: list, previous: list) -> float:",
@@ -259,77 +252,80 @@ for n in ([answer["n"]] if showing else [])`,
         text: "Totals, averages and changes are worked out in Python, from the same lists the chart is drawn from, so they are tested like any other function and can't disagree with the picture.",
       },
       {
-        title: "The chart in words",
+        title: "The chart in a sentence",
         from: "def describe(data: dict) -> str:",
         to: "f\"Highest {when(",
-        text: "A screen reader can't see a canvas. The chart's element has `role=\"img\"` and this sentence as its label: the dates, the total, which way it moved, and the best day.",
+        text: "The dates, the total, which way it moved, and the best day, shown under the switch. It's the chart's point for anyone in a hurry, and a screen reader reads it before the chart, whose arrow keys then read each day.",
       },
       {
-        title: "use= draws, and draws again",
-        from: "# New lists in",
-        to: "className=\"px-3 pt-3 pb-2 sm:px-4\",",
-        text: "`use=` calls the lambda with the element once it is on the page. When `labels`, `current` or `previous` changes, spidder first calls what the last call returned, which destroys that chart, then calls the lambda again. Pick a range and you get a new chart with the new numbers, and nothing left over from the old one.",
+        title: "A row per point",
+        from: "# A row per point, as LineChart takes them",
+        to: "for i, label in enumerate(data[\"labels\"])",
+        text: "`LineChart` takes rows, as `Table` does, and keys to read from them: `x=\"when\"` along the bottom, and the value up. Picking a range makes new rows, and the chart shows them.",
       },
       {
-        title: "Comparing is one more list",
-        from: "previous = data[\"previous\"] if compare else []",
-        to: "previous = data[\"previous\"] if compare else []",
-        text: "With the switch off, chart.js gets an empty list and draws one line. Turned on, it gets the period before, and the change in `previous` alone is enough to draw again.",
+        title: "Three numbers at the top",
+        from: "Stat(\"Total\"",
+        to: "Stat(f\"Best {data['per']}\"",
+        text: "`Stat` shows a number with how it moved: `change=20.2` reads ▲ 20.2% in green, with `since` after it. Its arrow and words say which way, so the colour is never the only sign.",
       },
       {
-        title: "The table, from the same numbers",
-        from: "# The same numbers as a table",
-        to: "for i in range(len(labels))",
-        text: "The table is the chart's other view, built from the same lists, with the \"Period before\" column only while comparing. `Table` sorts by a column when its header is clicked, so the money stays a number in each row and `cell` formats it.",
+        title: "Comparing is one more key",
+        from: "# One more key draws the period before",
+        to: "prefix=\"$\",",
+        text: "With the switch on, `y` is two keys: the first line in the accent and the second in grey behind it, as a period before is drawn, with a legend. `prefix=\"$\"` reads $5,410 in the tooltip and the table, and $5k on the axis.",
       },
     ],
     variations: [
       {
         title: "Bars instead of a line",
-        text: "chart.js takes `kind` as its last argument: `\"bar\"` draws a bar for each point, with the period before in grey beside it.",
-        code: `use=lambda element: draw_chart(element, labels, current, previous, "bar"),`,
+        text: "`BarChart` takes the same rows and keys: a bar for each point, from zero, with the period before in grey beside it.",
+        code: `BarChart(rows, x="when", y=["this", "before"] if compare else "this", label=f"Revenue, {data['dates']}", prefix="$")`,
       },
       {
         title: "Numbers that arrive while you watch",
-        text: "Load the points from your server and load them again every minute. Each load gives new lists, so the chart is drawn again by itself.",
+        text: "Load the points from your server and load them again every minute. Each load gives new rows, so the chart shows them by itself.",
         code: `@component
 def OrdersNow():
-    # {"minutes": ["9:00", "9:01", ...], "orders": [12, 15, ...]}: the last hour, a point a minute.
+    # [{"minute": "9:00", "orders": 12}, ...]: the last hour, a point a minute.
     hour, loading, error, reload = fetch("/api/orders/last-hour")
     every(60, lambda: reload())
-    return div(
-        div(
-            className="relative h-48",
-            role="img",
-            aria_label=f"Orders a minute, the last hour: {hour['orders'][-1]} in the last minute.",
-            use=lambda element: draw_chart(element, hour["minutes"], hour["orders"], [], "line"),
-        )
-        if hour
-        else None,
-    )`,
+    return LineChart(hour or [], x="minute", y="orders", label="Orders a minute, the last hour", empty="Loading…")`,
+      },
+      {
+        title: "With a JavaScript chart library",
+        text: "For a chart `spidder.ui` doesn't have, call a library through `@js`. This recipe used to draw its line with Chart.js: chart.js, beside app.py, makes the chart, and `use=` hands it the element and draws again when a list it reads changes. Chart.js 4.4.1, as the recipe loaded it, is 70 KB gzipped with its colour library, against the recipe's own 22 KB then, and loads from a CDN, so the chart is blank until the CDN answers.",
+        code: `@js("./chart.js", name="drawChart")
+def draw_chart(element, labels: list, current: list, previous: list, kind: str): ...
+
+div(
+    className="relative h-64",
+    role="img",
+    aria_label=describe(data),
+    use=lambda element: draw_chart(element, data["labels"], current, data["previous"] if compare else [], "line"),
+)`,
       },
     ],
     pitfalls: [
       {
         title: "Adding a point to the list in place",
-        text: "The chart is drawn again when a value it was drawn from is replaced. `values.append(...)` would change the list the chart already has, so spidder refuses it: make a new list.",
+        text: "The chart shows new rows when the rows it was drawn from are replaced. `days.append(...)` would change the list the chart already has, so spidder refuses it: make a new list.",
         mistake: "append_in_place",
         fix: `def add_day():
-    set_labels(labels + ["Thu"])
-    set_values(values + [4670])`,
+    set_days(days + [{"day": "Thu", "revenue": 4670}])`,
       },
       {
-        title: "Handing use= the function itself",
+        title: "With Chart.js: handing use= the function itself",
         text: "`use=` passes one thing, the element. A lambda says what else `draw_chart` needs, and so which state it reads, which is how spidder knows when to draw again.",
         mistake: "use_without_lambda",
         fix: `div(className="h-64", use=lambda element: draw_chart(element, labels, values, [], "line"))`,
       },
       {
-        title: "Declaring Chart.js's class with @js",
+        title: "With Chart.js: declaring its class with @js",
         text: "`@js(\"https://cdn.jsdelivr.net/npm/chart.js@4.4.1/auto/+esm\", name=\"Chart\")` builds, but the browser refuses to call a class without `new`. Wrap it in a function of your own, as chart.js does.",
       },
       {
-        title: "Not taking the chart down",
+        title: "With Chart.js: not taking the chart down",
         text: "What the function returns runs before each new draw and when the element leaves. Without it, every range picked would add another canvas, and Chart.js would keep the old charts and their listeners alive.",
       },
     ],
