@@ -29,6 +29,15 @@ export default async function Page() {
         "make a chart people can read: quiet grid, few labels, color with words, a table view",
       ]}
     >
+      <Callout kind="tip" title="Ready-made charts">
+        <P>
+          From spidder 0.21.0, <C>spidder.ui</C> has thirteen charts drawn this way, from{" "}
+          <A href="/components/bar-chart">BarChart</A> and <A href="/components/line-chart">LineChart</A> to{" "}
+          <A href="/components/heatmap">Heatmap</A> and <A href="/components/scatter-chart">ScatterChart</A>. Each
+          comes with a table of its numbers, tooltips and arrow keys that read it. Use one when it fits. This chapter
+          shows how they work, and how to draw a chart they don&apos;t have.
+        </P>
+      </Callout>
       <Part id="svg" kind="concept" title="SVG is elements too">
         <P>
           A chart is shapes at positions. SVG, the browser&apos;s format for drawings, describes them as elements:{" "}
