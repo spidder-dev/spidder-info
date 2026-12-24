@@ -889,6 +889,115 @@ div(
       { keys: ["←", "→"], action: "Pick the previous or next range" },
       { keys: ["Space"], action: "Turn the comparison on or off" },
     ],
-    related: ["live-refresh", "server-table", "remember-settings"],
+    related: ["sales-dashboard", "live-refresh", "server-table"],
+  },
+  "sales-dashboard": {
+    exportName: "SalesDashboard",
+    intro:
+      "A shop's year on one page, with no JavaScript library. Three **sales cards** each answer what you'd ask next: is the number moving, and is it enough? Under them are the months beside the year before, the channels as a donut, and each quarter against its goal. Pick **Europe**, **Americas** or **Asia** and all of it follows, because every number is added up from the same rows.",
+    uses: [
+      { label: "Stat", href: "/components/stat" },
+      { label: "BarChart", href: "/components/bar-chart" },
+      { label: "Donut", href: "/components/donut" },
+      { label: "GoalBars", href: "/components/goal-bars" },
+      { label: "Card", href: "/components/card" },
+      { label: "Tabs", href: "/components/tabs" },
+      { label: "Computed values", href: "/docs/computed" },
+    ],
+    frameHeight: 1200,
+    keyLines: [
+      {
+        title: "One function adds everything up",
+        from: "def figures(region: str) -> dict:",
+        to: "orders = by_month(rows, \"orders\")",
+        text: "The region picks the rows, and every total, chart and goal is worked out from those rows and no others. So the donut, the months and the quarters always add up to the number on the first card, and the tests check that they do, for every region.",
+      },
+      {
+        title: "A sales card is Stat and a goal",
+        from: "return Card(",
+        to: "className=\"bg-transparent p-0 shadow-none ring-0\",",
+        text: "`Stat` already has the number, its change with ▲ or ▼, and its trend. It is a card of its own, so inside this one its surface is turned off with `className`, and the goal goes below it. The card is an ordinary component: Sales, Orders and Average order are three calls to it.",
+      },
+      {
+        title: "Close to its goal, in words too",
+        from: "share = now / goal * 100",
+        to: "status = \"Goal met\" if met",
+        text: "From 95% a goal is nearly there, and under that it is behind. The badge says it in words, so the colour is never the only sign. Under the bar are how much is left to go and, at its end, the goal.",
+      },
+      {
+        title: "The page in a sentence",
+        from: "def describe(data: dict) -> str:",
+        to: "% of sales.\"",
+        text: "The goal, the best month and the biggest channel, for anyone in a hurry. It is shown with `aria_live=\"polite\"`, so a screen reader reads the new sentence when a region is picked, and nobody has to go through the charts to learn what changed.",
+      },
+      {
+        title: "One filter, one state",
+        from: "region, set_region = state(\"World\")",
+        to: "data = figures(region)",
+        text: "The region is the only state on the page. `data` is worked out from it, so picking a region changes every card and chart at once, and there is no second copy of a total to keep in step.",
+      },
+    ],
+    variations: [
+      {
+        title: "Sales from your server",
+        text: "Send the same rows from your server and give them to the dashboard once they arrive: `SalesDashboard` and `figures` take them as `sales`, in place of `SALES`. Until then `fetch` gives `None`, and the page says it is loading.",
+        code: `@component
+def LiveSales():
+    sales, loading, error, reload = fetch("/api/sales")
+    return (
+        SalesDashboard(sales)
+        if sales
+        else p("The sales didn't load. Try again in a minute." if error else "Loading the sales…", role="status")
+    )`,
+      },
+      {
+        title: "A number that should go down",
+        text: "Returns, costs and waiting times are better when they fall. `good=\"down\"` shows a fall in green and a rise in red.",
+        code: `Stat("Returns", f"{rate:.1f}%", change=change(rate, rate_before), since="vs the year before", good="down")`,
+      },
+      {
+        title: "More regions than fit in a row",
+        text: "`Select` takes the same list and the same state, and stays one line tall with fifty regions. The rest of the page doesn't change.",
+        code: `Select(region, REGIONS, set_region, label="Region", className="mb-4 w-56")`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Keeping a total in state",
+        text: "A total that follows from the region isn't state of its own: it is worked out from it. Give it a name in the component and it is right whenever the region changes.",
+        mistake: "total_in_state",
+        fix: `region, set_region = state("Europe")
+total = SALES[region]`,
+      },
+      {
+        title: "Using pandas on the page",
+        text: "The page runs in the browser, and pandas doesn't. Group with pandas on your server and `fetch` the result, or add up in plain Python, as this recipe does.",
+        mistake: "pandas_on_the_page",
+        fix: `# server.py, on your server
+@app.get("/api/channels")
+def channels():
+    orders = pd.read_csv("orders.csv")
+    totals = orders.groupby("channel", as_index=False)["total"].sum()
+    return totals.to_dict("records")
+
+# app.py, on the page
+channels, loading, error, reload = fetch("/api/channels")
+Donut(channels or [], name="channel", value="total", label="Sales by channel", prefix="$")`,
+      },
+      {
+        title: "Averaging the averages",
+        text: "The three regions' average orders are $84.40, $82.61 and $89.20, which average $85.40. But the average order is $84.68: Europe has more than twice Asia's orders, so it counts for more. Add up the sales and the orders first, then divide.",
+      },
+      {
+        title: "Rounding up to the goal",
+        text: "99.7% rounds to 100%, and the card would call a goal met with sales still to make. `int(share)` rounds down, so 100% means it.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "To the regions, then each chart and its Table button" },
+      { keys: ["←", "→"], action: "Pick the previous or next region, or read the previous or next bar" },
+      { keys: ["Home", "End"], action: "The first or last region, or bar" },
+    ],
+    related: ["chart", "live-refresh", "server-table"],
   },
 };

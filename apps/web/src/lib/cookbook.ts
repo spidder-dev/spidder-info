@@ -104,11 +104,12 @@ const list: Omit<Recipe, "ready">[] = [
   { id: "booking-dates", number: 27, title: "Booking dates", summary: "Check-in and check-out, a count of nights, and no dates in the past.", category: "ui", level: "Intermediate" },
   { id: "long-list", number: 28, title: "A long list that stays fast", summary: "5,000 people that show and search at once: only the rows on screen are built.", category: "ui", level: "Intermediate" },
   { id: "chart", number: 29, title: "A chart from your data", summary: "Revenue as a line chart: pick a range, compare it with the period before, or read it as a table.", category: "ui", level: "Intermediate" },
-  { id: "remember-settings", number: 30, title: "Remember settings across visits", summary: "Save to the browser's local storage through @js.", category: "browser", level: "Intermediate" },
-  { id: "copy-to-clipboard", number: 31, title: "Copy to clipboard", summary: "A copy button that says \"Copied!\" for two seconds.", category: "browser", level: "Beginner" },
-  { id: "video-player", number: 32, title: "Video player with chapters", summary: "Your own controls, a chapter list that jumps and follows, and keys to play, skip and mute.", category: "media", level: "Intermediate" },
-  { id: "audio-playlist", number: 33, title: "Audio playlist", summary: "Previous, next and a track list, the next track at the end, and Repeat.", category: "media", level: "Intermediate" },
-  { id: "image-gallery", number: 34, title: "Image gallery with a lightbox", summary: "Thumbnails sized by srcset and loaded lazily, opening large with arrow keys.", category: "media", level: "Beginner" },
+  { id: "sales-dashboard", number: 30, title: "A sales dashboard", summary: "Sales cards with their goals, then months, channels and quarters, all following one region filter.", category: "ui", level: "Intermediate" },
+  { id: "remember-settings", number: 31, title: "Remember settings across visits", summary: "Save to the browser's local storage through @js.", category: "browser", level: "Intermediate" },
+  { id: "copy-to-clipboard", number: 32, title: "Copy to clipboard", summary: "A copy button that says \"Copied!\" for two seconds.", category: "browser", level: "Beginner" },
+  { id: "video-player", number: 33, title: "Video player with chapters", summary: "Your own controls, a chapter list that jumps and follows, and keys to play, skip and mute.", category: "media", level: "Intermediate" },
+  { id: "audio-playlist", number: 34, title: "Audio playlist", summary: "Previous, next and a track list, the next track at the end, and Repeat.", category: "media", level: "Intermediate" },
+  { id: "image-gallery", number: 35, title: "Image gallery with a lightbox", summary: "Thumbnails sized by srcset and loaded lazily, opening large with arrow keys.", category: "media", level: "Beginner" },
 ];
 
 /** What a ready recipe adds to its line in the list. */
