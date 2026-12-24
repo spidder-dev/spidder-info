@@ -243,7 +243,7 @@ for n in ([answer["n"]] if showing else [])`,
       { label: "Computed values", href: "/docs/computed" },
       { label: "Charts", href: "/docs/learn/charts" },
     ],
-    frameHeight: 760,
+    frameHeight: 800,
     keyLines: [
       {
         title: "The numbers are plain Python",
@@ -294,7 +294,7 @@ def OrdersNow():
       },
       {
         title: "With a JavaScript chart library",
-        text: "For a chart `spidder.ui` doesn't have, call a library through `@js`. This recipe used to draw its line with Chart.js: chart.js, beside app.py, makes the chart, and `use=` hands it the element and draws again when a list it reads changes. Chart.js 4.4.1, as the recipe loaded it, is 70 KB gzipped with its colour library, against the recipe's own 22 KB then, and loads from a CDN, so the chart is blank until the CDN answers.",
+        text: "For a chart `spidder.ui` doesn't have, call a library through `@js`. This recipe used to draw its line with Chart.js: chart.js, beside app.py, makes the chart, and `use=` hands it the element and draws again when a list it reads changes. Chart.js 4.4.1, as the recipe loaded it, is 70 KB gzipped with its colour library, on top of the recipe's own 22 KB, and loads from a CDN, so the chart is blank until the CDN answers. Drawn by `LineChart`, the recipe is 28 KB gzipped in all, and its chart is in the pre-rendered page.",
         code: `@js("./chart.js", name="drawChart")
 def draw_chart(element, labels: list, current: list, previous: list, kind: str): ...
 

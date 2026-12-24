@@ -1,4 +1,3 @@
-import{drawChart as __js1}from"https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@eafa55e54820e2bc18e3065742016f71bdf5a37d/apps/web/spidder/cookbook/chart/chart.js";
 const __rt=(()=>{
 let CURRENT=null;
 let OWNER=null;
@@ -397,51 +396,12 @@ const NAV_KEYS=new Set([
 function widgetKeys(event){
 if(event.target===event.currentTarget&&NAV_KEYS.has(event.key))event.preventDefault();
 }
-function use(element,fn){
-let cleanup=null;
-const clean=()=>{
-const done=cleanup;
-cleanup=null;
-if(typeof done==="function")untrack(done);
-};
-const owner=OWNER;
-const alive=lifetime(clean);
-queueMicrotask(()=>{
-if(!alive())return;
-const previous=OWNER;
-OWNER=owner;
-try{
-effect(()=>{
-clean();
-cleanup=fn(element);
-});
-}finally{
-OWNER=previous;
-}
-});
-}
-function lifetime(stop){
-let alive=true;
-if(OWNER){
-OWNER.push(()=>{
-alive=false;
-if(stop)stop();
-});
-}
-return()=>alive;
-}
 function value(event){
 if(event.type==="keydown"||event.type==="keyup")return event.key;
 const el=event.target;
 if(el.type==="checkbox"||el.type==="radio")return el.checked;
 if(el.type==="number"||el.type==="range")return el.value===""?null:Number(el.value);
 return el.value;
-}
-function jsFunction(f){
-if(typeof f==="function"&&/^class\b/.test(Function.prototype.toString.call(f))){
-return(...args)=>new f(...args);
-}
-return f;
 }
 const FILE=Symbol("file");
 function longestIncreasing(values){
@@ -500,11 +460,47 @@ if(value===null||value===undefined)return"N";
 if(typeof value==="boolean"||typeof value==="number")return"n:"+Number(value);
 if(typeof value==="string")return"s:"+value;
 if(isTuple(value))return"t:"+JSON.stringify(value.map(hashKey));
+if(isRecord(value)&&value[RECORD].hash)return"r:"+value[RECORD].hash(value);
 throw pyError("TypeError",`unhashable type: '${typeOf(value)}'`);
 }
+const KEYS=Symbol("keys");
 function keyName(key){
 if(typeof key==="string")return key;
+return"\0"+hashKey(key);
 return"\0";
+}
+function keyUnder(dict,name){
+if(name.charCodeAt(0)!==0)return name;
+const table=dict[KEYS];
+return table?.has(name)?table.get(name):unhash(name.slice(1));
+}
+function unhash(code){
+if(code==="N")return null;
+if(code.startsWith("n:"))return Number(code.slice(2));
+if(code.startsWith("s:"))return code.slice(2);
+if(code.startsWith("t:"))return tuple(JSON.parse(code.slice(2)).map(unhash));
+return code;
+}
+function putItem(dict,name,key,value){
+if(name.charCodeAt(0)===0&&!Object.hasOwn(dict,name)){
+let table=dict[KEYS];
+if(!table)dict[KEYS]=table=new Map();
+else if(table.has(name)&&table.get(name)!==key)dict[KEYS]=table=new Map(table);
+table.set(name,key);
+}
+dict[name]=value;
+}
+function setItem(dict,key,value){
+if(typeof key==="string")dict[key]=value;
+else putItem(dict,"\0"+hashKey(key),key,value);
+}
+function dictKeys(dict){
+if(dict[KEYS])return Object.keys(dict).map((name)=>keyUnder(dict,name));
+return Object.keys(dict);
+}
+function dictEntries(dict){
+if(dict[KEYS])return Object.keys(dict).map((name)=>[keyUnder(dict,name),dict[name]]);
+return Object.entries(dict);
 }
 const isSet=(value)=>value instanceof PySet;
 function set(items){
@@ -527,12 +523,14 @@ value===null||value===undefined
 ?Object.getPrototypeOf(value).constructor.name
 :isIterator(value)
 ?"generator"
+:value[COLLECTION]?value[COLLECTION].name
 :isDict(value)
 ?"dict"
 :{string:"str",number:"int",boolean:"bool"}[typeof value]??typeof value;
 function truthy(value){
 if(Array.isArray(value)||typeof value==="string")return value.length>0;
 if(isSet(value))return value.size>0;
+if(isRecord(value)&&value[RECORD].bool)return value[RECORD].bool(value);
 if(isRecord(value))return true;
 if(isDict(value))return Object.keys(value).length>0;
 return Boolean(value);
@@ -543,11 +541,13 @@ if(Array.isArray(a)){
 return Array.isArray(b)&&isTuple(a)===isTuple(b)&&a.length===b.length&&a.every((x,i)=>eq(x,b[i]));
 }
 if(isRecord(a)){
+if(a[RECORD].eq)return a[RECORD].eq(a,b);
 return isRecord(b)&&Object.getPrototypeOf(a)===Object.getPrototypeOf(b)&&
 a[RECORD].fields.every((field)=>eq(a[field],b[field]));
 }
 if(isSet(a))return isSet(b)&&a.size===b.size&&a.values().every((item)=>b.has(item));
 if(isDict(a)){
+if(a[COLLECTION]?.eq?.(a,b)!==undefined)return a[COLLECTION].eq(a,b);
 if(!isDict(b)||a[FILE]!==b[FILE])return false;
 const keys=Object.keys(a);
 return keys.length===Object.keys(b).length&&
@@ -564,6 +564,9 @@ throw new TypeError(`object of type '${typeName(value)}' has no len()`);
 function list(value){
 return[...toList(value)];
 }
+function reversed(value){
+return list(value).reverse();
+}
 function sorted(value,key=null,reverse=false){
 const items=list(value);
 const keys=key?items.map(key):items;
@@ -576,6 +579,7 @@ function toList(value){
 if(Array.isArray(value))return value;
 if(isSet(value))return value.values();
 if(typeof value==="string")return[...value];
+if(isDict(value)&&value[KEYS])return dictKeys(value);
 if(isDict(value))return Object.keys(value);
 if(isIterator(value))return[...value];
 throw new TypeError(`'${typeName(value)}' object is not iterable`);
@@ -584,6 +588,7 @@ function str(value){
 if(value===true)return"True";
 if(value===false)return"False";
 if(value===null||value===undefined)return"None";
+if(isRecord(value)&&value[RECORD].text)return value[RECORD].text(value,true);
 if(Array.isArray(value)||isDict(value)||isSet(value)||isRecord(value))return repr(value);
 if(typeof value==="number"){
 if(!Number.isFinite(value))return value>0?"inf":value<0?"-inf":"nan";
@@ -609,12 +614,15 @@ return quote+body+quote;
 }
 if(isTuple(value))return"("+value.map(repr).join(", ")+(value.length===1?",)":")");
 if(isRecord(value)){
+if(value[RECORD].text)return value[RECORD].text(value,false);
 const fields=value[RECORD].fields.map((field)=>`${field}=${repr(value[field])}`);
 return`${typeOf(value)}(${fields.join(", ")})`;
 }
 if(isSet(value))return value.size===0?"set()":"{"+value.values().map(repr).join(", ")+"}";
 if(Array.isArray(value))return"["+value.map(repr).join(", ")+"]";
 if(isDict(value)){
+if(value[COLLECTION])return value[COLLECTION].text(value);
+if(value[KEYS])return"{"+dictEntries(value).map(([k,v])=>`${repr(k)}: ${repr(v)}`).join(", ")+"}";
 return"{"+Object.entries(value).map(([k,v])=>`${repr(k)}: ${repr(v)}`).join(", ")+"}";
 }
 return str(value);
@@ -647,15 +655,26 @@ if(typeof a==="string"||Array.isArray(a)){
 const kind=typeOf(a);
 throw pyError("TypeError",`can only concatenate ${kind} (not "${typeOf(b)}") to ${kind}`);
 }
+if(hooked(a)||hooked(b))return operate("+",a,b);
 throw pyError("TypeError",`unsupported operand type(s) for +: '${typeOf(a)}' and '${typeOf(b)}'`);
+}
+function operate(symbol,a,b){
+const result=libraryHooks(a)?.operate?.(symbol,a,b,false)??libraryHooks(b)?.operate?.(symbol,b,a,true);
+if(result!==undefined)return result;
+if(symbol==="neg"||symbol==="pos"||symbol==="abs"){
+throw pyError("TypeError",`bad operand type for ${symbol === "abs" ? "abs()" : symbol === "neg" ? "unary -" : "unary +"}: '${typeOf(a)}'`);
+}
+throw pyError("TypeError",`unsupported operand type(s) for ${symbol}: '${typeOf(a)}' and '${typeOf(b)}'`);
 }
 function pySub(a,b){
 if(isSet(a)&&isSet(b))return new PySet(a.values().filter((item)=>!b.has(item)));
+if(hooked(a)||hooked(b))return operate("-",a,b);
 const[x,y]=operands("-",a,b);
 return x-y;
 }
 function pyMul(a,b){
 if(isNum(a)&&isNum(b))return Number(a)*Number(b);
+if(hooked(a)||hooked(b))return operate("*",a,b);
 const[sequence,times]=isNum(a)?[b,a]:[a,b];
 if(typeof sequence==="string"||Array.isArray(sequence)){
 if(!isInt(times)){
@@ -673,11 +692,13 @@ throw pyError(
 );
 }
 function pyDiv(a,b){
+if(hooked(a)||hooked(b))return operate("/",a,b);
 const[x,y]=operands("/",a,b);
 if(y===0)throw pyError("ZeroDivisionError","division by zero");
 return x/y;
 }
 function pyFloordiv(a,b){
+if(hooked(a)||hooked(b))return operate("//",a,b);
 const[x,y]=operands("//",a,b);
 if(y===0){
 const message=isInt(a)&&isInt(b)
@@ -691,6 +712,7 @@ function pyMod(a,b){
 if(typeof a==="string"){
 throw pyError("TypeError","`%` formatting of strings is not supported: use an f-string");
 }
+if(hooked(a)||hooked(b))return operate("%",a,b);
 const[x,y]=operands("%",a,b);
 if(y===0){
 const message=isInt(a)&&isInt(b)?"integer modulo by zero":"float modulo";
@@ -699,6 +721,16 @@ throw pyError("ZeroDivisionError",message);
 let r=x%y;
 if(r!==0&&r<0!==y<0)r+=y;
 return r;
+}
+function unary(symbol,value){
+if(!isNum(value)){
+throw pyError("TypeError",`bad operand type for unary ${symbol}: '${typeOf(value)}'`);
+}
+return Number(value);
+}
+function pyNeg(value){
+if(hooked(value))return operate("neg",value);
+return-unary("-",value);
 }
 function integer(value){
 if(!isInt(value)){
@@ -720,6 +752,11 @@ function pyEnumerate(iterable,start=0){
 start=integer(start);
 return toList(iterable).map((item,i)=>tuple([start+i,item]));
 }
+function pyZip(...iterables){
+const lists=iterables.map(toList);
+const length=Math.min(...lists.map((items)=>items.length));
+return Array.from({length},(_,i)=>tuple(lists.map((items)=>items[i])));
+}
 function compare(a,b){
 if(isNum(a)&&isNum(b))return Number(a)-Number(b);
 if(typeof a==="string"&&typeof b==="string")return a<b?-1:a>b?1:0;
@@ -729,15 +766,57 @@ if(!eq(a[i],b[i]))return compare(a[i],b[i]);
 }
 return a.length-b.length;
 }
+if(isRecord(a)&&a[RECORD].compare?.(a,b)!==undefined)return a[RECORD].compare(a,b);
 throw pyError(
 "TypeError",
 `'<' not supported between instances of '${typeOf(a)}' and '${typeOf(b)}'`,
 );
 }
+function pyLt(a,b){
+if(isSet(a)&&isSet(b))return a.size<b.size&&subset(a,b);
+return compare(a,b)<0;
+}
+function pyLe(a,b){
+if(isSet(a)&&isSet(b))return subset(a,b);
+return compare(a,b)<=0;
+}
+function pyGt(a,b){
+if(isSet(a)&&isSet(b))return pyLt(b,a);
+return compare(a,b)>0;
+}
+function pyGe(a,b){
+if(isSet(a)&&isSet(b))return subset(b,a);
+return compare(a,b)>=0;
+}
+const subset=(a,b)=>a.values().every((item)=>b.has(item));
 function extreme(name,args,better){
 const items=args.length===1?toList(args[0]):args;
 if(items.length===0)throw pyError("ValueError",`${name}() arg is an empty sequence`);
 return items.reduce((best,item)=>(better(compare(item,best))?item:best));
+}
+function pyExtremeBy(name,args,key,hasDefault,fallback,better){
+if(hasDefault&&args.length!==1){
+throw pyError("TypeError",`Cannot specify a default for ${name}() with multiple positional arguments`);
+}
+const items=args.length===1?toList(args[0]):args;
+if(items.length===0){
+if(hasDefault)return fallback;
+throw pyError("ValueError",`${name}() iterable argument is empty`);
+}
+if(key===null||key===undefined)return items.reduce((best,item)=>(better(compare(item,best))?item:best));
+let best=items[0];
+let bestKey=key(best);
+for(const item of items.slice(1)){
+const itemKey=key(item);
+if(better(compare(itemKey,bestKey)))[best,bestKey]=[item,itemKey];
+}
+return best;
+}
+function pyMinBy(args,key,hasDefault,fallback){
+return pyExtremeBy("min",args,key,hasDefault,fallback,(order)=>order<0);
+}
+function pyMaxBy(args,key,hasDefault,fallback){
+return pyExtremeBy("max",args,key,hasDefault,fallback,(order)=>order>0);
 }
 function pyMin(...args){
 return extreme("min",args,(order)=>order<0);
@@ -751,11 +830,13 @@ throw pyError("TypeError","sum() can't sum strings [use ''.join(seq) instead]");
 }
 return toList(iterable).reduce((total,item)=>{
 if(Array.isArray(total)&&Array.isArray(item))return[...total,...item];
+if(hooked(total)||hooked(item))return operate("+",total,item);
 const[x,y]=operands("+",total,item);
 return x+y;
 },start);
 }
 function pyAbs(value){
+if(isRecord(value))return operate("abs",value);
 if(!isNum(value))throw pyError("TypeError",`bad operand type for abs(): '${typeOf(value)}'`);
 return Math.abs(Number(value));
 }
@@ -798,6 +879,25 @@ return Number(fixed(value/unit,0))*unit;
 const rounded=Number(fixed(value,places));
 return Object.is(rounded,-0)?0:rounded;
 }
+function pyInt(value=0){
+if(typeof value==="boolean")return Number(value);
+if(typeof value==="number"){
+if(Number.isNaN(value))throw pyError("ValueError","cannot convert float NaN to integer");
+if(!Number.isFinite(value)){
+throw pyError("OverflowError","cannot convert float infinity to integer");
+}
+return Math.trunc(value)||0;
+}
+if(typeof value==="string"){
+const text=value.trim();
+if(/^[+-]?\d+(_\d+)*$/.test(text))return Number(text.replace(/_/g,""))||0;
+throw pyError("ValueError",`invalid literal for int() with base 10: ${repr(value)}`);
+}
+throw pyError(
+"TypeError",
+`int() argument must be a string, a bytes-like object or a real number, not '${typeOf(value)}'`,
+);
+}
 function receiver(value,kind,method){
 const ok=kind==="str"?typeof value==="string":kind==="set"?isSet(value):isDict(value);
 if(!ok){
@@ -819,6 +919,7 @@ receiver(text,"str","capitalize");
 return text.slice(0,1).toUpperCase()+text.slice(1).toLowerCase();
 }
 function pySplit(text,separator=null,limit=-1){
+if(isRecord(text))return pyMethod(text,"split",[...arguments].slice(1),{});
 receiver(text,"str","split");
 limit=integer(limit);
 if(separator===null||separator===undefined){
@@ -858,6 +959,26 @@ throw pyError(
 });
 return items.join(separator);
 }
+function pyReplace(text,old,replacement,count=-1){
+if(isRecord(text))return pyMethod(text,"replace",[...arguments].slice(1),{});
+receiver(text,"str","replace");
+strArg(old,"replace");
+strArg(replacement,"replace");
+count=integer(count);
+const parts=text.split(old);
+if(old===""){
+const chars=[...text];
+const slots=count<0?chars.length+1:Math.min(count,chars.length+1);
+let out="";
+for(let i=0;i<=chars.length;i++){
+if(i<slots)out+=replacement;
+if(i<chars.length)out+=chars[i];
+}
+return out;
+}
+if(count<0||parts.length-1<=count)return parts.join(replacement);
+return parts.slice(0,count+1).join(replacement)+old+parts.slice(count+1).join(old);
+}
 function pyFind(text,part,start,end){
 receiver(text,"str","find");
 strArg(part,"find");
@@ -896,10 +1017,53 @@ receiver(dict,"dict","get");
 const name=keyName(key);
 return Object.hasOwn(dict,name)?dict[name]:fallback;
 }
+function dtRecordFormat(value,spec){
+const own=value[RECORD].format(value,spec);
+if(own!==undefined)return own;
+throw pyError("TypeError",`unsupported format string passed to ${typeOf(value)}.__format__`);
+}
+function pyMethod(value,name,args,named={}){
+const method=libraryHooks(value)?.methods?.[name];
+if(!method)throw pyError("AttributeError",`'${typeOf(value)}' object has no attribute '${name}'`);
+return method(value,args,named);
+}
+const COLLECTION=Symbol("collection");
+const libraryHooks=(value)=>(isRecord(value)?value[RECORD]:value?.[COLLECTION]);
+const hooked=(value)=>libraryHooks(value)!==undefined;
+function pyIsinstance(value,types){
+return types.some((type)=>{
+if(typeof type==="function")return isRecord(value)&&value instanceof type;
+switch(type){
+case"bool":
+return typeof value==="boolean";
+case"int":
+return typeof value==="boolean"||Number.isInteger(value);
+case"float":
+return typeof value==="number"&&!Number.isInteger(value);
+case"str":
+return typeof value==="string";
+case"list":
+return Array.isArray(value)&&!isTuple(value);
+case"tuple":
+return isTuple(value);
+case"set":
+return isSet(value);
+case"dict":
+return isDict(value);
+default:
+return false;
+}
+});
+}
 function pyItem(base,index){
 if(isDict(base))return pyAt(base,index);
 const value=base.at(index);
 return value!==undefined?value:pyAt(base,index);
+}
+function pyDictFrom(pairs){
+const dict={};
+for(const[key,value]of pairs)setItem(dict,key,value);
+return dict;
 }
 function position(items,index,problem){
 if(!isInt(index)){
@@ -914,9 +1078,11 @@ if(typeof value==="string"||Array.isArray(value))return value;
 throw pyError("TypeError",`'${typeOf(value)}' object is not ${what}`);
 }
 function pyAt(base,index){
+if(isRecord(base)&&base[RECORD].item)return base[RECORD].item(base,index);
 if(isDict(base)){
 const name=keyName(index);
 if(Object.hasOwn(base,name))return base[name];
+if(base[COLLECTION])return base[COLLECTION].missing(base,index);
 throw pyError("KeyError",repr(index));
 }
 sequence(base,"subscriptable");
@@ -996,6 +1162,7 @@ function pyFormat(value,spec,useRepr,float=false){
 float&&=typeof value==="number";
 if(useRepr&&!float)value=repr(value);
 if(spec==="")return float?floatStr(value):str(value);
+if(isRecord(value)&&value[RECORD].format)return dtRecordFormat(value,spec);
 const match=SPEC.exec(spec);
 if(!match)throw pyError("ValueError",`Invalid format specifier '${spec}'`);
 let[,fill,align,sign,zero,width,comma,precision,type]=match;
@@ -1139,7 +1306,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{jsFunction,effect,attr,mergeClasses,str,pyGet,when,each,computed,pyUpper,pyJoin,pySlice,pySplit,pyItem,pyMod,pyFind,len,pyAt,uniqueId,pySub,pyEnumerate,eq,truthy,widgetKeys,value,pyAdd,focus,pyPosition,pyRange,pyAbs,signal,pyMax,pyFloordiv,pyMin,pyMul,sorted,pyKey,pick,pyFormat,pyRound,pyDiv,pySum,pyIndex,floatStr,pyCapitalize,list,use,mount};
+return{pyAbs,eq,pyInt,pyFormat,pyAdd,str,pyRound,tuple,pyGe,pyDiv,pyLe,pyMin,pySub,pyMul,pyGt,pyFloordiv,pyNeg,pyRange,list,pyAt,len,pyPosition,pyJoin,pyZip,pyMax,effect,attr,mergeClasses,pyGet,when,each,computed,pyUpper,pySlice,pySplit,pyItem,pyMod,pyFind,uniqueId,pyEnumerate,truthy,widgetKeys,value,focus,signal,sorted,pyKey,pick,floatStr,pyCapitalize,pyReplace,pyDictFrom,pyIsinstance,pyMinBy,pyMaxBy,reversed,pySum,pyIndex,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -1147,6 +1314,97 @@ const SURFACE="bg-white ring-1 ring-zinc-950/[0.07] shadow-[0_1px_2px_rgb(24_24_
 const ICONS=({"check":"M5 12.5l4.5 4.5L19 7.5","x":"M6 6l12 12M18 6L6 18","plus":"M12 5v14M5 12h14","minus":"M5 12h14","chevron-down":"M6 9l6 6 6-6","chevron-up":"M6 15l6-6 6 6","chevron-right":"M9 6l6 6-6 6","chevron-left":"M15 6l-6 6 6 6","chevrons-up-down":"M8 9l4-4 4 4M8 15l4 4 4-4","arrow-right":"M5 12h14M13 6l6 6-6 6","info":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01","success":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5","warning":"M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01","error":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5","search":"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4","mail":"M4 6h16v12H4zM4 7l8 6 8-6","user":"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0","settings":"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8","users":"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.4a6.5 6.5 0 0 1 3 5.6","home":"M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM10 20v-5.5h4V20","folder":"M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z","chart":"M4 4v15a1 1 0 0 0 1 1h15M8.5 16v-4M12.5 16V8M16.5 16v-6","help":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5M12 17v.01","log-out":"M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9","panel-left":"M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9.5 4v16","trending-up":"M3 17l6-6 4 4 8-8M15 7h6v6","trending-down":"M3 7l6 6 4-4 8 8M15 17h6v-6","clock":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2","edit":"M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4","copy":"M9 9h11v11H9zM5 15H4V4h11v1","trash":"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3","download":"M12 4v11M7 10l5 5 5-5M5 20h14","upload":"M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3","file":"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5","image":"M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01","more":"M5 12h.01M12 12h.01M19 12h.01","calendar":"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4","play":"M7 4.5v15l12-7.5z","pause":"M6.5 5h3.5v14H6.5zM14 5h3.5v14H14z","volume":"M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13","volume-off":"M11 5L6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5","external-link":"M20 4l-9 9M15 4h5v5M18 14v5H5V5h5","eye":"M2 12c2.5-4 6-6 10-6s7.5 2 10 6c-2.5 4-6 6-10 6S4.5 16 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z","eye-off":"M4 4l16 16M10.6 6.2A9.6 9.6 0 0 1 12 6c4 0 7.5 2 10 6a16.4 16.4 0 0 1-3.4 3.8M6.9 7.9A16 16 0 0 0 2 12c2.5 4 6 6 10 6a9.7 9.7 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2","menu":"M4 7h16M4 12h16M4 17h16","bell":"M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0"});
 const AVATAR_TONES=["bg-linear-to-br from-zinc-600 to-zinc-900","bg-linear-to-br from-emerald-700 to-teal-800","bg-linear-to-br from-amber-700 to-orange-800","bg-linear-to-br from-sky-700 to-blue-800","bg-linear-to-br from-rose-700 to-pink-800","bg-linear-to-br from-lime-700 to-green-800"];
 const _STEP="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition duration-150 select-none motion-reduce:transition-none ";
+const _CHART_STROKES=["stroke-accent","stroke-zinc-400","stroke-[#f47230]","stroke-[#00b894]"];
+const _CHART_FILLS=["bg-accent","bg-zinc-400","bg-[#f47230]","bg-[#00b894]"];
+const _CHART_GUTTER=52;
+function _chart_number(value,prefix="",suffix="",decimals=null){
+let size,digits;
+size=__rt.pyAbs(value);
+if((decimals===null)){
+digits=(__rt.eq(size,__rt.pyInt(size))?(__rt.pyFormat(__rt.pyInt(size),",",false)):(__rt.pyFormat(size,",.2f",false)));
+}else if((decimals<=0)){
+digits=(__rt.pyFormat(size,",.0f",false));
+}else if((decimals===1)){
+digits=(__rt.pyFormat(size,",.1f",false));
+}else if((decimals===2)){
+digits=(__rt.pyFormat(size,",.2f",false));
+}else{
+digits=(__rt.pyFormat(size,",.3f",false));
+}
+return __rt.pyAdd(__rt.pyAdd(__rt.pyAdd(((value<0)?"-":""),prefix),digits),suffix);
+}
+function _chart_compact(value,prefix="",suffix=""){
+let size,digits,unit,letter,count;
+size=__rt.pyAbs(value);
+digits=(__rt.eq(size,__rt.pyInt(size))?__rt.str(__rt.pyInt(size)):__rt.str(__rt.pyRound(size,2)));
+for([unit,letter]of[__rt.tuple([1000000000,"B"]),__rt.tuple([1000000,"M"]),__rt.tuple([1000,"k"])]){
+if(__rt.pyGe(size,unit)){
+count=__rt.pyDiv(size,unit);
+digits=__rt.pyAdd((__rt.eq(count,__rt.pyInt(count))?__rt.str(__rt.pyInt(count)):(__rt.pyFormat(count,".1f",false,true))),letter);
+break;
+}
+}
+return __rt.pyAdd(__rt.pyAdd(__rt.pyAdd(((value<0)?"-":""),prefix),digits),suffix);
+}
+function _chart_ticks(low,high){
+let rough,scale,step,times,first,last;
+if(__rt.pyLe(high,low)){
+high=((low>=0)?__rt.pyAdd(low,1):__rt.pyAdd(low,__rt.pyAbs(low)));
+low=__rt.pyMin(low,0);
+}
+rough=__rt.pyDiv(__rt.pySub(high,low),4);
+scale=1.0;
+while((__rt.pyMul(scale,10)<=rough)){
+scale=__rt.pyMul(scale,10);
+}
+while(__rt.pyGt(scale,rough)){
+scale=__rt.pyDiv(scale,10);
+}
+step=__rt.pyMul(scale,10);
+for(times of[1,2,2.5,5]){
+if((__rt.pyMul(scale,times)>=rough)){
+step=__rt.pyMul(scale,times);
+break;
+}
+}
+first=__rt.pyMul(__rt.pyFloordiv(low,step),step);
+last=__rt.pyMul(__rt.pyNeg(__rt.pyFloordiv(__rt.pyNeg(high),step)),step);
+return __rt.pyRange((__rt.pyInt(__rt.pyRound(__rt.pyDiv(__rt.pySub(last,first),step)))+1)).map((n)=>__rt.pyRound(__rt.pyAdd(first,__rt.pyMul(step,n)),9));
+}
+function _chart_shift(at){
+return((at<0.15)?"translateX(-6px)":((at>0.85)?"translateX(calc(-100% + 6px))":"translateX(-50%)"));
+}
+function _chart_y(value,low,high,height){
+return __rt.pySub(height,__rt.pyMul(__rt.pyDiv(__rt.pySub(value,low),__rt.pySub(high,low)),height));
+}
+function _chart_said(row,x,keys,names,prefix="",suffix="",decimals=null){
+let values;
+values=__rt.list(keys).map((key)=>_chart_number(__rt.pyAt(row,key),prefix,suffix,decimals));
+if((__rt.len(keys)===1)){
+return(__rt.str(__rt.pyAt(row,x))+": "+__rt.str(__rt.pyPosition(values,0)));
+}
+return((__rt.str(__rt.pyAt(row,x))+": ")+__rt.pyJoin(", ",__rt.pyZip(names,values).map(([name,value])=>(__rt.str(name)+" "+__rt.str(value)))));
+}
+function _chart_move(key,active,count){
+if(((key==="ArrowRight")||(key==="ArrowDown"))){
+return __rt.pyMin(__rt.pyAdd(active,1),__rt.pySub(count,1));
+}
+if(((key==="ArrowLeft")||(key==="ArrowUp"))){
+return((active>=0)?__rt.pyMax(__rt.pySub(active,1),0):__rt.pySub(count,1));
+}
+if((key==="Home")){
+return 0;
+}
+if((key==="End")){
+return __rt.pySub(count,1);
+}
+return active;
+}
+function _chart_percent(change){
+let size;
+size=__rt.pyRound(__rt.pyAbs(change),1);
+return(__rt.str((__rt.eq(size,__rt.pyInt(size))?__rt.str(__rt.pyInt(size)):(__rt.pyFormat(size,".1f",false))))+"%");
+}
 function Icon(__props={}){
 const name=__props.name;
 const size=__props.size??(()=>"md");
@@ -1671,15 +1929,502 @@ return __show6;
 });
 return __show1;
 }
-return{ACCENT_RING,SURFACE,ICONS,AVATAR_TONES,_STEP,Icon,Spinner,Button,Badge,Avatar,Switch,Tabs,Pagination,Table,TableCell};
+function _ChartAxis(__props={}){
+const ticks=__props.ticks;
+const height=__props.height;
+const prefix=__props.prefix??(()=>"");
+const suffix=__props.suffix??(()=>"");
+const $values1=__rt.computed(()=>$block1());
+const low=__rt.computed(()=>$values1.get().at(0));
+const high=__rt.computed(()=>$values1.get().at(1));
+function $block1(){
+let low,high;
+[low,high]=[__rt.pyPosition(ticks(),0),__rt.pyPosition(ticks(),-1)];
+return[low,high];
+}
+const __el1=document.createElement("div");
+__el1.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el1,"style",("position: absolute; left: 0; right: 0; top: 0; height: "+__rt.str(height())+"px")));
+const __list2=__rt.each(()=>ticks(),(tick)=>__rt.str(tick),(tick)=>{
+const __el3=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el3,"style",("position: absolute; left: 0; right: 0; top: "+__rt.floatStr(__rt.pyRound(_chart_y(tick.get(),low.get(),high.get(),height()),1))+"px")));
+const __el4=document.createElement("div");
+__el4.className="bg-zinc-950/[0.06] forced-colors:bg-[GrayText]";
+__rt.attr(__el4,"style",("position: absolute; left: "+__rt.str(_CHART_GUTTER)+"px; right: 0; top: 0; height: 1px"));
+__el3.appendChild(__el4);
+const __el5=document.createElement("span");
+__el5.className="text-[11px] leading-none text-zinc-500 tabular-nums";
+__rt.attr(__el5,"style",("position: absolute; left: 0; width: "+__rt.str(__rt.pySub(_CHART_GUTTER,8))+"px; top: -0.6em; text-align: right"));
+const __txt6=document.createTextNode("");
+__rt.effect(()=>{__txt6.data=__rt.str(_chart_compact(tick.get(),prefix(),suffix()));});
+__el5.appendChild(__txt6);
+__el3.appendChild(__el5);
+return __el3;
+});
+__el1.appendChild(__list2);
+return __el1;
+}
+function _ChartXLabels(__props={}){
+const labels=__props.labels;
+const height=__props.height;
+const every=__props.every;
+const fit=__props.fit??(()=>false);
+const count=__rt.computed(()=>__rt.len(labels()));
+const shown=__rt.computed(()=>__rt.pyFloordiv(__rt.pySub((count.get()+every()),1),every()));
+const __el1=document.createElement("div");
+__el1.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el1,"style",("position: absolute; left: "+__rt.str(_CHART_GUTTER)+"px; right: 0; top: "+__rt.str((height()+8))+"px; height: 16px")));
+const __list2=__rt.each(()=>__rt.pyRange(count.get()).filter((i)=>(__rt.pyMod(__rt.pySub(__rt.pySub(count.get(),1),i),every())===0)),(i)=>__rt.str(i),(i)=>{
+const __el3=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el3,"class",("text-[11px] leading-none text-zinc-500"+__rt.str((((__rt.pyMod(__rt.pyFloordiv(__rt.pySub(__rt.pySub(count.get(),1),i.get()),every()),2)===1)&&(!fit()))?((shown.get()>4)?" @max-md:hidden":((shown.get()>2)?" @max-xs:hidden":"")):"")))));
+__rt.effect(()=>__rt.attr(__el3,"style",(("position: absolute; left: "+__rt.floatStr(__rt.pyDiv(__rt.pyMul(__rt.pyAdd(i.get(),0.5),100),count.get()))+"%; top: 0; ")+(fit()?(("width: max-content; max-width: calc("+__rt.floatStr(__rt.pyRound(__rt.pyDiv(__rt.pyMul(every(),100),count.get()),3))+"% - 4px); white-space: normal; text-align: center; line-height: 1.2; ")+("transform: "+__rt.str(((count.get()<=6)?"translateX(-50%)":_chart_shift(__rt.pyDiv(__rt.pyAdd(i.get(),0.5),count.get())))))):(("white-space: nowrap; transform: "+__rt.str(_chart_shift(__rt.pyDiv(__rt.pyAdd(i.get(),0.5),count.get())))+"; ")+("max-width: calc("+__rt.floatStr(__rt.pyRound(__rt.pyDiv(__rt.pyMul(every(),100),count.get()),3))+"% - 4px); overflow: hidden; text-overflow: ellipsis"))))));
+const __txt4=document.createTextNode("");
+__rt.effect(()=>{__txt4.data=__rt.str(__rt.pyAt(labels(),i.get()));});
+__el3.appendChild(__txt4);
+return __el3;
+});
+__el1.appendChild(__list2);
+return __el1;
+}
+function _ChartHeader(__props={}){
+const names=__props.names;
+const showing_table=__props.showing_table;
+const on_toggle=__props.on_toggle;
+const fills=__props.fills??(()=>null);
+const __el1=document.createElement("div");
+__el1.className="flex min-h-7 items-center justify-between gap-3";
+const __el2=document.createElement("div");
+__el2.className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-600";
+const __list3=__rt.each(()=>__rt.pyEnumerate(names()).filter(([i,name])=>(__rt.len(names())>1)).map(([i,name])=>[i,name]),([i,name])=>name,(__item0)=>{
+const __el4=document.createElement("span");
+__el4.className="inline-flex items-center gap-1.5";
+const __el5=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el5,"class",("size-2.5 rounded-[3px] "+__rt.str((__rt.truthy(fills())?__rt.pyAt(fills(),__item0.get().at(0)):__rt.pyAt(_CHART_FILLS,__item0.get().at(0)))))));
+__el5.setAttribute("aria-hidden","true");
+__el4.appendChild(__el5);
+const __el6=document.createElement("span");
+const __txt7=document.createTextNode("");
+__rt.effect(()=>{__txt7.data=__rt.str(__item0.get().at(1));});
+__el6.appendChild(__txt7);
+__el4.appendChild(__el6);
+return __el4;
+});
+__el2.appendChild(__list3);
+__el1.appendChild(__el2);
+const __c8=Button({label:()=>(showing_table()?"Chart":"Table"),on_click:on_toggle,variant:()=>"ghost",size:()=>"sm"});
+__el1.appendChild(__c8);
+return __el1;
+}
+function _ChartTable(__props={}){
+const rows=__props.rows;
+const x=__props.x;
+const keys=__props.keys;
+const names=__props.names;
+const label=__props.label;
+const prefix=__props.prefix??(()=>"");
+const suffix=__props.suffix??(()=>"");
+const decimals=__props.decimals??(()=>null);
+const __c1=Table({columns:()=>[({"key":"_x","label":__rt.pyCapitalize(__rt.pyReplace(x(),"_"," ")),"sortable":false}),...__rt.pyEnumerate(names()).map(([i,name])=>({"key":("_"+__rt.str(i)),"label":name,"align":"right","sortable":false}))],rows:()=>rows().map((row)=>__rt.pyDictFrom([__rt.tuple(["_x",__rt.str(__rt.pyAt(row,x()))]),...__rt.pyEnumerate(keys()).map(([i,key])=>__rt.tuple([("_"+__rt.str(i)),_chart_number(__rt.pyAt(row,key),prefix(),suffix(),decimals())]))].map(([name,value])=>[name,value]))),label:()=>label()});
+return __c1;
+}
+function _ChartTooltip(__props={}){
+const row=__props.row;
+const x=__props.x;
+const keys=__props.keys;
+const names=__props.names;
+const at=__props.at;
+const top=__props.top;
+const prefix=__props.prefix??(()=>"");
+const suffix=__props.suffix??(()=>"");
+const decimals=__props.decimals??(()=>null);
+const fills=__props.fills??(()=>null);
+const total=__props.total??(()=>"");
+const side=__rt.computed(()=>((at()<60)?("left: calc("+__rt.str(at())+"% + 14px)"):("right: calc("+__rt.str(__rt.pySub(100,at()))+"% + 14px)")));
+const __el1=document.createElement("div");
+__rt.attr(__el1,"class",("min-w-36 rounded-xl px-3 py-2 text-xs "+__rt.str(SURFACE)));
+__el1.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el1,"style",("position: absolute; "+__rt.str(side.get())+"; top: "+__rt.str(__rt.pyMax(top(),0))+"px; z-index: 10; pointer-events: none")));
+const __el2=document.createElement("div");
+__el2.className="mb-1 font-semibold text-zinc-900";
+const __txt3=document.createTextNode("");
+__rt.effect(()=>{__txt3.data=__rt.str(__rt.pyAt(row(),x()));});
+__el2.appendChild(__txt3);
+__el1.appendChild(__el2);
+const __list4=__rt.each(()=>__rt.pyEnumerate(keys()),([i,key])=>key,(__item0)=>{
+const __el5=document.createElement("div");
+__el5.className="flex items-center gap-2 text-zinc-600";
+const __el6=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el6,"class",("size-2 shrink-0 rounded-[2px] "+__rt.str((__rt.truthy(fills())?__rt.pyAt(fills(),__item0.get().at(0)):__rt.pyAt(_CHART_FILLS,__item0.get().at(0)))))));
+__el6.setAttribute("aria-hidden","true");
+__el5.appendChild(__el6);
+const __show7=__rt.when(()=>(__rt.len(keys())>1),()=>{
+const __el8=document.createElement("span");
+__el8.className="mr-3";
+const __txt9=document.createTextNode("");
+__rt.effect(()=>{__txt9.data=__rt.str(__rt.pyAt(names(),__item0.get().at(0)));});
+__el8.appendChild(__txt9);
+return __el8;
+},null);
+__el5.appendChild(__show7);
+const __el10=document.createElement("span");
+__el10.className="ml-auto font-semibold text-zinc-900 tabular-nums";
+const __show11=__rt.when(()=>__rt.pyIsinstance(__rt.pyAt(row(),__item0.get().at(1)),["str"]),()=>{
+const __txt12=document.createTextNode("");
+__rt.effect(()=>{__txt12.data=__rt.str(__rt.pyAt(row(),__item0.get().at(1)));});
+return __txt12;
+},()=>{
+const __txt13=document.createTextNode("");
+__rt.effect(()=>{__txt13.data=__rt.str(_chart_number(__rt.pyAt(row(),__item0.get().at(1)),prefix(),suffix(),decimals()));});
+return __txt13;
+});
+__el10.appendChild(__show11);
+__el5.appendChild(__el10);
+return __el5;
+});
+__el1.appendChild(__list4);
+const __show14=__rt.when(()=>total(),()=>{
+const __el15=document.createElement("div");
+__el15.className="mt-1 flex items-center gap-2 border-t border-zinc-950/[0.06] pt-1 text-zinc-600";
+const __el16=document.createElement("span");
+__el16.className="mr-3";
+const __txt17=document.createTextNode("Total");
+__el16.appendChild(__txt17);
+__el15.appendChild(__el16);
+const __el18=document.createElement("span");
+__el18.className="ml-auto font-semibold text-zinc-900 tabular-nums";
+const __txt19=document.createTextNode("");
+__rt.effect(()=>{__txt19.data=__rt.str(total());});
+__el18.appendChild(__txt19);
+__el15.appendChild(__el18);
+return __el15;
+},null);
+__el1.appendChild(__show14);
+return __el1;
+}
+function _LineView(__props={}){
+const rows=__props.rows;
+const x=__props.x;
+const keys=__props.keys;
+const titles=__props.titles;
+const zero=__props.zero;
+const area=__props.area;
+const prefix=__props.prefix;
+const suffix=__props.suffix;
+const decimals=__props.decimals;
+const label=__props.label;
+const height=__props.height;
+const empty=__props.empty;
+const className=__props.className;
+const active=__rt.signal(-1);
+const set_active=(v)=>active.set(v);
+const showing_table=__rt.signal(false);
+const set_showing_table=(v)=>showing_table.set(v);
+const count=__rt.computed(()=>__rt.len(rows()));
+const values=__rt.computed(()=>rows().flatMap((row)=>keys().map((key)=>__rt.pyAt(row,key))));
+const ticks=__rt.computed(()=>_chart_ticks((zero()?__rt.pyMin(0,__rt.pyMinBy([values.get()],null,true,0)):__rt.pyMinBy([values.get()],null,true,0)),__rt.pyMaxBy([values.get()],null,true,0)));
+const $values1=__rt.computed(()=>$block1());
+const low=__rt.computed(()=>$values1.get().at(0));
+const high=__rt.computed(()=>$values1.get().at(1));
+const every=__rt.computed(()=>((count.get()<=8)?1:__rt.pyFloordiv((count.get()+5),6)));
+const across=__rt.computed(()=>__rt.pyRange(count.get()).map((i)=>__rt.pyDiv(__rt.pyAdd(i,0.5),count.get())));
+const lines=__rt.computed(()=>keys().map((key)=>("M"+__rt.str(__rt.pyJoin(" L",__rt.pyEnumerate(rows()).map(([i,row])=>(__rt.str(__rt.pyRound(__rt.pyMul(__rt.pyAt(across.get(),i),1000),2))+","+__rt.floatStr(__rt.pyRound(_chart_y(__rt.pyAt(row,key),low.get(),high.get(),height()),2)))))))));
+const base=__rt.computed(()=>__rt.pyRound(__rt.pyMin(__rt.pyMax(_chart_y(0,low.get(),high.get(),height()),0),height()),2));
+const last=__rt.computed(()=>(count.get()?__rt.pyAt(__rt.pyAt(rows(),__rt.pySub(count.get(),1)),__rt.pyPosition(keys(),0)):0));
+const under=__rt.computed(()=>((count.get()>1)&&__rt.pyGt(__rt.pyAt(__rt.pyAt(rows(),__rt.pySub(count.get(),2)),__rt.pyPosition(keys(),0)),last.get())));
+function $block1(){
+let low,high;
+[low,high]=[__rt.pyItem(ticks.get(),0),__rt.pyItem(ticks.get(),-1)];
+return[low,high];
+}
+const __show1=__rt.when(()=>(!count.get()),()=>{
+const __el2=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el2,"class",__rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 "+__rt.str(SURFACE)),className())));
+const __el3=document.createElement("span");
+const __txt4=document.createTextNode("");
+__rt.effect(()=>{__txt4.data=__rt.str(empty());});
+__el3.appendChild(__txt4);
+__el2.appendChild(__el3);
+return __el2;
+},()=>{
+const __el5=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el5,"class",__rt.mergeClasses("@container flex w-full flex-col gap-2",className())));
+const __c6=_ChartHeader({names:()=>titles(),showing_table:()=>showing_table.get(),on_toggle:()=>set_showing_table((!showing_table.get()))});
+__el5.appendChild(__c6);
+const __show7=__rt.when(()=>showing_table.get(),()=>{
+const __c8=_ChartTable({rows:()=>rows(),x:()=>x(),keys:()=>keys(),names:()=>titles(),label:()=>label(),prefix:()=>prefix(),suffix:()=>suffix(),decimals:()=>decimals()});
+return __c8;
+},()=>{
+const __el9=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el9,"style",("position: relative; height: "+__rt.str((height()+28))+"px")));
+const __c10=_ChartAxis({ticks:()=>ticks.get(),height:()=>height(),prefix:()=>prefix(),suffix:()=>suffix()});
+__el9.appendChild(__c10);
+const __el11=document.createElement("div");
+__el11.className="rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+__el11.setAttribute("role","group");
+__rt.effect(()=>__rt.attr(__el11,"aria-label",(label()?(__rt.str(label())+": "+__rt.str(count.get())+" points. The arrow keys read each one."):(__rt.str(count.get())+" points. The arrow keys read each one."))));
+__el11.setAttribute("tabindex","0");
+__rt.effect(()=>__rt.attr(__el11,"style",("position: absolute; left: "+__rt.str(_CHART_GUTTER)+"px; right: 0; top: 0; height: "+__rt.str(height())+"px")));
+__el11.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const key=__rt.value(__e);set_active(_chart_move(key,active.get(),count.get()));});
+__el11.addEventListener("focus",()=>((active.get()<0)?set_active(0):undefined));
+__el11.addEventListener("blur",()=>set_active(-1));
+__el11.addEventListener("mouseleave",()=>set_active(-1));
+const __show12=__rt.when(()=>(active.get()>=0),()=>{
+const __el13=document.createElement("div");
+__el13.className="bg-zinc-300 forced-colors:bg-[GrayText]";
+__el13.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el13,"style",("position: absolute; left: "+__rt.str(__rt.pyMul(__rt.pyAt(across.get(),active.get()),100))+"%; top: 0; bottom: 0; width: 1px")));
+return __el13;
+},null);
+__el11.appendChild(__show12);
+const __el14=document.createElementNS("http://www.w3.org/2000/svg","svg");
+__el14.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el14,"viewBox",("0 0 1000 "+__rt.str(height()))));
+__el14.setAttribute("preserveAspectRatio","none");
+__el14.setAttribute("style","position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible");
+const __show15=__rt.when(()=>area(),()=>{
+const __el16=document.createElementNS("http://www.w3.org/2000/svg","path");
+__el16.setAttribute("class","fill-accent forced-colors:hidden");
+__rt.effect(()=>__rt.attr(__el16,"d",(__rt.str(__rt.pyPosition(lines.get(),0))+" L"+__rt.str(__rt.pyRound(__rt.pyMul(__rt.pyAt(across.get(),__rt.pySub(count.get(),1)),1000),2))+","+__rt.str(base.get())+" L"+__rt.str(__rt.pyRound(__rt.pyMul(__rt.pyPosition(across.get(),0),1000),2))+","+__rt.str(base.get())+" Z")));
+__el16.setAttribute("fill","currentColor");
+__el16.setAttribute("fill-opacity","0.1");
+return __el16;
+},null);
+__el14.appendChild(__show15);
+const __list17=__rt.each(()=>__rt.reversed(__rt.pyRange(__rt.len(keys()))),(s)=>__rt.str(s),(s)=>{
+const __el18=document.createElementNS("http://www.w3.org/2000/svg","path");
+__rt.effect(()=>__rt.attr(__el18,"class",(__rt.str(__rt.pyAt(_CHART_STROKES,s.get()))+" forced-colors:stroke-[CanvasText]")));
+__rt.effect(()=>__rt.attr(__el18,"d",__rt.pyAt(lines.get(),s.get())));
+__el18.setAttribute("fill","none");
+__el18.setAttribute("stroke","currentColor");
+__el18.setAttribute("stroke-width","2");
+__el18.setAttribute("stroke-linejoin","round");
+__el18.setAttribute("stroke-linecap","round");
+__el18.setAttribute("vector-effect","non-scaling-stroke");
+return __el18;
+});
+__el14.appendChild(__list17);
+__el11.appendChild(__el14);
+const __show19=__rt.when(()=>(area()&&(active.get()<0)),()=>{
+const __el20=document.createElement("div");
+__el20.className="bg-accent forced-colors:bg-[CanvasText]";
+__el20.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el20,"style",("position: absolute; left: "+__rt.str(__rt.pyMul(__rt.pyAt(across.get(),__rt.pySub(count.get(),1)),100))+"%; top: "+__rt.floatStr(__rt.pyRound(_chart_y(last.get(),low.get(),high.get(),height()),1))+"px; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 9999px; box-shadow: 0 0 0 2px white")));
+return __el20;
+},null);
+__el11.appendChild(__show19);
+const __show21=__rt.when(()=>(area()&&(active.get()<0)),()=>{
+const __el22=document.createElement("span");
+__el22.className="text-xs font-semibold text-zinc-900 tabular-nums";
+__el22.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el22,"style",("position: absolute; left: "+__rt.str(__rt.pyMul(__rt.pyAt(across.get(),__rt.pySub(count.get(),1)),100))+"%; top: "+__rt.floatStr((__rt.pyRound(_chart_y(last.get(),low.get(),high.get(),height()),1)+(under.get()?10:-24)))+"px; transform: "+__rt.str(_chart_shift(__rt.pyAt(across.get(),__rt.pySub(count.get(),1))))+"; white-space: nowrap")));
+const __txt23=document.createTextNode("");
+__rt.effect(()=>{__txt23.data=__rt.str(_chart_number(last.get(),prefix(),suffix(),decimals()));});
+__el22.appendChild(__txt23);
+return __el22;
+},null);
+__el11.appendChild(__show21);
+const __list24=__rt.each(()=>__rt.pyEnumerate(keys()).filter(([s,key])=>(active.get()>=0)).map(([s,key])=>[s,key]),([s,key])=>("dot-"+__rt.str(key)),(__item0)=>{
+const __el25=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el25,"class",(__rt.str(__rt.pyAt(_CHART_FILLS,__item0.get().at(0)))+" forced-colors:bg-[CanvasText]")));
+__el25.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el25,"style",("position: absolute; left: "+__rt.str(__rt.pyMul(__rt.pyAt(across.get(),active.get()),100))+"%; top: "+__rt.floatStr(__rt.pyRound(_chart_y(__rt.pyAt(__rt.pyAt(rows(),active.get()),__item0.get().at(1)),low.get(),high.get(),height()),1))+"px; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 9999px; box-shadow: 0 0 0 2px white")));
+return __el25;
+});
+__el11.appendChild(__list24);
+const __list26=__rt.each(()=>__rt.pyRange(count.get()),(i)=>("hit-"+__rt.str(i)),(i)=>{
+const __el27=document.createElement("div");
+__el27.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el27,"style",("position: absolute; left: "+__rt.floatStr(__rt.pyDiv(__rt.pyMul(i.get(),100),count.get()))+"%; width: "+__rt.floatStr(__rt.pyDiv(100,count.get()))+"%; top: 0; bottom: 0")));
+__el27.addEventListener("mouseenter",()=>set_active(i.get()));
+__el27.addEventListener("click",()=>set_active(i.get()));
+return __el27;
+});
+__el11.appendChild(__list26);
+const __show28=__rt.when(()=>(active.get()>=0),()=>{
+const __c29=_ChartTooltip({row:()=>__rt.pyAt(rows(),active.get()),x:()=>x(),keys:()=>keys(),names:()=>titles(),at:()=>__rt.pyMul(__rt.pyAt(across.get(),active.get()),100),top:()=>0,prefix:()=>prefix(),suffix:()=>suffix(),decimals:()=>decimals()});
+return __c29;
+},null);
+__el11.appendChild(__show28);
+__el9.appendChild(__el11);
+const __c30=_ChartXLabels({labels:()=>rows().map((row)=>__rt.str(__rt.pyAt(row,x()))),height:()=>height(),every:()=>every.get()});
+__el9.appendChild(__c30);
+return __el9;
+});
+__el5.appendChild(__show7);
+const __el31=document.createElement("div");
+__el31.className="sr-only";
+__el31.setAttribute("aria-live","polite");
+const __show32=__rt.when(()=>((active.get()>=0)&&(!showing_table.get())),()=>{
+const __txt33=document.createTextNode("");
+__rt.effect(()=>{__txt33.data=__rt.str(_chart_said(__rt.pyAt(rows(),active.get()),x(),keys(),titles(),prefix(),suffix(),decimals()));});
+return __txt33;
+},()=>{
+const __txt34=document.createTextNode("");
+return __txt34;
+});
+__el31.appendChild(__show32);
+__el5.appendChild(__el31);
+return __el5;
+});
+return __show1;
+}
+function LineChart(__props={}){
+const rows=__props.rows;
+const x=__props.x;
+const y=__props.y;
+const names=__props.names??(()=>null);
+const zero=__props.zero??(()=>false);
+const prefix=__props.prefix??(()=>"");
+const suffix=__props.suffix??(()=>"");
+const decimals=__props.decimals??(()=>null);
+const label=__props.label??(()=>"");
+const height=__props.height??(()=>240);
+const empty=__props.empty??(()=>"No data yet");
+const className=__props.className??(()=>"");
+const keys=__rt.computed(()=>__rt.pySlice((__rt.pyIsinstance(y(),["list"])?y():[y()]),null,4,null));
+const __c1=_LineView({rows:()=>rows(),x:()=>x(),keys:()=>keys.get(),titles:()=>(__rt.truthy(names())?names():__rt.list(keys.get()).map((key)=>__rt.pyCapitalize(__rt.pyReplace(key,"_"," ")))),zero:()=>zero(),area:()=>false,prefix:()=>prefix(),suffix:()=>suffix(),decimals:()=>decimals(),label:()=>label(),height:()=>height(),empty:()=>empty(),className:()=>className()});
+return __c1;
+}
+function Sparkline(__props={}){
+const values=__props.values;
+const label=__props.label??(()=>"");
+const height=__props.height??(()=>40);
+const className=__props.className??(()=>"");
+const count=__rt.computed(()=>__rt.len(values()));
+const $values1=__rt.computed(()=>$block1());
+const low=__rt.computed(()=>$values1.get().at(0));
+const high=__rt.computed(()=>$values1.get().at(1));
+const high$2=__rt.computed(()=>$block2(high.get()));
+const points=__rt.computed(()=>__rt.pyEnumerate(values()).map(([i,value])=>__rt.tuple([__rt.pyRound(__rt.pyMul(__rt.pyDiv(__rt.pyAdd(i,0.5),count.get()),1000),2),__rt.pyRound((4+__rt.pyMul(__rt.pyDiv(__rt.pySub(high$2.get(),value),__rt.pySub(high$2.get(),low.get())),__rt.pySub(height(),8))),2)])));
+function $block1(){
+let low,high;
+[low,high]=[__rt.pyMinBy([values()],null,true,0),__rt.pyMaxBy([values()],null,true,0)];
+return[low,high];
+}
+function $block2(high){
+if(__rt.eq(high,low.get())){
+high=__rt.pyAdd(low.get(),1);
+}
+return high;
+}
+const __el1=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el1,"class",className()));
+__el1.setAttribute("role","img");
+__rt.effect(()=>__rt.attr(__el1,"aria-label",(label()?label():(count.get()?("From "+__rt.str(_chart_number(__rt.pyPosition(values(),0)))+" to "+__rt.str(_chart_number(__rt.pyAt(values(),__rt.pySub(count.get(),1))))):"No data"))));
+__rt.effect(()=>__rt.attr(__el1,"style",("position: relative; width: 100%; height: "+__rt.str(height())+"px")));
+const __el2=document.createElementNS("http://www.w3.org/2000/svg","svg");
+__el2.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el2,"viewBox",("0 0 1000 "+__rt.str(height()))));
+__el2.setAttribute("preserveAspectRatio","none");
+__el2.setAttribute("style","position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible");
+const __el3=document.createElementNS("http://www.w3.org/2000/svg","path");
+__el3.setAttribute("class","stroke-accent forced-colors:stroke-[CanvasText]");
+__rt.effect(()=>__rt.attr(__el3,"d",((count.get()>1)?("M"+__rt.str(__rt.pyJoin(" L",points.get().map(([px,py])=>(__rt.str(px)+","+__rt.str(py)))))):"")));
+__el3.setAttribute("fill","none");
+__el3.setAttribute("stroke","currentColor");
+__el3.setAttribute("stroke-width","2");
+__el3.setAttribute("stroke-linejoin","round");
+__el3.setAttribute("stroke-linecap","round");
+__el3.setAttribute("vector-effect","non-scaling-stroke");
+__el2.appendChild(__el3);
+__el1.appendChild(__el2);
+const __show4=__rt.when(()=>count.get(),()=>{
+const __el5=document.createElement("div");
+__el5.className="bg-accent forced-colors:bg-[CanvasText]";
+__el5.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el5,"style",("position: absolute; left: "+__rt.floatStr(__rt.pyDiv(__rt.pyItem(__rt.pyAt(points.get(),__rt.pySub(count.get(),1)),0),10))+"%; top: "+__rt.str(__rt.pyItem(__rt.pyAt(points.get(),__rt.pySub(count.get(),1)),1))+"px; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 9999px; box-shadow: 0 0 0 2px white")));
+return __el5;
+},null);
+__el1.appendChild(__show4);
+return __el1;
+}
+function Stat(__props={}){
+const label=__props.label;
+const value=__props.value;
+const change=__props.change??(()=>null);
+const since=__props.since??(()=>"");
+const trend=__props.trend??(()=>null);
+const good=__props.good??(()=>"up");
+const className=__props.className??(()=>"");
+const rising=__rt.computed(()=>((change()!==null)&&(change()>0)));
+const falling=__rt.computed(()=>((change()!==null)&&(change()<0)));
+const pleased=__rt.computed(()=>((rising.get()&&(good()==="up"))||(falling.get()&&(good()==="down"))));
+const __el1=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el1,"class",__rt.mergeClasses(("flex flex-col gap-1 rounded-2xl p-5 "+__rt.str(SURFACE)),className())));
+const __el2=document.createElement("span");
+__el2.className="text-sm text-zinc-500";
+const __txt3=document.createTextNode("");
+__rt.effect(()=>{__txt3.data=__rt.str(label());});
+__el2.appendChild(__txt3);
+__el1.appendChild(__el2);
+const __el4=document.createElement("span");
+__el4.className="mt-1 text-3xl font-semibold tracking-tight text-zinc-900";
+const __txt5=document.createTextNode("");
+__rt.effect(()=>{__txt5.data=__rt.str(value());});
+__el4.appendChild(__txt5);
+__el1.appendChild(__el4);
+const __show6=__rt.when(()=>((change()!==null)||since()),()=>{
+const __el7=document.createElement("div");
+__el7.className="text-sm text-zinc-500";
+const __show8=__rt.when(()=>(change()!==null),()=>{
+const __el9=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el9,"class",(pleased.get()?"font-medium whitespace-nowrap text-emerald-700":((rising.get()||falling.get())?"font-medium whitespace-nowrap text-red-700":"font-medium whitespace-nowrap text-zinc-600"))));
+const __el10=document.createElement("span");
+__el10.setAttribute("aria-hidden","true");
+const __show11=__rt.when(()=>rising.get(),()=>{
+const __txt12=document.createTextNode("▲ ");
+return __txt12;
+},()=>{
+const __txt13=document.createTextNode("");
+__rt.effect(()=>{__txt13.data=__rt.str((falling.get()?"▼ ":"– "));});
+return __txt13;
+});
+__el10.appendChild(__show11);
+__el9.appendChild(__el10);
+const __el14=document.createElement("span");
+__el14.className="sr-only";
+const __show15=__rt.when(()=>rising.get(),()=>{
+const __txt16=document.createTextNode("Up ");
+return __txt16;
+},()=>{
+const __txt17=document.createTextNode("");
+__rt.effect(()=>{__txt17.data=__rt.str((falling.get()?"Down ":"No change, "));});
+return __txt17;
+});
+__el14.appendChild(__show15);
+__el9.appendChild(__el14);
+const __txt18=document.createTextNode("");
+__rt.effect(()=>{__txt18.data=__rt.str(_chart_percent(change()));});
+__el9.appendChild(__txt18);
+return __el9;
+},null);
+__el7.appendChild(__show8);
+const __show19=__rt.when(()=>since(),()=>{
+const __txt20=document.createTextNode("");
+__rt.effect(()=>{__txt20.data=__rt.str(((change()!==null)?(" "+__rt.str(since())):since()));});
+return __txt20;
+},()=>{
+const __txt21=document.createTextNode("");
+return __txt21;
+});
+__el7.appendChild(__show19);
+return __el7;
+},null);
+__el1.appendChild(__show6);
+const __show22=__rt.when(()=>__rt.truthy(trend()),()=>{
+const __c23=Sparkline({values:()=>trend(),height:()=>36,className:()=>"mt-3"});
+return __c23;
+},null);
+__el1.appendChild(__show22);
+return __el1;
+}
+return{ACCENT_RING,SURFACE,ICONS,AVATAR_TONES,_STEP,_CHART_STROKES,_CHART_FILLS,_CHART_GUTTER,_chart_number,_chart_compact,_chart_ticks,_chart_shift,_chart_y,_chart_said,_chart_move,_chart_percent,Icon,Spinner,Button,Badge,Avatar,Switch,Tabs,Pagination,Table,TableCell,_ChartAxis,_ChartXLabels,_ChartHeader,_ChartTable,_ChartTooltip,_LineView,LineChart,Sparkline,Stat};
 })();
 const __m_app=(()=>{
-const Button=__m_spidder_ui.Button;
-const Icon=__m_spidder_ui.Icon;
+const LineChart=__m_spidder_ui.LineChart;
+const Stat=__m_spidder_ui.Stat;
 const Switch=__m_spidder_ui.Switch;
-const Table=__m_spidder_ui.Table;
 const Tabs=__m_spidder_ui.Tabs;
-const draw_chart=__rt.jsFunction(__js1);
 const RANGES=({"7 days":({"labels":["Tue 15","Wed 16","Thu 17","Fri 18","Sat 19","Sun 20","Mon 21"],"current":[4400,4590,4520,4670,5070,5160,4260],"previous":[4200,4230,4260,4690,4880,4890,4440],"dates":"Dec 15 – 21","before":"the week before","per":"day"}),"30 days":({"labels":["Nov 22","Nov 23","Nov 24","Nov 25","Nov 26","Nov 27","Nov 28","Nov 29","Nov 30","Dec 1","Dec 2","Dec 3","Dec 4","Dec 5","Dec 6","Dec 7","Dec 8","Dec 9","Dec 10","Dec 11","Dec 12","Dec 13","Dec 14","Dec 15","Dec 16","Dec 17","Dec 18","Dec 19","Dec 20","Dec 21"],"current":[4240,3790,3770,3770,3960,5410,4590,4340,4590,3950,4330,4360,4600,5120,4890,4150,4200,4230,4260,4690,4880,4890,4440,4400,4590,4520,4670,5070,5160,4260],"previous":[3690,3880,3910,2900,3040,3150,3530,3570,4400,3880,3050,3210,3650,3730,3740,4280,3900,3600,3340,3480,3690,3880,4590,4020,3540,3480,3650,3910,4400,4480],"dates":"Nov 22 – Dec 21","before":"the 30 days before","per":"day"}),"12 months":({"labels":["Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],"current":[114300,80300,76500,90300,90000,98500,98700,93500,99400,103000,113300,128500],"previous":[93800,64700,61900,71900,71200,78100,77700,72800,77600,78700,85500,101200],"dates":"Dec 2025 – Nov 2026","before":"the year before","per":"month"})});
 function money(amount){
 return("$"+__rt.pyFormat(amount,",",false));
@@ -1699,64 +2444,17 @@ moved=change(__rt.pyKey(data,"current"),__rt.pyKey(data,"previous"));
 way=((moved>=0)?"up":"down");
 return("Revenue, "+__rt.str(__rt.pyKey(data,"dates"))+": "+__rt.str(money(__rt.pySum(__rt.pyKey(data,"current"))))+", "+__rt.str(way)+" "+__rt.floatStr(__rt.pyAbs(moved))+"% on "+__rt.str(__rt.pyKey(data,"before"))+". "+"Highest "+__rt.str(when(data,peak(__rt.pyKey(data,"current"))))+", "+__rt.str(money(__rt.pyMax(__rt.pyKey(data,"current"))))+".");
 }
-function Stat(__props={}){
-const label=__props.label;
-const value=__props.value;
-const note=__props.note;
-const __el1=document.createElement("div");
-__el1.className="min-w-0 px-5 py-4 sm:px-6";
-const __el2=document.createElement("p");
-__el2.className="text-xs font-medium text-zinc-500";
-const __txt3=document.createTextNode("");
-__rt.effect(()=>{__txt3.data=__rt.str(label());});
-__el2.appendChild(__txt3);
-__el1.appendChild(__el2);
-const __el4=document.createElement("p");
-__el4.className="mt-1 text-xl font-semibold tracking-tight text-zinc-950 tabular-nums";
-const __txt5=document.createTextNode("");
-__rt.effect(()=>{__txt5.data=__rt.str(value());});
-__el4.appendChild(__txt5);
-__el1.appendChild(__el4);
-const __el6=document.createElement("p");
-__el6.className="mt-0.5 truncate text-xs text-zinc-500";
-const __txt7=document.createTextNode("");
-__rt.effect(()=>{__txt7.data=__rt.str(note());});
-__el6.appendChild(__txt7);
-__el1.appendChild(__el6);
-return __el1;
-}
-function Key(__props={}){
-const label=__props.label;
-const dashed=__props.dashed;
-const line=__rt.computed(()=>(dashed()?"border-t-2 border-dashed border-zinc-400":"border-t-2 border-zinc-900"));
-const __el1=document.createElement("span");
-__el1.className="inline-flex items-center gap-2 text-xs text-zinc-600";
-const __el2=document.createElement("span");
-__rt.effect(()=>__rt.attr(__el2,"class",("w-4 "+__rt.str(line.get()))));
-__el1.appendChild(__el2);
-const __el3=document.createElement("span");
-const __txt4=document.createTextNode("");
-__rt.effect(()=>{__txt4.data=__rt.str(label());});
-__el3.appendChild(__txt4);
-__el1.appendChild(__el3);
-return __el1;
-}
 function Revenue(){
 const picked=__rt.signal("30 days");
 const set_picked=(v)=>picked.set(v);
 const compare=__rt.signal(false);
 const set_compare=(v)=>compare.set(v);
-const as_table=__rt.signal(false);
-const set_as_table=(v)=>as_table.set(v);
 const data=__rt.computed(()=>__rt.pyAt(RANGES,picked.get()));
-const labels=__rt.computed(()=>__rt.pyKey(data.get(),"labels"));
 const current=__rt.computed(()=>__rt.pyKey(data.get(),"current"));
-const previous=__rt.computed(()=>(compare.get()?__rt.pyKey(data.get(),"previous"):[]));
 const moved=__rt.computed(()=>change(current.get(),__rt.pyKey(data.get(),"previous")));
-const columns=__rt.computed(()=>[({"key":"when","label":__rt.pyCapitalize(__rt.pyKey(data.get(),"per")),"sortable":false}),({"key":"current","label":"This period","align":"right"}),...(compare.get()?[({"key":"previous","label":"Period before","align":"right"})]:[])]);
-const rows=__rt.computed(()=>__rt.pyRange(__rt.len(labels.get())).map((i)=>({"when":__rt.pyAt(labels.get(),i),"current":__rt.pyAt(current.get(),i),"previous":__rt.pyAt(__rt.pyKey(data.get(),"previous"),i)})));
+const rows=__rt.computed(()=>__rt.pyEnumerate(__rt.pyKey(data.get(),"labels")).map(([i,label])=>({"when":label,"this":__rt.pyAt(current.get(),i),"before":__rt.pyAt(__rt.pyKey(data.get(),"previous"),i)})));
 const __el1=document.createElement("div");
-__el1.className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]";
+__el1.className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white pb-1 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]";
 const __el2=document.createElement("div");
 __el2.className="px-5 pt-5 sm:px-6";
 const __el3=document.createElement("h1");
@@ -1773,124 +2471,41 @@ __el2.appendChild(__el5);
 __el1.appendChild(__el2);
 const __c7=Tabs({tabs:()=>__rt.list(RANGES),selected:()=>picked.get(),on_select:set_picked,content:()=>{
 const __el8=document.createElement("div");
-__el8.className="flex flex-col";
+__el8.className="flex flex-col gap-5 px-5 py-5 sm:px-6";
 const __el9=document.createElement("div");
-__el9.className="grid grid-cols-2 border-y border-zinc-100 sm:grid-cols-3 sm:divide-x sm:divide-zinc-100";
-const __el10=document.createElement("div");
-__el10.className="col-span-2 border-b border-zinc-100 px-5 py-4 sm:col-span-1 sm:border-b-0 sm:px-6";
-const __el11=document.createElement("p");
-__el11.className="text-xs font-medium text-zinc-500";
-const __txt12=document.createTextNode("Total");
-__el11.appendChild(__txt12);
-__el10.appendChild(__el11);
-const __el13=document.createElement("div");
-__el13.className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1";
-const __el14=document.createElement("span");
-__el14.className="text-xl font-semibold tracking-tight text-zinc-950 tabular-nums";
-const __txt15=document.createTextNode("");
-__rt.effect(()=>{__txt15.data=__rt.str(money(__rt.pySum(current.get())));});
-__el14.appendChild(__txt15);
-__el13.appendChild(__el14);
-const __el16=document.createElement("span");
-__rt.effect(()=>__rt.attr(__el16,"class",("inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-medium "+__rt.str(((moved.get()>=0)?"bg-emerald-50 text-emerald-700":"bg-red-50 text-red-700")))));
-const __c17=Icon({name:()=>((moved.get()>=0)?"trending-up":"trending-down"),size:()=>14});
-__el16.appendChild(__c17);
-const __el18=document.createElement("span");
-const __txt19=document.createTextNode("");
-__rt.effect(()=>{__txt19.data=(__rt.pyFormat(moved.get(),"+.1f",false,true)+"%");});
-__el18.appendChild(__txt19);
-__el16.appendChild(__el18);
-__el13.appendChild(__el16);
-__el10.appendChild(__el13);
-const __el20=document.createElement("p");
-__el20.className="mt-0.5 text-xs text-zinc-500";
-const __txt21=document.createTextNode("");
-__rt.effect(()=>{__txt21.data=("against "+__rt.str(__rt.pyKey(data.get(),"before")));});
-__el20.appendChild(__txt21);
-__el10.appendChild(__el20);
-__el9.appendChild(__el10);
-const __c22=Stat({label:()=>("Average a "+__rt.str(__rt.pyKey(data.get(),"per"))),value:()=>money(__rt.pyRound(__rt.pyDiv(__rt.pySum(current.get()),__rt.len(current.get())))),note:()=>("over "+__rt.str(__rt.len(current.get()))+" "+__rt.str(__rt.pyKey(data.get(),"per"))+"s")});
-__el9.appendChild(__c22);
-const __c23=Stat({label:()=>("Best "+__rt.str(__rt.pyKey(data.get(),"per"))),value:()=>money(__rt.pyMax(current.get())),note:()=>when(data.get(),peak(current.get()))});
-__el9.appendChild(__c23);
+__el9.className="grid gap-3 sm:grid-cols-3";
+const __c10=Stat({label:()=>"Total",value:()=>money(__rt.pySum(current.get())),change:()=>moved.get(),since:()=>("vs "+__rt.str(__rt.pyKey(data.get(),"before")))});
+__el9.appendChild(__c10);
+const __c11=Stat({label:()=>("Average a "+__rt.str(__rt.pyKey(data.get(),"per"))),value:()=>money(__rt.pyRound(__rt.pyDiv(__rt.pySum(current.get()),__rt.len(current.get())))),since:()=>("over "+__rt.str(__rt.len(current.get()))+" "+__rt.str(__rt.pyKey(data.get(),"per"))+"s")});
+__el9.appendChild(__c11);
+const __c12=Stat({label:()=>("Best "+__rt.str(__rt.pyKey(data.get(),"per"))),value:()=>money(__rt.pyMax(current.get())),since:()=>when(data.get(),peak(current.get()))});
+__el9.appendChild(__c12);
 __el8.appendChild(__el9);
-const __el24=document.createElement("div");
-__el24.className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 pt-4 sm:px-6";
-const __el25=document.createElement("div");
-__el25.className="flex flex-wrap items-center gap-x-4 gap-y-1";
-const __show26=__rt.when(()=>(!as_table.get()),()=>{
-const __c27=Key({label:()=>"This period",dashed:()=>false});
-return __c27;
-},null);
-__el25.appendChild(__show26);
-const __show28=__rt.when(()=>(compare.get()&&(!as_table.get())),()=>{
-const __c29=Key({label:()=>"Period before",dashed:()=>true});
-return __c29;
-},null);
-__el25.appendChild(__show28);
-__el24.appendChild(__el25);
-const __c30=Switch({checked:()=>compare.get(),on_change:set_compare,label:()=>"Compare with the period before"});
-__el24.appendChild(__c30);
-__el8.appendChild(__el24);
-const __show31=__rt.when(()=>(!as_table.get()),()=>{
-const __el32=document.createElement("div");
-__el32.className="px-3 pt-3 pb-2 sm:px-4";
-const __show33=__rt.when(()=>(!as_table.get()),()=>{
-const __el34=document.createElement("div");
-__el34.className="relative h-64";
-__el34.setAttribute("role","img");
-__rt.effect(()=>__rt.attr(__el34,"aria-label",describe(data.get())));
-__rt.use(__el34,(element)=>draw_chart(element,labels.get(),current.get(),previous.get(),"line"));
-return __el34;
-},null);
-__el32.appendChild(__show33);
-return __el32;
-},null);
-__el8.appendChild(__show31);
-const __show35=__rt.when(()=>as_table.get(),()=>{
-const __el36=document.createElement("div");
-__el36.className="px-5 pt-4 pb-5 sm:px-6";
-const __show37=__rt.when(()=>as_table.get(),()=>{
-const __c38=Table({columns:()=>columns.get(),rows:()=>rows.get(),cell:(row,column)=>{
-const __build41=()=>{
-const __el39=document.createElement("span");
-__el39.className="tabular-nums";
-const __txt40=document.createTextNode("");
-__rt.effect(()=>{__txt40.data=__rt.str(money(__rt.pyAt(row.get(),column.get())));});
-__el39.appendChild(__txt40);
-return __el39;
-};
-return()=>((column.get()!=="when")?__build41:null);
-},label:()=>("Revenue, "+__rt.str(__rt.pyKey(data.get(),"dates"))),page_size:()=>5});
-return __c38;
-},null);
-__el36.appendChild(__show37);
-return __el36;
-},null);
-__el8.appendChild(__show35);
-const __el42=document.createElement("div");
-__el42.className="border-t border-zinc-100 px-3 py-2 sm:px-4";
-const __c43=Button({label:()=>(as_table.get()?"Show as a chart":"Show as a table"),on_click:()=>set_as_table((!as_table.get())),variant:()=>"ghost",size:()=>"sm"});
-__el42.appendChild(__c43);
-__el8.appendChild(__el42);
+const __c13=Switch({checked:()=>compare.get(),on_change:set_compare,label:()=>"Compare with the period before"});
+__el8.appendChild(__c13);
+const __el14=document.createElement("p");
+__el14.className="text-sm text-zinc-600";
+const __txt15=document.createTextNode("");
+__rt.effect(()=>{__txt15.data=__rt.str(describe(data.get()));});
+__el14.appendChild(__txt15);
+__el8.appendChild(__el14);
+const __c16=LineChart({rows:()=>rows.get(),x:()=>"when",y:()=>(compare.get()?["this","before"]:"this"),names:()=>(compare.get()?["This period","Period before"]:null),prefix:()=>"$",label:()=>("Revenue, "+__rt.str(__rt.pyKey(data.get(),"dates")))});
+__el8.appendChild(__c16);
 return __el8;
 },variant:()=>"pills",className:()=>"mx-5 mt-4 sm:mx-6"});
 __el1.appendChild(__c7);
 return __el1;
 }
-return{draw_chart,RANGES,money,change,when,peak,describe,Stat,Key,Revenue};
+return{RANGES,money,change,when,peak,describe,Revenue};
 })();
-const __x_draw_chart=__m_app.draw_chart;
 const __x_RANGES=__m_app.RANGES;
 const __x_money=__m_app.money;
 const __x_change=__m_app.change;
 const __x_when=__m_app.when;
 const __x_peak=__m_app.peak;
 const __x_describe=__m_app.describe;
-const __x_Stat=__m_app.Stat;
-const __x_Key=__m_app.Key;
 const __x_Revenue=__m_app.Revenue;
 const __x_mount=__rt.mount;
 const __x_signal=__rt.signal;
 const __x_effect=__rt.effect;
-export{__x_draw_chart as draw_chart,__x_RANGES as RANGES,__x_money as money,__x_change as change,__x_when as when,__x_peak as peak,__x_describe as describe,__x_Stat as Stat,__x_Key as Key,__x_Revenue as Revenue,__x_mount as mount,__x_signal as signal,__x_effect as effect};
+export{__x_RANGES as RANGES,__x_money as money,__x_change as change,__x_when as when,__x_peak as peak,__x_describe as describe,__x_Revenue as Revenue,__x_mount as mount,__x_signal as signal,__x_effect as effect};

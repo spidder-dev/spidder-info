@@ -121,7 +121,7 @@ def Revenue():
                     label=f"Revenue, {data['dates']}",
                     prefix="$",
                 ),
-                className="flex flex-col gap-5 py-5",
+                className="flex flex-col gap-5 px-5 py-5 sm:px-6",
             ),
             variant="pills",
             className="mx-5 mt-4 sm:mx-6",
