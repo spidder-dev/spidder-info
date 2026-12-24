@@ -1,5 +1,5 @@
-error: `labels.append(...)` changes the value in place, so the UI never hears about it. Build a new value and pass it to the setter instead: `set_labels(labels + [item])`
-  --> append_in_place.py:18:9
+error: `days.append(...)` changes the value in place, so the UI never hears about it. Build a new value and pass it to the setter instead: `set_days(days + [item])`
+  --> append_in_place.py:13:9
    |
-18 |         labels.append("Thu")
+13 |         days.append({"day": "Thu", "revenue": 4670})
    |         ^

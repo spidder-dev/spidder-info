@@ -1,21 +1,14 @@
 """A chart from your data.
 
-A shop's revenue, drawn by Chart.js. Pick a range and the chart is drawn
-again with that range's numbers; turn on the comparison and the period
-before it is drawn behind. The same numbers are in words for screen
-readers, and in a table for anyone who wants them exact.
+A shop's revenue, drawn by spidder.ui's LineChart. Pick a range and the
+chart shows that range's numbers; turn on the comparison and the period
+before it is drawn behind, in grey. The totals and the sentence that sums
+the chart up are worked out in Python, and the chart's Table button shows
+the same numbers for anyone who wants them exact.
 """
 
-from spidder import component, js, state, div, h1, p, span
-from spidder.ui import Button, Icon, Switch, Table, Tabs
-
-# chart.js is the JavaScript that hands the numbers to Chart.js. In your own app, save it beside app.py and
-# write @js("./chart.js", ...). This recipe loads the same file from the cookbook's repository, so app.py
-# runs on its own.
-
-
-@js("https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@eafa55e54820e2bc18e3065742016f71bdf5a37d/apps/web/spidder/cookbook/chart/chart.js", name="drawChart")
-def draw_chart(element, labels: list, current: list, previous: list, kind: str): ...
+from spidder import component, state, div, h1, p
+from spidder.ui import LineChart, Stat, Switch, Tabs
 
 
 # What a shop sold, in dollars: for each range, this period and the one before it.
@@ -77,7 +70,7 @@ def peak(current: list) -> int:
 
 
 def describe(data: dict) -> str:
-    """The chart in words, for screen readers: a canvas has nothing in it to read out."""
+    """The chart in a sentence: the dates, the total, which way it moved, and the best point."""
     moved = change(data["current"], data["previous"])
     way = "up" if moved >= 0 else "down"
     return (
@@ -87,44 +80,17 @@ def describe(data: dict) -> str:
 
 
 @component
-def Stat(label: str, value: str, note: str):
-    return div(
-        p(label, className="text-xs font-medium text-zinc-500"),
-        p(value, className="mt-1 text-xl font-semibold tracking-tight text-zinc-950 tabular-nums"),
-        p(note, className="mt-0.5 truncate text-xs text-zinc-500"),
-        className="min-w-0 px-5 py-4 sm:px-6",
-    )
-
-
-@component
-def Key(label: str, dashed: bool):
-    line = "border-t-2 border-dashed border-zinc-400" if dashed else "border-t-2 border-zinc-900"
-    return span(
-        span(className=f"w-4 {line}"),
-        span(label),
-        className="inline-flex items-center gap-2 text-xs text-zinc-600",
-    )
-
-
-@component
 def Revenue():
     picked, set_picked = state("30 days")
     compare, set_compare = state(False)
-    as_table, set_as_table = state(False)
 
     data = RANGES[picked]
-    labels = data["labels"]
     current = data["current"]
-    previous = data["previous"] if compare else []
     moved = change(current, data["previous"])
-    # The same numbers as a table: exact, and easier for some people to read than a line.
-    columns = [
-        {"key": "when", "label": data["per"].capitalize(), "sortable": False},
-        {"key": "current", "label": "This period", "align": "right"},
-    ] + ([{"key": "previous", "label": "Period before", "align": "right"}] if compare else [])
+    # A row per point, as LineChart takes them: the label, this period, and the one before.
     rows = [
-        {"when": labels[i], "current": current[i], "previous": data["previous"][i]}
-        for i in range(len(labels))
+        {"when": label, "this": current[i], "before": data["previous"][i]}
+        for i, label in enumerate(data["labels"])
     ]
 
     return div(
@@ -139,86 +105,27 @@ def Revenue():
             set_picked,
             div(
                 div(
-                    div(
-                        p("Total", className="text-xs font-medium text-zinc-500"),
-                        div(
-                            span(
-                                money(sum(current)),
-                                className="text-xl font-semibold tracking-tight text-zinc-950 tabular-nums",
-                            ),
-                            span(
-                                Icon("trending-up" if moved >= 0 else "trending-down", size=14),
-                                span(f"{moved:+.1f}%"),
-                                className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-medium "
-                                + ("bg-emerald-50 text-emerald-700" if moved >= 0 else "bg-red-50 text-red-700"),
-                            ),
-                            className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1",
-                        ),
-                        p(f"against {data['before']}", className="mt-0.5 text-xs text-zinc-500"),
-                        className="col-span-2 border-b border-zinc-100 px-5 py-4 sm:col-span-1 sm:border-b-0 sm:px-6",
-                    ),
-                    Stat(
-                        f"Average a {data['per']}",
-                        money(round(sum(current) / len(current))),
-                        f"over {len(current)} {data['per']}s",
-                    ),
-                    Stat(f"Best {data['per']}", money(max(current)), when(data, peak(current))),
-                    className="grid grid-cols-2 border-y border-zinc-100 sm:grid-cols-3 sm:divide-x sm:divide-zinc-100",
+                    Stat("Total", money(sum(current)), change=moved, since=f"vs {data['before']}"),
+                    Stat(f"Average a {data['per']}", money(round(sum(current) / len(current))), since=f"over {len(current)} {data['per']}s"),
+                    Stat(f"Best {data['per']}", money(max(current)), since=when(data, peak(current))),
+                    className="grid gap-3 sm:grid-cols-3",
                 ),
-                div(
-                    div(
-                        Key("This period", dashed=False) if not as_table else None,
-                        Key("Period before", dashed=True) if compare and not as_table else None,
-                        className="flex flex-wrap items-center gap-x-4 gap-y-1",
-                    ),
-                    Switch(compare, on_change=set_compare, label="Compare with the period before"),
-                    className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 pt-4 sm:px-6",
+                Switch(compare, set_compare, label="Compare with the period before"),
+                p(describe(data), className="text-sm text-zinc-600"),
+                # One more key draws the period before, in grey behind this one.
+                LineChart(
+                    rows,
+                    x="when",
+                    y=["this", "before"] if compare else "this",
+                    names=["This period", "Period before"] if compare else None,
+                    label=f"Revenue, {data['dates']}",
+                    prefix="$",
                 ),
-                # New lists in `labels`, `current` or `previous` draw the chart again: spidder calls
-                # what the last draw returned, which takes that chart down, then this.
-                div(
-                    div(
-                        className="relative h-64",
-                        role="img",
-                        aria_label=describe(data),
-                        use=lambda element: draw_chart(element, labels, current, previous, "line"),
-                    )
-                    if not as_table
-                    else None,
-                    className="px-3 pt-3 pb-2 sm:px-4",
-                )
-                if not as_table
-                else None,
-                div(
-                    Table(
-                        columns,
-                        rows,
-                        cell=lambda row, column: span(money(row[column]), className="tabular-nums")
-                        if column != "when"
-                        else None,
-                        label=f"Revenue, {data['dates']}",
-                        page_size=5,
-                    )
-                    if as_table
-                    else None,
-                    className="px-5 pt-4 pb-5 sm:px-6",
-                )
-                if as_table
-                else None,
-                div(
-                    Button(
-                        "Show as a chart" if as_table else "Show as a table",
-                        on_click=lambda: set_as_table(not as_table),
-                        variant="ghost",
-                        size="sm",
-                    ),
-                    className="border-t border-zinc-100 px-3 py-2 sm:px-4",
-                ),
-                className="flex flex-col",
+                className="flex flex-col gap-5 px-5 py-5 sm:px-6",
             ),
             variant="pills",
             className="mx-5 mt-4 sm:mx-6",
         ),
-        className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white "
+        className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white pb-1 "
         "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
     )

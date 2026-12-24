@@ -1,10 +1,10 @@
-from spidder.testing import click, render
+from spidder.testing import click, press, render
 
 from app import RANGES, Revenue, change, describe, money
 
 
-def chart_label(screen) -> str:
-    return screen.find(role="img").attr("aria-label")
+def chart(screen):
+    return screen.find(role="group", name="Revenue, Nov 22 – Dec 21: 30 points. The arrow keys read each one.")
 
 
 def test_totals_are_dollars_and_changes_are_percent():
@@ -14,11 +14,17 @@ def test_totals_are_dollars_and_changes_are_percent():
     assert change(RANGES["30 days"]["current"], RANGES["30 days"]["previous"]) == 20.2
 
 
-def test_the_chart_is_also_said_in_words():
+def test_the_chart_is_also_said_in_a_sentence():
     screen = render(Revenue())
-    assert chart_label(screen) == (
-        "Revenue, Nov 22 – Dec 21: $134,120, up 20.2% on the 30 days before. Highest on Nov 27, $5,410."
-    )
+    assert screen.has(text="Revenue, Nov 22 – Dec 21: $134,120, up 20.2% on the 30 days before. Highest on Nov 27, $5,410.")
+
+
+def test_the_arrow_keys_read_each_day():
+    screen = render(Revenue())
+    press(chart(screen), "Home")
+    assert screen.has(text="Nov 22: $4,240")
+    press(chart(screen), "End")
+    assert screen.has(text="Dec 21: $4,260")
 
 
 def test_picking_a_range_shows_its_numbers():
@@ -26,8 +32,8 @@ def test_picking_a_range_shows_its_numbers():
     click(screen.find(role="tab", name="7 days"))
     assert screen.find(role="tab", name="7 days").attr("aria-selected") == "true"
     assert "$32,670" in screen.text
-    assert "+3.4%" in screen.text
-    assert chart_label(screen).startswith("Revenue, Dec 15 – 21: $32,670, up 3.4%")
+    assert "3.4%" in screen.text
+    assert screen.has(role="group", name="Revenue, Dec 15 – 21: 7 points. The arrow keys read each one.")
 
 
 def test_months_are_said_as_months():
@@ -35,7 +41,7 @@ def test_months_are_said_as_months():
     click(screen.find(role="tab", name="12 months"))
     assert "Best month" in screen.text
     assert "in Nov" in screen.text
-    assert chart_label(screen).endswith("Highest in Nov, $128,500.")
+    assert "Highest in Nov, $128,500." in screen.text
 
 
 def test_a_fall_is_said_as_down():
@@ -52,17 +58,12 @@ def test_comparing_adds_the_period_before():
     assert "Period before" in screen.text
 
 
-def test_the_table_shows_the_same_numbers_in_place_of_the_chart():
+def test_the_table_shows_the_same_numbers():
     screen = render(Revenue())
-    click(screen.find(role="button", name="Show as a table"))
-    assert screen.find_all(role="img") == []
-    rows = screen.find_all(role="row")
-    # The header, then the first five of the 30 days.
-    assert len(rows) == 6
-    assert rows[1].text == "Nov 22$4,240"
-    assert "Period before" not in rows[0].text
     click(screen.find(role="switch", name="Compare with the period before"))
-    assert screen.find_all(role="row")[1].text == "Nov 22$4,240$3,690"
-    click(screen.find(role="button", name="Show as a chart"))
-    assert screen.find_all(role="row") == []
-    assert screen.has(role="img")
+    click(screen.find(role="button", name="Table"))
+    table = screen.find(role="table", name="Revenue, Nov 22 – Dec 21")
+    assert table.has(text="$4,240")
+    assert table.has(text="$3,690")
+    click(screen.find(role="button", name="Chart"))
+    assert screen.find_all(role="table") == []
