@@ -62,6 +62,11 @@ export const docsToc = [
         description: "spidder needs no CSS of its own: className takes any class names, and spidder dev and spidder build set Tailwind up for you.",
       },
       {
+        id: "dark-mode",
+        label: "Dark mode",
+        description: "A page is light unless you say otherwise. theme() and set_theme() read and switch it, dark: classes give the dark look, and ThemeToggle is the switch ready-made. The choice is kept, and a dark page never flashes white.",
+      },
+      {
         id: "tutorials",
         label: "Tutorial: first component",
         description: "Build a counter with an increment and a reset button, compile it, and read exactly what spidder generates. About five minutes.",

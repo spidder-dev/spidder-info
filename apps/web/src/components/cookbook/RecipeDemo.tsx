@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { ArrowLeft, ArrowRight, Check, Copy, Download, ExternalLink, Monitor, RotateCcw, Smartphone, Tablet } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { PreviewThemeSwitch } from "@/components/live/PreviewThemeSwitch";
-import { setPreviewTheme, usePreviewTheme, watchPreviewTheme } from "@/lib/preview-theme";
+import { usePreviewTheme, useThemedFrame } from "@/lib/preview-theme";
 
 const allTabs = [
   { id: "preview", label: "Preview" },
@@ -16,9 +16,6 @@ type TabId = (typeof allTabs)[number]["id"];
 
 /** A change of address in a Router recipe's frame, as its frame.html reports it. */
 type RouterChange = { kind: "load" | "push" | "replace" | "pop"; key: string | null; at: string };
-
-/** A built page's window: spidder's head script gives it `__spidderTheme`, which shows a theme and keeps it. */
-type ThemedWindow = Window & { __spidderTheme?: (choice: "light" | "dark" | "auto") => void };
 
 /** A request the recipe's stand-in server answered, as its page reports it. */
 type Logged = { id: number; method: string; path: string; body: string; status: string };
@@ -76,28 +73,10 @@ export function RecipeDemo({
   // The stand-in server in the frame: how the network behaves, and what it was asked.
   const frame = useRef<HTMLIFrameElement>(null);
 
-  // Light or dark, as the previews are switched (PreviewThemeSwitch). The page itself shows the pick from its
-  // first paint (compile-demos.sh adds the line that does); a switch after that reaches it through
-  // __spidderTheme. A recipe that switches its own theme moves the switch with it.
+  // Light or dark, as the previews are switched (PreviewThemeSwitch), both ways: a recipe that switches its own
+  // theme moves the switch with it.
   const shown = usePreviewTheme();
-  // Only a new pick goes to the page: during hydration `shown` is still the server's "light".
-  useEffect(
-    () => watchPreviewTheme((theme) => (frame.current?.contentWindow as ThemedWindow | null)?.__spidderTheme?.(theme)),
-    [],
-  );
-  const watched = useRef(new WeakSet<Document>());
-  const onFrameLoad = useCallback(() => {
-    const page = frame.current?.contentWindow as ThemedWindow | null;
-    if (!page?.__spidderTheme || watched.current.has(page.document)) return;
-    watched.current.add(page.document);
-    page.addEventListener("spidder-theme", () =>
-      setPreviewTheme(page.document.documentElement.dataset.theme === "dark" ? "dark" : "light"),
-    );
-  }, []);
-  // The frame can finish loading before this page hydrates, and then its load event has already gone by.
-  useEffect(() => {
-    if (frame.current?.contentDocument?.readyState === "complete") onFrameLoad();
-  }, [onFrameLoad]);
+  const onFrameLoad = useThemedFrame(frame);
   const [network, setNetwork] = useState({ slow: false, down: false });
   const [log, setLog] = useState<Logged[]>([]);
   const send = useCallback((settings: { slow: boolean; down: boolean }) => {

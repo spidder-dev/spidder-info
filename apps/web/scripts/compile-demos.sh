@@ -109,6 +109,34 @@ for src in "$here"/spidder/components/*.py; do
   "$repo/target/debug/spidderc" "$src" --out-dir "$out/components"
   cp "$src" "$out/components/"                 # the code a component page shows
 done
+# A component that changes the page it is on can't run in the components page: ThemeToggle would turn the site
+# dark. Its preview (framed in lib/components.ts) is built the way an app is shipped, with `spidder build`, into
+# public/live/components/<file>/, and the page shows it in a frame, set as the cookbook sets its recipes (below).
+for framed in theme_toggle:ThemeToggle; do
+  name="${framed%%:*}"
+  scratch="$(mktemp -d)"
+  cp "$out/components/$name.py" "$scratch/app.py"
+  (cd "$scratch" && "$repo/target/debug/spidder" build app.py --out-dir "$out/components/$name") >/dev/null
+  rm -rf "$scratch"
+  rm -f "$out/components/$name/.spidder-files" "$out/components/$name/404.html"
+  python3 - "$out/components/$name/index.html" "${framed#*:}" <<'PY'
+import sys
+page = open(sys.argv[1]).read()
+font = ('@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;'
+        'font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;'
+        '--default-font-family:var(--font-sans)}')
+style = (f"<style>{font}body{{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;"
+         "box-sizing:border-box;background:#fafafa}html[data-theme=dark] body{background:#09090b}</style>")
+start, end = page.index("<title>"), page.index("</title>") + len("</title>")
+page = page[:start] + f"<title>{sys.argv[2]} · spidder.ui</title>\n    {style}" + page[end:]
+# The theme the site's previews are switched to, from the first paint, as in a recipe.
+hook = page.index("window.__spidderTheme")
+after = page.index("</script>", hook) + len("</script>")
+page = (page[:after] + '\n    <script>try{if(parent!==window)__spidderTheme(localStorage.getItem("spidder-site-preview-theme")'
+        '==="dark"?"dark":"light")}catch(e){}</script>' + page[after:])
+open(sys.argv[1], "w").write(page)
+PY
+done
 
 # The multi-file tracker: a development build keeps one module per file, with real imports.
 spidderc() { "$repo/target/debug/spidderc" "$@"; }

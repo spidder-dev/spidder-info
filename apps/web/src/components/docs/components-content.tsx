@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { AccentPicker } from "@/components/docs/AccentPicker";
 import { CodeBlock } from "@/components/docs/CodeBlock";
+import { FramedExample } from "@/components/docs/FramedExample";
 import { LiveExample } from "@/components/docs/LiveExample";
 import { A, C, Callout, H3, List, P, Strong, Table } from "@/components/docs/prose";
 import { componentDocs, componentsToc, type ComponentDoc } from "@/lib/components";
@@ -73,7 +74,11 @@ export async function ComponentBody({ doc }: { doc: ComponentDoc }) {
           ))}
         </>
       )}
-      <LiveExample src={`/live/components/${doc.file}.js`} exportName={doc.exportName} light showWrites={false} wide={doc.wide} title={`${doc.name}, live`} />
+      {doc.framed ? (
+        <FramedExample src={`/live/components/${doc.file}/index.html`} title={`${doc.name}, live`} />
+      ) : (
+        <LiveExample src={`/live/components/${doc.file}.js`} exportName={doc.exportName} light showWrites={false} wide={doc.wide} title={`${doc.name}, live`} />
+      )}
       <CodeBlock code={code} lang="python" title={`${doc.file}.py`} />
       <h3 className="mt-8 mb-1 text-[16px] font-semibold tracking-tight text-silk">Props</h3>
       <Table
@@ -172,9 +177,18 @@ export const componentsIntro: Record<"overview" | "usage" | "customise", { title
                   icon tiles, dark glass toasts, and key-cap shortcuts in menus. Motion is short and has a purpose: a sweep of light across a primary button, a switch that
                   springs, a dialog that settles into place. It all stops for people who ask their system to reduce
                   motion. Every control has a focus ring for keyboard users, the ARIA roles screen readers need, and
-                  keyboard support: Escape closes a dialog or a menu, and the arrow keys move through a menu. They are
-                  made for a light page, which is why the previews below have a light background.
+                  keyboard support: Escape closes a dialog or a menu, and the arrow keys move through a menu. Each one has a
+                  light look and a dark one, and shows the dark one on a page that is dark (see{" "}
+                  <A href="/docs/dark-mode">Dark mode</A>). The previews start light; the Light/Dark switch above each one
+                  shows the other look.
                 </P>
+                <Callout kind="note" title="New in 0.22.1">
+                  <P>
+                    Every component has a dark look, and <A href="/components/theme-toggle">ThemeToggle</A> is a button that
+                    turns the page dark and light again. They are in spidder-ui 0.13.0, which spidder 0.22.1 installs:{" "}
+                    <C>pip install -U spidder</C>.
+                  </P>
+                </Callout>
                 <Callout kind="note" title="New in 0.8.1">
                   <P>
                     <A href="/components/file-picker">FilePicker</A> for one file and{" "}
@@ -359,8 +373,20 @@ Badge("New", tone="amber", className="uppercase tracking-wider")`}
                     [<C key="a">flex items-center</C>, <C key="b">hidden</C>, <C key="c">items-center hidden</C>, "Display replaces display"],
                     [<C key="a">bg-linear-to-b from-zinc-700 to-zinc-900</C>, <C key="b">from-sky-400 to-blue-600</C>, <C key="c">bg-linear-to-b from-sky-400 to-blue-600</C>, "Gradient stops replace ours"],
                     [<C key="a">text-xs</C>, <C key="b">!text-base</C>, <C key="c">!text-base</C>, "The important mark still matches"],
+                    [<C key="a">px-3 bg-white dark:bg-zinc-900</C>, <C key="b">bg-amber-50</C>, <C key="c">px-3 bg-amber-50</C>, "A colour replaces ours in dark too, from 0.22.1"],
+                    [<C key="a">px-3 bg-white dark:bg-zinc-900</C>, <C key="b">bg-amber-50 dark:bg-amber-950</C>, <C key="c">px-3 bg-amber-50 dark:bg-amber-950</C>, "Unless you give dark its own"],
                   ]}
                 />
+
+                <H3>In dark</H3>
+                <P>
+                  On a page that shows dark (see <A href="/docs/dark-mode">Dark mode</A>), the components take their dark
+                  look by themselves. The default near-black accent turns near-white there, with near-black text on it, so a
+                  primary button still stands out. An <C>accent</C> you set keeps its colour in dark, and its soft and text
+                  shades are mixed against the dark page instead of white. A <C>className=</C> colour of yours replaces the
+                  component&apos;s in both themes, as the last two rows above show: add a <C>dark:</C> class to give dark
+                  one of its own.
+                </P>
 
                 <H3>The same for your own components</H3>
                 <P>
