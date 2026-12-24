@@ -60,7 +60,7 @@ def TicketRow(ticket: dict, picked: bool, on_pick: Callable[[bool], None]):
             p(f"#{ticket['id']} · {ticket['customer']}", className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400"),
             className="py-3 pr-3",
         ),
-        td(span(ticket["owner"]) if ticket["owner"] else span("Unassigned", className="text-zinc-400 dark:text-zinc-500"), className="hidden py-3 pr-3 text-sm text-zinc-600 dark:text-zinc-400 sm:table-cell"),
+        td(span(ticket["owner"]) if ticket["owner"] else span("Unassigned", className="text-zinc-500 dark:text-zinc-400"), className="hidden py-3 pr-3 text-sm text-zinc-600 dark:text-zinc-400 sm:table-cell"),
         td(Badge(ticket["status"], tone=TONES[ticket["status"]], dot=True), className="py-3 pr-5 text-right sm:pr-6"),
         className="transition-colors " + ("bg-zinc-50 dark:bg-zinc-800/50" if picked else "hover:bg-zinc-50/60 dark:hover:bg-zinc-800/30"),
     )
