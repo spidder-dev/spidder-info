@@ -25,6 +25,6 @@ def CheckboxDemo():
                 description="Not available on your plan.",
                 disabled=True,
             ),
-            p("Ready to sign up." if terms else "Accept the terms to continue.", className="text-sm text-zinc-500"),
+            p("Ready to sign up." if terms else "Accept the terms to continue.", className="text-sm text-zinc-500 dark:text-zinc-400"),
         ],
     )

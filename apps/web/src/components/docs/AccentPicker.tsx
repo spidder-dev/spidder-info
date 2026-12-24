@@ -28,8 +28,15 @@ const listeners = new Set<() => void>();
 function pick(accent: Accent) {
   current = accent;
   const root = document.documentElement.style;
-  if (accent.setting) root.setProperty("--color-accent", accent.value);
-  else root.removeProperty("--color-accent");
+  // A preview switched to dark keeps a picked accent, with white on it, as a build with the setting does;
+  // without one it shows the default's near-white (globals.css, .spidder-dark).
+  const names = ["--color-accent", "--spidder-picked-accent"];
+  if (accent.setting) {
+    names.forEach((name) => root.setProperty(name, accent.value));
+    root.setProperty("--spidder-picked-contrast", "white");
+  } else {
+    [...names, "--spidder-picked-contrast"].forEach((name) => root.removeProperty(name));
+  }
   listeners.forEach((l) => l());
 }
 

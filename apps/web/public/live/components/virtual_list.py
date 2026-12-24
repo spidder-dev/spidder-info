@@ -21,7 +21,7 @@ def VirtualListDemo():
         className="flex w-[30rem] max-w-full flex-col gap-3",
         children=[
             TextField(label="Search", value=query, on_input=set_query, placeholder="Name or role"),
-            p(f"{len(found)} of {len(PEOPLE)} people, only the rows in view built", className="text-sm text-zinc-500"),
+            p(f"{len(found)} of {len(PEOPLE)} people, only the rows in view built", className="text-sm text-zinc-500 dark:text-zinc-400"),
             VirtualList(
                 found,
                 id_field="id",
@@ -31,8 +31,8 @@ def VirtualListDemo():
                 row=lambda person: div(
                     className="flex w-full items-baseline justify-between gap-3",
                     children=[
-                        span(person["name"], className="truncate font-medium text-zinc-950"),
-                        span(person["role"], className="shrink-0 text-zinc-500"),
+                        span(person["name"], className="truncate font-medium text-zinc-950 dark:text-zinc-50"),
+                        span(person["role"], className="shrink-0 text-zinc-500 dark:text-zinc-400"),
                     ],
                 ),
             ),

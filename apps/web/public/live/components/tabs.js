@@ -12,7 +12,7 @@ export function TabsDemo() {
   __el1.className = "flex w-[24rem] max-w-full flex-col gap-6";
   const __c2 = Tabs({ tabs: () => ["Overview", "Activity", "Settings"], selected: () => tab.get(), on_select: set_tab, content: () => {
     const __el3 = document.createElement("p");
-    __el3.className = "text-sm text-zinc-700";
+    __el3.className = "text-sm text-zinc-700 dark:text-zinc-300";
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(__rt.pyAt(TEXT, tab.get())); });
     __el3.appendChild(__txt4);
@@ -21,7 +21,7 @@ export function TabsDemo() {
   __el1.appendChild(__c2);
   const __c5 = Tabs({ tabs: () => ["Overview", "Activity", "Settings"], selected: () => tab.get(), on_select: set_tab, content: () => {
     const __el6 = document.createElement("p");
-    __el6.className = "text-sm text-zinc-700";
+    __el6.className = "text-sm text-zinc-700 dark:text-zinc-300";
     const __txt7 = document.createTextNode("");
     __rt.effect(() => { __txt7.data = __rt.str(__rt.pyAt(TEXT, tab.get())); });
     __el6.appendChild(__txt7);

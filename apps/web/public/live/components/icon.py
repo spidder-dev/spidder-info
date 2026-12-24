@@ -17,9 +17,9 @@ def IconDemo():
         children=[
             div(
                 key=name,
-                className="flex flex-col items-center gap-2 rounded-lg bg-white px-1 py-3 text-zinc-700 "
-                "ring-1 ring-zinc-950/5",
-                children=[Icon(name, size="lg"), span(name, className="text-[11px] text-zinc-500")],
+                className="flex flex-col items-center gap-2 rounded-lg bg-white dark:bg-zinc-900 px-1 py-3 text-zinc-700 dark:text-zinc-300 "
+                "ring-1 ring-zinc-950/5 dark:ring-white/10",
+                children=[Icon(name, size="lg"), span(name, className="text-[11px] text-zinc-500 dark:text-zinc-400")],
             )
             for name in NAMES
         ],

@@ -2,8 +2,8 @@ from spidder import component, state, button, div, p
 from spidder.ui import Icon, Tooltip
 
 TOOL = (
-    "grid size-9 place-items-center rounded-lg text-zinc-600 transition hover:bg-zinc-950/5 "
-    "hover:text-zinc-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50"
+    "grid size-9 place-items-center rounded-lg text-zinc-600 dark:text-zinc-400 transition hover:bg-zinc-950/5 dark:hover:bg-white/[0.06] "
+    "hover:text-zinc-900 dark:hover:text-zinc-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50"
 )
 
 
@@ -15,7 +15,7 @@ def TooltipDemo():
         className="flex flex-col items-center gap-14 py-8",
         children=[
             div(
-                className="flex items-center gap-1 rounded-xl bg-white p-1 shadow-sm ring-1 ring-zinc-950/[0.07]",
+                className="flex items-center gap-1 rounded-xl bg-white dark:bg-zinc-900 p-1 shadow-sm ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
                 children=[
                     Tooltip(
                         "Edit",
@@ -61,6 +61,6 @@ def TooltipDemo():
                     ),
                 ],
             ),
-            p(done if done else "Hover or Tab to a button.", className="text-sm text-zinc-500"),
+            p(done if done else "Hover or Tab to a button.", className="text-sm text-zinc-500 dark:text-zinc-400"),
         ],
     )

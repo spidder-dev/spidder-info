@@ -30,7 +30,7 @@ def TextFieldDemo():
             div(
                 className="flex items-center justify-between gap-3",
                 children=[
-                    p(f"Hello, {name}!" if name else "Type your name.", className="text-sm text-zinc-500"),
+                    p(f"Hello, {name}!" if name else "Type your name.", className="text-sm text-zinc-500 dark:text-zinc-400"),
                     Button(
                         "Continue",
                         on_click=lambda: (set_left_email(True), focus("preview-email") if invalid else None),

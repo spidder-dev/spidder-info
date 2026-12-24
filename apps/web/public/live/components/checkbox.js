@@ -19,7 +19,7 @@ export function CheckboxDemo() {
   const __c5 = Checkbox({ checked: () => false, on_change: set_news, label: () => "Beta features", description: () => "Not available on your plan.", disabled: () => true });
   __el1.appendChild(__c5);
   const __el6 = document.createElement("p");
-  __el6.className = "text-sm text-zinc-500";
+  __el6.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt7 = document.createTextNode("");
   __rt.effect(() => { __txt7.data = __rt.str((terms.get() ? "Ready to sign up." : "Accept the terms to continue.")); });
   __el6.appendChild(__txt7);

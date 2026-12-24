@@ -19,7 +19,7 @@ def MenuDemo():
             Menu("Actions", ITEMS, on_select=set_picked),
             p(
                 f"You picked {picked}." if picked else "Open it, then try the arrow keys.",
-                className="text-sm text-zinc-500",
+                className="text-sm text-zinc-500 dark:text-zinc-400",
             ),
         ],
     )

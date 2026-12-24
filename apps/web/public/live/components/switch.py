@@ -17,7 +17,7 @@ def SwitchDemo():
                 label="Email alerts",
                 description="Get an email when a build fails.",
             ),
-            p("Dark mode is on." if dark else "Dark mode is off.", className="text-sm text-zinc-500"),
+            p("Dark mode is on." if dark else "Dark mode is off.", className="text-sm text-zinc-500 dark:text-zinc-400"),
             Switch(
                 True,
                 on_change=set_alerts,

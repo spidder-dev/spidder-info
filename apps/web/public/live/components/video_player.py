@@ -25,7 +25,7 @@ def VideoPlayerDemo():
                 captions=f"{CLIPS}/clock.vtt",
                 chapters=CHAPTERS,
             ),
-            p("Without chapters or captions:", className="text-sm text-zinc-500"),
+            p("Without chapters or captions:", className="text-sm text-zinc-500 dark:text-zinc-400"),
             VideoPlayer(f"{CLIPS}/clock.mp4", poster=f"{CLIPS}/clock.jpg", title="The clock again", className="max-w-sm"),
         ],
     )

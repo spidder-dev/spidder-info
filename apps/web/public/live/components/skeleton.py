@@ -16,8 +16,8 @@ def SkeletonDemo():
                     div(
                         className="flex flex-1 flex-col gap-2",
                         children=[
-                            p("Ada Lovelace", className="text-sm font-medium text-zinc-900") if loaded else Skeleton("45%"),
-                            p("Wrote the first program", className="text-sm text-zinc-500") if loaded else Skeleton("75%", "0.75rem"),
+                            p("Ada Lovelace", className="text-sm font-medium text-zinc-900 dark:text-zinc-100") if loaded else Skeleton("45%"),
+                            p("Wrote the first program", className="text-sm text-zinc-500 dark:text-zinc-400") if loaded else Skeleton("75%", "0.75rem"),
                         ],
                     ),
                 ],

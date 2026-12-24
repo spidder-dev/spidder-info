@@ -125,8 +125,8 @@ def ChartsDemo():
             div(
                 className="flex flex-col gap-1",
                 children=[
-                    h3("Revenue per day", className="text-sm font-semibold text-zinc-900"),
-                    p("Nov 22 – Dec 21, against the 30 days before", className="text-sm text-zinc-500"),
+                    h3("Revenue per day", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                    p("Nov 22 – Dec 21, against the 30 days before", className="text-sm text-zinc-500 dark:text-zinc-400"),
                     LineChart(
                         DAYS,
                         x="day",
@@ -140,16 +140,16 @@ def ChartsDemo():
             div(
                 className="flex flex-col gap-1",
                 children=[
-                    h3("Revenue per day", className="text-sm font-semibold text-zinc-900"),
-                    p("The last 30 days", className="text-sm text-zinc-500"),
+                    h3("Revenue per day", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                    p("The last 30 days", className="text-sm text-zinc-500 dark:text-zinc-400"),
                     AreaChart(DAYS, x="day", y="revenue", label="Revenue per day, last 30 days", prefix="$", height=180),
                 ],
             ),
             div(
                 className="flex flex-col gap-1",
                 children=[
-                    h3("Revenue per month", className="text-sm font-semibold text-zinc-900"),
-                    p("Dec 2025 – Nov 2026", className="text-sm text-zinc-500"),
+                    h3("Revenue per month", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                    p("Dec 2025 – Nov 2026", className="text-sm text-zinc-500 dark:text-zinc-400"),
                     BarChart(
                         MONTHS,
                         x="month",
@@ -162,8 +162,8 @@ def ChartsDemo():
             div(
                 className="flex flex-col gap-1",
                 children=[
-                    h3("Revenue by channel, per month", className="text-sm font-semibold text-zinc-900"),
-                    p("Stacked: each month's bar split by channel", className="text-sm text-zinc-500"),
+                    h3("Revenue by channel, per month", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                    p("Stacked: each month's bar split by channel", className="text-sm text-zinc-500 dark:text-zinc-400"),
                     BarChart(
                         BY_CHANNEL,
                         x="month",
@@ -181,8 +181,8 @@ def ChartsDemo():
                     div(
                         className="flex flex-col gap-1",
                         children=[
-                            h3("This year against the year before", className="text-sm font-semibold text-zinc-900"),
-                            p("Three months at a time", className="text-sm text-zinc-500"),
+                            h3("This year against the year before", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                            p("Three months at a time", className="text-sm text-zinc-500 dark:text-zinc-400"),
                             BarChart(
                                 SEASONS,
                                 x="season",
@@ -197,8 +197,8 @@ def ChartsDemo():
                     div(
                         className="flex flex-col gap-1",
                         children=[
-                            h3("Revenue by product", className="text-sm font-semibold text-zinc-900"),
-                            p("Last 7 days, largest first", className="text-sm text-zinc-500"),
+                            h3("Revenue by product", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                            p("Last 7 days, largest first", className="text-sm text-zinc-500 dark:text-zinc-400"),
                             BarChart(PRODUCTS, x="product", y="revenue", horizontal=True, sort=True, label="Revenue by product", prefix="$"),
                         ],
                     ),
@@ -210,14 +210,14 @@ def ChartsDemo():
                     div(
                         className="flex flex-col gap-3",
                         children=[
-                            h3("Revenue by channel", className="text-sm font-semibold text-zinc-900"),
+                            h3("Revenue by channel", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
                             SegmentedBar(CHANNELS, name="channel", value="revenue", label="Revenue by channel, last 7 days", prefix="$"),
                         ],
                     ),
                     div(
                         className="flex flex-col gap-3",
                         children=[
-                            h3("The same, round a ring", className="text-sm font-semibold text-zinc-900"),
+                            h3("The same, round a ring", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
                             Donut(CHANNELS, name="channel", value="revenue", caption="7 days", label="Revenue by channel, last 7 days, as a ring", prefix="$"),
                         ],
                     ),
@@ -229,16 +229,16 @@ def ChartsDemo():
                     div(
                         className="flex flex-col gap-1",
                         children=[
-                            h3("How revenue is spread", className="text-sm font-semibold text-zinc-900"),
-                            p("The last 30 days, by revenue, in $250 steps", className="text-sm text-zinc-500"),
+                            h3("How revenue is spread", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                            p("The last 30 days, by revenue, in $250 steps", className="text-sm text-zinc-500 dark:text-zinc-400"),
                             Histogram(DAYS, value="revenue", step=250, start=3500, items="days", label="Days by revenue", prefix="$", height=200),
                         ],
                     ),
                     div(
                         className="flex flex-col gap-1",
                         children=[
-                            h3("From last year to this year", className="text-sm font-semibold text-zinc-900"),
-                            p("What each channel added", className="text-sm text-zinc-500"),
+                            h3("From last year to this year", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                            p("What each channel added", className="text-sm text-zinc-500 dark:text-zinc-400"),
                             Waterfall(
                                 CHANGES,
                                 name="channel",
@@ -260,16 +260,16 @@ def ChartsDemo():
                     div(
                         className="flex flex-col gap-1",
                         children=[
-                            h3("From visit to order", className="text-sm font-semibold text-zinc-900"),
-                            p("Last 7 days", className="text-sm text-zinc-500"),
+                            h3("From visit to order", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                            p("Last 7 days", className="text-sm text-zinc-500 dark:text-zinc-400"),
                             FunnelChart(FUNNEL, name="step", value="people", label="From visit to order"),
                         ],
                     ),
                     div(
                         className="flex flex-col gap-1",
                         children=[
-                            h3("Revenue against goal", className="text-sm font-semibold text-zinc-900"),
-                            p("Last 7 days, by channel", className="text-sm text-zinc-500"),
+                            h3("Revenue against goal", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                            p("Last 7 days, by channel", className="text-sm text-zinc-500 dark:text-zinc-400"),
                             GoalBars(GOALS, name="channel", value="revenue", goal="goal", label="Revenue against goal", prefix="$"),
                         ],
                     ),
@@ -278,8 +278,8 @@ def ChartsDemo():
             div(
                 className="flex flex-col gap-1",
                 children=[
-                    h3("Orders against revenue", className="text-sm font-semibold text-zinc-900"),
-                    p("Each dot is a day: orders across, revenue up", className="text-sm text-zinc-500"),
+                    h3("Orders against revenue", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                    p("Each dot is a day: orders across, revenue up", className="text-sm text-zinc-500 dark:text-zinc-400"),
                     ScatterChart(ORDERS, x="orders", y="revenue", name="day", label="Orders against revenue", prefix="$"),
                 ],
             ),
@@ -289,16 +289,16 @@ def ChartsDemo():
                     div(
                         className="flex flex-col gap-1",
                         children=[
-                            h3("Revenue per day", className="text-sm font-semibold text-zinc-900"),
-                            p("Nov 22 – Dec 21, by weekday", className="text-sm text-zinc-500"),
+                            h3("Revenue per day", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                            p("Nov 22 – Dec 21, by weekday", className="text-sm text-zinc-500 dark:text-zinc-400"),
                             Heatmap(CALENDAR, date="day", value="revenue", label="Revenue per day, as a calendar", prefix="$"),
                         ],
                     ),
                     div(
                         className="flex flex-col gap-1",
                         children=[
-                            h3("Orders by hour", className="text-sm font-semibold text-zinc-900"),
-                            p("A week, 8:00 to 21:00", className="text-sm text-zinc-500"),
+                            h3("Orders by hour", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+                            p("A week, 8:00 to 21:00", className="text-sm text-zinc-500 dark:text-zinc-400"),
                             Heatmap(HOURS, x="hour", y="weekday", value="orders", label="Orders by hour and weekday"),
                         ],
                     ),

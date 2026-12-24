@@ -3,19 +3,19 @@ import * as __rt from "../runtime.js";
 
 export const ACCENT_RING = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
 
-export const SURFACE = "bg-white ring-1 ring-zinc-950/[0.07] shadow-[0_1px_2px_rgb(24_24_27/0.04),0_8px_24px_-8px_rgb(24_24_27/0.08)] forced-colors:border";
+export const SURFACE = "bg-white dark:bg-zinc-900 ring-1 ring-zinc-950/[0.07] dark:ring-white/10 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_8px_24px_-8px_rgb(24_24_27/0.08)] forced-colors:border";
 
-export const ICONS = ({"check": "M5 12.5l4.5 4.5L19 7.5", "x": "M6 6l12 12M18 6L6 18", "plus": "M12 5v14M5 12h14", "minus": "M5 12h14", "chevron-down": "M6 9l6 6 6-6", "chevron-up": "M6 15l6-6 6 6", "chevron-right": "M9 6l6 6-6 6", "chevron-left": "M15 6l-6 6 6 6", "chevrons-up-down": "M8 9l4-4 4 4M8 15l4 4 4-4", "arrow-right": "M5 12h14M13 6l6 6-6 6", "info": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01", "success": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5", "warning": "M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01", "error": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5", "search": "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4", "mail": "M4 6h16v12H4zM4 7l8 6 8-6", "user": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0", "settings": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8", "users": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.4a6.5 6.5 0 0 1 3 5.6", "home": "M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM10 20v-5.5h4V20", "folder": "M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z", "chart": "M4 4v15a1 1 0 0 0 1 1h15M8.5 16v-4M12.5 16V8M16.5 16v-6", "help": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5M12 17v.01", "log-out": "M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9", "panel-left": "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9.5 4v16", "trending-up": "M3 17l6-6 4 4 8-8M15 7h6v6", "trending-down": "M3 7l6 6 4-4 8 8M15 17h6v-6", "clock": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2", "edit": "M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4", "copy": "M9 9h11v11H9zM5 15H4V4h11v1", "trash": "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3", "download": "M12 4v11M7 10l5 5 5-5M5 20h14", "upload": "M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3", "file": "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5", "image": "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01", "more": "M5 12h.01M12 12h.01M19 12h.01", "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4", "play": "M7 4.5v15l12-7.5z", "pause": "M6.5 5h3.5v14H6.5zM14 5h3.5v14H14z", "volume": "M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13", "volume-off": "M11 5L6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5", "external-link": "M20 4l-9 9M15 4h5v5M18 14v5H5V5h5", "eye": "M2 12c2.5-4 6-6 10-6s7.5 2 10 6c-2.5 4-6 6-10 6S4.5 16 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "eye-off": "M4 4l16 16M10.6 6.2A9.6 9.6 0 0 1 12 6c4 0 7.5 2 10 6a16.4 16.4 0 0 1-3.4 3.8M6.9 7.9A16 16 0 0 0 2 12c2.5 4 6 6 10 6a9.7 9.7 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2", "menu": "M4 7h16M4 12h16M4 17h16", "bell": "M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0"});
+export const ICONS = ({"check": "M5 12.5l4.5 4.5L19 7.5", "x": "M6 6l12 12M18 6L6 18", "plus": "M12 5v14M5 12h14", "minus": "M5 12h14", "chevron-down": "M6 9l6 6 6-6", "chevron-up": "M6 15l6-6 6 6", "chevron-right": "M9 6l6 6-6 6", "chevron-left": "M15 6l-6 6 6 6", "chevrons-up-down": "M8 9l4-4 4 4M8 15l4 4 4-4", "arrow-right": "M5 12h14M13 6l6 6-6 6", "info": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01", "success": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5", "warning": "M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01", "error": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5", "search": "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4", "mail": "M4 6h16v12H4zM4 7l8 6 8-6", "user": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0", "settings": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8", "users": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.4a6.5 6.5 0 0 1 3 5.6", "home": "M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM10 20v-5.5h4V20", "folder": "M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z", "chart": "M4 4v15a1 1 0 0 0 1 1h15M8.5 16v-4M12.5 16V8M16.5 16v-6", "help": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5M12 17v.01", "log-out": "M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9", "panel-left": "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9.5 4v16", "trending-up": "M3 17l6-6 4 4 8-8M15 7h6v6", "trending-down": "M3 7l6 6 4-4 8 8M15 17h6v-6", "clock": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2", "edit": "M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4", "copy": "M9 9h11v11H9zM5 15H4V4h11v1", "trash": "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3", "download": "M12 4v11M7 10l5 5 5-5M5 20h14", "upload": "M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3", "file": "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5", "image": "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01", "more": "M5 12h.01M12 12h.01M19 12h.01", "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4", "play": "M7 4.5v15l12-7.5z", "pause": "M6.5 5h3.5v14H6.5zM14 5h3.5v14H14z", "volume": "M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13", "volume-off": "M11 5L6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5", "external-link": "M20 4l-9 9M15 4h5v5M18 14v5H5V5h5", "eye": "M2 12c2.5-4 6-6 10-6s7.5 2 10 6c-2.5 4-6 6-10 6S4.5 16 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "eye-off": "M4 4l16 16M10.6 6.2A9.6 9.6 0 0 1 12 6c4 0 7.5 2 10 6a16.4 16.4 0 0 1-3.4 3.8M6.9 7.9A16 16 0 0 0 2 12c2.5 4 6 6 10 6a9.7 9.7 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2", "menu": "M4 7h16M4 12h16M4 17h16", "bell": "M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0", "sun": "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4", "moon": "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"});
 
 export const AVATAR_TONES = ["bg-linear-to-br from-zinc-600 to-zinc-900", "bg-linear-to-br from-emerald-700 to-teal-800", "bg-linear-to-br from-amber-700 to-orange-800", "bg-linear-to-br from-sky-700 to-blue-800", "bg-linear-to-br from-rose-700 to-pink-800", "bg-linear-to-br from-lime-700 to-green-800"];
 
 export const _COLUMN = "mx-auto w-full max-w-2xl px-6 py-12 sm:py-16";
 
-export const _HEADING = "text-3xl font-semibold tracking-tight text-balance text-zinc-950";
+export const _HEADING = "text-3xl font-semibold tracking-tight text-balance text-zinc-950 dark:text-zinc-50";
 
-export const _CONTENT = "mt-6 flex flex-col gap-4 text-sm leading-relaxed text-zinc-600 [:where(&>h2)]:pt-4 [:where(&>h2)]:text-lg [:where(&>h2)]:font-semibold [:where(&>h2)]:text-zinc-950 [:where(&>ul,&>ol)]:overflow-hidden [:where(&>ul,&>ol)]:rounded-xl [:where(&>ul,&>ol)]:border [:where(&>ul,&>ol)]:border-zinc-950/10 [:where(&>ul,&>ol)]:bg-white [:where(&>ul,&>ol)]:shadow-sm [:where(&>ol)]:list-inside [:where(&>ol)]:list-decimal [:where(&>ul>li,&>ol>li)]:px-4 [:where(&>ul>li,&>ol>li)]:py-2.5 [:where(&>ul>li,&>ol>li)]:text-zinc-700 [:where(&>ul>li+li,&>ol>li+li)]:border-t [:where(&>ul>li+li,&>ol>li+li)]:border-zinc-950/5 [:where(&>ul>li>strong,&>ol>li>strong)]:font-medium [:where(&>ul>li>strong,&>ol>li>strong)]:text-zinc-950";
+export const _CONTENT = "mt-6 flex flex-col gap-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [:where(&>h2)]:pt-4 [:where(&>h2)]:text-lg [:where(&>h2)]:font-semibold [:where(&>h2)]:text-zinc-950 dark:[:where(&>h2)]:text-zinc-50 [:where(&>ul,&>ol)]:overflow-hidden [:where(&>ul,&>ol)]:rounded-xl [:where(&>ul,&>ol)]:border [:where(&>ul,&>ol)]:border-zinc-950/10 dark:[:where(&>ul,&>ol)]:border-white/[0.14] [:where(&>ul,&>ol)]:bg-white dark:[:where(&>ul,&>ol)]:bg-zinc-900 [:where(&>ul,&>ol)]:shadow-sm [:where(&>ol)]:list-inside [:where(&>ol)]:list-decimal [:where(&>ul>li,&>ol>li)]:px-4 [:where(&>ul>li,&>ol>li)]:py-2.5 [:where(&>ul>li,&>ol>li)]:text-zinc-700 dark:[:where(&>ul>li,&>ol>li)]:text-zinc-300 [:where(&>ul>li+li,&>ol>li+li)]:border-t [:where(&>ul>li+li,&>ol>li+li)]:border-zinc-950/5 dark:[:where(&>ul>li+li,&>ol>li+li)]:border-white/10 [:where(&>ul>li>strong,&>ol>li>strong)]:font-medium [:where(&>ul>li>strong,&>ol>li>strong)]:text-zinc-950 dark:[:where(&>ul>li>strong,&>ol>li>strong)]:text-zinc-50";
 
-export const _THUMB = "[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-150 [&::-webkit-slider-thumb]:ease-[cubic-bezier(.34,1.56,.64,1)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:transition-transform [&::-moz-range-thumb]:duration-150 [&::-moz-range-thumb]:ease-[cubic-bezier(.34,1.56,.64,1)] focus-visible:[&::-webkit-slider-thumb]:outline-3 focus-visible:[&::-webkit-slider-thumb]:outline-offset-2 focus-visible:[&::-webkit-slider-thumb]:outline-accent/50 focus-visible:[&::-moz-range-thumb]:outline-3 focus-visible:[&::-moz-range-thumb]:outline-offset-2 focus-visible:[&::-moz-range-thumb]:outline-accent/50 motion-reduce:[&::-webkit-slider-thumb]:transition-none motion-reduce:[&::-moz-range-thumb]:transition-none forced-colors:[&::-webkit-slider-thumb]:forced-color-adjust-none forced-colors:[&::-webkit-slider-thumb]:bg-[color:Canvas] forced-colors:[&::-webkit-slider-thumb]:shadow-[0_0_0_2px_CanvasText] forced-colors:[&::-moz-range-thumb]:forced-color-adjust-none forced-colors:[&::-moz-range-thumb]:bg-[color:Canvas] forced-colors:[&::-moz-range-thumb]:shadow-[0_0_0_2px_CanvasText] ";
+export const _THUMB = "[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white dark:[&::-webkit-slider-thumb]:bg-zinc-900 [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:duration-150 [&::-webkit-slider-thumb]:ease-[cubic-bezier(.34,1.56,.64,1)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white dark:[&::-moz-range-thumb]:bg-zinc-900 [&::-moz-range-thumb]:transition-transform [&::-moz-range-thumb]:duration-150 [&::-moz-range-thumb]:ease-[cubic-bezier(.34,1.56,.64,1)] focus-visible:[&::-webkit-slider-thumb]:outline-3 focus-visible:[&::-webkit-slider-thumb]:outline-offset-2 focus-visible:[&::-webkit-slider-thumb]:outline-accent/50 focus-visible:[&::-moz-range-thumb]:outline-3 focus-visible:[&::-moz-range-thumb]:outline-offset-2 focus-visible:[&::-moz-range-thumb]:outline-accent/50 motion-reduce:[&::-webkit-slider-thumb]:transition-none motion-reduce:[&::-moz-range-thumb]:transition-none forced-colors:[&::-webkit-slider-thumb]:forced-color-adjust-none forced-colors:[&::-webkit-slider-thumb]:bg-[color:Canvas] forced-colors:[&::-webkit-slider-thumb]:shadow-[0_0_0_2px_CanvasText] forced-colors:[&::-moz-range-thumb]:forced-color-adjust-none forced-colors:[&::-moz-range-thumb]:bg-[color:Canvas] forced-colors:[&::-moz-range-thumb]:shadow-[0_0_0_2px_CanvasText] ";
 
 export const _PLACE = ({"top": "bottom-full left-1/2 mb-2 -translate-x-1/2 origin-bottom", "bottom": "top-full left-1/2 mt-2 -translate-x-1/2 origin-top", "left": "right-full top-1/2 mr-2 -translate-y-1/2 origin-right", "right": "left-full top-1/2 ml-2 -translate-y-1/2 origin-left"});
 
@@ -37,11 +37,11 @@ export const _WIDTH = ({"sm": "max-w-sm", "md": "max-w-md", "lg": "max-w-xl"});
 
 export const _STEP = "inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition duration-150 select-none motion-reduce:transition-none ";
 
-export const _CHART_STROKES = ["stroke-accent", "stroke-zinc-400", "stroke-[#f47230]", "stroke-[#00b894]"];
+export const _CHART_STROKES = ["stroke-accent", "stroke-zinc-400 dark:stroke-zinc-500", "stroke-[#f47230] dark:stroke-[#e76624]", "stroke-[#00b894] dark:stroke-[#00a888]"];
 
-export const _CHART_FILLS = ["bg-accent", "bg-zinc-400", "bg-[#f47230]", "bg-[#00b894]"];
+export const _CHART_FILLS = ["bg-accent", "bg-zinc-400 dark:bg-zinc-500", "bg-[#f47230] dark:bg-[#e76624]", "bg-[#00b894] dark:bg-[#00a888]"];
 
-export const _CHART_PARTS = ["bg-[#257de0]", "bg-[#f47230]", "bg-[#00b894]", "bg-[#f2a600]", "bg-[#ee7fac]", "bg-[#008a17]"];
+export const _CHART_PARTS = ["bg-[#257de0] dark:bg-[#338ced]", "bg-[#f47230] dark:bg-[#e76624]", "bg-[#00b894] dark:bg-[#00a888]", "bg-[#f2a600] dark:bg-[#d28e05]", "bg-[#ee7fac] dark:bg-[#e24d8b]", "bg-[#008a17] dark:bg-[#0aac23]"];
 
 export const _CHART_GUTTER = 52;
 
@@ -49,15 +49,15 @@ export const _CHART_ACROSS = 20;
 
 export const _CHART_ACROSS_GROUPED = 12;
 
-export const _CHART_RINGS = ["stroke-[#257de0]", "stroke-[#f47230]", "stroke-[#00b894]", "stroke-[#f2a600]"];
+export const _CHART_RINGS = ["stroke-[#257de0] dark:stroke-[#338ced]", "stroke-[#f47230] dark:stroke-[#e76624]", "stroke-[#00b894] dark:stroke-[#00a888]", "stroke-[#f2a600] dark:stroke-[#d28e05]"];
 
-export const _CHART_STEPS = ({"total": "bg-accent", "up": "bg-[#257de0]", "down": "bg-[#ec4647]"});
+export const _CHART_STEPS = ({"total": "bg-accent", "up": "bg-[#257de0] dark:bg-[#338ced]", "down": "bg-[#ec4647] dark:bg-[#eb6263]"});
 
-export const _CHART_FUNNEL = ["bg-[#84b9f3]", "bg-[#519ced]", "bg-[#257de0]", "bg-[#1b64be]", "bg-[#0f4a96]"];
+export const _CHART_FUNNEL = ["bg-[#84b9f3] dark:bg-[#9dc8f7]", "bg-[#519ced] dark:bg-[#6aabf1]", "bg-[#257de0] dark:bg-[#338ced]", "bg-[#1b64be] dark:bg-[#2370cd]", "bg-[#0f4a96] dark:bg-[#1757ac]"];
 
-export const _CHART_GROUPS = ["bg-[#257de0]", "bg-[#f47230]", "bg-[#00b894]"];
+export const _CHART_GROUPS = ["bg-[#257de0] dark:bg-[#338ced]", "bg-[#f47230] dark:bg-[#e76624]", "bg-[#00b894] dark:bg-[#00a888]"];
 
-export const _CHART_HEAT = ["bg-[#cce3fd]", "bg-[#9dc8f7]", "bg-[#6aabf1]", "bg-[#338ced]", "bg-[#2370cd]", "bg-[#1757ac]", "bg-[#0e3d7e]"];
+export const _CHART_HEAT = ["bg-[#cce3fd] dark:bg-[#0e3d7e]", "bg-[#9dc8f7] dark:bg-[#1757ac]", "bg-[#6aabf1] dark:bg-[#2370cd]", "bg-[#338ced]", "bg-[#2370cd] dark:bg-[#6aabf1]", "bg-[#1757ac] dark:bg-[#9dc8f7]", "bg-[#0e3d7e] dark:bg-[#cce3fd]"];
 
 export const _CHART_WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -289,7 +289,7 @@ export function _chart_parts(rows, name, value, most) {
     parts = [...__rt.pySlice(parts, null, __rt.pySub(most, 1), null), ({"name": "Other", "value": __rt.pySum(__rt.list(__rt.pySlice(parts, __rt.pySub(most, 1), null, null)).map((part) => __rt.pyKey(part, "value")))})];
   }
   total = __rt.pySum(__rt.list(parts).map((part) => __rt.pyKey(part, "value")));
-  return __rt.pyEnumerate(parts).map(([i, part]) => ({"name": __rt.pyKey(part, "name"), "value": __rt.pyKey(part, "value"), "share": (__rt.truthy(total) ? __rt.pyDiv(__rt.pyKey(part, "value"), total) : 0), "fill": (((__rt.pyKey(part, "name") === "Other") && __rt.eq(i, __rt.pySub(__rt.len(parts), 1)) && (__rt.len(rows) > most)) ? "bg-zinc-400" : __rt.pyAt(_CHART_PARTS, i)), "ring": (((__rt.pyKey(part, "name") === "Other") && __rt.eq(i, __rt.pySub(__rt.len(parts), 1)) && (__rt.len(rows) > most)) ? "stroke-zinc-400" : __rt.pyAt(_CHART_RINGS, __rt.pyMin(i, 3)))}));
+  return __rt.pyEnumerate(parts).map(([i, part]) => ({"name": __rt.pyKey(part, "name"), "value": __rt.pyKey(part, "value"), "share": (__rt.truthy(total) ? __rt.pyDiv(__rt.pyKey(part, "value"), total) : 0), "fill": (((__rt.pyKey(part, "name") === "Other") && __rt.eq(i, __rt.pySub(__rt.len(parts), 1)) && (__rt.len(rows) > most)) ? "bg-zinc-400 dark:bg-zinc-500" : __rt.pyAt(_CHART_PARTS, i)), "ring": (((__rt.pyKey(part, "name") === "Other") && __rt.eq(i, __rt.pySub(__rt.len(parts), 1)) && (__rt.len(rows) > most)) ? "stroke-zinc-400 dark:stroke-zinc-500" : __rt.pyAt(_CHART_RINGS, __rt.pyMin(i, 3)))}));
 }
 
 export function _chart_share(share) {
@@ -467,7 +467,7 @@ export function Spinner(__props = {}) {
   const className = __props.className ?? (() => "");
 
   const __el1 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("inline-flex items-center gap-2.5 text-sm text-zinc-500", className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("inline-flex items-center gap-2.5 text-sm text-zinc-500 dark:text-zinc-400", className())));
   __el1.setAttribute("role", "status");
   __rt.effect(() => __rt.attr(__el1, "aria-label", (label() ? label() : "Loading")));
   const __show2 = __rt.when(() => (variant() === "dots"), () => {
@@ -522,7 +522,7 @@ export function Skeleton(__props = {}) {
   const className = __props.className ?? (() => "");
 
   const __el1 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("block bg-[linear-gradient(90deg,var(--color-zinc-100)_0%,var(--color-zinc-200)_50%,var(--color-zinc-100)_100%)] bg-size-[200%_100%] animate-spidder-shimmer motion-reduce:animate-none " + __rt.str((round() ? "rounded-full" : "rounded-md"))), className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("block bg-[linear-gradient(90deg,var(--color-zinc-100)_0%,var(--color-zinc-200)_50%,var(--color-zinc-100)_100%)] dark:bg-[linear-gradient(90deg,var(--color-zinc-800)_0%,var(--color-zinc-700)_50%,var(--color-zinc-800)_100%)] bg-size-[200%_100%] animate-spidder-shimmer motion-reduce:animate-none " + __rt.str((round() ? "rounded-full" : "rounded-md"))), className())));
   __el1.setAttribute("aria-hidden", "true");
   __rt.effect(() => __rt.attr(__el1, "style", ("width: " + __rt.str(width()) + "; height: " + __rt.str(height()))));
   return __el1;
@@ -542,13 +542,13 @@ export function Progress(__props = {}) {
     const __el3 = document.createElement("div");
     __el3.className = "flex items-center justify-between text-sm";
     const __el4 = document.createElement("span");
-    __el4.className = "font-medium text-zinc-800";
+    __el4.className = "font-medium text-zinc-800 dark:text-zinc-200";
     const __txt5 = document.createTextNode("");
     __rt.effect(() => { __txt5.data = __rt.str(label()); });
     __el4.appendChild(__txt5);
     __el3.appendChild(__el4);
     const __el6 = document.createElement("span");
-    __el6.className = "text-zinc-500 tabular-nums";
+    __el6.className = "text-zinc-500 dark:text-zinc-400 tabular-nums";
     const __txt7 = document.createTextNode("");
     __rt.effect(() => { __txt7.data = (__rt.str(__rt.pyRound(shown.get())) + "%"); });
     __el6.appendChild(__txt7);
@@ -557,7 +557,7 @@ export function Progress(__props = {}) {
   }, null);
   __el1.appendChild(__show2);
   const __el8 = document.createElement("div");
-  __el8.className = "relative h-2 w-full overflow-hidden rounded-full bg-zinc-950/[0.06] inset-shadow-[0_1px_2px_rgb(24_24_27/0.08)] forced-colors:border forced-colors:border-[color:CanvasText]";
+  __el8.className = "relative h-2 w-full overflow-hidden rounded-full bg-zinc-950/[0.06] dark:bg-white/[0.07] inset-shadow-[0_1px_2px_rgb(24_24_27/0.08)] forced-colors:border forced-colors:border-[color:CanvasText]";
   __el8.setAttribute("role", "progressbar");
   __rt.effect(() => __rt.attr(__el8, "aria-label", (label() ? label() : "Progress")));
   __el8.setAttribute("aria-valuemin", "0");
@@ -590,7 +590,7 @@ export function Button(__props = {}) {
   const id = __props.id ?? (() => "");
 
   const __el1 = document.createElement("button");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("group/button relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition duration-150 ease-out select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 " + __rt.str(ACCENT_RING) + " " + __rt.str(((size() === "sm") ? "h-8 rounded-lg px-3 text-xs " : ((size() === "lg") ? "h-11 rounded-xl px-5 text-base " : "h-9 rounded-lg px-3.5 text-sm "))) + __rt.str(((variant() === "secondary") ? "bg-white text-zinc-800 ring-1 ring-zinc-950/10 shadow-[0_1px_2px_rgb(24_24_27/0.06)] hover:bg-zinc-50 hover:text-zinc-950 hover:ring-zinc-950/15 forced-colors:border" : ((variant() === "soft") ? "bg-accent-soft text-accent-ink ring-1 ring-inset ring-accent/10 hover:bg-accent/10 forced-colors:border" : ((variant() === "ghost") ? "text-zinc-600 hover:bg-zinc-950/5 hover:text-zinc-950" : ((variant() === "beam") ? "border border-transparent font-semibold text-zinc-900 animate-spidder-beam [background:linear-gradient(white,white)_padding-box,conic-gradient(from_var(--spidder-angle),var(--color-zinc-200)_0%,var(--color-zinc-200)_55%,var(--color-accent-light)_75%,var(--color-accent)_88%,var(--color-zinc-200)_100%)_border-box] shadow-md shadow-accent/15 hover:shadow-lg hover:shadow-accent/20 motion-reduce:animate-none" : ((variant() === "danger") ? ("bg-red-600 bg-linear-to-b from-red-600 to-red-700 text-white ring-1 ring-red-700/70 inset-shadow-[0_1px_0_rgb(255_255_255/0.22)] shadow-[0_1px_2px_rgb(127_29_29/0.25),0_6px_16px_-6px_rgb(220_38_38/0.55)] hover:from-red-700 hover:to-red-800 forced-colors:border " + "before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-full motion-reduce:before:hidden") : "bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-md shadow-accent/25 hover:shadow-lg hover:shadow-accent/30 forced-colors:border before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-full motion-reduce:before:hidden"))))))), className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("group/button relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium whitespace-nowrap transition duration-150 ease-out select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 " + __rt.str(ACCENT_RING) + " " + __rt.str(((size() === "sm") ? "h-8 rounded-lg px-3 text-xs " : ((size() === "lg") ? "h-11 rounded-xl px-5 text-base " : "h-9 rounded-lg px-3.5 text-sm "))) + __rt.str(((variant() === "secondary") ? "bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-950/10 dark:ring-white/[0.14] shadow-[0_1px_2px_rgb(24_24_27/0.06)] hover:bg-zinc-50 dark:hover:bg-zinc-800/50 hover:text-zinc-950 dark:hover:text-zinc-50 hover:ring-zinc-950/15 dark:hover:ring-white/[0.21] forced-colors:border" : ((variant() === "soft") ? "bg-accent-soft text-accent-ink ring-1 ring-inset ring-accent/10 hover:bg-accent/10 forced-colors:border" : ((variant() === "ghost") ? "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-950/5 dark:hover:bg-white/[0.06] hover:text-zinc-950 dark:hover:text-zinc-50" : ((variant() === "beam") ? "border border-transparent font-semibold text-zinc-900 dark:text-zinc-100 animate-spidder-beam [background:linear-gradient(white,white)_padding-box,conic-gradient(from_var(--spidder-angle),var(--color-zinc-200)_0%,var(--color-zinc-200)_55%,var(--color-accent-light)_75%,var(--color-accent)_88%,var(--color-zinc-200)_100%)_border-box] dark:[background:linear-gradient(var(--color-zinc-900),var(--color-zinc-900))_padding-box,conic-gradient(from_var(--spidder-angle),var(--color-zinc-700)_0%,var(--color-zinc-700)_55%,var(--color-accent-light)_75%,var(--color-accent)_88%,var(--color-zinc-700)_100%)_border-box] shadow-md shadow-accent/15 hover:shadow-lg hover:shadow-accent/20 motion-reduce:animate-none" : ((variant() === "danger") ? ("bg-red-600 bg-linear-to-b from-red-600 to-red-700 text-white ring-1 ring-red-700/70 inset-shadow-[0_1px_0_rgb(255_255_255/0.22)] shadow-[0_1px_2px_rgb(127_29_29/0.25),0_6px_16px_-6px_rgb(220_38_38/0.55)] hover:from-red-700 hover:to-red-800 forced-colors:border " + "before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-full motion-reduce:before:hidden") : "bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-md shadow-accent/25 hover:shadow-lg hover:shadow-accent/30 forced-colors:border before:absolute before:inset-0 before:-z-10 before:-translate-x-full before:bg-linear-to-r before:from-transparent before:via-white/25 before:to-transparent before:transition-transform before:duration-700 hover:before:translate-x-full motion-reduce:before:hidden"))))))), className())));
   __rt.effect(() => __rt.attr(__el1, "id", (id() ? id() : null)));
   __rt.effect(() => __rt.attr(__el1, "type", type()));
   __rt.effect(() => __rt.attr(__el1, "disabled", (disabled() || loading())));
@@ -632,7 +632,7 @@ export function Badge(__props = {}) {
   const className = __props.className ?? (() => "");
 
   const __el1 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset " + __rt.str(((tone() === "green") ? "bg-emerald-50 text-emerald-700 ring-emerald-600/20" : ((tone() === "amber") ? "bg-amber-50 text-amber-800 ring-amber-600/25" : ((tone() === "red") ? "bg-red-50 text-red-700 ring-red-600/20" : ((tone() === "blue") ? "bg-sky-50 text-sky-700 ring-sky-600/20" : ((tone() === "indigo") ? "bg-indigo-50 text-indigo-700 ring-indigo-600/20" : "bg-zinc-50 text-zinc-700 ring-zinc-500/20"))))))), className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset " + __rt.str(((tone() === "green") ? "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 ring-emerald-600/20 dark:ring-emerald-400/30" : ((tone() === "amber") ? "bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-200 ring-amber-600/25 dark:ring-amber-400/35" : ((tone() === "red") ? "bg-red-50 dark:bg-red-500/10 text-red-700 dark:text-red-300 ring-red-600/20 dark:ring-red-400/30" : ((tone() === "blue") ? "bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-300 ring-sky-600/20 dark:ring-sky-400/30" : ((tone() === "indigo") ? "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 ring-indigo-600/20 dark:ring-indigo-400/30" : "bg-zinc-50 dark:bg-zinc-800/50 text-zinc-700 dark:text-zinc-300 ring-zinc-500/20"))))))), className())));
   const __show2 = __rt.when(() => dot(), () => {
     const __el3 = document.createElement("span");
     __el3.className = "relative flex size-1.5";
@@ -643,7 +643,7 @@ export function Badge(__props = {}) {
     }, null);
     __el3.appendChild(__show4);
     const __el6 = document.createElement("span");
-    __rt.effect(() => __rt.attr(__el6, "class", ("relative inline-flex size-1.5 rounded-full " + __rt.str(((tone() === "green") ? "bg-emerald-500" : ((tone() === "amber") ? "bg-amber-500" : ((tone() === "red") ? "bg-red-500" : ((tone() === "blue") ? "bg-sky-500" : ((tone() === "indigo") ? "bg-indigo-500" : "bg-zinc-400")))))))));
+    __rt.effect(() => __rt.attr(__el6, "class", ("relative inline-flex size-1.5 rounded-full " + __rt.str(((tone() === "green") ? "bg-emerald-500" : ((tone() === "amber") ? "bg-amber-500" : ((tone() === "red") ? "bg-red-500" : ((tone() === "blue") ? "bg-sky-500" : ((tone() === "indigo") ? "bg-indigo-500" : "bg-zinc-400 dark:bg-zinc-500")))))))));
     __el3.appendChild(__el6);
     return __el3;
   }, null);
@@ -666,7 +666,7 @@ export function Avatar(__props = {}) {
   const tone = __rt.computed(() => __rt.pyMod((__rt.pyFind(letters.get(), __rt.pySlice(initials.get(), null, 1, null)) + __rt.pyFind(letters.get(), __rt.pySlice(initials.get(), -1, null, null)) + __rt.len(name())), 6));
 
   const __el1 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white ring-2 ring-white shadow-[0_1px_2px_rgb(24_24_27/0.15)] " + __rt.str(((size() === "sm") ? "size-7 text-[11px] " : ((size() === "lg") ? "size-12 text-base " : "size-9 text-sm "))) + __rt.str(__rt.pyAt(AVATAR_TONES, tone.get()))), className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white ring-2 ring-white dark:ring-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.15)] " + __rt.str(((size() === "sm") ? "size-7 text-[11px] " : ((size() === "lg") ? "size-12 text-base " : "size-9 text-sm "))) + __rt.str(__rt.pyAt(AVATAR_TONES, tone.get()))), className())));
   __el1.setAttribute("role", "img");
   __rt.effect(() => __rt.attr(__el1, "aria-label", name()));
   __rt.effect(() => __rt.attr(__el1, "title", name()));
@@ -699,20 +699,20 @@ export function _ImageBox(__props = {}) {
   const sized = __rt.computed(() => ((shape.get() !== "") || measured.get()));
 
   const __el1 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("relative overflow-hidden rounded-xl bg-zinc-100 forced-colors:border " + __rt.str(shape.get())), className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("relative overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800 forced-colors:border " + __rt.str(shape.get())), className())));
   __rt.effect(() => __rt.attr(__el1, "style", (measured.get() ? ("aspect-ratio: " + __rt.str(width()) + " / " + __rt.str(height())) : null)));
   const __show2 = __rt.when(() => waiting.get(), () => {
     const __el3 = document.createElement("span");
-    __el3.className = "absolute inset-0 bg-[linear-gradient(90deg,var(--color-zinc-100)_0%,var(--color-zinc-200)_50%,var(--color-zinc-100)_100%)] bg-size-[200%_100%] animate-spidder-shimmer motion-reduce:animate-none";
+    __el3.className = "absolute inset-0 bg-[linear-gradient(90deg,var(--color-zinc-100)_0%,var(--color-zinc-200)_50%,var(--color-zinc-100)_100%)] dark:bg-[linear-gradient(90deg,var(--color-zinc-800)_0%,var(--color-zinc-700)_50%,var(--color-zinc-800)_100%)] bg-size-[200%_100%] animate-spidder-shimmer motion-reduce:animate-none";
     __el3.setAttribute("aria-hidden", "true");
     return __el3;
   }, null);
   __el1.appendChild(__show2);
   const __show4 = __rt.when(() => failed.get(), () => {
     const __el5 = document.createElement("span");
-    __el5.className = "absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-center text-sm text-zinc-600";
+    __el5.className = "absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-center text-sm text-zinc-600 dark:text-zinc-400";
     __el5.setAttribute("aria-hidden", "true");
-    const __c6 = Icon({ name: () => "image", className: () => "text-zinc-400" });
+    const __c6 = Icon({ name: () => "image", className: () => "text-zinc-400 dark:text-zinc-500" });
     __el5.appendChild(__c6);
     const __el7 = document.createElement("span");
     const __txt8 = document.createTextNode("");
@@ -758,7 +758,7 @@ export function Image(__props = {}) {
     const __c3 = _ImageBox({ src: () => src(), alt: () => alt(), width: () => width(), height: () => height(), srcset: () => srcset(), sizes: () => sizes(), ratio: () => ratio(), fit: () => fit(), lazy: () => lazy(), fallback: () => fallback(), className: () => "" });
     __el2.appendChild(__c3);
     const __el4 = document.createElement("figcaption");
-    __el4.className = "text-sm text-zinc-500";
+    __el4.className = "text-sm text-zinc-500 dark:text-zinc-400";
     const __txt5 = document.createTextNode("");
     __rt.effect(() => { __txt5.data = __rt.str(caption()); });
     __el4.appendChild(__txt5);
@@ -781,7 +781,7 @@ export function Card(__props = {}) {
   const className = __props.className ?? (() => "");
 
   const __el1 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("flex flex-col gap-6 rounded-2xl p-6 " + __rt.str((highlight() ? "border border-transparent animate-spidder-beam motion-reduce:animate-none [background:linear-gradient(white,white)_padding-box,conic-gradient(from_var(--spidder-angle),var(--color-zinc-200)_0%,var(--color-zinc-200)_50%,var(--color-accent-light)_72%,var(--color-accent)_86%,var(--color-zinc-200)_100%)_border-box] shadow-xl shadow-accent/10" : SURFACE))), className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("flex flex-col gap-6 rounded-2xl p-6 " + __rt.str((highlight() ? "border border-transparent animate-spidder-beam motion-reduce:animate-none [background:linear-gradient(white,white)_padding-box,conic-gradient(from_var(--spidder-angle),var(--color-zinc-200)_0%,var(--color-zinc-200)_50%,var(--color-accent-light)_72%,var(--color-accent)_86%,var(--color-zinc-200)_100%)_border-box] dark:[background:linear-gradient(var(--color-zinc-900),var(--color-zinc-900))_padding-box,conic-gradient(from_var(--spidder-angle),var(--color-zinc-700)_0%,var(--color-zinc-700)_50%,var(--color-accent-light)_72%,var(--color-accent)_86%,var(--color-zinc-700)_100%)_border-box] shadow-xl shadow-accent/10" : SURFACE))), className())));
   const __show2 = __rt.when(() => title(), () => {
     const __el3 = document.createElement("div");
     __el3.className = "flex items-start gap-3.5";
@@ -796,14 +796,14 @@ export function Card(__props = {}) {
     const __el7 = document.createElement("div");
     __el7.className = "flex flex-col gap-1";
     const __el8 = document.createElement("h3");
-    __el8.className = "text-base font-semibold tracking-tight text-zinc-950";
+    __el8.className = "text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50";
     const __txt9 = document.createTextNode("");
     __rt.effect(() => { __txt9.data = __rt.str(title()); });
     __el8.appendChild(__txt9);
     __el7.appendChild(__el8);
     const __show10 = __rt.when(() => description(), () => {
       const __el11 = document.createElement("p");
-      __el11.className = "text-sm text-zinc-500";
+      __el11.className = "text-sm text-zinc-500 dark:text-zinc-400";
       const __txt12 = document.createTextNode("");
       __rt.effect(() => { __txt12.data = __rt.str(description()); });
       __el11.appendChild(__txt12);
@@ -943,7 +943,7 @@ export function TextField(__props = {}) {
   __el1.className = "group/field flex flex-col gap-1.5";
   const __show2 = __rt.when(() => label(), () => {
     const __el3 = document.createElement("span");
-    __el3.className = "text-sm font-medium text-zinc-800";
+    __el3.className = "text-sm font-medium text-zinc-800 dark:text-zinc-200";
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(label()); });
     __el3.appendChild(__txt4);
@@ -954,14 +954,14 @@ export function TextField(__props = {}) {
   __el5.className = "relative flex items-center";
   const __show6 = __rt.when(() => icon(), () => {
     const __el7 = document.createElement("span");
-    __rt.effect(() => __rt.attr(__el7, "class", ("pointer-events-none absolute left-3 transition-colors duration-150 " + __rt.str((error() ? "text-red-400" : "text-zinc-400 group-focus-within/field:text-accent-ink")))));
+    __rt.effect(() => __rt.attr(__el7, "class", ("pointer-events-none absolute left-3 transition-colors duration-150 " + __rt.str((error() ? "text-red-400" : "text-zinc-400 dark:text-zinc-500 group-focus-within/field:text-accent-ink")))));
     const __c8 = Icon({ name: () => icon() });
     __el7.appendChild(__c8);
     return __el7;
   }, null);
   __el5.appendChild(__show6);
   const __el9 = document.createElement("input");
-  __rt.effect(() => __rt.attr(__el9, "class", __rt.mergeClasses(("h-10 w-full rounded-lg bg-white px-3 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset transition duration-150 forced-colors:border placeholder:text-zinc-500 focus:outline-4 focus:outline-offset-0 " + __rt.str((icon() ? "pl-9.5 " : "")) + __rt.str((error() ? "ring-red-300 focus:ring-red-500 focus:outline-red-500/15" : "ring-zinc-950/12 hover:ring-zinc-950/20 focus:ring-accent focus:outline-accent/10"))), className())));
+  __rt.effect(() => __rt.attr(__el9, "class", __rt.mergeClasses(("h-10 w-full rounded-lg bg-white dark:bg-zinc-900 px-3 text-sm text-zinc-950 dark:text-zinc-50 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset transition duration-150 forced-colors:border placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-4 focus:outline-offset-0 " + __rt.str((icon() ? "pl-9.5 " : "")) + __rt.str((error() ? "ring-red-300 dark:ring-red-500/50 focus:ring-red-500 focus:outline-red-500/15" : "ring-zinc-950/12 dark:ring-white/[0.17] hover:ring-zinc-950/20 dark:hover:ring-white/[0.28] focus:ring-accent focus:outline-accent/10"))), className())));
   __rt.effect(() => __rt.attr(__el9, "id", (id() ? id() : null)));
   __rt.effect(() => __rt.attr(__el9, "type", type()));
   __rt.effect(() => __rt.attr(__el9, "value", value()));
@@ -976,7 +976,7 @@ export function TextField(__props = {}) {
   __el1.appendChild(__el5);
   const __show10 = __rt.when(() => error(), () => {
     const __el11 = document.createElement("span");
-    __el11.className = "flex items-center gap-1.5 text-xs font-medium text-red-600";
+    __el11.className = "flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-400";
     __rt.effect(() => __rt.attr(__el11, "id", (__rt.str(field.get()) + "-error")));
     const __c12 = Icon({ name: () => "error", size: () => "sm" });
     __el11.appendChild(__c12);
@@ -989,7 +989,7 @@ export function TextField(__props = {}) {
   }, () => {
     const __show15 = __rt.when(() => hint(), () => {
       const __el16 = document.createElement("span");
-      __el16.className = "text-xs text-zinc-500";
+      __el16.className = "text-xs text-zinc-500 dark:text-zinc-400";
       __rt.effect(() => __rt.attr(__el16, "id", (__rt.str(field.get()) + "-hint")));
       const __txt17 = document.createTextNode("");
       __rt.effect(() => { __txt17.data = __rt.str(hint()); });
@@ -1024,7 +1024,7 @@ export function Textarea(__props = {}) {
   __el1.className = "group/field flex flex-col gap-1.5";
   const __show2 = __rt.when(() => label(), () => {
     const __el3 = document.createElement("span");
-    __el3.className = "text-sm font-medium text-zinc-800";
+    __el3.className = "text-sm font-medium text-zinc-800 dark:text-zinc-200";
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(label()); });
     __el3.appendChild(__txt4);
@@ -1032,7 +1032,7 @@ export function Textarea(__props = {}) {
   }, null);
   __el1.appendChild(__show2);
   const __el5 = document.createElement("textarea");
-  __rt.effect(() => __rt.attr(__el5, "class", __rt.mergeClasses(("block w-full rounded-xl px-3.5 py-2.5 text-sm/6 text-zinc-950 transition duration-150 placeholder:text-zinc-500 focus:outline-4 focus:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none forced-colors:border " + __rt.str((autogrow() ? "field-sizing-content max-h-72 resize-none " : "resize-y ")) + __rt.str(((variant() === "outline") ? "bg-white shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset " : "bg-zinc-950/[0.04] ring-1 ring-inset hover:bg-zinc-950/[0.06] focus:bg-white ")) + __rt.str((error() ? "ring-red-300 focus:ring-red-500 focus:outline-red-500/15" : ((variant() === "outline") ? "ring-zinc-950/12 hover:ring-zinc-950/20 focus:ring-accent focus:outline-accent/10" : "ring-transparent focus:ring-accent focus:outline-accent/10")))), className())));
+  __rt.effect(() => __rt.attr(__el5, "class", __rt.mergeClasses(("block w-full rounded-xl px-3.5 py-2.5 text-sm/6 text-zinc-950 dark:text-zinc-50 transition duration-150 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-4 focus:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none forced-colors:border " + __rt.str((autogrow() ? "field-sizing-content max-h-72 resize-none " : "resize-y ")) + __rt.str(((variant() === "outline") ? "bg-white dark:bg-zinc-900 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset " : "bg-zinc-950/[0.04] dark:bg-white/5 ring-1 ring-inset hover:bg-zinc-950/[0.06] dark:hover:bg-white/[0.07] focus:bg-white dark:focus:bg-zinc-900 ")) + __rt.str((error() ? "ring-red-300 dark:ring-red-500/50 focus:ring-red-500 focus:outline-red-500/15" : ((variant() === "outline") ? "ring-zinc-950/12 dark:ring-white/[0.17] hover:ring-zinc-950/20 dark:hover:ring-white/[0.28] focus:ring-accent focus:outline-accent/10" : "ring-transparent focus:ring-accent focus:outline-accent/10")))), className())));
   __rt.effect(() => __rt.attr(__el5, "value", value()));
   __rt.effect(() => __rt.attr(__el5, "placeholder", placeholder()));
   __rt.effect(() => __rt.attr(__el5, "rows", rows()));
@@ -1048,7 +1048,7 @@ export function Textarea(__props = {}) {
     __el7.className = "flex items-start justify-between gap-3";
     const __show8 = __rt.when(() => error(), () => {
       const __el9 = document.createElement("span");
-      __el9.className = "flex items-center gap-1.5 text-xs font-medium text-red-600";
+      __el9.className = "flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-400";
       __rt.attr(__el9, "id", (__rt.str(box) + "-error"));
       const __c10 = Icon({ name: () => "error", size: () => "sm" });
       __el9.appendChild(__c10);
@@ -1061,7 +1061,7 @@ export function Textarea(__props = {}) {
     }, () => {
       const __show13 = __rt.when(() => hint(), () => {
         const __el14 = document.createElement("span");
-        __el14.className = "text-xs text-zinc-500";
+        __el14.className = "text-xs text-zinc-500 dark:text-zinc-400";
         __rt.attr(__el14, "id", (__rt.str(box) + "-hint"));
         const __txt15 = document.createTextNode("");
         __rt.effect(() => { __txt15.data = __rt.str(hint()); });
@@ -1076,7 +1076,7 @@ export function Textarea(__props = {}) {
     __el7.appendChild(__show8);
     const __show17 = __rt.when(() => max_length(), () => {
       const __el18 = document.createElement("span");
-      __rt.effect(() => __rt.attr(__el18, "class", ("shrink-0 text-xs tabular-nums transition-colors " + __rt.str(((count.get() >= max_length()) ? "font-medium text-red-600" : ((count.get() >= __rt.pyMul(max_length(), 0.9)) ? "font-medium text-amber-700" : "text-zinc-500"))))));
+      __rt.effect(() => __rt.attr(__el18, "class", ("shrink-0 text-xs tabular-nums transition-colors " + __rt.str(((count.get() >= max_length()) ? "font-medium text-red-600 dark:text-red-400" : ((count.get() >= __rt.pyMul(max_length(), 0.9)) ? "font-medium text-amber-700 dark:text-amber-300" : "text-zinc-500 dark:text-zinc-400"))))));
       __rt.attr(__el18, "id", (__rt.str(box) + "-count"));
       const __txt19 = document.createTextNode("");
       __rt.effect(() => { __txt19.data = (__rt.str(count.get()) + "/" + __rt.str(max_length())); });
@@ -1111,7 +1111,7 @@ export function Checkbox(__props = {}) {
   __el2.addEventListener("change", (__e) => { if (on_change) on_change(__rt.value(__e)); });
   __el1.appendChild(__el2);
   const __el3 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el3, "class", ("mt-px flex size-[18px] shrink-0 items-center justify-center rounded-[6px] transition duration-150 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent/50 motion-reduce:transition-none forced-colors:border forced-colors:border-[color:CanvasText] " + __rt.str((disabled() ? "" : "group-active:scale-90 ")) + __rt.str((checked() ? "bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-sm shadow-accent/30 forced-colors:forced-color-adjust-none forced-colors:border-[color:CanvasText] forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]" : ("bg-white text-transparent ring-1 ring-zinc-950/15 shadow-[0_1px_2px_rgb(24_24_27/0.05)] " + __rt.str((disabled() ? "" : "group-hover:ring-accent/40"))))))));
+  __rt.effect(() => __rt.attr(__el3, "class", ("mt-px flex size-[18px] shrink-0 items-center justify-center rounded-[6px] transition duration-150 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent/50 motion-reduce:transition-none forced-colors:border forced-colors:border-[color:CanvasText] " + __rt.str((disabled() ? "" : "group-active:scale-90 ")) + __rt.str((checked() ? "bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-sm shadow-accent/30 forced-colors:forced-color-adjust-none forced-colors:border-[color:CanvasText] forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]" : ("bg-white dark:bg-zinc-900 text-transparent ring-1 ring-zinc-950/15 dark:ring-white/[0.21] shadow-[0_1px_2px_rgb(24_24_27/0.05)] " + __rt.str((disabled() ? "" : "group-hover:ring-accent/40"))))))));
   const __el4 = document.createElement("span");
   __rt.effect(() => __rt.attr(__el4, "class", ("transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] " + __rt.str((checked() ? "scale-100 rotate-0 opacity-100" : "scale-0 -rotate-45 opacity-0")))));
   const __c5 = Icon({ name: () => "check", size: () => "sm" });
@@ -1121,14 +1121,14 @@ export function Checkbox(__props = {}) {
   const __el6 = document.createElement("span");
   __el6.className = "flex flex-col gap-0.5";
   const __el7 = document.createElement("span");
-  __el7.className = "text-sm font-medium text-zinc-900";
+  __el7.className = "text-sm font-medium text-zinc-900 dark:text-zinc-100";
   const __txt8 = document.createTextNode("");
   __rt.effect(() => { __txt8.data = __rt.str(label()); });
   __el7.appendChild(__txt8);
   __el6.appendChild(__el7);
   const __show9 = __rt.when(() => description(), () => {
     const __el10 = document.createElement("span");
-    __el10.className = "text-sm text-zinc-500";
+    __el10.className = "text-sm text-zinc-500 dark:text-zinc-400";
     __rt.attr(__el10, "id", (__rt.str(box) + "-description"));
     const __txt11 = document.createTextNode("");
     __rt.effect(() => { __txt11.data = __rt.str(description()); });
@@ -1159,7 +1159,7 @@ export function RadioGroup(__props = {}) {
   __rt.effect(() => __rt.attr(__el1, "disabled", disabled()));
   const __show2 = __rt.when(() => label(), () => {
     const __el3 = document.createElement("legend");
-    __el3.className = "mb-3 text-sm font-medium text-zinc-800";
+    __el3.className = "mb-3 text-sm font-medium text-zinc-800 dark:text-zinc-200";
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(label()); });
     __el3.appendChild(__txt4);
@@ -1189,7 +1189,7 @@ export function _RadioChoice(__props = {}) {
   const description = __rt.computed(() => __rt.pyGet(item(), "description", ""));
 
   const __el1 = document.createElement("label");
-  __rt.effect(() => __rt.attr(__el1, "class", ("group relative flex items-start gap-3 select-none " + __rt.str((off() ? "cursor-not-allowed opacity-50 " : "cursor-pointer ")) + __rt.str((cards() ? ("rounded-xl p-4 ring-1 transition duration-150 motion-reduce:transition-none has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent/50 forced-colors:border " + __rt.str((picked() ? "bg-accent-soft ring-2 ring-accent forced-colors:border-[color:Highlight] " : ("bg-white ring-zinc-950/10 shadow-[0_1px_2px_rgb(24_24_27/0.05)] " + __rt.str((off() ? "" : "hover:ring-zinc-950/20 hover:shadow-sm ")))))) : "")))));
+  __rt.effect(() => __rt.attr(__el1, "class", ("group relative flex items-start gap-3 select-none " + __rt.str((off() ? "cursor-not-allowed opacity-50 " : "cursor-pointer ")) + __rt.str((cards() ? ("rounded-xl p-4 ring-1 transition duration-150 motion-reduce:transition-none has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent/50 forced-colors:border " + __rt.str((picked() ? "bg-accent-soft ring-2 ring-accent forced-colors:border-[color:Highlight] " : ("bg-white dark:bg-zinc-900 ring-zinc-950/10 dark:ring-white/[0.14] shadow-[0_1px_2px_rgb(24_24_27/0.05)] " + __rt.str((off() ? "" : "hover:ring-zinc-950/20 dark:hover:ring-white/[0.28] hover:shadow-sm ")))))) : "")))));
   const __el2 = document.createElement("input");
   __el2.className = "peer sr-only";
   __el2.setAttribute("type", "radio");
@@ -1202,22 +1202,22 @@ export function _RadioChoice(__props = {}) {
   __el2.addEventListener("change", (__e) => { const _ = __rt.value(__e); on_change(__rt.pyKey(item(), "value")); });
   __el1.appendChild(__el2);
   const __el3 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el3, "class", ("mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full transition duration-150 motion-reduce:transition-none forced-colors:border forced-colors:border-[color:CanvasText] " + __rt.str((cards() ? "order-last ml-auto " : "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent/50 ")) + __rt.str((off() ? "" : "group-active:scale-90 ")) + __rt.str((picked() ? "bg-accent bg-linear-to-b from-white/15 to-transparent ring-1 ring-accent-strong shadow-sm shadow-accent/30 forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText]" : ("bg-white ring-1 ring-zinc-950/15 shadow-[0_1px_2px_rgb(24_24_27/0.05)] " + __rt.str((off() ? "" : "group-hover:ring-accent/40"))))))));
+  __rt.effect(() => __rt.attr(__el3, "class", ("mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full transition duration-150 motion-reduce:transition-none forced-colors:border forced-colors:border-[color:CanvasText] " + __rt.str((cards() ? "order-last ml-auto " : "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent/50 ")) + __rt.str((off() ? "" : "group-active:scale-90 ")) + __rt.str((picked() ? "bg-accent bg-linear-to-b from-white/15 to-transparent ring-1 ring-accent-strong shadow-sm shadow-accent/30 forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText]" : ("bg-white dark:bg-zinc-900 ring-1 ring-zinc-950/15 dark:ring-white/[0.21] shadow-[0_1px_2px_rgb(24_24_27/0.05)] " + __rt.str((off() ? "" : "group-hover:ring-accent/40"))))))));
   const __el4 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el4, "class", ("size-1.5 rounded-full bg-white transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] forced-colors:bg-[color:Canvas] " + __rt.str((picked() ? "scale-100 opacity-100" : "scale-0 opacity-0")))));
+  __rt.effect(() => __rt.attr(__el4, "class", ("size-1.5 rounded-full bg-white dark:bg-zinc-900 transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] forced-colors:bg-[color:Canvas] " + __rt.str((picked() ? "scale-100 opacity-100" : "scale-0 opacity-0")))));
   __el3.appendChild(__el4);
   __el1.appendChild(__el3);
   const __el5 = document.createElement("span");
   __el5.className = "flex min-w-0 flex-col gap-0.5";
   const __el6 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el6, "class", ("text-sm font-medium " + __rt.str(((cards() && picked()) ? "text-accent-ink" : "text-zinc-900")))));
+  __rt.effect(() => __rt.attr(__el6, "class", ("text-sm font-medium " + __rt.str(((cards() && picked()) ? "text-accent-ink" : "text-zinc-900 dark:text-zinc-100")))));
   const __txt7 = document.createTextNode("");
   __rt.effect(() => { __txt7.data = __rt.str(__rt.pyKey(item(), "label")); });
   __el6.appendChild(__txt7);
   __el5.appendChild(__el6);
   const __show8 = __rt.when(() => __rt.truthy(description.get()), () => {
     const __el9 = document.createElement("span");
-    __rt.effect(() => __rt.attr(__el9, "class", ("text-sm " + __rt.str(((cards() && picked()) ? "text-zinc-600" : "text-zinc-500")))));
+    __rt.effect(() => __rt.attr(__el9, "class", ("text-sm " + __rt.str(((cards() && picked()) ? "text-zinc-600 dark:text-zinc-400" : "text-zinc-500 dark:text-zinc-400")))));
     __rt.effect(() => __rt.attr(__el9, "id", (__rt.str(group()) + "-" + __rt.str(i()) + "-description")));
     const __txt10 = document.createTextNode("");
     __rt.effect(() => { __txt10.data = __rt.str(description.get()); });
@@ -1242,7 +1242,7 @@ export function Switch(__props = {}) {
   __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("flex w-fit items-start gap-3" + __rt.str((disabled() ? " cursor-not-allowed opacity-50" : ""))), className())));
   __rt.attr(__el1, "for", (__rt.str(switch$) + "-control"));
   const __el2 = document.createElement("button");
-  __rt.effect(() => __rt.attr(__el2, "class", ("group/switch relative mt-px inline-flex h-6 w-11 shrink-0 items-center " + __rt.str((disabled() ? "cursor-not-allowed " : "cursor-pointer ")) + "rounded-full p-0.5 transition-colors duration-200 ease-out motion-reduce:transition-none " + __rt.str(ACCENT_RING) + " " + "forced-colors:border forced-colors:border-[color:CanvasText] forced-colors:p-px " + __rt.str((checked() ? "bg-accent inset-shadow-[0_1px_2px_rgb(0_0_0/0.25)] forced-colors:forced-color-adjust-none forced-colors:border-[color:CanvasText] forced-colors:bg-[color:CanvasText] justify-end" : ("bg-zinc-200 inset-shadow-[0_1px_2px_rgb(0_0_0/0.1)] justify-start" + __rt.str((disabled() ? "" : " hover:bg-zinc-300"))))))));
+  __rt.effect(() => __rt.attr(__el2, "class", ("group/switch relative mt-px inline-flex h-6 w-11 shrink-0 items-center " + __rt.str((disabled() ? "cursor-not-allowed " : "cursor-pointer ")) + "rounded-full p-0.5 transition-colors duration-200 ease-out motion-reduce:transition-none " + __rt.str(ACCENT_RING) + " " + "forced-colors:border forced-colors:border-[color:CanvasText] forced-colors:p-px " + __rt.str((checked() ? "bg-accent inset-shadow-[0_1px_2px_rgb(0_0_0/0.25)] forced-colors:forced-color-adjust-none forced-colors:border-[color:CanvasText] forced-colors:bg-[color:CanvasText] justify-end" : ("bg-zinc-200 dark:bg-zinc-700 inset-shadow-[0_1px_2px_rgb(0_0_0/0.1)] justify-start" + __rt.str((disabled() ? "" : " hover:bg-zinc-300 dark:hover:bg-zinc-600"))))))));
   __rt.attr(__el2, "id", (__rt.str(switch$) + "-control"));
   __el2.setAttribute("type", "button");
   __el2.setAttribute("role", "switch");
@@ -1252,21 +1252,21 @@ export function Switch(__props = {}) {
   __rt.effect(() => __rt.attr(__el2, "disabled", disabled()));
   __el2.addEventListener("click", () => ((!disabled()) ? on_change((!checked())) : undefined));
   const __el3 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el3, "class", ("h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25),0_1px_1px_rgb(0_0_0/0.06)] transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none forced-colors:forced-color-adjust-none " + __rt.str((checked() ? "forced-colors:bg-[color:Canvas]" : "forced-colors:bg-[color:CanvasText]")) + __rt.str((disabled() ? "" : " group-active/switch:w-6")))));
+  __rt.effect(() => __rt.attr(__el3, "class", ("h-5 w-5 rounded-full bg-white dark:bg-zinc-900 shadow-[0_1px_3px_rgb(0_0_0/0.25),0_1px_1px_rgb(0_0_0/0.06)] transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none forced-colors:forced-color-adjust-none " + __rt.str((checked() ? "forced-colors:bg-[color:Canvas]" : "forced-colors:bg-[color:CanvasText]")) + __rt.str((disabled() ? "" : " group-active/switch:w-6")))));
   __el2.appendChild(__el3);
   __el1.appendChild(__el2);
   const __show4 = __rt.when(() => label(), () => {
     const __el5 = document.createElement("span");
     __rt.effect(() => __rt.attr(__el5, "class", ("flex flex-col gap-0.5 select-none " + __rt.str((disabled() ? "cursor-not-allowed" : "cursor-pointer")))));
     const __el6 = document.createElement("span");
-    __el6.className = "text-sm font-medium text-zinc-900";
+    __el6.className = "text-sm font-medium text-zinc-900 dark:text-zinc-100";
     const __txt7 = document.createTextNode("");
     __rt.effect(() => { __txt7.data = __rt.str(label()); });
     __el6.appendChild(__txt7);
     __el5.appendChild(__el6);
     const __show8 = __rt.when(() => description(), () => {
       const __el9 = document.createElement("span");
-      __el9.className = "text-sm text-zinc-500";
+      __el9.className = "text-sm text-zinc-500 dark:text-zinc-400";
       __rt.attr(__el9, "id", (__rt.str(switch$) + "-description"));
       const __txt10 = document.createTextNode("");
       __rt.effect(() => { __txt10.data = __rt.str(description()); });
@@ -1305,13 +1305,13 @@ export function Slider(__props = {}) {
     __el3.className = "flex items-center justify-between text-sm";
     __rt.attr(__el3, "for", slider);
     const __el4 = document.createElement("span");
-    __el4.className = "font-medium text-zinc-800";
+    __el4.className = "font-medium text-zinc-800 dark:text-zinc-200";
     const __txt5 = document.createTextNode("");
     __rt.effect(() => { __txt5.data = __rt.str(label()); });
     __el4.appendChild(__txt5);
     __el3.appendChild(__el4);
     const __el6 = document.createElement("span");
-    __el6.className = "text-zinc-500 tabular-nums";
+    __el6.className = "text-zinc-500 dark:text-zinc-400 tabular-nums";
     __el6.setAttribute("aria-hidden", "true");
     const __txt7 = document.createTextNode("");
     __rt.effect(() => { __txt7.data = (__rt.str(value()) + __rt.str(suffix())); });
@@ -1323,7 +1323,7 @@ export function Slider(__props = {}) {
   const __el8 = document.createElement("div");
   __rt.effect(() => __rt.attr(__el8, "class", ("relative flex items-center " + __rt.str((thick.get() ? "h-6" : "h-[18px]")))));
   const __el9 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el9, "class", ("absolute inset-x-0 overflow-hidden rounded-full forced-colors:border forced-colors:border-[color:CanvasText] " + __rt.str((thick.get() ? "h-6 bg-zinc-950/[0.06] inset-shadow-[0_1px_2px_rgb(24_24_27/0.1)]" : "h-1.5 bg-zinc-950/[0.08] inset-shadow-[0_1px_1px_rgb(24_24_27/0.08)]")))));
+  __rt.effect(() => __rt.attr(__el9, "class", ("absolute inset-x-0 overflow-hidden rounded-full forced-colors:border forced-colors:border-[color:CanvasText] " + __rt.str((thick.get() ? "h-6 bg-zinc-950/[0.06] dark:bg-white/[0.07] inset-shadow-[0_1px_2px_rgb(24_24_27/0.1)]" : "h-1.5 bg-zinc-950/[0.08] dark:bg-white/10 inset-shadow-[0_1px_1px_rgb(24_24_27/0.08)]")))));
   const __el10 = document.createElement("div");
   __el10.className = "h-full rounded-full bg-accent bg-linear-to-b from-white/15 to-transparent forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:bg-none";
   __rt.effect(() => __rt.attr(__el10, "style", ("width: calc(" + __rt.str(part.get()) + "% + " + __rt.floatStr(reach.get()) + "px)")));
@@ -1358,7 +1358,7 @@ export function Select(__props = {}) {
   __el1.className = "group/field flex flex-col gap-1.5";
   const __show2 = __rt.when(() => label(), () => {
     const __el3 = document.createElement("span");
-    __el3.className = "text-sm font-medium text-zinc-800";
+    __el3.className = "text-sm font-medium text-zinc-800 dark:text-zinc-200";
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(label()); });
     __el3.appendChild(__txt4);
@@ -1368,7 +1368,7 @@ export function Select(__props = {}) {
   const __el5 = document.createElement("div");
   __el5.className = "relative flex items-center";
   const __el6 = document.createElement("select");
-  __rt.effect(() => __rt.attr(__el6, "class", __rt.mergeClasses(("h-10 w-full cursor-pointer appearance-none rounded-lg bg-white pr-9 pl-3 text-sm " + __rt.str(((placeholder() && (value() === "")) ? "text-zinc-500 " : "text-zinc-950 ")) + "shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset ring-zinc-950/12 transition duration-150 hover:ring-zinc-950/20 focus:outline-4 focus:outline-offset-0 focus:outline-accent/10 focus:ring-accent forced-colors:border"), className())));
+  __rt.effect(() => __rt.attr(__el6, "class", __rt.mergeClasses(("h-10 w-full cursor-pointer appearance-none rounded-lg bg-white dark:bg-zinc-900 pr-9 pl-3 text-sm " + __rt.str(((placeholder() && (value() === "")) ? "text-zinc-500 dark:text-zinc-400 " : "text-zinc-950 dark:text-zinc-50 ")) + "shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset ring-zinc-950/12 dark:ring-white/[0.17] transition duration-150 hover:ring-zinc-950/20 dark:hover:ring-white/[0.28] focus:outline-4 focus:outline-offset-0 focus:outline-accent/10 focus:ring-accent forced-colors:border"), className())));
   __rt.effect(() => __rt.attr(__el6, "aria-label", (label() ? label() : null)));
   __el6.addEventListener("change", (__e) => { if (on_change) on_change(__rt.value(__e)); });
   const __show7 = __rt.when(() => placeholder(), () => {
@@ -1393,7 +1393,7 @@ export function Select(__props = {}) {
   __rt.effect(() => __rt.attr(__el6, "value", value()));
   __el5.appendChild(__el6);
   const __el13 = document.createElement("span");
-  __el13.className = "pointer-events-none absolute right-2.5 text-zinc-400 transition-colors group-focus-within/field:text-accent-ink";
+  __el13.className = "pointer-events-none absolute right-2.5 text-zinc-400 dark:text-zinc-500 transition-colors group-focus-within/field:text-accent-ink";
   const __c14 = Icon({ name: () => "chevrons-up-down" });
   __el13.appendChild(__c14);
   __el5.appendChild(__el13);
@@ -1428,7 +1428,7 @@ export function Combobox(__props = {}) {
   __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("relative flex w-full flex-col gap-1.5", className())));
   const __show2 = __rt.when(() => label(), () => {
     const __el3 = document.createElement("span");
-    __el3.className = "text-sm font-medium text-zinc-800";
+    __el3.className = "text-sm font-medium text-zinc-800 dark:text-zinc-200";
     __rt.attr(__el3, "id", (__rt.str(combo) + "-label"));
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(label()); });
@@ -1438,7 +1438,7 @@ export function Combobox(__props = {}) {
   __el1.appendChild(__show2);
   const __show5 = __rt.when(() => (!field.get()), () => {
     const __el6 = document.createElement("button");
-    __rt.attr(__el6, "class", ("flex h-10 w-full items-center justify-between gap-2 rounded-lg bg-white px-3 text-left text-sm shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-zinc-950/12 ring-inset transition hover:ring-zinc-950/20 forced-colors:border " + __rt.str(ACCENT_RING)));
+    __rt.attr(__el6, "class", ("flex h-10 w-full items-center justify-between gap-2 rounded-lg bg-white dark:bg-zinc-900 px-3 text-left text-sm shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-zinc-950/12 dark:ring-white/[0.17] ring-inset transition hover:ring-zinc-950/20 dark:hover:ring-white/[0.28] forced-colors:border " + __rt.str(ACCENT_RING)));
     __rt.attr(__el6, "id", (__rt.str(combo) + "-trigger"));
     __el6.setAttribute("type", "button");
     __el6.setAttribute("aria-haspopup", "listbox");
@@ -1446,13 +1446,13 @@ export function Combobox(__props = {}) {
     __rt.effect(() => __rt.attr(__el6, "aria-labelledby", (label() ? (__rt.str(combo) + "-label " + __rt.str(combo) + "-trigger") : null)));
     __el6.addEventListener("click", () => (set_query(""), set_active(0), set_open((!open.get())), __rt.focus((__rt.str(combo) + "-input"))));
     const __el7 = document.createElement("span");
-    __rt.effect(() => __rt.attr(__el7, "class", ("truncate " + __rt.str((value() ? "text-zinc-950" : "text-zinc-500")))));
+    __rt.effect(() => __rt.attr(__el7, "class", ("truncate " + __rt.str((value() ? "text-zinc-950 dark:text-zinc-50" : "text-zinc-500 dark:text-zinc-400")))));
     const __txt8 = document.createTextNode("");
     __rt.effect(() => { __txt8.data = __rt.str((value() ? value() : placeholder())); });
     __el7.appendChild(__txt8);
     __el6.appendChild(__el7);
     const __el9 = document.createElement("span");
-    __el9.className = "text-zinc-400";
+    __el9.className = "text-zinc-400 dark:text-zinc-500";
     const __c10 = Icon({ name: () => "chevrons-up-down", size: () => "sm" });
     __el9.appendChild(__c10);
     __el6.appendChild(__el9);
@@ -1468,17 +1468,17 @@ export function Combobox(__props = {}) {
   __el1.appendChild(__show11);
   const __show13 = __rt.when(() => (field.get() || open.get()), () => {
     const __el14 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el14, "class", (field.get() ? "relative z-50" : "absolute top-full left-0 z-50 mt-2 w-full min-w-60 overflow-hidden rounded-xl bg-white/95 ring-1 ring-zinc-950/[0.08] backdrop-blur-xl forced-colors:border shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] starting:-translate-y-1 starting:scale-95 starting:opacity-0 origin-top motion-reduce:transition-none")));
+    __rt.effect(() => __rt.attr(__el14, "class", (field.get() ? "relative z-50" : "absolute top-full left-0 z-50 mt-2 w-full min-w-60 overflow-hidden rounded-xl bg-white/95 dark:bg-zinc-900/95 ring-1 ring-zinc-950/[0.08] dark:ring-white/[0.11] backdrop-blur-xl forced-colors:border shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] starting:-translate-y-1 starting:scale-95 starting:opacity-0 origin-top motion-reduce:transition-none")));
     const __show15 = __rt.when(() => (field.get() || open.get()), () => {
       const __el16 = document.createElement("div");
-      __rt.effect(() => __rt.attr(__el16, "class", ("relative flex items-center" + __rt.str((field.get() ? "" : " border-b border-zinc-950/[0.06]")))));
+      __rt.effect(() => __rt.attr(__el16, "class", ("relative flex items-center" + __rt.str((field.get() ? "" : " border-b border-zinc-950/[0.06] dark:border-white/10")))));
       const __el17 = document.createElement("span");
-      __el17.className = "pointer-events-none absolute left-3 text-zinc-400";
+      __el17.className = "pointer-events-none absolute left-3 text-zinc-400 dark:text-zinc-500";
       const __c18 = Icon({ name: () => "search", size: () => "sm" });
       __el17.appendChild(__c18);
       __el16.appendChild(__el17);
       const __el19 = document.createElement("input");
-      __rt.effect(() => __rt.attr(__el19, "class", ("w-full pr-9 pl-9 text-sm text-zinc-950 placeholder:text-zinc-500 " + __rt.str((field.get() ? "h-10 rounded-lg bg-white shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset ring-zinc-950/12 transition duration-150 hover:ring-zinc-950/20 focus:ring-accent focus:outline-4 focus:outline-offset-0 focus:outline-accent/10 forced-colors:border" : "h-11 bg-transparent focus:outline-none")))));
+      __rt.effect(() => __rt.attr(__el19, "class", ("w-full pr-9 pl-9 text-sm text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 " + __rt.str((field.get() ? "h-10 rounded-lg bg-white dark:bg-zinc-900 shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset ring-zinc-950/12 dark:ring-white/[0.17] transition duration-150 hover:ring-zinc-950/20 dark:hover:ring-white/[0.28] focus:ring-accent focus:outline-4 focus:outline-offset-0 focus:outline-accent/10 forced-colors:border" : "h-11 bg-transparent focus:outline-none")))));
       __rt.attr(__el19, "id", (__rt.str(combo) + "-input"));
       __el19.setAttribute("type", "text");
       __el19.setAttribute("role", "combobox");
@@ -1498,7 +1498,7 @@ export function Combobox(__props = {}) {
       __el16.appendChild(__el19);
       const __show20 = __rt.when(() => field.get(), () => {
         const __el21 = document.createElement("button");
-        __el21.className = "absolute right-1.5 grid size-7 place-items-center rounded-md text-zinc-400 transition hover:bg-zinc-950/5 hover:text-zinc-600";
+        __el21.className = "absolute right-1.5 grid size-7 place-items-center rounded-md text-zinc-400 dark:text-zinc-500 transition hover:bg-zinc-950/5 dark:hover:bg-white/[0.06] hover:text-zinc-600 dark:hover:text-zinc-400";
         __el21.setAttribute("type", "button");
         __el21.setAttribute("tabindex", "-1");
         __el21.setAttribute("aria-hidden", "true");
@@ -1513,7 +1513,7 @@ export function Combobox(__props = {}) {
     __el14.appendChild(__show15);
     const __show23 = __rt.when(() => open.get(), () => {
       const __el24 = document.createElement("div");
-      __rt.effect(() => __rt.attr(__el24, "class", (field.get() ? "absolute top-full left-0 mt-2 w-full overflow-hidden rounded-xl bg-white/95 ring-1 ring-zinc-950/[0.08] backdrop-blur-xl forced-colors:border shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] starting:-translate-y-1 starting:scale-95 starting:opacity-0 origin-top motion-reduce:transition-none" : "")));
+      __rt.effect(() => __rt.attr(__el24, "class", (field.get() ? "absolute top-full left-0 mt-2 w-full overflow-hidden rounded-xl bg-white/95 dark:bg-zinc-900/95 ring-1 ring-zinc-950/[0.08] dark:ring-white/[0.11] backdrop-blur-xl forced-colors:border shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] starting:-translate-y-1 starting:scale-95 starting:opacity-0 origin-top motion-reduce:transition-none" : "")));
       const __show25 = __rt.when(() => __rt.truthy(matches.get()), () => {
         const __el26 = document.createElement("ul");
         __el26.className = "flex max-h-64 flex-col gap-px overflow-y-auto p-1.5";
@@ -1523,7 +1523,7 @@ export function Combobox(__props = {}) {
         __rt.effect(() => __rt.attr(__el26, "aria-label", (label() ? null : placeholder())));
         const __list27 = __rt.each(() => __rt.pyEnumerate(matches.get()), ([i, option]) => option, (__item1) => {
           const __el28 = document.createElement("li");
-          __rt.effect(() => __rt.attr(__el28, "class", ("flex h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-sm transition-colors duration-75 select-none forced-colors:forced-color-adjust-none " + __rt.str((__rt.eq(__item1.get().at(0), active.get()) ? "bg-zinc-100 text-zinc-950 forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]" : "text-zinc-700 forced-colors:text-[color:CanvasText]")))));
+          __rt.effect(() => __rt.attr(__el28, "class", ("flex h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-sm transition-colors duration-75 select-none forced-colors:forced-color-adjust-none " + __rt.str((__rt.eq(__item1.get().at(0), active.get()) ? "bg-zinc-100 dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]" : "text-zinc-700 dark:text-zinc-300 forced-colors:text-[color:CanvasText]")))));
           __rt.effect(() => __rt.attr(__el28, "id", (__rt.str(combo) + "-option-" + __rt.str(__item1.get().at(0)))));
           __el28.setAttribute("role", "option");
           __rt.effect(() => __rt.attr(__el28, "aria-selected", (__rt.eq(__item1.get().at(1), value()) ? "true" : "false")));
@@ -1548,7 +1548,7 @@ export function Combobox(__props = {}) {
       __el24.appendChild(__show25);
       const __show33 = __rt.when(() => (!__rt.truthy(matches.get())), () => {
         const __el34 = document.createElement("p");
-        __el34.className = "px-4 py-6 text-center text-sm text-zinc-500";
+        __el34.className = "px-4 py-6 text-center text-sm text-zinc-500 dark:text-zinc-400";
         __el34.setAttribute("role", "status");
         const __txt35 = document.createTextNode("");
         __rt.effect(() => { __txt35.data = __rt.str(empty()); });
@@ -1581,11 +1581,11 @@ export function Tabs(__props = {}) {
   const __el1 = document.createElement("div");
   __el1.className = "flex flex-col gap-4";
   const __el2 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(((variant() === "underline") ? "flex gap-2 border-b border-zinc-950/10" : "inline-flex w-fit gap-1 rounded-xl bg-zinc-950/[0.04] p-1 ring-1 ring-inset ring-zinc-950/[0.04]"), className())));
+  __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(((variant() === "underline") ? "flex gap-2 border-b border-zinc-950/10 dark:border-white/[0.14]" : "inline-flex w-fit gap-1 rounded-xl bg-zinc-950/[0.04] dark:bg-white/5 p-1 ring-1 ring-inset ring-zinc-950/[0.04] dark:ring-white/10"), className())));
   __el2.setAttribute("role", "tablist");
   const __list3 = __rt.each(() => __rt.pyEnumerate(tabs()), ([i, tab]) => tab, (__item1) => {
     const __el4 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el4, "class", ("relative cursor-pointer text-sm font-medium transition duration-150 select-none motion-reduce:transition-none " + __rt.str(ACCENT_RING) + " " + __rt.str(((variant() === "underline") ? ("mb-[-1px] rounded-t-md px-3 pt-1.5 pb-3 after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:transition " + __rt.str((__rt.eq(__item1.get().at(1), selected()) ? "text-zinc-950 after:bg-accent forced-colors:after:forced-color-adjust-none forced-colors:after:h-1 forced-colors:after:bg-[color:CanvasText]" : "text-zinc-600 after:bg-transparent hover:text-zinc-800 hover:after:bg-zinc-300"))) : ("rounded-lg px-3.5 py-1.5 " + __rt.str((__rt.eq(__item1.get().at(1), selected()) ? "bg-white text-zinc-950 ring-1 ring-zinc-950/[0.06] forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas] shadow-[0_1px_2px_rgb(24_24_27/0.08),0_2px_6px_-2px_rgb(24_24_27/0.06)]" : "text-zinc-600 hover:bg-white/60 hover:text-zinc-900"))))))));
+    __rt.effect(() => __rt.attr(__el4, "class", ("relative cursor-pointer text-sm font-medium transition duration-150 select-none motion-reduce:transition-none " + __rt.str(ACCENT_RING) + " " + __rt.str(((variant() === "underline") ? ("mb-[-1px] rounded-t-md px-3 pt-1.5 pb-3 after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:transition " + __rt.str((__rt.eq(__item1.get().at(1), selected()) ? "text-zinc-950 dark:text-zinc-50 after:bg-accent forced-colors:after:forced-color-adjust-none forced-colors:after:h-1 forced-colors:after:bg-[color:CanvasText]" : "text-zinc-600 dark:text-zinc-400 after:bg-transparent hover:text-zinc-800 dark:hover:text-zinc-200 hover:after:bg-zinc-300 dark:hover:after:bg-zinc-600"))) : ("rounded-lg px-3.5 py-1.5 " + __rt.str((__rt.eq(__item1.get().at(1), selected()) ? "bg-white dark:bg-zinc-900 text-zinc-950 dark:text-zinc-50 ring-1 ring-zinc-950/[0.06] dark:ring-white/10 forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas] shadow-[0_1px_2px_rgb(24_24_27/0.08),0_2px_6px_-2px_rgb(24_24_27/0.06)]" : "text-zinc-600 dark:text-zinc-400 hover:bg-white/60 dark:hover:bg-zinc-900/60 hover:text-zinc-900 dark:hover:text-zinc-100"))))))));
     __rt.effect(() => __rt.attr(__el4, "id", (__rt.str(row) + "-" + __rt.str(__item1.get().at(0)))));
     __el4.setAttribute("role", "tab");
     __rt.effect(() => __rt.attr(__el4, "aria-selected", (__rt.eq(__item1.get().at(1), selected()) ? "true" : "false")));
@@ -1623,26 +1623,26 @@ export function Alert(__props = {}) {
   const className = __props.className ?? (() => "");
 
   const __el1 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("relative flex gap-3.5 overflow-hidden rounded-xl bg-white p-4 text-sm ring-1 shadow-[0_1px_2px_rgb(24_24_27/0.04)] forced-colors:border " + __rt.str(((tone() === "success") ? "bg-linear-to-r from-emerald-50 via-white to-white ring-emerald-600/15" : ((tone() === "warning") ? "bg-linear-to-r from-amber-50 via-white to-white ring-amber-600/20" : ((tone() === "error") ? "bg-linear-to-r from-red-50 via-white to-white ring-red-600/15" : "bg-linear-to-r from-sky-50 via-white to-white ring-sky-600/15"))))), className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("relative flex gap-3.5 overflow-hidden rounded-xl bg-white dark:bg-zinc-900 p-4 text-sm ring-1 shadow-[0_1px_2px_rgb(24_24_27/0.04)] forced-colors:border " + __rt.str(((tone() === "success") ? "bg-linear-to-r from-emerald-50 dark:from-emerald-500/10 via-white dark:via-zinc-900 to-white dark:to-zinc-900 ring-emerald-600/15 dark:ring-emerald-400/25" : ((tone() === "warning") ? "bg-linear-to-r from-amber-50 dark:from-amber-500/10 via-white dark:via-zinc-900 to-white dark:to-zinc-900 ring-amber-600/20 dark:ring-amber-400/30" : ((tone() === "error") ? "bg-linear-to-r from-red-50 dark:from-red-500/10 via-white dark:via-zinc-900 to-white dark:to-zinc-900 ring-red-600/15 dark:ring-red-400/25" : "bg-linear-to-r from-sky-50 dark:from-sky-500/10 via-white dark:via-zinc-900 to-white dark:to-zinc-900 ring-sky-600/15 dark:ring-sky-400/25"))))), className())));
   __rt.effect(() => __rt.attr(__el1, "role", (((tone() === "error") || (tone() === "warning")) ? "alert" : "status")));
   const __el2 = document.createElement("span");
   __rt.effect(() => __rt.attr(__el2, "class", ("absolute inset-y-0 left-0 w-1 " + __rt.str(((tone() === "success") ? "bg-emerald-500" : ((tone() === "warning") ? "bg-amber-500" : ((tone() === "error") ? "bg-red-500" : "bg-sky-500")))))));
   __el1.appendChild(__el2);
   const __el3 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el3, "class", ("flex size-8 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset " + __rt.str(((tone() === "success") ? "bg-emerald-100 text-emerald-600 ring-emerald-600/15" : ((tone() === "warning") ? "bg-amber-100 text-amber-600 ring-amber-600/20" : ((tone() === "error") ? "bg-red-100 text-red-600 ring-red-600/15" : "bg-sky-100 text-sky-600 ring-sky-600/15")))))));
+  __rt.effect(() => __rt.attr(__el3, "class", ("flex size-8 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset " + __rt.str(((tone() === "success") ? "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 ring-emerald-600/15 dark:ring-emerald-400/25" : ((tone() === "warning") ? "bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 ring-amber-600/20 dark:ring-amber-400/30" : ((tone() === "error") ? "bg-red-100 dark:bg-red-500/15 text-red-600 dark:text-red-400 ring-red-600/15 dark:ring-red-400/25" : "bg-sky-100 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 ring-sky-600/15 dark:ring-sky-400/25")))))));
   const __c4 = Icon({ name: () => (((tone() === "success") || (tone() === "warning") || (tone() === "error")) ? tone() : "info") });
   __el3.appendChild(__c4);
   __el1.appendChild(__el3);
   const __el5 = document.createElement("div");
   __rt.attr(__el5, "class", ("flex flex-col gap-1 pt-1" + __rt.str((__rt.truthy(on_close) ? " pr-8" : ""))));
   const __el6 = document.createElement("span");
-  __el6.className = "font-semibold text-zinc-950";
+  __el6.className = "font-semibold text-zinc-950 dark:text-zinc-50";
   const __txt7 = document.createTextNode("");
   __rt.effect(() => { __txt7.data = __rt.str(title()); });
   __el6.appendChild(__txt7);
   __el5.appendChild(__el6);
   const __el8 = document.createElement("div");
-  __el8.className = "text-zinc-600";
+  __el8.className = "text-zinc-600 dark:text-zinc-400";
   const __slot9 = content ? content() : document.createDocumentFragment();
   __el8.appendChild(__slot9);
   const __slot10 = children ? children() : document.createDocumentFragment();
@@ -1651,7 +1651,7 @@ export function Alert(__props = {}) {
   __el1.appendChild(__el5);
   const __show11 = __rt.when(() => __rt.truthy(on_close), () => {
     const __el12 = document.createElement("button");
-    __rt.attr(__el12, "class", ("absolute top-3 right-3 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:text-zinc-700 " + __rt.str(ACCENT_RING)));
+    __rt.attr(__el12, "class", ("absolute top-3 right-3 cursor-pointer rounded-md p-1 text-zinc-500 dark:text-zinc-400 transition hover:text-zinc-700 dark:hover:text-zinc-300 " + __rt.str(ACCENT_RING)));
     __el12.setAttribute("type", "button");
     __el12.setAttribute("aria-label", "Dismiss");
     __el12.addEventListener("click", () => { if (on_close) on_close(); });
@@ -1748,7 +1748,7 @@ export function Tooltip(__props = {}) {
   const __slot3 = children ? children() : document.createDocumentFragment();
   __el1.appendChild(__slot3);
   const __el4 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el4, "class", __rt.mergeClasses(("pointer-events-none absolute z-50 hidden invisible w-max max-w-64 items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs/5 font-medium opacity-0 transition-[opacity,translate,scale,visibility,display] transition-discrete duration-150 ease-out scale-95 starting:invisible! starting:opacity-0! starting:scale-95! motion-reduce:transition-none forced-colors:border before:absolute before:-inset-2 before:content-[''] " + __rt.str(__rt.pyAt(_PLACE, side())) + " " + __rt.str(__rt.pyAt(_FROM, side())) + __rt.str((dismissed.get() ? " " : " group-hover/tip:pointer-events-auto group-hover/tip:flex group-hover/tip:visible group-hover/tip:opacity-100 group-hover/tip:scale-100 group-hover/tip:delay-300 group-has-[:focus-visible]/tip:flex group-has-[:focus-visible]/tip:visible group-has-[:focus-visible]/tip:opacity-100 group-has-[:focus-visible]/tip:scale-100 ")) + __rt.str((dark.get() ? "bg-zinc-900 text-white shadow-lg shadow-zinc-950/20" : "bg-white text-zinc-700 ring-1 ring-zinc-950/10 shadow-lg shadow-zinc-950/10"))), className())));
+  __rt.effect(() => __rt.attr(__el4, "class", __rt.mergeClasses(("pointer-events-none absolute z-50 hidden invisible w-max max-w-64 items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs/5 font-medium opacity-0 transition-[opacity,translate,scale,visibility,display] transition-discrete duration-150 ease-out scale-95 starting:invisible! starting:opacity-0! starting:scale-95! motion-reduce:transition-none forced-colors:border before:absolute before:-inset-2 before:content-[''] " + __rt.str(__rt.pyAt(_PLACE, side())) + " " + __rt.str(__rt.pyAt(_FROM, side())) + __rt.str((dismissed.get() ? " " : " group-hover/tip:pointer-events-auto group-hover/tip:flex group-hover/tip:visible group-hover/tip:opacity-100 group-hover/tip:scale-100 group-hover/tip:delay-300 group-has-[:focus-visible]/tip:flex group-has-[:focus-visible]/tip:visible group-has-[:focus-visible]/tip:opacity-100 group-has-[:focus-visible]/tip:scale-100 ")) + __rt.str((dark.get() ? "bg-zinc-900 dark:bg-zinc-800 text-white shadow-lg shadow-zinc-950/20 dark:shadow-black/40" : "bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-950/10 dark:ring-white/[0.14] shadow-lg shadow-zinc-950/10 dark:shadow-black/20"))), className())));
   __el4.setAttribute("role", "tooltip");
   const __el5 = document.createElement("span");
   const __txt6 = document.createTextNode("");
@@ -1757,7 +1757,7 @@ export function Tooltip(__props = {}) {
   __el4.appendChild(__el5);
   const __show7 = __rt.when(() => shortcut(), () => {
     const __el8 = document.createElement("kbd");
-    __rt.effect(() => __rt.attr(__el8, "class", ("rounded-md px-1.5 font-sans text-[11px] tracking-wide " + __rt.str((dark.get() ? "bg-white/10 text-zinc-300" : "bg-zinc-100 text-zinc-600")))));
+    __rt.effect(() => __rt.attr(__el8, "class", ("rounded-md px-1.5 font-sans text-[11px] tracking-wide " + __rt.str((dark.get() ? "bg-white/10 text-zinc-300" : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400")))));
     __el8.setAttribute("aria-hidden", "true");
     const __txt9 = document.createTextNode("");
     __rt.effect(() => { __txt9.data = __rt.str(shortcut()); });
@@ -1766,9 +1766,26 @@ export function Tooltip(__props = {}) {
   }, null);
   __el4.appendChild(__show7);
   const __el10 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el10, "class", ("absolute size-2 rotate-45 " + __rt.str(__rt.pyAt(_ARROW, side())) + __rt.str((dark.get() ? " border-transparent bg-zinc-900" : " border-zinc-950/10 bg-white")))));
+  __rt.effect(() => __rt.attr(__el10, "class", ("absolute size-2 rotate-45 " + __rt.str(__rt.pyAt(_ARROW, side())) + __rt.str((dark.get() ? " border-transparent bg-zinc-900 dark:bg-zinc-800" : " border-zinc-950/10 dark:border-white/[0.14] bg-white dark:bg-zinc-900")))));
   __el4.appendChild(__el10);
   __el1.appendChild(__el4);
+  return __el1;
+}
+
+export function ThemeToggle(__props = {}) {
+  const className = __props.className ?? (() => "");
+
+  const dark = __rt.computed(() => (__rt.theme() === "dark"));
+
+  const __el1 = document.createElement("button");
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg text-zinc-600 transition hover:bg-zinc-950/5 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-50 motion-reduce:transition-none " + __rt.str(ACCENT_RING)), className())));
+  __el1.setAttribute("type", "button");
+  __el1.setAttribute("aria-label", "Dark theme");
+  __rt.effect(() => __rt.attr(__el1, "aria-pressed", (dark.get() ? "true" : "false")));
+  __rt.effect(() => __rt.attr(__el1, "title", (dark.get() ? "Switch to light" : "Switch to dark")));
+  __el1.addEventListener("click", () => __rt.setTheme((dark.get() ? "light" : "dark")));
+  const __c2 = Icon({ name: () => (dark.get() ? "sun" : "moon") });
+  __el1.appendChild(__c2);
   return __el1;
 }
 
@@ -1840,13 +1857,13 @@ export function Dialog(__props = {}) {
   __rt.effect(() => __rt.attr(__el1, "aria-describedby", (description() ? (__rt.str(window$) + "-description") : null)));
   __el1.addEventListener("close", () => { if (on_close) on_close(); });
   const __el2 = document.createElement("div");
-  __el2.className = "fixed inset-0 bg-zinc-950/40 backdrop-blur-sm transition-opacity duration-200 starting:opacity-0 motion-reduce:transition-none";
+  __el2.className = "fixed inset-0 bg-zinc-950/40 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-200 starting:opacity-0 motion-reduce:transition-none";
   __el2.addEventListener("click", () => { if (on_close) on_close(); });
   __el1.appendChild(__el2);
   const __el3 = document.createElement("div");
   __el3.className = "pointer-events-none relative flex min-h-full items-center justify-center p-4";
   const __el4 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el4, "class", __rt.mergeClasses(("pointer-events-auto relative flex w-full flex-col gap-6 rounded-2xl bg-white p-6 focus:outline-none ring-1 ring-zinc-950/10 shadow-[0_24px_64px_-16px_rgb(24_24_27/0.4)] forced-colors:border transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] starting:translate-y-3 starting:scale-95 starting:opacity-0 motion-reduce:transition-none " + __rt.str(((size() === "sm") ? "max-w-sm" : ((size() === "lg") ? "max-w-2xl" : "max-w-md")))), className())));
+  __rt.effect(() => __rt.attr(__el4, "class", __rt.mergeClasses(("pointer-events-auto relative flex w-full flex-col gap-6 rounded-2xl bg-white dark:bg-zinc-900 p-6 focus:outline-none ring-1 ring-zinc-950/10 dark:ring-white/[0.14] shadow-[0_24px_64px_-16px_rgb(24_24_27/0.4)] forced-colors:border transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] starting:translate-y-3 starting:scale-95 starting:opacity-0 motion-reduce:transition-none " + __rt.str(((size() === "sm") ? "max-w-sm" : ((size() === "lg") ? "max-w-2xl" : "max-w-md")))), className())));
   __el4.setAttribute("tabindex", "-1");
   __el4.setAttribute("autofocus", "");
   __rt.focusSoon(__el4);
@@ -1854,7 +1871,7 @@ export function Dialog(__props = {}) {
   __el5.className = "flex items-start gap-4 pr-8";
   const __show6 = __rt.when(() => icon(), () => {
     const __el7 = document.createElement("span");
-    __rt.effect(() => __rt.attr(__el7, "class", ("flex size-10 shrink-0 items-center justify-center rounded-full ring-8 " + __rt.str(((tone() === "danger") ? "bg-red-100 text-red-600 ring-red-50" : "bg-accent-soft text-accent-ink ring-accent/5")))));
+    __rt.effect(() => __rt.attr(__el7, "class", ("flex size-10 shrink-0 items-center justify-center rounded-full ring-8 " + __rt.str(((tone() === "danger") ? "bg-red-100 dark:bg-red-500/15 text-red-600 dark:text-red-400 ring-red-50 dark:ring-red-500/10" : "bg-accent-soft text-accent-ink ring-accent/5")))));
     const __c8 = Icon({ name: () => icon(), size: () => "lg" });
     __el7.appendChild(__c8);
     return __el7;
@@ -1863,7 +1880,7 @@ export function Dialog(__props = {}) {
   const __el9 = document.createElement("div");
   __rt.effect(() => __rt.attr(__el9, "class", ("flex flex-col gap-1.5 " + __rt.str((icon() ? "pt-1" : "")))));
   const __el10 = document.createElement("h2");
-  __el10.className = "text-lg font-semibold tracking-tight text-zinc-950";
+  __el10.className = "text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50";
   __rt.attr(__el10, "id", (__rt.str(window$) + "-title"));
   const __txt11 = document.createTextNode("");
   __rt.effect(() => { __txt11.data = __rt.str(title()); });
@@ -1871,7 +1888,7 @@ export function Dialog(__props = {}) {
   __el9.appendChild(__el10);
   const __show12 = __rt.when(() => description(), () => {
     const __el13 = document.createElement("p");
-    __el13.className = "text-sm/6 text-zinc-500";
+    __el13.className = "text-sm/6 text-zinc-500 dark:text-zinc-400";
     __rt.attr(__el13, "id", (__rt.str(window$) + "-description"));
     const __txt14 = document.createTextNode("");
     __rt.effect(() => { __txt14.data = __rt.str(description()); });
@@ -1882,7 +1899,7 @@ export function Dialog(__props = {}) {
   __el5.appendChild(__el9);
   __el4.appendChild(__el5);
   const __el15 = document.createElement("button");
-  __rt.attr(__el15, "class", ("absolute top-4 right-4 cursor-pointer rounded-lg p-1.5 text-zinc-500 transition hover:rotate-90 hover:bg-zinc-950/5 hover:text-zinc-700 motion-reduce:hover:rotate-0 " + __rt.str(ACCENT_RING)));
+  __rt.attr(__el15, "class", ("absolute top-4 right-4 cursor-pointer rounded-lg p-1.5 text-zinc-500 dark:text-zinc-400 transition hover:rotate-90 hover:bg-zinc-950/5 dark:hover:bg-white/[0.06] hover:text-zinc-700 dark:hover:text-zinc-300 motion-reduce:hover:rotate-0 " + __rt.str(ACCENT_RING)));
   __el15.setAttribute("type", "button");
   __el15.setAttribute("aria-label", "Close");
   __el15.addEventListener("click", () => { if (on_close) on_close(); });
@@ -1890,7 +1907,7 @@ export function Dialog(__props = {}) {
   __el15.appendChild(__c16);
   __el4.appendChild(__el15);
   const __el17 = document.createElement("div");
-  __el17.className = "text-sm text-zinc-700";
+  __el17.className = "text-sm text-zinc-700 dark:text-zinc-300";
   const __slot18 = content ? content() : document.createDocumentFragment();
   __el17.appendChild(__slot18);
   const __slot19 = children ? children() : document.createDocumentFragment();
@@ -1932,7 +1949,7 @@ export function DatePicker(__props = {}) {
   __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("relative flex w-fit flex-col gap-1.5", className())));
   const __show2 = __rt.when(() => label(), () => {
     const __el3 = document.createElement("span");
-    __el3.className = "text-sm font-medium text-zinc-800";
+    __el3.className = "text-sm font-medium text-zinc-800 dark:text-zinc-200";
     __rt.attr(__el3, "id", (__rt.str(calendar) + "-label"));
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(label()); });
@@ -1942,7 +1959,7 @@ export function DatePicker(__props = {}) {
   __el1.appendChild(__show2);
   const __show5 = __rt.when(() => popover.get(), () => {
     const __el6 = document.createElement("button");
-    __rt.attr(__el6, "class", ("flex h-10 w-64 items-center gap-2.5 rounded-lg bg-white px-3 text-left text-sm shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-zinc-950/12 ring-inset transition hover:ring-zinc-950/20 forced-colors:border " + __rt.str(ACCENT_RING)));
+    __rt.attr(__el6, "class", ("flex h-10 w-64 items-center gap-2.5 rounded-lg bg-white dark:bg-zinc-900 px-3 text-left text-sm shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-zinc-950/12 dark:ring-white/[0.17] ring-inset transition hover:ring-zinc-950/20 dark:hover:ring-white/[0.28] forced-colors:border " + __rt.str(ACCENT_RING)));
     __rt.attr(__el6, "id", (__rt.str(calendar) + "-trigger"));
     __el6.setAttribute("type", "button");
     __el6.setAttribute("aria-haspopup", "dialog");
@@ -1950,12 +1967,12 @@ export function DatePicker(__props = {}) {
     __rt.effect(() => __rt.attr(__el6, "aria-labelledby", (label() ? (__rt.str(calendar) + "-label " + __rt.str(calendar) + "-trigger") : null)));
     __el6.addEventListener("click", () => (set_month((__rt.str(__rt.pySlice(start.get(), null, 8, null)) + "01")), set_focused(start.get()), set_open((!open.get())), __rt.focus((__rt.str(calendar) + "-" + __rt.str(start.get())))));
     const __el7 = document.createElement("span");
-    __el7.className = "text-zinc-400";
+    __el7.className = "text-zinc-400 dark:text-zinc-500";
     const __c8 = Icon({ name: () => "calendar", size: () => "sm" });
     __el7.appendChild(__c8);
     __el6.appendChild(__el7);
     const __el9 = document.createElement("span");
-    __rt.effect(() => __rt.attr(__el9, "class", (value() ? "text-zinc-950" : "text-zinc-500")));
+    __rt.effect(() => __rt.attr(__el9, "class", (value() ? "text-zinc-950 dark:text-zinc-50" : "text-zinc-500 dark:text-zinc-400")));
     const __show10 = __rt.when(() => value(), () => {
       const __txt11 = document.createTextNode("");
       __rt.effect(() => { __txt11.data = __rt.str(_calendar_short(value())); });
@@ -1979,13 +1996,13 @@ export function DatePicker(__props = {}) {
   __el1.appendChild(__show13);
   const __show15 = __rt.when(() => (open.get() || (!popover.get())), () => {
     const __el16 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el16, "class", ("flex w-fit flex-col gap-3 rounded-2xl p-3 forced-colors:border " + __rt.str((popover.get() ? "absolute top-full left-0 z-50 mt-2 bg-white/95 ring-1 ring-zinc-950/[0.08] backdrop-blur-xl shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] starting:-translate-y-1 starting:scale-95 starting:opacity-0 origin-top-left motion-reduce:transition-none" : SURFACE)))));
+    __rt.effect(() => __rt.attr(__el16, "class", ("flex w-fit flex-col gap-3 rounded-2xl p-3 forced-colors:border " + __rt.str((popover.get() ? "absolute top-full left-0 z-50 mt-2 bg-white/95 dark:bg-zinc-900/95 ring-1 ring-zinc-950/[0.08] dark:ring-white/[0.11] backdrop-blur-xl shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] starting:-translate-y-1 starting:scale-95 starting:opacity-0 origin-top-left motion-reduce:transition-none" : SURFACE)))));
     __rt.effect(() => __rt.attr(__el16, "role", (popover.get() ? "dialog" : "group")));
     __rt.effect(() => __rt.attr(__el16, "aria-label", ("Choose " + __rt.str((label() ? __rt.pyLower(label()) : "a date")))));
     const __el17 = document.createElement("div");
     __el17.className = "flex items-center justify-between gap-2 px-1";
     const __el18 = document.createElement("button");
-    __rt.attr(__el18, "class", ("grid size-8 place-items-center rounded-lg text-zinc-500 transition hover:bg-zinc-950/5 hover:text-zinc-900 " + __rt.str(ACCENT_RING)));
+    __rt.attr(__el18, "class", ("grid size-8 place-items-center rounded-lg text-zinc-500 dark:text-zinc-400 transition hover:bg-zinc-950/5 dark:hover:bg-white/[0.06] hover:text-zinc-900 dark:hover:text-zinc-100 " + __rt.str(ACCENT_RING)));
     __el18.setAttribute("type", "button");
     __el18.setAttribute("aria-label", "Previous month");
     __el18.addEventListener("click", () => set_month(_calendar_move_months(month.get(), -1)));
@@ -1993,7 +2010,7 @@ export function DatePicker(__props = {}) {
     __el18.appendChild(__c19);
     __el17.appendChild(__el18);
     const __el20 = document.createElement("span");
-    __el20.className = "text-sm font-semibold text-zinc-950";
+    __el20.className = "text-sm font-semibold text-zinc-950 dark:text-zinc-50";
     __rt.attr(__el20, "id", (__rt.str(calendar) + "-title"));
     __el20.setAttribute("aria-live", "polite");
     const __txt21 = document.createTextNode("");
@@ -2001,7 +2018,7 @@ export function DatePicker(__props = {}) {
     __el20.appendChild(__txt21);
     __el17.appendChild(__el20);
     const __el22 = document.createElement("button");
-    __rt.attr(__el22, "class", ("grid size-8 place-items-center rounded-lg text-zinc-500 transition hover:bg-zinc-950/5 hover:text-zinc-900 " + __rt.str(ACCENT_RING)));
+    __rt.attr(__el22, "class", ("grid size-8 place-items-center rounded-lg text-zinc-500 dark:text-zinc-400 transition hover:bg-zinc-950/5 dark:hover:bg-white/[0.06] hover:text-zinc-900 dark:hover:text-zinc-100 " + __rt.str(ACCENT_RING)));
     __el22.setAttribute("type", "button");
     __el22.setAttribute("aria-label", "Next month");
     __el22.addEventListener("click", () => set_month(_calendar_move_months(month.get(), 1)));
@@ -2018,7 +2035,7 @@ export function DatePicker(__props = {}) {
     __el25.setAttribute("role", "row");
     const __list26 = __rt.each(() => names.get(), null, (name) => {
       const __el27 = document.createElement("div");
-      __el27.className = "grid h-8 place-items-center text-[11px] font-medium text-zinc-500";
+      __el27.className = "grid h-8 place-items-center text-[11px] font-medium text-zinc-500 dark:text-zinc-400";
       __el27.setAttribute("role", "columnheader");
       __rt.effect(() => __rt.attr(__el27, "aria-label", name.get()));
       const __el28 = document.createElement("span");
@@ -2036,7 +2053,7 @@ export function DatePicker(__props = {}) {
       __el31.setAttribute("role", "row");
       const __list32 = __rt.each(() => __rt.pySlice(days.get(), __rt.pyMul(row.get(), 7), (__rt.pyMul(row.get(), 7) + 7), null), (day) => day, (day) => {
         const __el33 = document.createElement("div");
-        __rt.effect(() => __rt.attr(__el33, "class", ("relative grid size-9 place-items-center rounded-lg max-[22rem]:size-8 text-sm tabular-nums transition duration-100 select-none motion-reduce:transition-none " + __rt.str(ACCENT_RING) + __rt.str((((min() && (day.get() < min())) || (max() && (day.get() > max()))) ? " cursor-not-allowed text-zinc-300 line-through" : (__rt.eq(day.get(), value()) ? " cursor-pointer bg-accent bg-linear-to-b from-white/15 to-transparent font-semibold text-accent-contrast shadow-sm shadow-accent/30 forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]" : (" cursor-pointer hover:bg-zinc-950/5 " + __rt.str((__rt.eq(__rt.pySlice(day.get(), null, 7, null), __rt.pySlice(month.get(), null, 7, null)) ? "text-zinc-950" : "text-zinc-500")) + __rt.str((__rt.eq(day.get(), today.get()) ? " font-semibold" : "")))))))));
+        __rt.effect(() => __rt.attr(__el33, "class", ("relative grid size-9 place-items-center rounded-lg max-[22rem]:size-8 text-sm tabular-nums transition duration-100 select-none motion-reduce:transition-none " + __rt.str(ACCENT_RING) + __rt.str((((min() && (day.get() < min())) || (max() && (day.get() > max()))) ? " cursor-not-allowed text-zinc-300 line-through" : (__rt.eq(day.get(), value()) ? " cursor-pointer bg-accent bg-linear-to-b from-white/15 to-transparent font-semibold text-accent-contrast shadow-sm shadow-accent/30 forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]" : (" cursor-pointer hover:bg-zinc-950/5 dark:hover:bg-white/[0.06] " + __rt.str((__rt.eq(__rt.pySlice(day.get(), null, 7, null), __rt.pySlice(month.get(), null, 7, null)) ? "text-zinc-950 dark:text-zinc-50" : "text-zinc-500 dark:text-zinc-400")) + __rt.str((__rt.eq(day.get(), today.get()) ? " font-semibold" : "")))))))));
         __rt.effect(() => __rt.attr(__el33, "id", (__rt.str(calendar) + "-" + __rt.str(day.get()))));
         __el33.setAttribute("role", "gridcell");
         __rt.effect(() => __rt.attr(__el33, "tabindex", (__rt.eq(day.get(), reach.get()) ? "0" : "-1")));
@@ -2094,17 +2111,17 @@ export function Drawer(__props = {}) {
   __rt.effect(() => __rt.attr(__el1, "aria-describedby", (description() ? (__rt.str(panel) + "-description") : null)));
   __el1.addEventListener("close", () => { if (on_close) on_close(); });
   const __el2 = document.createElement("div");
-  __el2.className = "fixed inset-0 bg-zinc-950/40 backdrop-blur-[2px] transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none";
+  __el2.className = "fixed inset-0 bg-zinc-950/40 dark:bg-black/60 backdrop-blur-[2px] transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none";
   __el2.addEventListener("click", () => { if (on_close) on_close(); });
   __el1.appendChild(__el2);
   const __el3 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el3, "class", __rt.mergeClasses(("fixed flex flex-col overflow-hidden bg-white focus:outline-none transition-transform duration-500 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none forced-colors:border " + __rt.str((floating.get() ? __rt.pyAt(_FLOATING, side()) : __rt.pyAt(_PANEL, side()))) + " " + __rt.str(__rt.pyAt(_SLIDE_FROM, side())) + " " + __rt.str((((side() === "bottom") && (!floating.get())) ? "" : __rt.pyAt(_WIDTH, size()))) + __rt.str((floating.get() ? " ring-1 ring-zinc-950/10 shadow-[0_24px_64px_-16px_rgb(24_24_27/0.45)]" : " border-zinc-950/10 shadow-[0_0_64px_-16px_rgb(24_24_27/0.4)]"))), className())));
+  __rt.effect(() => __rt.attr(__el3, "class", __rt.mergeClasses(("fixed flex flex-col overflow-hidden bg-white dark:bg-zinc-900 focus:outline-none transition-transform duration-500 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none forced-colors:border " + __rt.str((floating.get() ? __rt.pyAt(_FLOATING, side()) : __rt.pyAt(_PANEL, side()))) + " " + __rt.str(__rt.pyAt(_SLIDE_FROM, side())) + " " + __rt.str((((side() === "bottom") && (!floating.get())) ? "" : __rt.pyAt(_WIDTH, size()))) + __rt.str((floating.get() ? " ring-1 ring-zinc-950/10 dark:ring-white/[0.14] shadow-[0_24px_64px_-16px_rgb(24_24_27/0.45)]" : " border-zinc-950/10 dark:border-white/[0.14] shadow-[0_0_64px_-16px_rgb(24_24_27/0.4)]"))), className())));
   __el3.setAttribute("tabindex", "-1");
   __el3.setAttribute("autofocus", "");
   __rt.focusSoon(__el3);
   const __show4 = __rt.when(() => (side() === "bottom"), () => {
     const __el5 = document.createElement("span");
-    __el5.className = "mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-zinc-950/10";
+    __el5.className = "mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-zinc-950/10 dark:bg-white/[0.12]";
     __el5.setAttribute("aria-hidden", "true");
     return __el5;
   }, null);
@@ -2114,7 +2131,7 @@ export function Drawer(__props = {}) {
   const __el7 = document.createElement("div");
   __el7.className = "flex flex-col gap-1";
   const __el8 = document.createElement("h2");
-  __el8.className = "text-lg font-semibold tracking-tight text-zinc-950";
+  __el8.className = "text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50";
   __rt.attr(__el8, "id", (__rt.str(panel) + "-title"));
   const __txt9 = document.createTextNode("");
   __rt.effect(() => { __txt9.data = __rt.str(title()); });
@@ -2122,7 +2139,7 @@ export function Drawer(__props = {}) {
   __el7.appendChild(__el8);
   const __show10 = __rt.when(() => description(), () => {
     const __el11 = document.createElement("p");
-    __el11.className = "text-sm/6 text-zinc-500";
+    __el11.className = "text-sm/6 text-zinc-500 dark:text-zinc-400";
     __rt.attr(__el11, "id", (__rt.str(panel) + "-description"));
     const __txt12 = document.createTextNode("");
     __rt.effect(() => { __txt12.data = __rt.str(description()); });
@@ -2132,7 +2149,7 @@ export function Drawer(__props = {}) {
   __el7.appendChild(__show10);
   __el6.appendChild(__el7);
   const __el13 = document.createElement("button");
-  __rt.attr(__el13, "class", ("-mt-1 -mr-2 shrink-0 cursor-pointer rounded-lg p-1.5 text-zinc-500 transition hover:rotate-90 hover:bg-zinc-950/5 hover:text-zinc-700 motion-reduce:hover:rotate-0 " + __rt.str(ACCENT_RING)));
+  __rt.attr(__el13, "class", ("-mt-1 -mr-2 shrink-0 cursor-pointer rounded-lg p-1.5 text-zinc-500 dark:text-zinc-400 transition hover:rotate-90 hover:bg-zinc-950/5 dark:hover:bg-white/[0.06] hover:text-zinc-700 dark:hover:text-zinc-300 motion-reduce:hover:rotate-0 " + __rt.str(ACCENT_RING)));
   __el13.setAttribute("type", "button");
   __el13.setAttribute("aria-label", "Close");
   __el13.addEventListener("click", () => { if (on_close) on_close(); });
@@ -2141,7 +2158,7 @@ export function Drawer(__props = {}) {
   __el6.appendChild(__el13);
   __el3.appendChild(__el6);
   const __el15 = document.createElement("div");
-  __el15.className = "flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pb-6 text-sm text-zinc-700 has-[>[data-drawer-footer]]:pb-0";
+  __el15.className = "flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pb-6 text-sm text-zinc-700 dark:text-zinc-300 has-[>[data-drawer-footer]]:pb-0";
   const __slot16 = content ? content() : document.createDocumentFragment();
   __el15.appendChild(__slot16);
   const __slot17 = children ? children() : document.createDocumentFragment();
@@ -2157,7 +2174,7 @@ export function DrawerFooter(__props = {}) {
   const className = __props.className ?? (() => "");
 
   const __el1 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("sticky bottom-0 -mx-6 mt-auto flex items-center justify-end gap-2 border-t border-zinc-950/[0.06] bg-white/90 px-6 py-4 backdrop-blur-md", className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("sticky bottom-0 -mx-6 mt-auto flex items-center justify-end gap-2 border-t border-zinc-950/[0.06] dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 px-6 py-4 backdrop-blur-md", className())));
   __el1.setAttribute("data-drawer-footer", "");
   const __slot2 = content ? content() : document.createDocumentFragment();
   __el1.appendChild(__slot2);
@@ -2183,12 +2200,12 @@ export function Accordion(__props = {}) {
   __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("flex w-full flex-col " + __rt.str((cards.get() ? "gap-3" : ""))), className())));
   const __list2 = __rt.each(() => __rt.pyEnumerate(items()), null, (__item1) => {
     const __el3 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el3, "class", (cards.get() ? ("rounded-2xl " + __rt.str(SURFACE)) : "border-b border-zinc-950/[0.08] last:border-b-0")));
+    __rt.effect(() => __rt.attr(__el3, "class", (cards.get() ? ("rounded-2xl " + __rt.str(SURFACE)) : "border-b border-zinc-950/[0.08] dark:border-white/[0.11] last:border-b-0")));
     const __el4 = document.createElement("div");
     __el4.setAttribute("role", "heading");
     __rt.effect(() => __rt.attr(__el4, "aria-level", __rt.str(level())));
     const __el5 = document.createElement("button");
-    __rt.effect(() => __rt.attr(__el5, "class", ("group flex w-full items-center justify-between gap-4 text-left text-sm font-medium text-zinc-900 transition-colors " + __rt.str(ACCENT_RING) + __rt.str((cards.get() ? " rounded-2xl px-5 py-4 hover:bg-zinc-950/[0.02]" : " rounded-md py-4 hover:text-zinc-600")))));
+    __rt.effect(() => __rt.attr(__el5, "class", ("group flex w-full items-center justify-between gap-4 text-left text-sm font-medium text-zinc-900 dark:text-zinc-100 transition-colors " + __rt.str(ACCENT_RING) + __rt.str((cards.get() ? " rounded-2xl px-5 py-4 hover:bg-zinc-950/[0.02] dark:hover:bg-white/[0.03]" : " rounded-md py-4 hover:text-zinc-600 dark:hover:text-zinc-400")))));
     __rt.effect(() => __rt.attr(__el5, "id", (__rt.str(accordion) + "-" + __rt.str(__item1.get().at(0)))));
     __rt.effect(() => __rt.attr(__el5, "aria-expanded", (__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "true" : "false")));
     __rt.effect(() => __rt.attr(__el5, "aria-controls", (__rt.str(accordion) + "-" + __rt.str(__item1.get().at(0)) + "-panel")));
@@ -2199,7 +2216,7 @@ export function Accordion(__props = {}) {
     __el6.appendChild(__txt7);
     __el5.appendChild(__el6);
     const __el8 = document.createElement("span");
-    __rt.effect(() => __rt.attr(__el8, "class", ("grid size-6 shrink-0 place-items-center rounded-full text-zinc-500 transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none " + __rt.str((cards.get() ? ("bg-zinc-950/[0.04] group-hover:bg-zinc-950/[0.07] " + __rt.str((__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "rotate-45 bg-accent-soft text-accent-ink" : ""))) : (__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "rotate-180" : ""))))));
+    __rt.effect(() => __rt.attr(__el8, "class", ("grid size-6 shrink-0 place-items-center rounded-full text-zinc-500 dark:text-zinc-400 transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none " + __rt.str((cards.get() ? ("bg-zinc-950/[0.04] dark:bg-white/5 group-hover:bg-zinc-950/[0.07] dark:group-hover:bg-white/[0.09] " + __rt.str((__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "rotate-45 bg-accent-soft text-accent-ink" : ""))) : (__rt.contains(opened.get(), __rt.pyKey(__item1.get().at(1), "title")) ? "rotate-180" : ""))))));
     const __c9 = Icon({ name: () => (cards.get() ? "plus" : "chevron-down"), size: () => "sm" });
     __el8.appendChild(__c9);
     __el5.appendChild(__el8);
@@ -2213,7 +2230,7 @@ export function Accordion(__props = {}) {
     const __el11 = document.createElement("div");
     __el11.className = "overflow-hidden";
     const __el12 = document.createElement("p");
-    __rt.effect(() => __rt.attr(__el12, "class", ("pb-4 text-sm/6 whitespace-pre-line text-zinc-600 " + __rt.str((cards.get() ? "px-5 pb-5" : "pr-10")))));
+    __rt.effect(() => __rt.attr(__el12, "class", ("pb-4 text-sm/6 whitespace-pre-line text-zinc-600 dark:text-zinc-400 " + __rt.str((cards.get() ? "px-5 pb-5" : "pr-10")))));
     const __txt13 = document.createTextNode("");
     __rt.effect(() => { __txt13.data = __rt.str(__rt.pyKey(__item1.get().at(1), "content")); });
     __el12.appendChild(__txt13);
@@ -2254,7 +2271,7 @@ export function Menu(__props = {}) {
   __el1.appendChild(__show3);
   const __show5 = __rt.when(() => open.get(), () => {
     const __el6 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el6, "class", ("absolute top-full z-50 mt-2 flex min-w-56 flex-col gap-px rounded-xl bg-white/95 p-1.5 ring-1 ring-zinc-950/[0.08] backdrop-blur-xl forced-colors:border shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] focus:outline-none starting:-translate-y-1 starting:scale-95 starting:opacity-0 motion-reduce:transition-none " + __rt.str(((align() === "end") ? "right-0 origin-top-right" : "left-0 origin-top-left")))));
+    __rt.effect(() => __rt.attr(__el6, "class", ("absolute top-full z-50 mt-2 flex min-w-56 flex-col gap-px rounded-xl bg-white/95 dark:bg-zinc-900/95 p-1.5 ring-1 ring-zinc-950/[0.08] dark:ring-white/[0.11] backdrop-blur-xl forced-colors:border shadow-[0_2px_6px_rgb(24_24_27/0.05),0_16px_40px_-12px_rgb(24_24_27/0.25)] transition duration-200 ease-[cubic-bezier(.34,1.56,.64,1)] focus:outline-none starting:-translate-y-1 starting:scale-95 starting:opacity-0 motion-reduce:transition-none " + __rt.str(((align() === "end") ? "right-0 origin-top-right" : "left-0 origin-top-left")))));
     __el6.setAttribute("role", "menu");
     __el6.setAttribute("tabindex", "-1");
     __el6.setAttribute("autofocus", "");
@@ -2264,7 +2281,7 @@ export function Menu(__props = {}) {
     __el6.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); ((key === "ArrowDown") ? set_active(__rt.pyMod((active.get() + 1), __rt.len(items()))) : ((key === "ArrowUp") ? set_active(__rt.pyMod(__rt.pySub(active.get(), 1), __rt.len(items()))) : ((key === "Home") ? set_active(0) : ((key === "End") ? set_active(__rt.pySub(__rt.len(items()), 1)) : (((key === "Enter") || (key === " ")) ? (set_open(false), on_select(__rt.pyKey(__rt.pyAt(items(), active.get()), "label"))) : (((key === "Escape") || (key === "Tab")) ? set_open(false) : undefined)))))); });
     const __list7 = __rt.each(() => __rt.pyEnumerate(items()), ([i, item]) => __rt.pyKey(item, "label"), (__item1) => {
       const __el8 = document.createElement("button");
-      __rt.effect(() => __rt.attr(__el8, "class", ("flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-left text-sm transition-colors duration-75 focus:outline-none " + __rt.str((__rt.truthy(__rt.pyGet(__item1.get().at(1), "danger", false)) ? (__rt.eq(__item1.get().at(0), active.get()) ? "bg-red-50 text-red-700" : "text-red-600") : (__rt.eq(__item1.get().at(0), active.get()) ? "bg-zinc-100 text-zinc-950" : "text-zinc-700"))))));
+      __rt.effect(() => __rt.attr(__el8, "class", ("flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-left text-sm transition-colors duration-75 focus:outline-none " + __rt.str((__rt.truthy(__rt.pyGet(__item1.get().at(1), "danger", false)) ? (__rt.eq(__item1.get().at(0), active.get()) ? "bg-red-50 dark:bg-red-500/10 text-red-700 dark:text-red-300" : "text-red-600 dark:text-red-400") : (__rt.eq(__item1.get().at(0), active.get()) ? "bg-zinc-100 dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50" : "text-zinc-700 dark:text-zinc-300"))))));
       __rt.effect(() => __rt.attr(__el8, "id", (__rt.str(menu) + "-" + __rt.str(__item1.get().at(0)))));
       __el8.setAttribute("type", "button");
       __el8.setAttribute("role", "menuitem");
@@ -2274,7 +2291,7 @@ export function Menu(__props = {}) {
       __el8.addEventListener("mouseenter", () => set_active(__item1.get().at(0)));
       const __show9 = __rt.when(() => __rt.truthy(__rt.pyGet(__item1.get().at(1), "icon", "")), () => {
         const __el10 = document.createElement("span");
-        __rt.effect(() => __rt.attr(__el10, "class", ("transition-colors " + __rt.str((__rt.truthy(__rt.pyGet(__item1.get().at(1), "danger", false)) ? "opacity-80" : (__rt.eq(__item1.get().at(0), active.get()) ? "text-accent-ink" : "text-zinc-400"))))));
+        __rt.effect(() => __rt.attr(__el10, "class", ("transition-colors " + __rt.str((__rt.truthy(__rt.pyGet(__item1.get().at(1), "danger", false)) ? "opacity-80" : (__rt.eq(__item1.get().at(0), active.get()) ? "text-accent-ink" : "text-zinc-400 dark:text-zinc-500"))))));
         const __c11 = Icon({ name: () => __rt.pyGet(__item1.get().at(1), "icon", "") });
         __el10.appendChild(__c11);
         return __el10;
@@ -2288,7 +2305,7 @@ export function Menu(__props = {}) {
       __el8.appendChild(__el12);
       const __show14 = __rt.when(() => __rt.truthy(__rt.pyGet(__item1.get().at(1), "shortcut", "")), () => {
         const __el15 = document.createElement("kbd");
-        __el15.className = "min-w-5 rounded-md bg-white px-1.5 py-px text-center font-sans text-[11px] font-medium text-zinc-500 ring-1 ring-zinc-950/10 shadow-[0_1px_0_rgb(24_24_27/0.08)]";
+        __el15.className = "min-w-5 rounded-md bg-white dark:bg-zinc-900 px-1.5 py-px text-center font-sans text-[11px] font-medium text-zinc-500 dark:text-zinc-400 ring-1 ring-zinc-950/10 dark:ring-white/[0.14] shadow-[0_1px_0_rgb(24_24_27/0.08)]";
         __el15.setAttribute("aria-hidden", "true");
         const __txt16 = document.createTextNode("");
         __rt.effect(() => { __txt16.data = __rt.str(__rt.pyGet(__item1.get().at(1), "shortcut", "")); });
@@ -2325,7 +2342,7 @@ export function Pagination(__props = {}) {
   __el2.className = "flex items-center gap-1";
   const __el3 = document.createElement("li");
   const __el4 = document.createElement("button");
-  __rt.effect(() => __rt.attr(__el4, "class", (_STEP + ACCENT_RING + (first.get() ? " cursor-not-allowed text-zinc-400" : " text-zinc-700 hover:bg-zinc-950/[0.04] hover:text-zinc-950") + ((variant() === "simple") ? " pr-3 ring-1 ring-zinc-950/10 shadow-xs" : ""))));
+  __rt.effect(() => __rt.attr(__el4, "class", (_STEP + ACCENT_RING + (first.get() ? " cursor-not-allowed text-zinc-400 dark:text-zinc-500" : " text-zinc-700 dark:text-zinc-300 hover:bg-zinc-950/[0.04] dark:hover:bg-white/5 hover:text-zinc-950 dark:hover:text-zinc-50") + ((variant() === "simple") ? " pr-3 ring-1 ring-zinc-950/10 dark:ring-white/[0.14] shadow-xs" : ""))));
   __el4.setAttribute("type", "button");
   __el4.setAttribute("aria-label", "Previous page");
   __rt.effect(() => __rt.attr(__el4, "aria-disabled", (first.get() ? "true" : null)));
@@ -2340,13 +2357,13 @@ export function Pagination(__props = {}) {
   __el3.appendChild(__el4);
   __el2.appendChild(__el3);
   const __el8 = document.createElement("li");
-  __rt.effect(() => __rt.attr(__el8, "class", ("px-3 text-sm whitespace-nowrap text-zinc-500 tabular-nums " + __rt.str(((variant() === "simple") ? "" : "sm:hidden")))));
+  __rt.effect(() => __rt.attr(__el8, "class", ("px-3 text-sm whitespace-nowrap text-zinc-500 dark:text-zinc-400 tabular-nums " + __rt.str(((variant() === "simple") ? "" : "sm:hidden")))));
   const __el9 = document.createElement("span");
   const __txt10 = document.createTextNode("Page ");
   __el9.appendChild(__txt10);
   __el8.appendChild(__el9);
   const __el11 = document.createElement("span");
-  __el11.className = "font-medium text-zinc-900";
+  __el11.className = "font-medium text-zinc-900 dark:text-zinc-100";
   const __txt12 = document.createTextNode("");
   __rt.effect(() => { __txt12.data = __rt.str(page()); });
   __el11.appendChild(__txt12);
@@ -2363,7 +2380,7 @@ export function Pagination(__props = {}) {
       __el17.className = "flex items-center gap-1 max-sm:hidden";
       const __show18 = __rt.when(() => ((__item0.get().at(0) > 0) && (__rt.pySub(__item0.get().at(1), __rt.pyAt(shown.get(), __rt.pySub(__item0.get().at(0), 1))) > 1)), () => {
         const __el19 = document.createElement("span");
-        __el19.className = "grid w-6 place-items-center text-zinc-400";
+        __el19.className = "grid w-6 place-items-center text-zinc-400 dark:text-zinc-500";
         __el19.setAttribute("aria-hidden", "true");
         const __txt20 = document.createTextNode("…");
         __el19.appendChild(__txt20);
@@ -2371,7 +2388,7 @@ export function Pagination(__props = {}) {
       }, null);
       __el17.appendChild(__show18);
       const __el21 = document.createElement("button");
-      __rt.effect(() => __rt.attr(__el21, "class", ("grid h-9 min-w-9 place-items-center rounded-lg px-2 text-sm tabular-nums transition duration-150 motion-reduce:transition-none " + __rt.str(ACCENT_RING) + __rt.str((__rt.eq(__item0.get().at(1), page()) ? " bg-accent bg-linear-to-b from-white/15 to-transparent font-semibold text-accent-contrast shadow-sm shadow-accent/25 ring-1 ring-accent-strong forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]" : " font-medium text-zinc-600 hover:bg-zinc-950/[0.04] hover:text-zinc-950")))));
+      __rt.effect(() => __rt.attr(__el21, "class", ("grid h-9 min-w-9 place-items-center rounded-lg px-2 text-sm tabular-nums transition duration-150 motion-reduce:transition-none " + __rt.str(ACCENT_RING) + __rt.str((__rt.eq(__item0.get().at(1), page()) ? " bg-accent bg-linear-to-b from-white/15 to-transparent font-semibold text-accent-contrast shadow-sm shadow-accent/25 ring-1 ring-accent-strong forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]" : " font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-950/[0.04] dark:hover:bg-white/5 hover:text-zinc-950 dark:hover:text-zinc-50")))));
       __el21.setAttribute("type", "button");
       __rt.effect(() => __rt.attr(__el21, "aria-label", ("Page " + __rt.str(__item0.get().at(1)))));
       __rt.effect(() => __rt.attr(__el21, "aria-current", (__rt.eq(__item0.get().at(1), page()) ? "page" : null)));
@@ -2387,7 +2404,7 @@ export function Pagination(__props = {}) {
   __el2.appendChild(__show15);
   const __el23 = document.createElement("li");
   const __el24 = document.createElement("button");
-  __rt.effect(() => __rt.attr(__el24, "class", (_STEP + ACCENT_RING + (last.get() ? " cursor-not-allowed text-zinc-400" : " text-zinc-700 hover:bg-zinc-950/[0.04] hover:text-zinc-950") + ((variant() === "simple") ? " pl-3 ring-1 ring-zinc-950/10 shadow-xs" : ""))));
+  __rt.effect(() => __rt.attr(__el24, "class", (_STEP + ACCENT_RING + (last.get() ? " cursor-not-allowed text-zinc-400 dark:text-zinc-500" : " text-zinc-700 dark:text-zinc-300 hover:bg-zinc-950/[0.04] dark:hover:bg-white/5 hover:text-zinc-950 dark:hover:text-zinc-50") + ((variant() === "simple") ? " pl-3 ring-1 ring-zinc-950/10 dark:ring-white/[0.14] shadow-xs" : ""))));
   __el24.setAttribute("type", "button");
   __el24.setAttribute("aria-label", "Next page");
   __rt.effect(() => __rt.attr(__el24, "aria-disabled", (last.get() ? "true" : null)));
@@ -2433,16 +2450,16 @@ export function Table(__props = {}) {
   __el2.className = "w-full border-collapse text-left text-sm";
   __rt.effect(() => __rt.attr(__el2, "aria-label", (label() ? label() : null)));
   const __el3 = document.createElement("thead");
-  __el3.className = "border-b border-zinc-950/[0.06] bg-zinc-50/80";
+  __el3.className = "border-b border-zinc-950/[0.06] dark:border-white/10 bg-zinc-50/80 dark:bg-zinc-800/40";
   const __el4 = document.createElement("tr");
   const __list5 = __rt.each(() => columns(), (column) => __rt.pyKey(column, "key"), (column) => {
     const __el6 = document.createElement("th");
-    __rt.effect(() => __rt.attr(__el6, "class", ("px-5 py-3 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase " + __rt.str(((__rt.pyGet(column.get(), "align", "left") === "right") ? "text-right" : "text-left")))));
+    __rt.effect(() => __rt.attr(__el6, "class", ("px-5 py-3 text-[11px] font-semibold tracking-wider text-zinc-500 dark:text-zinc-400 uppercase " + __rt.str(((__rt.pyGet(column.get(), "align", "left") === "right") ? "text-right" : "text-left")))));
     __el6.setAttribute("scope", "col");
     __rt.effect(() => __rt.attr(__el6, "aria-sort", (__rt.eq(__rt.pyKey(column.get(), "key"), sort_by.get()) ? (descending.get() ? "descending" : "ascending") : null)));
     const __show7 = __rt.when(() => __rt.truthy(__rt.pyGet(column.get(), "sortable", true)), () => {
       const __el8 = document.createElement("button");
-      __rt.effect(() => __rt.attr(__el8, "class", ("group -mx-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 uppercase transition hover:text-zinc-950 " + __rt.str(ACCENT_RING) + " " + __rt.str((__rt.eq(__rt.pyKey(column.get(), "key"), sort_by.get()) ? "text-zinc-950" : "")))));
+      __rt.effect(() => __rt.attr(__el8, "class", ("group -mx-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 uppercase transition hover:text-zinc-950 dark:hover:text-zinc-50 " + __rt.str(ACCENT_RING) + " " + __rt.str((__rt.eq(__rt.pyKey(column.get(), "key"), sort_by.get()) ? "text-zinc-950 dark:text-zinc-50" : "")))));
       __el8.setAttribute("type", "button");
       __el8.addEventListener("click", () => ((!__rt.eq(sort_by.get(), __rt.pyKey(column.get(), "key"))) ? (set_sort_by(__rt.pyKey(column.get(), "key")), set_descending(false), set_page(1)) : ((!descending.get()) ? (set_descending(true), set_page(1)) : (set_sort_by(""), set_descending(false), set_page(1)))));
       const __el9 = document.createElement("span");
@@ -2480,13 +2497,13 @@ export function Table(__props = {}) {
   __el3.appendChild(__el4);
   __el2.appendChild(__el3);
   const __el18 = document.createElement("tbody");
-  __el18.className = "divide-y divide-zinc-950/[0.05]";
+  __el18.className = "divide-y divide-zinc-950/[0.05] dark:divide-white/10";
   const __list19 = __rt.each(() => (page_size() ? __rt.pySlice(shown.get(), start.get(), end.get(), null) : shown.get()), null, (row) => {
     const __el20 = document.createElement("tr");
-    __rt.effect(() => __rt.attr(__el20, "class", ("transition-colors hover:bg-zinc-50/80 hover:shadow-[inset_3px_0_0_var(--color-accent)] " + __rt.str((striped() ? "even:bg-zinc-50/60" : "")))));
+    __rt.effect(() => __rt.attr(__el20, "class", ("transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 hover:shadow-[inset_3px_0_0_var(--color-accent)] " + __rt.str((striped() ? "even:bg-zinc-50/60 dark:even:bg-zinc-800/30" : "")))));
     const __list21 = __rt.each(() => columns(), (column) => __rt.pyKey(column, "key"), (column) => {
       const __el22 = document.createElement("td");
-      __rt.effect(() => __rt.attr(__el22, "class", ("px-5 py-3.5 whitespace-nowrap " + __rt.str(((__rt.pyGet(column.get(), "align", "left") === "right") ? "text-right text-zinc-700 tabular-nums" : (__rt.eq(__rt.pyKey(column.get(), "key"), __rt.pyKey(__rt.pyPosition(columns(), 0), "key")) ? "font-medium text-zinc-950" : "text-zinc-600"))))));
+      __rt.effect(() => __rt.attr(__el22, "class", ("px-5 py-3.5 whitespace-nowrap " + __rt.str(((__rt.pyGet(column.get(), "align", "left") === "right") ? "text-right text-zinc-700 dark:text-zinc-300 tabular-nums" : (__rt.eq(__rt.pyKey(column.get(), "key"), __rt.pyKey(__rt.pyPosition(columns(), 0), "key")) ? "font-medium text-zinc-950 dark:text-zinc-50" : "text-zinc-600 dark:text-zinc-400"))))));
       const __show23 = __rt.when(() => __rt.truthy(cell), () => {
         const __pick24 = __rt.pick(cell, [{ get: () => row.get() }, { get: () => __rt.pyKey(column.get(), "key") }], () => {
           const __c25 = TableCell({ column: () => column.get(), row: () => row.get() });
@@ -2510,12 +2527,12 @@ export function Table(__props = {}) {
     const __el28 = document.createElement("div");
     __el28.className = "flex flex-col items-center gap-3 px-4 py-14 text-center";
     const __el29 = document.createElement("span");
-    __el29.className = "flex size-12 items-center justify-center rounded-2xl bg-linear-to-b from-zinc-50 to-zinc-100 text-zinc-400 ring-1 ring-inset ring-zinc-950/5";
+    __el29.className = "flex size-12 items-center justify-center rounded-2xl bg-linear-to-b from-zinc-50 dark:from-zinc-800/50 to-zinc-100 dark:to-zinc-800 text-zinc-400 dark:text-zinc-500 ring-1 ring-inset ring-zinc-950/5 dark:ring-white/10";
     const __c30 = Icon({ name: () => "search", size: () => "lg" });
     __el29.appendChild(__c30);
     __el28.appendChild(__el29);
     const __el31 = document.createElement("span");
-    __el31.className = "text-sm font-medium text-zinc-500";
+    __el31.className = "text-sm font-medium text-zinc-500 dark:text-zinc-400";
     const __txt32 = document.createTextNode("");
     __rt.effect(() => { __txt32.data = __rt.str(empty()); });
     __el31.appendChild(__txt32);
@@ -2525,9 +2542,9 @@ export function Table(__props = {}) {
   __el1.appendChild(__show27);
   const __show33 = __rt.when(() => (pages.get() > 1), () => {
     const __el34 = document.createElement("div");
-    __el34.className = "flex flex-wrap items-center justify-between gap-3 border-t border-zinc-950/[0.06] px-5 py-3";
+    __el34.className = "flex flex-wrap items-center justify-between gap-3 border-t border-zinc-950/[0.06] dark:border-white/10 px-5 py-3";
     const __el35 = document.createElement("span");
-    __el35.className = "text-sm text-zinc-500 tabular-nums";
+    __el35.className = "text-sm text-zinc-500 dark:text-zinc-400 tabular-nums";
     const __txt36 = document.createTextNode("");
     __rt.effect(() => { __txt36.data = __rt.str(((end.get() > (start.get() + 1)) ? (__rt.str((start.get() + 1)) + "–" + __rt.str(end.get()) + " of " + __rt.str(__rt.len(rows()))) : (__rt.str(end.get()) + " of " + __rt.str(__rt.len(rows()))))); });
     __el35.appendChild(__txt36);
@@ -2607,7 +2624,7 @@ export function VirtualList(__props = {}) {
     __rt.effect(() => __rt.attr(__el3, "style", ("height: " + __rt.str(__rt.pyMul(count.get(), row_height())) + "px; position: relative")));
     const __list4 = __rt.each(() => built.get(), (entry) => __rt.pyKey(entry, "id"), (entry) => {
       const __el5 = document.createElement("div");
-      __el5.className = "flex items-center overflow-hidden border-b border-zinc-950/[0.06] px-4 text-sm text-zinc-700";
+      __el5.className = "flex items-center overflow-hidden border-b border-zinc-950/[0.06] dark:border-white/10 px-4 text-sm text-zinc-700 dark:text-zinc-300";
       __el5.setAttribute("role", "listitem");
       __rt.effect(() => __rt.attr(__el5, "aria-setsize", count.get()));
       __rt.effect(() => __rt.attr(__el5, "aria-posinset", __rt.pyAdd(__rt.pyKey(entry.get(), "at"), 1)));
@@ -2636,7 +2653,7 @@ export function VirtualList(__props = {}) {
     return __el2;
   }, () => {
     const __el12 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el12, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 " + __rt.str(SURFACE)), className())));
+    __rt.effect(() => __rt.attr(__el12, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 " + __rt.str(SURFACE)), className())));
     const __el13 = document.createElement("span");
     const __txt14 = document.createTextNode("");
     __rt.effect(() => { __txt14.data = __rt.str(empty()); });
@@ -2669,11 +2686,11 @@ export function _ChartAxis(__props = {}) {
     const __el3 = document.createElement("div");
     __rt.effect(() => __rt.attr(__el3, "style", ("position: absolute; left: 0; right: 0; top: " + __rt.floatStr(__rt.pyRound(_chart_y(tick.get(), low.get(), high.get(), height()), 1)) + "px")));
     const __el4 = document.createElement("div");
-    __el4.className = "bg-zinc-950/[0.06] forced-colors:bg-[GrayText]";
+    __el4.className = "bg-zinc-950/[0.06] dark:bg-white/[0.07] forced-colors:bg-[GrayText]";
     __rt.attr(__el4, "style", ("position: absolute; left: " + __rt.str(_CHART_GUTTER) + "px; right: 0; top: 0; height: 1px"));
     __el3.appendChild(__el4);
     const __el5 = document.createElement("span");
-    __el5.className = "text-[11px] leading-none text-zinc-500 tabular-nums";
+    __el5.className = "text-[11px] leading-none text-zinc-500 dark:text-zinc-400 tabular-nums";
     __rt.attr(__el5, "style", ("position: absolute; left: 0; width: " + __rt.str(__rt.pySub(_CHART_GUTTER, 8)) + "px; top: -0.6em; text-align: right"));
     const __txt6 = document.createTextNode("");
     __rt.effect(() => { __txt6.data = __rt.str(_chart_compact(tick.get(), prefix(), suffix())); });
@@ -2699,7 +2716,7 @@ export function _ChartXLabels(__props = {}) {
   __rt.effect(() => __rt.attr(__el1, "style", ("position: absolute; left: " + __rt.str(_CHART_GUTTER) + "px; right: 0; top: " + __rt.str((height() + 8)) + "px; height: 16px")));
   const __list2 = __rt.each(() => __rt.pyRange(count.get()).filter((i) => (__rt.pyMod(__rt.pySub(__rt.pySub(count.get(), 1), i), every()) === 0)), (i) => __rt.str(i), (i) => {
     const __el3 = document.createElement("span");
-    __rt.effect(() => __rt.attr(__el3, "class", ("text-[11px] leading-none text-zinc-500" + __rt.str((((__rt.pyMod(__rt.pyFloordiv(__rt.pySub(__rt.pySub(count.get(), 1), i.get()), every()), 2) === 1) && (!fit())) ? ((shown.get() > 4) ? " @max-md:hidden" : ((shown.get() > 2) ? " @max-xs:hidden" : "")) : "")))));
+    __rt.effect(() => __rt.attr(__el3, "class", ("text-[11px] leading-none text-zinc-500 dark:text-zinc-400" + __rt.str((((__rt.pyMod(__rt.pyFloordiv(__rt.pySub(__rt.pySub(count.get(), 1), i.get()), every()), 2) === 1) && (!fit())) ? ((shown.get() > 4) ? " @max-md:hidden" : ((shown.get() > 2) ? " @max-xs:hidden" : "")) : "")))));
     __rt.effect(() => __rt.attr(__el3, "style", (("position: absolute; left: " + __rt.floatStr(__rt.pyDiv(__rt.pyMul(__rt.pyAdd(i.get(), 0.5), 100), count.get())) + "%; top: 0; ") + (fit() ? (("width: max-content; max-width: calc(" + __rt.floatStr(__rt.pyRound(__rt.pyDiv(__rt.pyMul(every(), 100), count.get()), 3)) + "% - 4px); white-space: normal; text-align: center; line-height: 1.2; ") + ("transform: " + __rt.str(((count.get() <= 6) ? "translateX(-50%)" : _chart_shift(__rt.pyDiv(__rt.pyAdd(i.get(), 0.5), count.get())))))) : (("white-space: nowrap; transform: " + __rt.str(_chart_shift(__rt.pyDiv(__rt.pyAdd(i.get(), 0.5), count.get()))) + "; ") + ("max-width: calc(" + __rt.floatStr(__rt.pyRound(__rt.pyDiv(__rt.pyMul(every(), 100), count.get()), 3)) + "% - 4px); overflow: hidden; text-overflow: ellipsis"))))));
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(__rt.pyAt(labels(), i.get())); });
@@ -2719,7 +2736,7 @@ export function _ChartHeader(__props = {}) {
   const __el1 = document.createElement("div");
   __el1.className = "flex min-h-7 items-center justify-between gap-3";
   const __el2 = document.createElement("div");
-  __el2.className = "flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-600";
+  __el2.className = "flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400";
   const __list3 = __rt.each(() => __rt.pyEnumerate(names()).filter(([i, name]) => (__rt.len(names()) > 1)).map(([i, name]) => [i, name]), ([i, name]) => name, (__item0) => {
     const __el4 = document.createElement("span");
     __el4.className = "inline-flex items-center gap-1.5";
@@ -2775,14 +2792,14 @@ export function _ChartTooltip(__props = {}) {
   __el1.setAttribute("aria-hidden", "true");
   __rt.effect(() => __rt.attr(__el1, "style", ("position: absolute; " + __rt.str(side.get()) + "; top: " + __rt.str(__rt.pyMax(top(), 0)) + "px; z-index: 10; pointer-events: none")));
   const __el2 = document.createElement("div");
-  __el2.className = "mb-1 font-semibold text-zinc-900";
+  __el2.className = "mb-1 font-semibold text-zinc-900 dark:text-zinc-100";
   const __txt3 = document.createTextNode("");
   __rt.effect(() => { __txt3.data = __rt.str(__rt.pyAt(row(), x())); });
   __el2.appendChild(__txt3);
   __el1.appendChild(__el2);
   const __list4 = __rt.each(() => __rt.pyEnumerate(keys()), ([i, key]) => key, (__item0) => {
     const __el5 = document.createElement("div");
-    __el5.className = "flex items-center gap-2 text-zinc-600";
+    __el5.className = "flex items-center gap-2 text-zinc-600 dark:text-zinc-400";
     const __el6 = document.createElement("span");
     __rt.effect(() => __rt.attr(__el6, "class", ("size-2 shrink-0 rounded-[2px] " + __rt.str((__rt.truthy(fills()) ? __rt.pyAt(fills(), __item0.get().at(0)) : __rt.pyAt(_CHART_FILLS, __item0.get().at(0)))))));
     __el6.setAttribute("aria-hidden", "true");
@@ -2797,7 +2814,7 @@ export function _ChartTooltip(__props = {}) {
     }, null);
     __el5.appendChild(__show7);
     const __el10 = document.createElement("span");
-    __el10.className = "ml-auto font-semibold text-zinc-900 tabular-nums";
+    __el10.className = "ml-auto font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
     const __show11 = __rt.when(() => __rt.pyIsinstance(__rt.pyAt(row(), __item0.get().at(1)), ["str"]), () => {
       const __txt12 = document.createTextNode("");
       __rt.effect(() => { __txt12.data = __rt.str(__rt.pyAt(row(), __item0.get().at(1))); });
@@ -2814,14 +2831,14 @@ export function _ChartTooltip(__props = {}) {
   __el1.appendChild(__list4);
   const __show14 = __rt.when(() => total(), () => {
     const __el15 = document.createElement("div");
-    __el15.className = "mt-1 flex items-center gap-2 border-t border-zinc-950/[0.06] pt-1 text-zinc-600";
+    __el15.className = "mt-1 flex items-center gap-2 border-t border-zinc-950/[0.06] dark:border-white/10 pt-1 text-zinc-600 dark:text-zinc-400";
     const __el16 = document.createElement("span");
     __el16.className = "mr-3";
     const __txt17 = document.createTextNode("Total");
     __el16.appendChild(__txt17);
     __el15.appendChild(__el16);
     const __el18 = document.createElement("span");
-    __el18.className = "ml-auto font-semibold text-zinc-900 tabular-nums";
+    __el18.className = "ml-auto font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
     const __txt19 = document.createTextNode("");
     __rt.effect(() => { __txt19.data = __rt.str(total()); });
     __el18.appendChild(__txt19);
@@ -2880,7 +2897,7 @@ export function BarChart(__props = {}) {
 
   const __show1 = __rt.when(() => (!count.get()), () => {
     const __el2 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 " + __rt.str(SURFACE)), className())));
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 " + __rt.str(SURFACE)), className())));
     const __el3 = document.createElement("span");
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(empty()); });
@@ -2915,7 +2932,7 @@ export function BarChart(__props = {}) {
           __el12.addEventListener("mouseenter", () => set_active(__item0.get().at(0)));
           __el12.addEventListener("click", () => set_active(__item0.get().at(0)));
           const __el13 = document.createElement("span");
-          __el13.className = "truncate text-sm text-zinc-700";
+          __el13.className = "truncate text-sm text-zinc-700 dark:text-zinc-300";
           const __txt14 = document.createTextNode("");
           __rt.effect(() => { __txt14.data = __rt.str(__rt.pyAt(__item0.get().at(1), x())); });
           __el13.appendChild(__txt14);
@@ -2931,7 +2948,7 @@ export function BarChart(__props = {}) {
           __el15.appendChild(__list16);
           __el12.appendChild(__el15);
           const __el18 = document.createElement("span");
-          __el18.className = "text-right text-sm font-semibold text-zinc-900 tabular-nums";
+          __el18.className = "text-right text-sm font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
           const __txt19 = document.createTextNode("");
           __rt.effect(() => { __txt19.data = __rt.str(_chart_number(__rt.pyAt(totals.get(), __item0.get().at(0)), prefix(), suffix(), decimals())); });
           __el18.appendChild(__txt19);
@@ -2970,7 +2987,7 @@ export function BarChart(__props = {}) {
         __el24.appendChild(__list25);
         const __show27 = __rt.when(() => ((__rt.pyAt(totals.get(), highest.get()) > 0) && (active.get() < 0)), () => {
           const __el28 = document.createElement("span");
-          __el28.className = "text-xs font-semibold text-zinc-900 tabular-nums";
+          __el28.className = "text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
           __el28.setAttribute("aria-hidden", "true");
           __rt.effect(() => __rt.attr(__el28, "style", (("position: absolute; top: " + __rt.floatStr(__rt.pySub(__rt.pyRound(_chart_y(__rt.pyAt(totals.get(), highest.get()), low.get(), high.get(), height()), 1), 18)) + "px; white-space: nowrap; ") + ((group.get() === 1) ? ("left: " + __rt.floatStr(__rt.pyDiv(__rt.pyMul((highest.get() + 0.5), 100), count.get())) + "%; transform: " + __rt.str(_chart_shift(__rt.pyDiv((highest.get() + 0.5), count.get())))) : ("left: calc(" + __rt.floatStr(__rt.pyDiv(__rt.pyMul((highest.get() + 0.5), 100), count.get())) + "% - " + __rt.floatStr(__rt.pyDiv(group.get(), 2)) + " * (min(24px, " + __rt.floatStr(__rt.pyRound(__rt.pyDiv(60, __rt.pyMul(count.get(), group.get())), 3)) + "%) + 2px) + min(12px, " + __rt.floatStr(__rt.pyRound(__rt.pyDiv(30, __rt.pyMul(count.get(), group.get())), 3)) + "%)); transform: " + __rt.str(_chart_shift(__rt.pyDiv((highest.get() + 0.5), count.get()))))))));
           const __txt29 = document.createTextNode("");
@@ -3052,7 +3069,7 @@ export function _LineView(__props = {}) {
 
   const __show1 = __rt.when(() => (!count.get()), () => {
     const __el2 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 " + __rt.str(SURFACE)), className())));
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 " + __rt.str(SURFACE)), className())));
     const __el3 = document.createElement("span");
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(empty()); });
@@ -3084,7 +3101,7 @@ export function _LineView(__props = {}) {
       __el11.addEventListener("mouseleave", () => set_active(-1));
       const __show12 = __rt.when(() => (active.get() >= 0), () => {
         const __el13 = document.createElement("div");
-        __el13.className = "bg-zinc-300 forced-colors:bg-[GrayText]";
+        __el13.className = "bg-zinc-300 dark:bg-zinc-600 forced-colors:bg-[GrayText]";
         __el13.setAttribute("aria-hidden", "true");
         __rt.effect(() => __rt.attr(__el13, "style", ("position: absolute; left: " + __rt.str(__rt.pyMul(__rt.pyAt(across.get(), active.get()), 100)) + "%; top: 0; bottom: 0; width: 1px")));
         return __el13;
@@ -3128,7 +3145,7 @@ export function _LineView(__props = {}) {
       __el11.appendChild(__show19);
       const __show21 = __rt.when(() => (area() && (active.get() < 0)), () => {
         const __el22 = document.createElement("span");
-        __el22.className = "text-xs font-semibold text-zinc-900 tabular-nums";
+        __el22.className = "text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
         __el22.setAttribute("aria-hidden", "true");
         __rt.effect(() => __rt.attr(__el22, "style", ("position: absolute; left: " + __rt.str(__rt.pyMul(__rt.pyAt(across.get(), __rt.pySub(count.get(), 1)), 100)) + "%; top: " + __rt.floatStr((__rt.pyRound(_chart_y(last.get(), low.get(), high.get(), height()), 1) + (under.get() ? 10 : -24))) + "px; transform: " + __rt.str(_chart_shift(__rt.pyAt(across.get(), __rt.pySub(count.get(), 1)))) + "; white-space: nowrap")));
         const __txt23 = document.createTextNode("");
@@ -3291,23 +3308,23 @@ export function Stat(__props = {}) {
   const __el1 = document.createElement("div");
   __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("flex flex-col gap-1 rounded-2xl p-5 " + __rt.str(SURFACE)), className())));
   const __el2 = document.createElement("span");
-  __el2.className = "text-sm text-zinc-500";
+  __el2.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt3 = document.createTextNode("");
   __rt.effect(() => { __txt3.data = __rt.str(label()); });
   __el2.appendChild(__txt3);
   __el1.appendChild(__el2);
   const __el4 = document.createElement("span");
-  __el4.className = "mt-1 text-3xl font-semibold tracking-tight text-zinc-900";
+  __el4.className = "mt-1 text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100";
   const __txt5 = document.createTextNode("");
   __rt.effect(() => { __txt5.data = __rt.str(value()); });
   __el4.appendChild(__txt5);
   __el1.appendChild(__el4);
   const __show6 = __rt.when(() => ((change() !== null) || since()), () => {
     const __el7 = document.createElement("div");
-    __el7.className = "text-sm text-zinc-500";
+    __el7.className = "text-sm text-zinc-500 dark:text-zinc-400";
     const __show8 = __rt.when(() => (change() !== null), () => {
       const __el9 = document.createElement("span");
-      __rt.effect(() => __rt.attr(__el9, "class", (pleased.get() ? "font-medium whitespace-nowrap text-emerald-700" : ((rising.get() || falling.get()) ? "font-medium whitespace-nowrap text-red-700" : "font-medium whitespace-nowrap text-zinc-600"))));
+      __rt.effect(() => __rt.attr(__el9, "class", (pleased.get() ? "font-medium whitespace-nowrap text-emerald-700 dark:text-emerald-300" : ((rising.get() || falling.get()) ? "font-medium whitespace-nowrap text-red-700 dark:text-red-300" : "font-medium whitespace-nowrap text-zinc-600 dark:text-zinc-400"))));
       const __el10 = document.createElement("span");
       __el10.setAttribute("aria-hidden", "true");
       const __show11 = __rt.when(() => rising.get(), () => {
@@ -3369,7 +3386,7 @@ export function _ChartLegend(__props = {}) {
   __el1.setAttribute("role", "list");
   const __list2 = __rt.each(() => parts(), (part) => __rt.pyKey(part, "name"), (part) => {
     const __el3 = document.createElement("div");
-    __el3.className = "flex items-center gap-2 text-zinc-600";
+    __el3.className = "flex items-center gap-2 text-zinc-600 dark:text-zinc-400";
     __el3.setAttribute("role", "listitem");
     const __el4 = document.createElement("span");
     __rt.effect(() => __rt.attr(__el4, "class", ("size-2.5 shrink-0 rounded-[3px] forced-colors:bg-[CanvasText] " + __rt.str(__rt.pyKey(part.get(), "fill")))));
@@ -3382,13 +3399,13 @@ export function _ChartLegend(__props = {}) {
     __el5.appendChild(__txt6);
     __el3.appendChild(__el5);
     const __el7 = document.createElement("span");
-    __el7.className = "w-10 text-right font-semibold text-zinc-900 tabular-nums";
+    __el7.className = "w-10 text-right font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
     const __txt8 = document.createTextNode("");
     __rt.effect(() => { __txt8.data = __rt.str(_chart_share(__rt.pyKey(part.get(), "share"))); });
     __el7.appendChild(__txt8);
     __el3.appendChild(__el7);
     const __el9 = document.createElement("span");
-    __el9.className = "text-right text-zinc-500 tabular-nums";
+    __el9.className = "text-right text-zinc-500 dark:text-zinc-400 tabular-nums";
     const __txt10 = document.createTextNode("");
     __rt.effect(() => { __txt10.data = __rt.str(_chart_number(__rt.pyKey(part.get(), "value"), prefix(), suffix(), decimals())); });
     __el9.appendChild(__txt10);
@@ -3415,7 +3432,7 @@ export function SegmentedBar(__props = {}) {
 
   const __show1 = __rt.when(() => (total.get() <= 0), () => {
     const __el2 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 " + __rt.str(SURFACE)), className())));
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 " + __rt.str(SURFACE)), className())));
     const __el3 = document.createElement("span");
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(empty()); });
@@ -3470,7 +3487,7 @@ export function Donut(__props = {}) {
 
   const __show1 = __rt.when(() => (total.get() <= 0), () => {
     const __el2 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 " + __rt.str(SURFACE)), className())));
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 " + __rt.str(SURFACE)), className())));
     const __el3 = document.createElement("span");
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(empty()); });
@@ -3508,7 +3525,7 @@ export function Donut(__props = {}) {
     __el10.setAttribute("aria-hidden", "true");
     __el10.setAttribute("style", "position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center");
     const __el11 = document.createElement("span");
-    __el11.className = "text-lg font-semibold text-zinc-900";
+    __el11.className = "text-lg font-semibold text-zinc-900 dark:text-zinc-100";
     const __show12 = __rt.when(() => center(), () => {
       const __txt13 = document.createTextNode("");
       __rt.effect(() => { __txt13.data = __rt.str(center()); });
@@ -3522,7 +3539,7 @@ export function Donut(__props = {}) {
     __el10.appendChild(__el11);
     const __show15 = __rt.when(() => caption(), () => {
       const __el16 = document.createElement("span");
-      __el16.className = "text-xs text-zinc-500";
+      __el16.className = "text-xs text-zinc-500 dark:text-zinc-400";
       const __txt17 = document.createTextNode("");
       __rt.effect(() => { __txt17.data = __rt.str(caption()); });
       __el16.appendChild(__txt17);
@@ -3554,7 +3571,7 @@ export function _ChartEdgeLabels(__props = {}) {
   __rt.effect(() => __rt.attr(__el1, "style", ("position: absolute; left: " + __rt.str(_CHART_GUTTER) + "px; right: 0; top: " + __rt.str((height() + 8)) + "px; height: 16px")));
   const __list2 = __rt.each(() => __rt.pyRange(__rt.len(labels())).filter((i) => (__rt.pyMod(i, every()) === 0)), (i) => __rt.str(i), (i) => {
     const __el3 = document.createElement("span");
-    __rt.effect(() => __rt.attr(__el3, "class", ("text-[11px] leading-none text-zinc-500" + __rt.str(((__rt.pyMod(__rt.pyFloordiv(i.get(), every()), 2) === 1) ? ((shown.get() > 4) ? " @max-md:hidden" : ((shown.get() > 2) ? " @max-xs:hidden" : "")) : "")))));
+    __rt.effect(() => __rt.attr(__el3, "class", ("text-[11px] leading-none text-zinc-500 dark:text-zinc-400" + __rt.str(((__rt.pyMod(__rt.pyFloordiv(i.get(), every()), 2) === 1) ? ((shown.get() > 4) ? " @max-md:hidden" : ((shown.get() > 2) ? " @max-xs:hidden" : "")) : "")))));
     __rt.effect(() => __rt.attr(__el3, "style", ("position: absolute; left: " + __rt.floatStr(__rt.pyDiv(__rt.pyMul(i.get(), 100), count.get())) + "%; top: 0; white-space: nowrap; transform: " + __rt.str(_chart_shift(__rt.pyDiv(i.get(), count.get()))))));
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(__rt.pyAt(labels(), i.get())); });
@@ -3605,7 +3622,7 @@ export function Histogram(__props = {}) {
 
   const __show1 = __rt.when(() => (!count.get()), () => {
     const __el2 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 " + __rt.str(SURFACE)), className())));
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 " + __rt.str(SURFACE)), className())));
     const __el3 = document.createElement("span");
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(empty()); });
@@ -3645,7 +3662,7 @@ export function Histogram(__props = {}) {
       __el11.appendChild(__list12);
       const __show14 = __rt.when(() => ((__rt.pyAt(counts.get(), tallest.get()) > 0) && (active.get() < 0)), () => {
         const __el15 = document.createElement("span");
-        __el15.className = "text-xs font-semibold text-zinc-900 tabular-nums";
+        __el15.className = "text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
         __el15.setAttribute("aria-hidden", "true");
         __rt.effect(() => __rt.attr(__el15, "style", ("position: absolute; left: " + __rt.floatStr(__rt.pyDiv(__rt.pyMul((tallest.get() + 0.5), 100), count.get())) + "%; top: " + __rt.floatStr(__rt.pySub(__rt.pyRound(_chart_y(__rt.pyAt(counts.get(), tallest.get()), low.get(), high.get(), height()), 1), 18)) + "px; transform: " + __rt.str(_chart_shift(__rt.pyDiv((tallest.get() + 0.5), count.get()))) + "; white-space: nowrap")));
         const __txt16 = document.createTextNode("");
@@ -3731,7 +3748,7 @@ export function Waterfall(__props = {}) {
 
   const __show1 = __rt.when(() => (!__rt.truthy(rows())), () => {
     const __el2 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 " + __rt.str(SURFACE)), className())));
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 " + __rt.str(SURFACE)), className())));
     const __el3 = document.createElement("span");
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(empty()); });
@@ -3763,7 +3780,7 @@ export function Waterfall(__props = {}) {
       __el11.addEventListener("mouseleave", () => set_active(-1));
       const __list12 = __rt.each(() => __rt.pyEnumerate(steps.get()).filter(([i, s]) => (i < __rt.pySub(count.get(), 1))).map(([i, s]) => [i, s]), ([i, s]) => ("line-" + __rt.str(i)), (__item0) => {
         const __el13 = document.createElement("div");
-        __el13.className = "bg-zinc-300 forced-colors:bg-[GrayText]";
+        __el13.className = "bg-zinc-300 dark:bg-zinc-600 forced-colors:bg-[GrayText]";
         __el13.setAttribute("aria-hidden", "true");
         __rt.effect(() => __rt.attr(__el13, "style", (("position: absolute; left: calc(" + __rt.floatStr(__rt.pyRound(__rt.pyDiv(__rt.pyMul(__rt.pyAdd(__item0.get().at(0), 0.5), 100), count.get()), 3)) + "% + " + __rt.str(width.get()) + " / 2); width: calc(" + __rt.floatStr(__rt.pyRound(__rt.pyDiv(100, count.get()), 3)) + "% - " + __rt.str(width.get()) + "); ") + ("top: " + __rt.floatStr(__rt.pyRound(_chart_y(__rt.pyKey(__item0.get().at(1), "total"), low.get(), high.get(), height()), 2)) + "px; height: 1px"))));
         return __el13;
@@ -3779,7 +3796,7 @@ export function Waterfall(__props = {}) {
       __el11.appendChild(__list14);
       const __list16 = __rt.each(() => __rt.pyEnumerate(steps.get()).filter(([i, s]) => (active.get() < 0)).map(([i, s]) => [i, s]), ([i, s]) => ("value-" + __rt.str(i)), (__item0) => {
         const __el17 = document.createElement("span");
-        __el17.className = "text-xs font-semibold text-zinc-900 tabular-nums";
+        __el17.className = "text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
         __el17.setAttribute("aria-hidden", "true");
         __rt.effect(() => __rt.attr(__el17, "style", (("position: absolute; left: " + __rt.floatStr(__rt.pyDiv(__rt.pyMul(__rt.pyAdd(__item0.get().at(0), 0.5), 100), count.get())) + "%; top: " + __rt.floatStr(__rt.pySub(__rt.pyRound(_chart_y(__rt.pyMax(__rt.pyKey(__item0.get().at(1), "from"), __rt.pyKey(__item0.get().at(1), "to")), low.get(), high.get(), height()), 1), 18)) + "px; ") + ("transform: " + __rt.str(((count.get() <= 6) ? "translateX(-50%)" : _chart_shift(__rt.pyDiv(__rt.pyAdd(__item0.get().at(0), 0.5), count.get())))) + "; white-space: nowrap"))));
         const __show18 = __rt.when(() => (__rt.pyKey(__item0.get().at(1), "kind") === "total"), () => {
@@ -3852,7 +3869,7 @@ export function FunnelChart(__props = {}) {
 
   const __show1 = __rt.when(() => (!count.get()), () => {
     const __el2 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 " + __rt.str(SURFACE)), className())));
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 " + __rt.str(SURFACE)), className())));
     const __el3 = document.createElement("span");
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(empty()); });
@@ -3888,13 +3905,13 @@ export function FunnelChart(__props = {}) {
         const __el12 = document.createElement("div");
         __el12.className = "flex min-w-0 flex-col";
         const __el13 = document.createElement("span");
-        __el13.className = "truncate text-sm text-zinc-700";
+        __el13.className = "truncate text-sm text-zinc-700 dark:text-zinc-300";
         const __txt14 = document.createTextNode("");
         __rt.effect(() => { __txt14.data = __rt.str(__rt.pyKey(__item0.get().at(1), "step")); });
         __el13.appendChild(__txt14);
         __el12.appendChild(__el13);
         const __el15 = document.createElement("span");
-        __el15.className = "text-xs text-zinc-500 tabular-nums";
+        __el15.className = "text-xs text-zinc-500 dark:text-zinc-400 tabular-nums";
         const __txt16 = document.createTextNode("");
         __rt.effect(() => { __txt16.data = (__rt.str(__rt.pyKey(__item0.get().at(1), "count")) + " · " + __rt.str(__rt.pyKey(__item0.get().at(1), "first"))); });
         __el15.appendChild(__txt16);
@@ -3953,7 +3970,7 @@ export function GoalBars(__props = {}) {
 
   const __show1 = __rt.when(() => (!count.get()), () => {
     const __el2 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 " + __rt.str(SURFACE)), className())));
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 " + __rt.str(SURFACE)), className())));
     const __el3 = document.createElement("span");
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(empty()); });
@@ -3987,7 +4004,7 @@ export function GoalBars(__props = {}) {
         __el11.addEventListener("mouseenter", () => set_active(__item0.get().at(0)));
         __el11.addEventListener("click", () => set_active(__item0.get().at(0)));
         const __el12 = document.createElement("span");
-        __el12.className = "truncate text-sm text-zinc-700";
+        __el12.className = "truncate text-sm text-zinc-700 dark:text-zinc-300";
         const __txt13 = document.createTextNode("");
         __rt.effect(() => { __txt13.data = __rt.str(__rt.pyKey(__item0.get().at(1), "item")); });
         __el12.appendChild(__txt13);
@@ -3995,7 +4012,7 @@ export function GoalBars(__props = {}) {
         const __el14 = document.createElement("div");
         __el14.setAttribute("style", "position: relative; height: 34px");
         const __el15 = document.createElement("div");
-        __el15.className = "bg-zinc-100 forced-colors:border";
+        __el15.className = "bg-zinc-100 dark:bg-zinc-800 forced-colors:border";
         __el15.setAttribute("style", "position: absolute; left: 0; right: 0; top: 0; height: 16px; border-radius: 4px");
         __el14.appendChild(__el15);
         const __el16 = document.createElement("div");
@@ -4003,11 +4020,11 @@ export function GoalBars(__props = {}) {
         __rt.effect(() => __rt.attr(__el16, "style", ("position: absolute; left: 0; top: 3px; height: 10px; width: " + __rt.str(__rt.pyKey(__item0.get().at(1), "bar")) + "%; border-radius: 0 4px 4px 0")));
         __el14.appendChild(__el16);
         const __el17 = document.createElement("div");
-        __el17.className = "bg-zinc-500 forced-colors:bg-[CanvasText]";
+        __el17.className = "bg-zinc-500 dark:bg-zinc-400 forced-colors:bg-[CanvasText]";
         __rt.effect(() => __rt.attr(__el17, "style", ("position: absolute; left: " + __rt.str(__rt.pyKey(__item0.get().at(1), "line")) + "%; top: -3px; height: 22px; width: 2px; transform: translateX(-50%)")));
         __el14.appendChild(__el17);
         const __el18 = document.createElement("span");
-        __el18.className = "text-[11px] leading-none text-zinc-500";
+        __el18.className = "text-[11px] leading-none text-zinc-500 dark:text-zinc-400";
         __rt.effect(() => __rt.attr(__el18, "style", ("position: absolute; left: " + __rt.str(__rt.pyKey(__item0.get().at(1), "line")) + "%; top: 22px; transform: " + __rt.str(_chart_shift(__rt.pyDiv(__rt.pyKey(__item0.get().at(1), "line"), 100))) + "; white-space: nowrap")));
         const __txt19 = document.createTextNode("");
         __rt.effect(() => { __txt19.data = ("goal " + __rt.str(__rt.pyKey(__item0.get().at(1), "short"))); });
@@ -4015,7 +4032,7 @@ export function GoalBars(__props = {}) {
         __el14.appendChild(__el18);
         __el11.appendChild(__el14);
         const __el20 = document.createElement("span");
-        __el20.className = "text-right text-sm font-semibold text-zinc-900 tabular-nums";
+        __el20.className = "text-right text-sm font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
         const __txt21 = document.createTextNode("");
         __rt.effect(() => { __txt21.data = __rt.str(__rt.pyKey(__item0.get().at(1), "share")); });
         __el20.appendChild(__txt21);
@@ -4024,7 +4041,7 @@ export function GoalBars(__props = {}) {
       });
       __el9.appendChild(__list10);
       const __show22 = __rt.when(() => (active.get() >= 0), () => {
-        const __c23 = _ChartTooltip({ row: () => __rt.pyAt(items.get(), active.get()), x: () => "item", keys: () => ["value", "goal", "share"], names: () => [__rt.pyCapitalize(__rt.pyReplace(value(), "_", " ")), __rt.pyCapitalize(__rt.pyReplace(goal(), "_", " ")), "Of the goal"], at: () => 99, top: () => __rt.pySub((__rt.pyMul(active.get(), line.get()) + line.get()), 6), prefix: () => "", suffix: () => "", decimals: () => null, fills: () => ["bg-accent", "bg-zinc-500", "bg-transparent"] });
+        const __c23 = _ChartTooltip({ row: () => __rt.pyAt(items.get(), active.get()), x: () => "item", keys: () => ["value", "goal", "share"], names: () => [__rt.pyCapitalize(__rt.pyReplace(value(), "_", " ")), __rt.pyCapitalize(__rt.pyReplace(goal(), "_", " ")), "Of the goal"], at: () => 99, top: () => __rt.pySub((__rt.pyMul(active.get(), line.get()) + line.get()), 6), prefix: () => "", suffix: () => "", decimals: () => null, fills: () => ["bg-accent", "bg-zinc-500 dark:bg-zinc-400", "bg-transparent"] });
         return __c23;
       }, null);
       __el9.appendChild(__show22);
@@ -4077,7 +4094,7 @@ export function ScatterChart(__props = {}) {
   const high = __rt.computed(() => $values2.get().at(1));
   const x_title = __rt.computed(() => __rt.pyCapitalize(__rt.pyReplace(x(), "_", " ")));
   const y_title = __rt.computed(() => __rt.pyCapitalize(__rt.pyReplace(y(), "_", " ")));
-  const dots = __rt.computed(() => ordered.get().map((row) => ({"dot": (name() ? __rt.str(__rt.pyAt(row, name())) : (__rt.str(x_title.get()) + " " + __rt.str(_chart_number(__rt.pyAt(row, x()), x_prefix(), x_suffix())))), "x": _chart_number(__rt.pyAt(row, x()), x_prefix(), x_suffix()), "y": _chart_number(__rt.pyAt(row, y()), prefix(), suffix(), decimals()), "group": (group() ? __rt.str(__rt.pyAt(row, group())) : ""), "at": __rt.pyRound(__rt.pyMul(__rt.pyDiv(__rt.pySub(__rt.pyAt(row, x()), left.get()), __rt.pySub(right.get(), left.get())), 100), 3), "top": __rt.pyRound(_chart_y(__rt.pyAt(row, y()), low.get(), high.get(), height()), 2), "fill": (group() ? ((__rt.pyIndex(groups.get(), __rt.str(__rt.pyAt(row, group()))) < 3) ? __rt.pyAt(_CHART_GROUPS, __rt.pyIndex(groups.get(), __rt.str(__rt.pyAt(row, group())))) : "bg-zinc-400") : "bg-accent")})));
+  const dots = __rt.computed(() => ordered.get().map((row) => ({"dot": (name() ? __rt.str(__rt.pyAt(row, name())) : (__rt.str(x_title.get()) + " " + __rt.str(_chart_number(__rt.pyAt(row, x()), x_prefix(), x_suffix())))), "x": _chart_number(__rt.pyAt(row, x()), x_prefix(), x_suffix()), "y": _chart_number(__rt.pyAt(row, y()), prefix(), suffix(), decimals()), "group": (group() ? __rt.str(__rt.pyAt(row, group())) : ""), "at": __rt.pyRound(__rt.pyMul(__rt.pyDiv(__rt.pySub(__rt.pyAt(row, x()), left.get()), __rt.pySub(right.get(), left.get())), 100), 3), "top": __rt.pyRound(_chart_y(__rt.pyAt(row, y()), low.get(), high.get(), height()), 2), "fill": (group() ? ((__rt.pyIndex(groups.get(), __rt.str(__rt.pyAt(row, group()))) < 3) ? __rt.pyAt(_CHART_GROUPS, __rt.pyIndex(groups.get(), __rt.str(__rt.pyAt(row, group())))) : "bg-zinc-400 dark:bg-zinc-500") : "bg-accent")})));
   const highest = __rt.computed(() => (count.get() ? __rt.pyIndex(ordered.get().map((row) => __rt.pyAt(row, y())), __rt.pyMax(ordered.get().map((row) => __rt.pyAt(row, y())))) : 0));
   const said = __rt.computed(() => dots.get().map((d) => ((name() ? (__rt.str(__rt.pyKey(d, "dot")) + ": ") : "") + (__rt.str(__rt.pyReplace(x(), "_", " ")) + " " + __rt.str(__rt.pyKey(d, "x")) + ", " + __rt.str(__rt.pyReplace(y(), "_", " ")) + " " + __rt.str(__rt.pyKey(d, "y"))) + (__rt.truthy(__rt.pyKey(d, "group")) ? (", " + __rt.str(__rt.pyKey(d, "group"))) : ""))));
   function $block1() {
@@ -4093,7 +4110,7 @@ export function ScatterChart(__props = {}) {
 
   const __show1 = __rt.when(() => (!count.get()), () => {
     const __el2 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 " + __rt.str(SURFACE)), className())));
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 " + __rt.str(SURFACE)), className())));
     const __el3 = document.createElement("span");
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(empty()); });
@@ -4103,7 +4120,7 @@ export function ScatterChart(__props = {}) {
   }, () => {
     const __el5 = document.createElement("div");
     __rt.effect(() => __rt.attr(__el5, "class", __rt.mergeClasses("@container flex w-full flex-col gap-2", className())));
-    const __c6 = _ChartHeader({ names: () => [...__rt.pySlice(groups.get(), null, 3, null), ...((__rt.len(groups.get()) > 3) ? ["Other"] : [])], showing_table: () => showing_table.get(), on_toggle: () => set_showing_table((!showing_table.get())), fills: () => [...__rt.pySlice(_CHART_GROUPS, null, __rt.pyMin(__rt.len(groups.get()), 3), null), ...((__rt.len(groups.get()) > 3) ? ["bg-zinc-400"] : [])] });
+    const __c6 = _ChartHeader({ names: () => [...__rt.pySlice(groups.get(), null, 3, null), ...((__rt.len(groups.get()) > 3) ? ["Other"] : [])], showing_table: () => showing_table.get(), on_toggle: () => set_showing_table((!showing_table.get())), fills: () => [...__rt.pySlice(_CHART_GROUPS, null, __rt.pyMin(__rt.len(groups.get()), 3), null), ...((__rt.len(groups.get()) > 3) ? ["bg-zinc-400 dark:bg-zinc-500"] : [])] });
     __el5.appendChild(__c6);
     const __show7 = __rt.when(() => showing_table.get(), () => {
       const __c8 = Table({ columns: () => [...(name() ? [({"key": "dot", "label": __rt.pyCapitalize(__rt.pyReplace(name(), "_", " ")), "sortable": false})] : []), ({"key": "x", "label": x_title.get(), "align": "right", "sortable": false}), ({"key": "y", "label": y_title.get(), "align": "right", "sortable": false}), ...(group() ? [({"key": "group", "label": __rt.pyCapitalize(__rt.pyReplace(group(), "_", " ")), "sortable": false})] : [])], rows: () => dots.get(), label: () => label() });
@@ -4118,7 +4135,7 @@ export function ScatterChart(__props = {}) {
       __rt.effect(() => __rt.attr(__el11, "style", ("position: absolute; left: " + __rt.str(_CHART_GUTTER) + "px; right: 0; top: " + __rt.str((height() + 8)) + "px; height: 32px")));
       const __list12 = __rt.each(() => across.get(), (tick) => __rt.str(tick), (tick) => {
         const __el13 = document.createElement("span");
-        __el13.className = "text-[11px] leading-none text-zinc-500";
+        __el13.className = "text-[11px] leading-none text-zinc-500 dark:text-zinc-400";
         __rt.effect(() => __rt.attr(__el13, "style", ("position: absolute; left: " + __rt.floatStr(__rt.pyRound(__rt.pyMul(__rt.pyDiv(__rt.pySub(tick.get(), left.get()), __rt.pySub(right.get(), left.get())), 100), 3)) + "%; top: 0; white-space: nowrap; transform: " + __rt.str(_chart_shift(__rt.pyDiv(__rt.pySub(tick.get(), left.get()), __rt.pySub(right.get(), left.get())))))));
         const __txt14 = document.createTextNode("");
         __rt.effect(() => { __txt14.data = __rt.str(_chart_compact(tick.get(), x_prefix(), x_suffix())); });
@@ -4127,7 +4144,7 @@ export function ScatterChart(__props = {}) {
       });
       __el11.appendChild(__list12);
       const __el15 = document.createElement("span");
-      __el15.className = "text-[11px] leading-none text-zinc-500";
+      __el15.className = "text-[11px] leading-none text-zinc-500 dark:text-zinc-400";
       __el15.setAttribute("style", "position: absolute; right: 0; top: 18px; white-space: nowrap");
       const __txt16 = document.createTextNode("");
       __rt.effect(() => { __txt16.data = __rt.str(x_title.get()); });
@@ -4159,7 +4176,7 @@ export function ScatterChart(__props = {}) {
       __el17.appendChild(__list18);
       const __show21 = __rt.when(() => (name() && (active.get() < 0)), () => {
         const __el22 = document.createElement("span");
-        __el22.className = "text-xs font-semibold text-zinc-900";
+        __el22.className = "text-xs font-semibold text-zinc-900 dark:text-zinc-100";
         __el22.setAttribute("aria-hidden", "true");
         __rt.effect(() => __rt.attr(__el22, "style", ("position: absolute; left: " + __rt.str(__rt.pyKey(__rt.pyAt(dots.get(), highest.get()), "at")) + "%; top: " + __rt.str(__rt.pySub(__rt.pyKey(__rt.pyAt(dots.get(), highest.get()), "top"), 22)) + "px; transform: " + __rt.str(_chart_shift(__rt.pyDiv(__rt.pyKey(__rt.pyAt(dots.get(), highest.get()), "at"), 100))) + "; white-space: nowrap")));
         const __txt23 = document.createTextNode("");
@@ -4228,7 +4245,7 @@ export function Heatmap(__props = {}) {
 
   const __show1 = __rt.when(() => (!count.get()), () => {
     const __el2 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 " + __rt.str(SURFACE)), className())));
+    __rt.effect(() => __rt.attr(__el2, "class", __rt.mergeClasses(("rounded-2xl px-5 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400 " + __rt.str(SURFACE)), className())));
     const __el3 = document.createElement("span");
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(empty()); });
@@ -4258,7 +4275,7 @@ export function Heatmap(__props = {}) {
       __el10.addEventListener("mouseleave", () => set_active(-1));
       const __list11 = __rt.each(() => __rt.pyRange(tall.get()).filter((r) => ((!calendar.get()) || (__rt.pyMod(r, 2) === 0))), (r) => ("row-" + __rt.str(r)), (r) => {
         const __el12 = document.createElement("span");
-        __el12.className = "text-[11px] leading-none text-zinc-500";
+        __el12.className = "text-[11px] leading-none text-zinc-500 dark:text-zinc-400";
         __el12.setAttribute("aria-hidden", "true");
         __rt.effect(() => __rt.attr(__el12, "style", ("grid-column: 1; grid-row: " + __rt.str(__rt.pyAdd(r.get(), 2)) + "; align-self: center; padding-right: 6px; white-space: nowrap")));
         const __show13 = __rt.when(() => calendar.get(), () => {
@@ -4276,7 +4293,7 @@ export function Heatmap(__props = {}) {
       __el10.appendChild(__list11);
       const __list16 = __rt.each(() => cells.get().filter((cell) => __rt.truthy(__rt.pyKey(cell, "month"))), (cell) => ("month-" + __rt.str(__rt.pyKey(cell, "col"))), (cell) => {
         const __el17 = document.createElement("span");
-        __el17.className = "text-[11px] leading-none text-zinc-500";
+        __el17.className = "text-[11px] leading-none text-zinc-500 dark:text-zinc-400";
         __el17.setAttribute("aria-hidden", "true");
         __rt.effect(() => __rt.attr(__el17, "style", ("grid-column: " + __rt.str(__rt.pyAdd(__rt.pyKey(cell.get(), "col"), 2)) + " / span 3; grid-row: 1; white-space: nowrap")));
         const __txt18 = document.createTextNode("");
@@ -4287,7 +4304,7 @@ export function Heatmap(__props = {}) {
       __el10.appendChild(__list16);
       const __list19 = __rt.each(() => __rt.pyRange(wide.get()).filter((c) => ((!calendar.get()) && (__rt.pyMod(c, every.get()) === 0))), (c) => ("col-" + __rt.str(c)), (c) => {
         const __el20 = document.createElement("span");
-        __el20.className = "text-[11px] leading-none text-zinc-500";
+        __el20.className = "text-[11px] leading-none text-zinc-500 dark:text-zinc-400";
         __el20.setAttribute("aria-hidden", "true");
         __rt.effect(() => __rt.attr(__el20, "style", ("grid-column: " + __rt.str(__rt.pyAdd(c.get(), 2)) + "; grid-row: 1; text-align: center; white-space: nowrap")));
         const __txt21 = document.createTextNode("");
@@ -4308,9 +4325,9 @@ export function Heatmap(__props = {}) {
       __el10.appendChild(__list22);
       __el9.appendChild(__el10);
       const __el24 = document.createElement("div");
-      __el24.className = "flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-zinc-500";
+      __el24.className = "flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-zinc-500 dark:text-zinc-400";
       const __el25 = document.createElement("span");
-      __el25.className = "min-h-4 font-medium text-zinc-900";
+      __el25.className = "min-h-4 font-medium text-zinc-900 dark:text-zinc-100";
       __el25.setAttribute("aria-hidden", "true");
       const __txt26 = document.createTextNode("");
       __rt.effect(() => { __txt26.data = __rt.str(((active.get() >= 0) ? __rt.pyAt(said.get(), active.get()) : "")); });
@@ -4370,7 +4387,7 @@ export function FileThumbnail(__props = {}) {
   const className = __props.className ?? (() => "");
 
   const __el1 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses((__rt.str(((size() === "fill") ? "size-full" : "size-11 rounded-lg")) + " relative flex shrink-0 items-center justify-center overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset " + __rt.str((__rt.truthy(file_is_image(file())) ? "bg-zinc-100 after:ring-zinc-950/5" : "bg-accent-soft text-accent-ink after:ring-accent/10"))), className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses((__rt.str(((size() === "fill") ? "size-full" : "size-11 rounded-lg")) + " relative flex shrink-0 items-center justify-center overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset " + __rt.str((__rt.truthy(file_is_image(file())) ? "bg-zinc-100 dark:bg-zinc-800 after:ring-zinc-950/5 dark:after:ring-white/10" : "bg-accent-soft text-accent-ink after:ring-accent/10"))), className())));
   const __show2 = __rt.when(() => __rt.truthy(file_is_image(file())), () => {
     const __el3 = document.createElement("img");
     __el3.className = "size-full object-cover";
@@ -4406,16 +4423,16 @@ export function _FileDropArea(__props = {}) {
   const className = __props.className ?? (() => "");
 
   const __el1 = document.createElement("div");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("relative flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed text-center transition duration-200 ease-out motion-reduce:transition-none " + __rt.str((compact() ? "px-5 py-5 sm:flex-row sm:gap-4 sm:text-left " : "px-6 py-9 ")) + __rt.str((disabled() ? "cursor-not-allowed border-zinc-950/10 bg-zinc-50 opacity-60" : (over() ? "border-accent bg-accent-soft shadow-[0_0_0_4px] shadow-accent/10" : (invalid() ? "border-red-300 bg-red-50/40 hover:border-red-400" : "border-zinc-950/15 bg-zinc-50/60 hover:border-accent/50 hover:bg-accent-soft/60"))))), className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses(("relative flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed text-center transition duration-200 ease-out motion-reduce:transition-none " + __rt.str((compact() ? "px-5 py-5 sm:flex-row sm:gap-4 sm:text-left " : "px-6 py-9 ")) + __rt.str((disabled() ? "cursor-not-allowed border-zinc-950/10 dark:border-white/[0.14] bg-zinc-50 dark:bg-zinc-800/50 opacity-60" : (over() ? "border-accent bg-accent-soft shadow-[0_0_0_4px] shadow-accent/10" : (invalid() ? "border-red-300 dark:border-red-500/50 bg-red-50/40 dark:bg-red-500/5 hover:border-red-400" : "border-zinc-950/15 dark:border-white/[0.21] bg-zinc-50/60 dark:bg-zinc-800/30 hover:border-accent/50 hover:bg-accent-soft/60"))))), className())));
   const __el2 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el2, "class", ("pointer-events-none relative flex shrink-0 items-center justify-center rounded-full transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none " + __rt.str((compact() ? "size-10 " : "size-12 ")) + __rt.str((over() ? "-translate-y-1 scale-110 bg-accent text-accent-contrast shadow-lg shadow-accent/30" : ("bg-white text-accent-ink shadow-[0_1px_2px_rgb(24_24_27/0.06)] ring-1 ring-zinc-950/[0.07] " + __rt.str((disabled() ? "" : "group-hover/drop:-translate-y-0.5"))))))));
+  __rt.effect(() => __rt.attr(__el2, "class", ("pointer-events-none relative flex shrink-0 items-center justify-center rounded-full transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none " + __rt.str((compact() ? "size-10 " : "size-12 ")) + __rt.str((over() ? "-translate-y-1 scale-110 bg-accent text-accent-contrast shadow-lg shadow-accent/30" : ("bg-white dark:bg-zinc-900 text-accent-ink shadow-[0_1px_2px_rgb(24_24_27/0.06)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10 " + __rt.str((disabled() ? "" : "group-hover/drop:-translate-y-0.5"))))))));
   const __c3 = Icon({ name: () => "upload", size: () => "lg" });
   __el2.appendChild(__c3);
   __el1.appendChild(__el2);
   const __el4 = document.createElement("span");
   __el4.className = "pointer-events-none flex flex-col gap-1";
   const __el5 = document.createElement("span");
-  __el5.className = "text-sm text-zinc-600";
+  __el5.className = "text-sm text-zinc-600 dark:text-zinc-400";
   const __show6 = __rt.when(() => over(), () => {
     const __el7 = document.createElement("span");
     __el7.className = "font-semibold text-accent-ink";
@@ -4442,7 +4459,7 @@ export function _FileDropArea(__props = {}) {
   __el4.appendChild(__el5);
   const __show14 = __rt.when(() => hint(), () => {
     const __el15 = document.createElement("span");
-    __el15.className = "text-xs text-zinc-500";
+    __el15.className = "text-xs text-zinc-500 dark:text-zinc-400";
     const __txt16 = document.createTextNode("");
     __rt.effect(() => { __txt16.data = __rt.str(hint()); });
     __el15.appendChild(__txt16);
@@ -4479,7 +4496,7 @@ export function _FileMessage(__props = {}) {
   const className = __props.className ?? (() => "");
 
   const __el1 = document.createElement("span");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("flex items-start gap-1.5 text-xs font-medium text-red-600", className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("flex items-start gap-1.5 text-xs font-medium text-red-600 dark:text-red-400", className())));
   __el1.setAttribute("role", "alert");
   const __c2 = _FileIcon({ name: () => "error", classes: () => "size-3.5 mt-px" });
   __el1.appendChild(__c2);
@@ -4517,7 +4534,7 @@ export function FilePicker(__props = {}) {
   __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("flex w-full min-w-0 flex-col gap-2", className())));
   const __show2 = __rt.when(() => label(), () => {
     const __el3 = document.createElement("span");
-    __el3.className = "text-sm font-medium text-zinc-800";
+    __el3.className = "text-sm font-medium text-zinc-800 dark:text-zinc-200";
     const __txt4 = document.createTextNode("");
     __rt.effect(() => { __txt4.data = __rt.str(label()); });
     __el3.appendChild(__txt4);
@@ -4559,7 +4576,7 @@ export function FilePicker(__props = {}) {
     const __el12 = document.createElement("div");
     __el12.className = "flex min-w-0 flex-1 flex-col gap-0.5 contain-inline-size";
     const __el13 = document.createElement("span");
-    __el13.className = "truncate text-sm font-medium text-zinc-900";
+    __el13.className = "truncate text-sm font-medium text-zinc-900 dark:text-zinc-100";
     __rt.effect(() => __rt.attr(__el13, "title", __rt.pyKey(file(), "name")));
     const __txt14 = document.createTextNode("");
     __rt.effect(() => { __txt14.data = __rt.str(__rt.pyKey(file(), "name")); });
@@ -4569,7 +4586,7 @@ export function FilePicker(__props = {}) {
       const __el16 = document.createElement("span");
       __el16.className = "flex flex-col gap-1.5 pt-0.5";
       const __el17 = document.createElement("span");
-      __el17.className = "text-xs tabular-nums text-zinc-500";
+      __el17.className = "text-xs tabular-nums text-zinc-500 dark:text-zinc-400";
       const __txt18 = document.createTextNode("");
       __rt.effect(() => { __txt18.data = ("Uploading… " + __rt.str(__rt.pyRound(__rt.pyMin(__rt.pyMax(progress(), 0), 100))) + "%"); });
       __el17.appendChild(__txt18);
@@ -4582,7 +4599,7 @@ export function FilePicker(__props = {}) {
       return __el16;
     }, () => {
       const __el21 = document.createElement("span");
-      __el21.className = "flex items-center gap-1.5 text-xs text-zinc-500";
+      __el21.className = "flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400";
       const __el22 = document.createElement("span");
       __el22.className = "tabular-nums";
       const __txt23 = document.createTextNode("");
@@ -4610,7 +4627,7 @@ export function FilePicker(__props = {}) {
     __el12.appendChild(__show15);
     __el10.appendChild(__el12);
     const __el30 = document.createElement("label");
-    __rt.effect(() => __rt.attr(__el30, "class", ("relative inline-flex h-8 shrink-0 items-center rounded-lg px-2.5 text-xs font-medium text-zinc-700 ring-1 ring-zinc-950/10 transition duration-150 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent/50 " + __rt.str((locked.get() ? "pointer-events-none opacity-40" : "cursor-pointer hover:bg-zinc-50 hover:text-zinc-950")))));
+    __rt.effect(() => __rt.attr(__el30, "class", ("relative inline-flex h-8 shrink-0 items-center rounded-lg px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-950/10 dark:ring-white/[0.14] transition duration-150 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent/50 " + __rt.str((locked.get() ? "pointer-events-none opacity-40" : "cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800/50 hover:text-zinc-950 dark:hover:text-zinc-50")))));
     const __txt31 = document.createTextNode("Replace");
     __el30.appendChild(__txt31);
     const __el32 = document.createElement("input");
@@ -4623,7 +4640,7 @@ export function FilePicker(__props = {}) {
     __el30.appendChild(__el32);
     __el10.appendChild(__el30);
     const __el33 = document.createElement("button");
-    __rt.attr(__el33, "class", ("flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-500 transition duration-150 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40 " + __rt.str(ACCENT_RING)));
+    __rt.attr(__el33, "class", ("flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-500 dark:text-zinc-400 transition duration-150 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 disabled:pointer-events-none disabled:opacity-40 " + __rt.str(ACCENT_RING)));
     __el33.setAttribute("type", "button");
     __rt.effect(() => __rt.attr(__el33, "aria-label", ("Remove " + __rt.str(__rt.pyKey(file(), "name")))));
     __rt.effect(() => __rt.attr(__el33, "disabled", locked.get()));
@@ -4673,14 +4690,14 @@ export function MultiFilePicker(__props = {}) {
     const __el3 = document.createElement("div");
     __el3.className = "flex min-h-5 items-end justify-between gap-3";
     const __el4 = document.createElement("span");
-    __el4.className = "text-sm font-medium text-zinc-800";
+    __el4.className = "text-sm font-medium text-zinc-800 dark:text-zinc-200";
     const __txt5 = document.createTextNode("");
     __rt.effect(() => { __txt5.data = __rt.str(label()); });
     __el4.appendChild(__txt5);
     __el3.appendChild(__el4);
     const __show6 = __rt.when(() => __rt.truthy(files()), () => {
       const __el7 = document.createElement("span");
-      __el7.className = "flex items-center gap-3 text-xs text-zinc-500";
+      __el7.className = "flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400";
       const __el8 = document.createElement("span");
       __el8.className = "tabular-nums";
       const __txt9 = document.createTextNode("");
@@ -4688,7 +4705,7 @@ export function MultiFilePicker(__props = {}) {
       __el8.appendChild(__txt9);
       __el7.appendChild(__el8);
       const __el10 = document.createElement("button");
-      __rt.attr(__el10, "class", ("rounded font-medium text-zinc-600 underline-offset-2 transition hover:text-red-600 hover:underline disabled:pointer-events-none disabled:opacity-40 " + __rt.str(ACCENT_RING)));
+      __rt.attr(__el10, "class", ("rounded font-medium text-zinc-600 dark:text-zinc-400 underline-offset-2 transition hover:text-red-600 dark:hover:text-red-400 hover:underline disabled:pointer-events-none disabled:opacity-40 " + __rt.str(ACCENT_RING)));
       __el10.setAttribute("type", "button");
       __rt.effect(() => __rt.attr(__el10, "disabled", locked.get()));
       __el10.addEventListener("click", () => (set_turned_away(""), on_change([])));
@@ -4735,7 +4752,7 @@ export function MultiFilePicker(__props = {}) {
     __el19.setAttribute("aria-label", "Files picked");
     const __list20 = __rt.each(() => files(), (f) => (__rt.str(__rt.pyKey(f, "name")) + ":" + __rt.str(__rt.pyKey(f, "size"))), (f) => {
       const __el21 = document.createElement("li");
-      __rt.effect(() => __rt.attr(__el21, "class", ((view() === "grid") ? "group/tile relative aspect-square overflow-hidden rounded-xl ring-1 ring-zinc-950/[0.07] transition duration-300 ease-out starting:scale-95 starting:opacity-0 motion-reduce:transition-none" : (__rt.str(SURFACE) + " flex items-center gap-3 rounded-xl p-2 pr-2.5 transition duration-300 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"))));
+      __rt.effect(() => __rt.attr(__el21, "class", ((view() === "grid") ? "group/tile relative aspect-square overflow-hidden rounded-xl ring-1 ring-zinc-950/[0.07] dark:ring-white/10 transition duration-300 ease-out starting:scale-95 starting:opacity-0 motion-reduce:transition-none" : (__rt.str(SURFACE) + " flex items-center gap-3 rounded-xl p-2 pr-2.5 transition duration-300 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"))));
       const __show22 = __rt.when(() => (view() === "grid"), () => {
         const __c23 = FileThumbnail({ file: () => f.get(), size: () => "fill" });
         return __c23;
@@ -4764,14 +4781,14 @@ export function MultiFilePicker(__props = {}) {
         const __el31 = document.createElement("span");
         __el31.className = "flex min-w-0 flex-1 flex-col gap-0.5 contain-inline-size";
         const __el32 = document.createElement("span");
-        __el32.className = "truncate text-sm font-medium text-zinc-900";
+        __el32.className = "truncate text-sm font-medium text-zinc-900 dark:text-zinc-100";
         __rt.effect(() => __rt.attr(__el32, "title", __rt.pyKey(f.get(), "name")));
         const __txt33 = document.createTextNode("");
         __rt.effect(() => { __txt33.data = __rt.str(__rt.pyKey(f.get(), "name")); });
         __el32.appendChild(__txt33);
         __el31.appendChild(__el32);
         const __el34 = document.createElement("span");
-        __el34.className = "text-xs tabular-nums text-zinc-500";
+        __el34.className = "text-xs tabular-nums text-zinc-500 dark:text-zinc-400";
         const __txt35 = document.createTextNode("");
         __rt.effect(() => { __txt35.data = (__rt.str(file_size_label(__rt.pyKey(f.get(), "size"))) + " · " + __rt.str(((file_extension(f.get()) !== "FILE") ? file_extension(f.get()) : "File"))); });
         __el34.appendChild(__txt35);
@@ -4780,7 +4797,7 @@ export function MultiFilePicker(__props = {}) {
       });
       __el21.appendChild(__show25);
       const __el36 = document.createElement("button");
-      __rt.effect(() => __rt.attr(__el36, "class", (((view() === "grid") ? "absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-full bg-zinc-950/55 text-white backdrop-blur-sm transition duration-150 hover:bg-red-600 sm:opacity-0 sm:group-hover/tile:opacity-100 focus-visible:opacity-100 disabled:invisible " : "flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-500 transition duration-150 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40 ") + ACCENT_RING)));
+      __rt.effect(() => __rt.attr(__el36, "class", (((view() === "grid") ? "absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-full bg-zinc-950/55 dark:bg-black/75 text-white backdrop-blur-sm transition duration-150 hover:bg-red-600 sm:opacity-0 sm:group-hover/tile:opacity-100 focus-visible:opacity-100 disabled:invisible " : "flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-500 dark:text-zinc-400 transition duration-150 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 disabled:pointer-events-none disabled:opacity-40 ") + ACCENT_RING)));
       __el36.setAttribute("type", "button");
       __rt.effect(() => __rt.attr(__el36, "aria-label", ("Remove " + __rt.str(__rt.pyKey(f.get(), "name")))));
       __rt.effect(() => __rt.attr(__el36, "disabled", locked.get()));
@@ -4856,7 +4873,7 @@ export function AudioPlayer(__props = {}) {
     __el7.className = "flex min-w-0 items-baseline gap-2";
     const __show8 = __rt.when(() => title(), () => {
       const __el9 = document.createElement("span");
-      __el9.className = "truncate text-sm font-medium text-zinc-900";
+      __el9.className = "truncate text-sm font-medium text-zinc-900 dark:text-zinc-100";
       const __txt10 = document.createTextNode("");
       __rt.effect(() => { __txt10.data = __rt.str(title()); });
       __el9.appendChild(__txt10);
@@ -4865,7 +4882,7 @@ export function AudioPlayer(__props = {}) {
     __el7.appendChild(__show8);
     const __show11 = __rt.when(() => subtitle(), () => {
       const __el12 = document.createElement("span");
-      __el12.className = "truncate text-xs text-zinc-500";
+      __el12.className = "truncate text-xs text-zinc-500 dark:text-zinc-400";
       const __txt13 = document.createTextNode("");
       __rt.effect(() => { __txt13.data = __rt.str(subtitle()); });
       __el12.appendChild(__txt13);
@@ -4878,7 +4895,7 @@ export function AudioPlayer(__props = {}) {
   const __el14 = document.createElement("div");
   __el14.className = "relative flex h-[18px] items-center";
   const __el15 = document.createElement("div");
-  __el15.className = "absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-zinc-950/[0.08] forced-colors:border forced-colors:border-[color:CanvasText]";
+  __el15.className = "absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-zinc-950/[0.08] dark:bg-white/10 forced-colors:border forced-colors:border-[color:CanvasText]";
   const __el16 = document.createElement("div");
   __el16.className = "h-full rounded-full bg-accent forced-colors:forced-color-adjust-none forced-colors:bg-[color:CanvasText]";
   __rt.effect(() => __rt.attr(__el16, "style", ("width: calc(" + __rt.str(part.get()) + "% + " + __rt.floatStr(__rt.pySub(9, __rt.pyDiv(__rt.pyMul(part.get(), 18), 100))) + "px)")));
@@ -4898,7 +4915,7 @@ export function AudioPlayer(__props = {}) {
   __el14.appendChild(__el17);
   __el5.appendChild(__el14);
   const __el18 = document.createElement("div");
-  __el18.className = "flex justify-between font-mono text-[11px] tabular-nums text-zinc-500";
+  __el18.className = "flex justify-between font-mono text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400";
   __el18.setAttribute("aria-hidden", "true");
   const __el19 = document.createElement("span");
   const __txt20 = document.createTextNode("");
@@ -4919,7 +4936,7 @@ export function AudioPlayer(__props = {}) {
   __el5.appendChild(__el18);
   const __show25 = __rt.when(() => problem.get(), () => {
     const __el26 = document.createElement("p");
-    __el26.className = "text-xs text-red-700";
+    __el26.className = "text-xs text-red-700 dark:text-red-300";
     __el26.setAttribute("role", "alert");
     const __txt27 = document.createTextNode("");
     __rt.effect(() => { __txt27.data = __rt.str(problem.get()); });
@@ -4929,7 +4946,7 @@ export function AudioPlayer(__props = {}) {
   __el5.appendChild(__show25);
   __el1.appendChild(__el5);
   const __el28 = document.createElement("button");
-  __rt.attr(__el28, "class", ("grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-zinc-500 transition hover:bg-zinc-950/[0.05] hover:text-zinc-900 " + __rt.str(ACCENT_RING)));
+  __rt.attr(__el28, "class", ("grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-zinc-500 dark:text-zinc-400 transition hover:bg-zinc-950/[0.05] dark:hover:bg-white/[0.06] hover:text-zinc-900 dark:hover:text-zinc-100 " + __rt.str(ACCENT_RING)));
   __el28.setAttribute("type", "button");
   __el28.setAttribute("aria-label", "Mute");
   __rt.effect(() => __rt.attr(__el28, "aria-pressed", (muted.get() ? "true" : "false")));
@@ -5048,7 +5065,7 @@ export function VideoPlayer(__props = {}) {
   }
 
   const __el1 = document.createElement("section");
-  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("@container group/player relative w-full overflow-hidden rounded-2xl bg-black text-white shadow-xl ring-1 ring-zinc-950/10 forced-colors:border", className())));
+  __rt.effect(() => __rt.attr(__el1, "class", __rt.mergeClasses("@container group/player relative w-full overflow-hidden rounded-2xl bg-black text-white shadow-xl ring-1 ring-zinc-950/10 dark:ring-white/[0.14] forced-colors:border", className())));
   __rt.effect(() => __rt.attr(__el1, "aria-label", name.get()));
   __el1.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const pressed = __rt.value(__e); (((pressed === "Escape") && listing.get()) ? close_list() : undefined); });
   const __el2 = document.createElement("video");

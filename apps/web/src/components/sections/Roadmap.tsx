@@ -174,6 +174,12 @@ const milestones: { phase: string; title: string; body: string; status: Status }
     status: "done",
   },
   {
+    phase: "0.22",
+    title: "Dark mode",
+    body: "A page can be light or dark, and its visitor can choose: set_theme() in a handler, theme() to read it, and Tailwind's dark: classes for the look. The choice is kept for the next visit and applied before the page is drawn, so a dark page never flashes white. Released as 0.22.0; 0.22.1 lets className= replace a component's dark colour too. spidder-ui 0.13.0 gives every component a dark look and adds ThemeToggle.",
+    status: "done",
+  },
+  {
     phase: "Later",
     title: "A WebAssembly backend",
     body: "WASM changes only the final compile stage. It ships when real apps need faster computation between updates.",

@@ -24,7 +24,7 @@ export function RadioGroupDemo() {
   const __c5 = RadioGroup({ options: () => PLANS, value: () => plan.get(), on_change: set_plan, label: () => "Plan", variant: () => "cards", columns: () => 3 });
   __el1.appendChild(__c5);
   const __el6 = document.createElement("p");
-  __el6.className = "text-sm text-zinc-500";
+  __el6.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt7 = document.createTextNode("");
   __rt.effect(() => { __txt7.data = (__rt.str(size.get()) + ", " + __rt.str(shipping.get()) + " delivery, " + __rt.str(plan.get()) + " plan."); });
   __el6.appendChild(__txt7);

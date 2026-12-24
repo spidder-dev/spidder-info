@@ -26,7 +26,7 @@ def AudioPlayerDemo():
         className="flex w-full max-w-md flex-col gap-4",
         children=[
             AudioPlayer(f"{SOUNDS}/morning.mp3", title="Morning", subtitle="A 12-second arpeggio"),
-            p("A playlist: each track plays the next when it ends.", className="mt-2 text-sm text-zinc-500"),
+            p("A playlist: each track plays the next when it ends.", className="mt-2 text-sm text-zinc-500 dark:text-zinc-400"),
             div(
                 children=[
                     AudioPlayer(

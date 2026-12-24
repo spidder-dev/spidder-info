@@ -24,7 +24,7 @@ export function TextFieldDemo() {
   const __el5 = document.createElement("div");
   __el5.className = "flex items-center justify-between gap-3";
   const __el6 = document.createElement("p");
-  __el6.className = "text-sm text-zinc-500";
+  __el6.className = "text-sm text-zinc-500 dark:text-zinc-400";
   const __txt7 = document.createTextNode("");
   __rt.effect(() => { __txt7.data = __rt.str((name.get() ? ("Hello, " + __rt.str(name.get()) + "!") : "Type your name.")); });
   __el6.appendChild(__txt7);

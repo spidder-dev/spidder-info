@@ -6,7 +6,7 @@ export function StackDemo() {
   const __el1 = document.createElement("div");
   __el1.className = "flex flex-col gap-6";
   const __el2 = document.createElement("p");
-  __el2.className = "font-mono text-xs text-zinc-500";
+  __el2.className = "font-mono text-xs text-zinc-500 dark:text-zinc-400";
   const __txt3 = document.createTextNode("horizontal=True, gap=\"sm\"");
   __el2.appendChild(__txt3);
   __el1.appendChild(__el2);
@@ -22,7 +22,7 @@ export function StackDemo() {
   }, gap: () => "sm", horizontal: () => true });
   __el1.appendChild(__c4);
   const __el9 = document.createElement("p");
-  __el9.className = "font-mono text-xs text-zinc-500";
+  __el9.className = "font-mono text-xs text-zinc-500 dark:text-zinc-400";
   const __txt10 = document.createTextNode("A column, gap=\"md\" (the default)");
   __el9.appendChild(__txt10);
   __el1.appendChild(__el9);

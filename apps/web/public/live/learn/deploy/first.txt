@@ -1,12 +1,12 @@
 Serving from /notes/, as GitHub Pages serves https://you.github.io/notes/: --base sets another folder
 Built dist/ from app.py:
   app.js (7.2 KB, 2.6 KB gzipped)
-  styles.css (5.7 KB)
+  styles.css (6.3 KB)
   index.html
   index.html (the HTML of /, made in Chrome)
-  making the pages' HTML in Chrome took 0.6 s (up to 60 s for a slow page; --no-prerender skips it)
+  making the pages' HTML in Chrome took 0.7 s (up to 60 s for a slow page; --no-prerender skips it)
   styles.css and app.js written into 1 page, which stay under 14 KB gzipped, so a phone gets each in one round trip (--no-inline keeps them apart)
 To https://github.com/you/notes.git
- * [new branch]      c8fdb9e29d49613aba63fd55ef396a06c35d8365 -> gh-pages
+ * [new branch]      9652bbe9b17aece1a3c28b55b592b6b4e6699cdb -> gh-pages
 Pushed dist/ to gh-pages on origin. It shows at https://you.github.io/notes/ once GitHub Pages has published it.
 The first time: in the repository's Settings, under Pages, set the source to the gh-pages branch.

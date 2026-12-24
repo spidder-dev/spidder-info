@@ -25,7 +25,7 @@ export function AsyncViewDemo() {
   __el1.appendChild(__c2);
   const __c7 = AsyncView({ loading: () => loading.get(), error: () => error.get(), content: () => {
     const __el8 = document.createElement("ul");
-    __el8.className = "divide-y divide-zinc-200 text-sm";
+    __el8.className = "divide-y divide-zinc-200 dark:divide-zinc-800 text-sm";
     const __list9 = __rt.each(() => people.get(), (person) => __rt.pyKey(person, "id"), (person) => {
       const __el10 = document.createElement("li");
       __el10.className = "py-1.5";

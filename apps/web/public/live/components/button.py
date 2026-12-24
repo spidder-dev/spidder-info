@@ -46,6 +46,6 @@ def ButtonDemo():
                     Button("Disabled", disabled=True),
                 ],
             ),
-            p(f"Clicks: {clicks}", className="text-sm text-zinc-500"),
+            p(f"Clicks: {clicks}", className="text-sm text-zinc-500 dark:text-zinc-400"),
         ],
     )

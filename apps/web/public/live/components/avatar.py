@@ -20,7 +20,7 @@ def AvatarDemo():
                     div(
                         key=name,
                         className="flex items-center gap-3",
-                        children=[Avatar(name, size="sm"), span(name, className="text-sm text-zinc-700")],
+                        children=[Avatar(name, size="sm"), span(name, className="text-sm text-zinc-700 dark:text-zinc-300")],
                     )
                     for name in TEAM
                 ],
