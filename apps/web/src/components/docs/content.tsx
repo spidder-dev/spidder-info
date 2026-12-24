@@ -4,11 +4,13 @@ import type { DocsContentId } from "@/lib/docs";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CodeBlock } from "@/components/docs/CodeBlock";
+import { FramedExample } from "@/components/docs/FramedExample";
 import { LiveExample } from "@/components/docs/LiveExample";
 import { A, C, Callout, H3, List, P, Step, Strong, Table } from "@/components/docs/prose";
 import { SetupTabs } from "@/components/docs/SetupTabs";
 import { ErrorTerminal, type CapturedError } from "@/components/sections/ErrorTerminal";
 import { attributes, elements } from "@/lib/compiler";
+import { componentDocs } from "@/lib/components";
 import { readDemo } from "@/lib/demos";
 import { lineOf } from "@/lib/highlight";
 import { site } from "@/lib/site";
@@ -803,6 +805,157 @@ entry = "app.py"                  # the file spidder dev and spidder build start
                   The dev server&apos;s Tailwind does style those classes, because it runs in the browser and looks at
                   the page. So a class like that works in development and goes missing in production: read the warning.
                 </P>
+      </>
+    ),
+  },
+  "dark-mode": {
+    title: "Dark mode",
+    body: () => (
+      <>
+                <P>
+                  A page is light unless you say otherwise. Three pieces make it dark: Tailwind&apos;s <C>dark:</C>{" "}
+                  classes give it the dark look, <C>set_theme()</C> switches, and <C>theme()</C> says which one is showing.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`from spidder import component, div, h1, p, button, theme, set_theme
+
+
+@component
+def App():
+    dark = theme() == "dark"
+    return div(
+        h1("Settings", className="text-xl font-semibold"),
+        p("Choose how this app looks.", className="text-zinc-500 dark:text-zinc-400"),
+        button(
+            "Light" if dark else "Dark",
+            on_click=lambda: set_theme("light" if dark else "dark"),
+            className="mt-4 rounded-lg bg-zinc-900 px-4 py-2 text-white dark:bg-zinc-100 dark:text-zinc-900",
+        ),
+        className="min-h-screen bg-white p-8 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100",
+    )`}
+                />
+                <Table
+                  head={["", "What it does"]}
+                  rows={[
+                    [<C key="a">theme()</C>, <>Whether the page shows <C key="b">&quot;light&quot;</C> or <C key="c">&quot;dark&quot;</C>. Whatever reads it updates when it changes, as with a state</>],
+                    [<C key="a">set_theme(choice)</C>, <>Called in a handler. It shows <C key="b">&quot;light&quot;</C> or <C key="c">&quot;dark&quot;</C>, or <C key="d">&quot;auto&quot;</C>, which follows the device&apos;s setting, even if it changes while the page is open</>],
+                    [<><C key="a">dark:</C> classes</>, <>Such as <C key="b">dark:bg-zinc-900</C> and <C key="c">dark:text-zinc-100</C>: they apply while the page shows dark</>],
+                    [<C key="a">theme</C>, <>Under <C key="b">[tool.spidder]</C> in <C key="c">pyproject.toml</C>: the theme a page starts in until a visitor chooses. Light by default</>],
+                  ]}
+                />
+                <H3 id="choice">The visitor&apos;s choice is kept</H3>
+                <P>
+                  <C>set_theme</C> keeps the choice in the browser, so the visitor&apos;s next visit starts in it, and the
+                  app&apos;s other open tabs switch with it. Each app keeps its own choice, under its title, so apps at
+                  the same address don&apos;t take each other&apos;s. Every <C>spidder dev</C> runs at localhost:8000,
+                  for example.
+                </P>
+                <P>Until a visitor chooses, a page shows the <C>theme</C> setting:</P>
+                <CodeBlock
+                  lang="toml"
+                  title="pyproject.toml"
+                  code={`[tool.spidder]
+theme = "auto"   # "light" (the default), "dark", or "auto": the device's`}
+                />
+                <P>
+                  <Strong>A dark page never flashes white.</Strong> <C>spidder build</C> and <C>spidder dev</C> put a few
+                  lines of script at the top of the page&apos;s head. They set the theme on <C>&lt;html&gt;</C>, as{" "}
+                  <C>data-theme</C> and CSS <C>color-scheme</C>, before the page is drawn, so the browser draws its own
+                  controls and scrollbars dark too.
+                </P>
+                <H3 id="classes">The dark look: dark: classes</H3>
+                <P>
+                  A <C>dark:</C> class applies while the page shows dark, not whenever the device is set to dark. A page
+                  that never chooses dark stays light, even on a phone set to dark. (Plain Tailwind follows the
+                  device&apos;s setting instead.) Give each colour you set a dark partner. The{" "}
+                  <A href="/cookbook">Cookbook</A>&apos;s recipes use these pairs:
+                </P>
+                <Table
+                  head={["For", "Light", "Dark"]}
+                  rows={[
+                    ["The page", <C key="a">bg-zinc-50</C>, <C key="b">dark:bg-zinc-950</C>],
+                    ["A card on it", <C key="a">bg-white</C>, <C key="b">dark:bg-zinc-900</C>],
+                    ["Headings", <C key="a">text-zinc-950</C>, <C key="b">dark:text-zinc-50</C>],
+                    ["Quieter text", <C key="a">text-zinc-500</C>, <C key="b">dark:text-zinc-400</C>],
+                    ["Borders and lines", <C key="a">border-zinc-200</C>, <C key="b">dark:border-zinc-800</C>],
+                    ["A tinted note", <C key="a">bg-red-50 text-red-700</C>, <C key="b">dark:bg-red-500/10 dark:text-red-300</C>],
+                    ["A dark button", <C key="a">bg-zinc-900 text-white</C>, <C key="b">dark:bg-zinc-100 dark:text-zinc-900</C>],
+                  ]}
+                />
+                <P>
+                  <A href="/components">spidder.ui</A>&apos;s components have a dark look of their own, so a page made
+                  of them needs no <C>dark:</C> classes. A <C>className=</C> you give one replaces its colour in both
+                  themes. Add a <C>dark:</C> class too to give dark a colour of its own:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`Card("Plan", className="bg-amber-50")                     # amber in both themes
+Card("Plan", className="bg-amber-50 dark:bg-amber-950")   # and its own in dark`}
+                />
+                <H3 id="theme-toggle">Ready-made: ThemeToggle</H3>
+                <P>
+                  <A href="/components/theme-toggle">ThemeToggle</A>, from <C>spidder.ui</C>, is the switch above as a
+                  button: a moon on a light page and a sun on a dark one. Put it where your app keeps its controls,
+                  such as the header:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`from spidder import component, header, span
+from spidder.ui import ThemeToggle
+
+
+@component
+def Top():
+    return header(
+        span("Acme", className="font-semibold"),
+        ThemeToggle(),
+        className="flex items-center justify-between border-b border-zinc-200 px-4 py-2 dark:border-zinc-800",
+    )`}
+                />
+                <FramedExample src="/live/components/theme_toggle/index.html" title="ThemeToggle, live" />
+                <P>
+                  The preview runs as a page of its own. Its toggle and the Light/Dark switch above it move each other.
+                  The switch is this site&apos;s: it shows every preview here in light or dark.
+                </P>
+                <H3 id="testing">Testing</H3>
+                <P>
+                  A test starts light, whatever the <C>theme</C> setting or the machine says, so it passes the same
+                  everywhere. <C>render(App(), theme=&quot;dark&quot;)</C> starts it dark, as{" "}
+                  <C>set_theme(&quot;dark&quot;)</C> would:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="test_app.py"
+                  code={`from spidder.testing import render, click
+from app import App
+
+
+def test_switches_to_dark():
+    screen = render(App())
+    click(screen.find(role="button", name="Dark"))
+    assert screen.has(role="button", name="Light")
+
+
+def test_starts_dark():
+    screen = render(App(), theme="dark")
+    assert screen.has(role="button", name="Light")`}
+                />
+                <H3 id="limits">What it doesn&apos;t change</H3>
+                <List>
+                  <li>
+                    Images, logos and what a <C>@js</C> widget draws stay as they are. Give a logo a dark version of its
+                    own if it needs one.
+                  </li>
+                  <li>
+                    On a pre-rendered page, text that reads <C>theme()</C> shows what the build saw until the app runs:
+                    the <C>theme</C> setting, or light for <C>&quot;auto&quot;</C>. The colours are the visitor&apos;s
+                    from the start.
+                  </li>
+                </List>
       </>
     ),
   },
@@ -4082,7 +4235,7 @@ def Search():
     body: () => (
       <>
                 <P>
-                  <C>spidder.ui</C> is a library of thirty-nine components that look good with no styling of your own. It is one
+                  <C>spidder.ui</C> is a library of {Object.keys(componentDocs).length} components that look good with no styling of your own, light or dark. It is one
                   file of ordinary spidder components, shipped inside the compiler and compiled with your app, so every
                   call is checked like your own components&apos; and a release build keeps only the ones you use, and the helpers they call.
                 </P>
@@ -4121,6 +4274,7 @@ Card(
                     [<C key="a">Tabs</C>, "tabs, selected, on_select, variant", <>Shows the tabs; you show the content. <C key="b">variant</C>: pills, underline</>],
                     [<C key="a">Dialog</C>, "title, on_close, children, description, size, icon, tone", "Modal. Escape, its × or a click outside run on_close; focus returns to what opened it"],
                     [<C key="a">Menu</C>, "label, items, on_select, align, variant, icon", "A list of actions, driven by the arrow keys, Home, End, Enter and Escape"],
+                    [<C key="a">ThemeToggle</C>, "className", <>Turns the page dark and light again, and keeps the visitor&apos;s choice: see <A key="b" href="/docs/dark-mode">Dark mode</A>. New in 0.22.1</>],
                     [<C key="a">Table</C>, "columns, rows, empty, striped, cell", <>Click a header to sort, reverse, then restore. Stable, as Python sorts. Avatar and badge columns. <C key="b">cell</C> puts your own elements in cells; see <A key="c" href="/docs/builders">Props that build elements</A></>],
                     [<C key="a">Alert</C>, "title, children, tone", <><C key="b">tone</C>: info, success, warning, error</>],
                     [<C key="a">Spinner</C>, "label, size, variant", <>A ring, or bouncing dots with <C key="b">variant=&quot;dots&quot;</C>; screen readers announce the label</>],
@@ -4145,7 +4299,8 @@ Card(
                   </li>
                   <li>
                     <Strong>Yours to restyle.</Strong> One accent colour for the whole library, and <C>className=</C> on
-                    any component; see <A href="/docs/library#customising">below</A>. Made for a light page: no dark mode yet.
+                    any component; see <A href="/docs/library#customising">below</A>. Every component has a dark look too, for a
+                    page that shows dark: see <A href="/docs/dark-mode">Dark mode</A>.
                   </li>
                   <li>
                     <Strong>Accessible by default.</Strong> Visible focus rings, ARIA roles and states on{" "}

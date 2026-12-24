@@ -2,7 +2,7 @@
  * The spidder.ui components, as the components page shows them.
  *
  * Props, types and defaults are copied from the components in github.com/spidder-dev/components (as released in
- * spidder-ui 0.12.0, with spidder 0.20.4 or newer). Keep them in step with it: the page states them as fact. `since` is the
+ * spidder-ui 0.13.0, with spidder 0.22.1 or newer). Keep them in step with it: the page states them as fact. `since` is the
  * spidder version that added a component or prop; one equal to `site.nextVersion`, while that is ahead of `site.version`,
  * is not on PyPI yet.
  */
@@ -41,6 +41,11 @@ export type ComponentDoc = {
   sitePreview?: boolean;
   /** Its preview takes the frame's whole width: it has no width of its own until a video or an image loads. */
   wide?: boolean;
+  /**
+   * Its preview changes the page it is on, as ThemeToggle turns it dark, so it is built as a page of its own and shown
+   * in a frame: `pnpm demos` builds it into public/live/components/<file>/.
+   */
+  framed?: boolean;
 };
 
 /** The spidder version that has spidder-ui 0.11.0 built in, where the components that hold content take it by position. */
@@ -219,6 +224,25 @@ export const componentDocs: Record<string, ComponentDoc> = {
       "Focus stays on the menu while the arrow keys move, and `aria-activedescendant` tells screen readers which item they reached. Its button says it opens a menu, and whether it is open. From 0.18.1.",
       "A shortcut is shown as a key and given as `aria-keyshortcuts`: \"Edit\" is read as \"Edit\", not \"Edit E\".",
       "No submenus, no jumping by typing a letter, and items can't be disabled.",
+    ],
+  },
+  "theme-toggle": {
+    id: "theme-toggle",
+    name: "ThemeToggle",
+    alias: "dark mode switch",
+    summary: "A button that turns the page dark, and light again: a moon on a light page, a sun on a dark one. The visitor's choice is kept for their next visit.",
+    file: "theme_toggle",
+    exportName: "ThemeToggleDemo",
+    since: "0.22.1",
+    sitePreview: true,
+    framed: true,
+    props: [{ ...className("its button"), since: undefined }],
+    notes: [
+      "It is `set_theme(\"light\" if dark else \"dark\")` on a button, and `theme()` picks its icon: [Dark mode](/docs/dark-mode) explains both, and how to give your own elements a dark look with `dark:` classes.",
+      "Every spidder.ui component has a dark look, so a page built from them needs nothing more than this button.",
+      "Screen readers hear it as \"Dark theme, toggle button\", pressed while the page is dark. Its title says what a click does: \"Switch to dark\" or \"Switch to light\".",
+      "Until a visitor chooses, the page shows the `theme` setting under `[tool.spidder]` in `pyproject.toml`: `\"light\"` (the default), `\"dark\"`, or `\"auto\"`, as the device is set.",
+      "It offers light and dark only. For a choice of `\"auto\"` too, make your own with `set_theme(\"auto\")`, from a `Select` or `RadioGroup`.",
     ],
   },
   "text-field": {
@@ -1335,7 +1359,14 @@ export const componentsToc = [
       { id: "customise", label: "Making it yours" },
     ],
   },
-  { group: "Actions", items: [{ id: "button", label: "Button" }, { id: "menu", label: "Menu" }] },
+  {
+    group: "Actions",
+    items: [
+      { id: "button", label: "Button" },
+      { id: "menu", label: "Menu" },
+      { id: "theme-toggle", label: "ThemeToggle" },
+    ],
+  },
   {
     group: "Layout",
     items: [

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore, type RefObject } from "react";
 
 /**
  * The theme the live previews show, apart from the site's own theme: spidder.ui's components, each in its own
@@ -63,4 +63,37 @@ export function watchPreviewTheme(show: (theme: PreviewTheme) => void): () => vo
 /** The previews' theme. The server's HTML is light; a kept pick of dark shows once the page runs. */
 export function usePreviewTheme(): PreviewTheme {
   return useSyncExternalStore(subscribe, read, () => "light");
+}
+
+/** A built page's window: spidder's head script gives it `__spidderTheme`, which shows a theme and keeps it. */
+type ThemedWindow = Window & { __spidderTheme?: (choice: "light" | "dark" | "auto") => void };
+
+/** Moves the pick when the page in `frame` switches its own theme. Once per page: `watched` holds the ones done. */
+function watchFrame(frame: HTMLIFrameElement | null, watched: WeakSet<Document>) {
+  const page = frame?.contentWindow as ThemedWindow | null | undefined;
+  if (!page?.__spidderTheme || watched.has(page.document)) return;
+  watched.add(page.document);
+  page.addEventListener("spidder-theme", () =>
+    setPreviewTheme(page.document.documentElement.dataset.theme === "dark" ? "dark" : "light"),
+  );
+}
+
+/**
+ * Keeps a frame that holds a `spidder build` page in step with the previews' theme, both ways: a new pick reaches
+ * the page through its `__spidderTheme`, and the page's own switch, such as a ThemeToggle in it, moves the pick.
+ * The page shows the pick from its first paint by itself (compile-demos.sh adds the line that does). Returns the
+ * frame's `onLoad`.
+ */
+export function useThemedFrame(frame: RefObject<HTMLIFrameElement | null>): () => void {
+  // Only a new pick goes to the page: during hydration, usePreviewTheme() is still the server's "light".
+  useEffect(
+    () => watchPreviewTheme((theme) => (frame.current?.contentWindow as ThemedWindow | null)?.__spidderTheme?.(theme)),
+    [frame],
+  );
+  const watched = useRef(new WeakSet<Document>());
+  // The frame can finish loading before the page around it hydrates, and then its load event has already gone by.
+  useEffect(() => {
+    if (frame.current?.contentDocument?.readyState === "complete") watchFrame(frame.current, watched.current);
+  }, [frame]);
+  return () => watchFrame(frame.current, watched.current);
 }
