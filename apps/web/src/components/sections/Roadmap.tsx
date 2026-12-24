@@ -170,7 +170,7 @@ const milestones: { phase: string; title: string; body: string; status: Status }
   {
     phase: "0.21",
     title: "Charts",
-    body: "Thirteen charts in spidder.ui, from BarChart and LineChart to Heatmap and ScatterChart, drawn in Python with no JavaScript library, a few KB each, and in the pre-rendered page. Each has a table of its numbers, tooltips, and arrow keys that read it to a screen reader. Released as 0.21.0, with spidder-ui 0.12.0.",
+    body: "Thirteen charts in spidder.ui, from BarChart and LineChart to Heatmap and ScatterChart, drawn in Python with no JavaScript library and in the pre-rendered page: all thirteen in one app come to about 40 KB gzipped, spidder's own code included. Each has a table of its numbers, tooltips, and arrow keys that read it to a screen reader. Released as 0.21.0, with spidder-ui 0.12.0.",
     status: "done",
   },
   {
