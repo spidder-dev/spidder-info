@@ -6,7 +6,7 @@ export const PRODUCTS = [({"name": "Wool socks", "sold": [31, 28, 35, 33, 40, 38
 
 export function SparklineDemo() {
   const __el1 = document.createElement("div");
-  __el1.className = "flex flex-col gap-3";
+  __el1.className = "flex w-full flex-col gap-3";
   const __list2 = __rt.each(() => PRODUCTS, (product) => __rt.pyKey(product, "name"), (product) => {
     const __el3 = document.createElement("div");
     __el3.className = "flex items-center gap-4";

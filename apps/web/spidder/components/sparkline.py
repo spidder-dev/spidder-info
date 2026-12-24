@@ -23,5 +23,5 @@ def SparklineDemo():
             )
             for product in PRODUCTS
         ],
-        className="flex flex-col gap-3",
+        className="flex w-full flex-col gap-3",
     )

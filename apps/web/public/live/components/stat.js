@@ -4,7 +4,7 @@ import { Stat } from "./spidder/ui.js";
 
 export function StatDemo() {
   const __el1 = document.createElement("div");
-  __el1.className = "grid gap-4 sm:grid-cols-3";
+  __el1.className = "grid w-full gap-4 sm:grid-cols-3";
   const __c2 = Stat({ label: () => "Revenue, 30 days", value: () => "$136,320", change: () => 21.4, since: () => "vs the 30 days before", trend: () => [4240, 3790, 5410, 4590, 4330, 5120, 4890, 4690, 4440, 5070, 5160, 4260] });
   __el1.appendChild(__c2);
   const __c3 = Stat({ label: () => "Orders", value: () => "4,382", change: () => 8.9, since: () => "vs the 30 days before" });

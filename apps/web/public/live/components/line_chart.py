@@ -21,5 +21,5 @@ def LineChartDemo():
         LineChart(MONTHS, x="month", y=["revenue", "before"], names=["This year", "Last year"], label="Revenue by month", prefix="$")
         if comparing
         else LineChart(MONTHS, x="month", y="revenue", label="Revenue by month", prefix="$"),
-        className="flex flex-col gap-4",
+        className="flex w-full flex-col gap-4",
     )

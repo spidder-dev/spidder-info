@@ -919,6 +919,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     props: [
       { name: "rows", type: "list", description: "The data: a list of dicts, as `Table` takes them." },
       { name: "x", type: "str", description: "The key that names each bar, such as `\"month\"`." },
@@ -956,6 +957,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     props: [
       { name: "rows", type: "list", description: "The data: a list of dicts, as `Table` takes them." },
       { name: "x", type: "str", description: "The key along the bottom, such as `\"month\"`." },
@@ -990,6 +992,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     props: [
       { name: "rows", type: "list", description: "The data: a list of dicts, as `Table` takes them." },
       { name: "x", type: "str", description: "The key along the bottom, such as `\"day\"`." },
@@ -1021,6 +1024,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     props: [
       { name: "label", type: "str", description: "What the number is, such as `\"Revenue, 30 days\"`." },
       { name: "value", type: "str", description: "The number, formatted as you like: `f\"${total:,}\"`." },
@@ -1046,6 +1050,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     props: [
       { name: "values", type: "list", description: "The numbers, in order." },
       { name: "label", type: "str", default: "\"\"", description: "Names it for screen readers, such as `\"Revenue this week\"`. Not given, it says its first and last values: \"From 4,400 to 4,260\"." },
@@ -1068,6 +1073,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     use: { intro: "When you show what a whole is made of, and which part is biggest: revenue by product, time by task, a budget by team.", examples: ["Revenue by product or channel, on a dashboard card.", "Where the time went: hours by kind of work.", "A plan's use: storage by file type."], after: ["To compare parts across time, stack them in a `BarChart(stacked=True)`.", "For two to four parts read at a glance, a `Donut` works too."] },
     props: [
       { name: "rows", type: "list", description: "The data: a list of dicts, as `Table` takes them." },
@@ -1097,6 +1103,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     props: [
       { name: "rows", type: "list", description: "The data: a list of dicts, as `Table` takes them." },
       { name: "name", type: "str", description: "The key that names each part." },
@@ -1127,6 +1134,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     props: [
       { name: "rows", type: "list", description: "The data: a list of dicts, as `Table` takes them." },
       { name: "value", type: "str", description: "The key of the value each row is counted by." },
@@ -1160,6 +1168,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     props: [
       { name: "rows", type: "list", description: "The data: a list of dicts, as `Table` takes them." },
       { name: "name", type: "str", description: "The key that names each change." },
@@ -1195,6 +1204,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     props: [
       { name: "rows", type: "list", description: "The data: a list of dicts, as `Table` takes them." },
       { name: "name", type: "str", description: "The key that names each step. The rows are in the funnel's order." },
@@ -1223,6 +1233,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     props: [
       { name: "rows", type: "list", description: "The data: a list of dicts, as `Table` takes them." },
       { name: "name", type: "str", description: "The key that names each item." },
@@ -1253,6 +1264,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     props: [
       { name: "rows", type: "list", description: "The data: a list of dicts, as `Table` takes them." },
       { name: "value", type: "str", description: "The key of each cell's value." },
@@ -1285,6 +1297,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     since: "0.21.0",
     source: "charts",
     sitePreview: true,
+    wide: true,
     props: [
       { name: "rows", type: "list", description: "The data: a list of dicts, as `Table` takes them." },
       { name: "x", type: "str", description: "The key of the value across." },

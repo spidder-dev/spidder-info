@@ -13,7 +13,7 @@ export function BarChartDemo() {
   const set_layout = (v) => layout.set(v);
 
   const __el1 = document.createElement("div");
-  __el1.className = "flex flex-col gap-4";
+  __el1.className = "flex w-full flex-col gap-4";
   const __c2 = Select({ value: () => layout.get(), options: () => LAYOUTS, on_change: set_layout, label: () => "Layout", className: () => "max-w-xs" });
   __el1.appendChild(__c2);
   const __show3 = __rt.when(() => __rt.eq(layout.get(), __rt.pyPosition(LAYOUTS, 0)), () => {

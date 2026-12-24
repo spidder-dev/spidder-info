@@ -22,5 +22,5 @@ def HeatmapDemo():
     return div(
         Heatmap(DAYS, date="day", value="revenue", label="Revenue per day", prefix="$"),
         Heatmap(HOURS, x="hour", y="weekday", value="orders", label="Orders by hour and weekday"),
-        className="grid gap-8 sm:grid-cols-2",
+        className="grid w-full gap-8 sm:grid-cols-2",
     )

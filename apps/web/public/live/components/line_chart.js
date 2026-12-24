@@ -9,7 +9,7 @@ export function LineChartDemo() {
   const set_comparing = (v) => comparing.set(v);
 
   const __el1 = document.createElement("div");
-  __el1.className = "flex flex-col gap-4";
+  __el1.className = "flex w-full flex-col gap-4";
   const __c2 = Switch({ checked: () => comparing.get(), on_change: set_comparing, label: () => "Compare with last year" });
   __el1.appendChild(__c2);
   const __show3 = __rt.when(() => comparing.get(), () => {

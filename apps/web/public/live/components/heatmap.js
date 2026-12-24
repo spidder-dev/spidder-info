@@ -10,7 +10,7 @@ export const HOURS = __rt.pyEnumerate(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat",
 
 export function HeatmapDemo() {
   const __el1 = document.createElement("div");
-  __el1.className = "grid gap-8 sm:grid-cols-2";
+  __el1.className = "grid w-full gap-8 sm:grid-cols-2";
   const __c2 = Heatmap({ rows: () => DAYS, value: () => "revenue", date: () => "day", prefix: () => "$", label: () => "Revenue per day" });
   __el1.appendChild(__c2);
   const __c3 = Heatmap({ rows: () => HOURS, value: () => "orders", x: () => "hour", y: () => "weekday", label: () => "Orders by hour and weekday" });

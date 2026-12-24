@@ -30,5 +30,5 @@ def BarChartDemo():
         else BarChart(BY_CHANNEL, x="month", y=["online", "store", "wholesale"], names=["Online", "In store", "Wholesale"], stacked=True, label="Revenue by channel", prefix="$")
         if layout == LAYOUTS[2]
         else BarChart(MONTHS[-6:], x="month", y="revenue", horizontal=True, sort=True, label="The last six months, largest first", prefix="$"),
-        className="flex flex-col gap-4",
+        className="flex w-full flex-col gap-4",
     )
