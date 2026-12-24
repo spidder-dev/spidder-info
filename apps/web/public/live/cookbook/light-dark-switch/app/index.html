@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        const key = "spidder-theme:Appearance", setting = "light";
+        const device = matchMedia("(prefers-color-scheme: dark)");
+        let chosen = null;
+        const show = () => {
+          let choice = chosen;
+          try { choice ??= localStorage.getItem(key); } catch {}
+          if (!["light", "dark", "auto"].includes(choice)) choice = setting;
+          const shown = choice === "auto" ? (device.matches ? "dark" : "light") : choice;
+          const root = document.documentElement;
+          root.dataset.theme = shown;
+          root.style.colorScheme = shown;
+          dispatchEvent(new Event("spidder-theme"));
+        };
+        window.__spidderTheme = (choice) => {
+          chosen = choice;
+          try { localStorage.setItem(key, choice); } catch {}
+          show();
+        };
+        device.addEventListener("change", show);
+        // The app open in another tab chose.
+        addEventListener("storage", (event) => {
+          if (event.key === key) { chosen = null; show(); }
+        });
+        show();
+      })();
+    </script>
+    <script>try{if(parent!==window)__spidderTheme(localStorage.getItem("spidder-site-preview-theme")==="dark"?"dark":"light")}catch(e){}</script>
+    <title>A light/dark switch · spidder cookbook</title>
+    <style>@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;--default-font-family:var(--font-sans)}body{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px;box-sizing:border-box;background:#fafafa}html[data-theme=dark] body{background:#09090b}#app{width:100%;display:flex;justify-content:center}</style>
+    <meta property="og:title" content="Appearance" />
+    <meta property="og:type" content="website" />
+    <style>
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-font-weight:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-outline-style:solid;--spidder-angle:0deg}}}@layer theme{:root,:host{--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-zinc-50:oklch(98.5% 0 none);--color-zinc-100:oklch(96.7% .001 286.375);--color-zinc-200:oklch(92% .004 286.32);--color-zinc-300:oklch(87.1% .006 286.286);--color-zinc-400:oklch(70.5% .015 286.067);--color-zinc-500:oklch(55.2% .016 285.938);--color-zinc-600:oklch(44.2% .017 285.786);--color-zinc-700:oklch(37% .013 285.805);--color-zinc-900:oklch(21% .006 285.885);--color-zinc-950:oklch(14.1% .005 285.823);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--font-weight-medium:500;--font-weight-semibold:600;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono);--color-accent:oklch(21% .006 285.885)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.sr-only{clip-path:inset(50%);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.mt-1{margin-top:var(--spacing)}.mt-1\.5{margin-top:calc(var(--spacing) * 1.5)}.mt-2\.5{margin-top:calc(var(--spacing) * 2.5)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-5{margin-top:calc(var(--spacing) * 5)}.block{display:block}.flex{display:flex}.grid{display:grid}.inline-grid{display:inline-grid}.size-3\.5{width:calc(var(--spacing) * 3.5);height:calc(var(--spacing) * 3.5)}.size-4{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}.size-5{width:calc(var(--spacing) * 5);height:calc(var(--spacing) * 5)}.size-9{width:calc(var(--spacing) * 9);height:calc(var(--spacing) * 9)}.h-1\.5{height:calc(var(--spacing) * 1.5)}.h-2{height:calc(var(--spacing) * 2)}.h-5{height:calc(var(--spacing) * 5)}.w-10{width:calc(var(--spacing) * 10)}.w-14{width:calc(var(--spacing) * 14)}.w-20{width:calc(var(--spacing) * 20)}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.place-items-center{place-items:center}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.gap-3{gap:calc(var(--spacing) * 3)}.gap-4{gap:calc(var(--spacing) * 4)}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-full{border-radius:2147483647px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-xl{border-radius:var(--radius-xl)}.bg-white{background-color:var(--color-white)}.bg-zinc-200{background-color:var(--color-zinc-200)}.bg-zinc-300{background-color:var(--color-zinc-300)}.bg-zinc-600{background-color:var(--color-zinc-600)}.bg-zinc-700{background-color:var(--color-zinc-700)}.bg-zinc-900{background-color:var(--color-zinc-900)}.p-2\.5{padding:calc(var(--spacing) * 2.5)}.p-3\.5{padding:calc(var(--spacing) * 3.5)}.p-6{padding:calc(var(--spacing) * 6)}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.text-zinc-500{color:var(--color-zinc-500)}.text-zinc-600{color:var(--color-zinc-600)}.text-zinc-950{color:var(--color-zinc-950)}.shadow-\[0_1px_2px_rgb\(24_24_27\/0\.04\)\,0_16px_40px_-12px_rgb\(24_24_27\/0\.12\)\]{--tw-shadow:0 1px 2px var(--tw-shadow-color,#18181b0a), 0 16px 40px -12px var(--tw-shadow-color,#18181b1f);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-1{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-2{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-white\/10{--tw-ring-color:#ffffff1a}@supports (color:color-mix(in lab, red, red)){.ring-white\/10{--tw-ring-color:color-mix(in oklab, var(--color-white) 10%, transparent)}}.ring-zinc-200{--tw-ring-color:var(--color-zinc-200)}.ring-zinc-900{--tw-ring-color:var(--color-zinc-900)}.ring-zinc-950\/10{--tw-ring-color:#09090b1a}@supports (color:color-mix(in lab, red, red)){.ring-zinc-950\/10{--tw-ring-color:color-mix(in oklab, var(--color-zinc-950) 10%, transparent)}}.ring-zinc-950\/\[0\.07\]{--tw-ring-color:#09090b12}@supports (color:color-mix(in lab, red, red)){.ring-zinc-950\/\[0\.07\]{--tw-ring-color:color-mix(in oklab, var(--color-zinc-950) 7.0%, transparent)}}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}@media (hover:hover){.hover\:bg-zinc-950\/5:hover{background-color:#09090b0d}@supports (color:color-mix(in lab, red, red)){.hover\:bg-zinc-950\/5:hover{background-color:color-mix(in oklab, var(--color-zinc-950) 5%, transparent)}}.hover\:text-zinc-950:hover{color:var(--color-zinc-950)}.hover\:ring-zinc-300:hover{--tw-ring-color:var(--color-zinc-300)}}.focus-visible\:outline-3:focus-visible{outline-style:var(--tw-outline-style);outline-width:3px}.focus-visible\:outline-offset-2:focus-visible{outline-offset:2px}.focus-visible\:outline-accent\/50:focus-visible{outline-color:#18181b80}@supports (color:color-mix(in lab, red, red)){.focus-visible\:outline-accent\/50:focus-visible{outline-color:color-mix(in oklab, var(--color-accent) 50%, transparent)}}.has-focus-visible\:outline-2:has(:focus-visible){outline-style:var(--tw-outline-style);outline-width:2px}.has-focus-visible\:outline-offset-2:has(:focus-visible){outline-offset:2px}.has-focus-visible\:outline-zinc-900:has(:focus-visible){outline-color:var(--color-zinc-900)}@media (prefers-reduced-motion:reduce){.motion-reduce\:transition-none{transition-property:none}}.dark\:bg-zinc-900:where([data-theme=dark],[data-theme=dark] *){background-color:var(--color-zinc-900)}.dark\:text-zinc-50:where([data-theme=dark],[data-theme=dark] *){color:var(--color-zinc-50)}.dark\:text-zinc-400:where([data-theme=dark],[data-theme=dark] *){color:var(--color-zinc-400)}.dark\:shadow-black\/60:where([data-theme=dark],[data-theme=dark] *){--tw-shadow-color:#0009}@supports (color:color-mix(in lab, red, red)){.dark\:shadow-black\/60:where([data-theme=dark],[data-theme=dark] *){--tw-shadow-color:color-mix(in oklab, color-mix(in oklab, var(--color-black) 60%, transparent) var(--tw-shadow-alpha), transparent)}}.dark\:ring-white\/10:where([data-theme=dark],[data-theme=dark] *){--tw-ring-color:#ffffff1a}@supports (color:color-mix(in lab, red, red)){.dark\:ring-white\/10:where([data-theme=dark],[data-theme=dark] *){--tw-ring-color:color-mix(in oklab, var(--color-white) 10%, transparent)}}.dark\:ring-zinc-100:where([data-theme=dark],[data-theme=dark] *){--tw-ring-color:var(--color-zinc-100)}.dark\:ring-zinc-700:where([data-theme=dark],[data-theme=dark] *){--tw-ring-color:var(--color-zinc-700)}@media (hover:hover){.dark\:hover\:bg-white\/\[0\.06\]:where([data-theme=dark],[data-theme=dark] *):hover{background-color:#ffffff0f}@supports (color:color-mix(in lab, red, red)){.dark\:hover\:bg-white\/\[0\.06\]:where([data-theme=dark],[data-theme=dark] *):hover{background-color:color-mix(in oklab, var(--color-white) 6%, transparent)}}.dark\:hover\:text-zinc-50:where([data-theme=dark],[data-theme=dark] *):hover{color:var(--color-zinc-50)}.dark\:hover\:ring-zinc-600:where([data-theme=dark],[data-theme=dark] *):hover{--tw-ring-color:var(--color-zinc-600)}}.dark\:has-focus-visible\:outline-zinc-100:where([data-theme=dark],[data-theme=dark] *):has(:focus-visible){outline-color:var(--color-zinc-100)}}@property --spidder-angle{syntax:"<angle>";inherits:false;initial-value:0deg}[data-theme=dark]{--color-accent:oklch(98.5% 0 0);--color-accent-contrast:oklch(21% .006 285.885);--color-accent-light:#141416}@supports (color:color-mix(in lab, red, red)){[data-theme=dark]{--color-accent-light:color-mix(in oklab, var(--color-accent) 82%, black)}}[data-theme=dark]{--color-accent-soft:#18181b}@supports (color:color-mix(in lab, red, red)){[data-theme=dark]{--color-accent-soft:color-mix(in oklab, var(--color-accent) 14%, oklch(21% .006 285.885))}}[data-theme=dark]{--color-accent-ink:#747476}@supports (color:color-mix(in lab, red, red)){[data-theme=dark]{--color-accent-ink:color-mix(in oklab, var(--color-accent) 60%, white)}}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}</style>
+  </head>
+  <body>
+    <div id="app"><div class="w-full max-w-md rounded-2xl bg-white p-6 ring-1 ring-zinc-950/[0.07] dark:bg-zinc-900 dark:ring-white/10 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] dark:shadow-black/60"><div class="flex items-start justify-between gap-4"><div><h1 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">Appearance</h1><p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Choose how Orbit looks to you. Your choice is kept in this browser.</p></div><button class="inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg text-zinc-600 transition hover:bg-zinc-950/5 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-50 motion-reduce:transition-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark"><svg class="shrink-0 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></button></div><fieldset class="mt-5"><legend class="sr-only">Theme</legend><div class="grid grid-cols-2 gap-3"><label class="cursor-pointer rounded-xl p-2.5 transition has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-zinc-900 dark:has-focus-visible:outline-zinc-100 ring-2 ring-zinc-900 dark:ring-zinc-100"><input class="peer sr-only" type="radio" name="theme" value="light" checked=""><span class="block rounded-lg p-3.5 ring-1 bg-white ring-zinc-950/10" aria-hidden="true"><span class="block h-2 w-10 rounded-full bg-zinc-300"></span><span class="mt-2.5 block h-1.5 w-20 rounded-full bg-zinc-200"></span><span class="mt-1.5 block h-1.5 w-14 rounded-full bg-zinc-200"></span></span><span class="mt-2.5 flex h-5 items-center justify-between text-sm font-medium text-zinc-950 dark:text-zinc-50"><span>Light</span><svg class="shrink-0 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><!----></span></label><label class="cursor-pointer rounded-xl p-2.5 transition has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-zinc-900 dark:has-focus-visible:outline-zinc-100 ring-1 ring-zinc-200 hover:ring-zinc-300 dark:ring-zinc-700 dark:hover:ring-zinc-600"><input class="peer sr-only" type="radio" name="theme" value="dark"><span class="block rounded-lg p-3.5 ring-1 bg-zinc-900 ring-white/10" aria-hidden="true"><span class="block h-2 w-10 rounded-full bg-zinc-600"></span><span class="mt-2.5 block h-1.5 w-20 rounded-full bg-zinc-700"></span><span class="mt-1.5 block h-1.5 w-14 rounded-full bg-zinc-700"></span></span><span class="mt-2.5 flex h-5 items-center justify-between text-sm font-medium text-zinc-950 dark:text-zinc-50"><span>Dark</span><!----></span></label><!----></div></fieldset><p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400" role="status">Showing the light theme.</p></div></div>
+    <script type="module">
+      const { mount, Appearance } = await (async()=>{const __rt=(()=>{
+let CURRENT=null;
+let OWNER=null;
+let CATCHER=null;
+const REPORTED=new WeakSet();
+const QUEUE=[];
+let flushing=false;
+let CREATED=0;
+class Signal{
+constructor(value){
+this.value=value;
+this.subscribers=new Set();
+}
+get(){
+if(CURRENT){
+this.subscribers.add(CURRENT);
+CURRENT.sources.add(this.subscribers);
+}
+return this.value;
+}
+set(next){
+if(Object.is(this.value,next))return;
+this.value=next;
+for(const sub of this.subscribers)schedule(sub);
+}
+}
+function signal(initial){
+return new Signal(initial);
+}
+class Computed extends Signal{
+constructor(){
+super(undefined);
+this.failure=null;
+}
+get(){
+const current=super.get();
+if(this.failure)throw this.failure;
+return current;
+}
+}
+function effect(fn){
+const node={fn,sources:new Set(),disposed:false,catcher:CATCHER,order:++CREATED};
+if(OWNER)OWNER.push(node);
+run(node);
+return()=>dispose(node);
+}
+function computed(fn){
+const value=new Computed();
+let last;
+let first=true;
+const node={
+fn(){
+let next;
+try{
+next=fn();
+}catch(error){
+value.failure=error;
+first=true;
+value.set({});
+throw error;
+}
+value.failure=null;
+if(first||!eq(last,next))value.set(next);
+first=false;
+last=next;
+},
+sources:new Set(),
+disposed:false,
+catcher:CATCHER,
+order:++CREATED,
+};
+if(OWNER)OWNER.push(node);
+run(node);
+return value;
+}
+function untrack(fn){
+const previous=CURRENT;
+CURRENT=null;
+try{
+return fn();
+}finally{
+CURRENT=previous;
+}
+}
+function when(test,buildThen,buildElse){
+const anchor=document.createComment("");
+const fragment=document.createDocumentFragment();
+fragment.appendChild(anchor);
+let shown;
+let nodes=[];
+let disposeBranch=null;
+const clear=()=>{
+if(disposeBranch)disposeBranch();
+for(const node of nodes)node.remove();
+nodes=[];
+disposeBranch=null;
+};
+if(OWNER){
+OWNER.push(()=>{
+clear();
+anchor.remove();
+});
+}
+effect(()=>{
+const next=Boolean(test());
+if(next===shown)return;
+shown=next;
+untrack(()=>{
+clear();
+const build=next?buildThen:buildElse;
+if(!build)return;
+const[node,dispose]=scope(build);
+nodes=node.nodeType===11?[...node.childNodes]:[node];
+disposeBranch=dispose;
+anchor.parentNode.insertBefore(node,anchor);
+});
+});
+return fragment;
+}
+function each(source,keyOf,buildRow){
+const anchor=document.createComment("");
+const fragment=document.createDocumentFragment();
+fragment.appendChild(anchor);
+let rows=[];
+let warned=false;
+const removeRow=(row)=>{
+cleanUp(row.cleanups);
+row.node.remove();
+};
+if(OWNER){
+OWNER.push(()=>{
+for(const row of rows)removeRow(row);
+rows=[];
+anchor.remove();
+});
+}
+const reconcile=(items)=>{
+const parent=anchor.parentNode;
+if(items.length===0){
+if(rows.length>1&&parent.childNodes.length===rows.length+1){
+for(const row of rows)cleanUp(row.cleanups);
+parent.textContent="";
+parent.appendChild(anchor);
+}else{
+for(const row of rows)removeRow(row);
+}
+return[];
+}
+const pool=new Map();
+rows.forEach((row,position)=>{
+row.position=position;
+const queue=pool.get(row.key);
+if(queue)queue.push(row);
+else pool.set(row.key,[row]);
+});
+const seen=keyOf?new Set():null;
+const next=items.map((item)=>{
+const key=keyOf?keyOf(item):item;
+if(seen){
+if(seen.has(key)&&!warned){
+warned=true;
+console.warn(`spidder: duplicate list key ${str(key)}; keys should be unique.`);
+}
+seen.add(key);
+}
+const reused=pool.get(key)?.shift();
+if(reused){
+reused.item.set(item);
+return reused;
+}
+return{key,item,node:null,cleanups:null,position:-1};
+});
+for(const queue of pool.values())for(const row of queue)removeRow(row);
+for(const row of next){
+if(row.node)continue;
+const item=signal(row.item);
+const cleanups=[];
+const previous=OWNER;
+OWNER=cleanups;
+try{
+row.node=buildRow(item);
+}catch(error){
+cleanUp(cleanups);
+throw error;
+}finally{
+OWNER=previous;
+}
+row.item=item;
+row.cleanups=cleanups;
+}
+if(rows.length===0){
+const batch=document.createDocumentFragment();
+for(const row of next)batch.appendChild(row.node);
+parent.insertBefore(batch,anchor);
+return next;
+}
+const stays=longestIncreasing(next.map((row)=>row.position));
+let successor=anchor;
+for(let i=next.length-1;i>=0;i--){
+const row=next[i];
+if(!stays[i])parent.insertBefore(row.node,successor);
+successor=row.node;
+}
+return next;
+};
+effect(()=>{
+const items=toList(source());
+untrack(()=>{
+rows=reconcile(items);
+});
+});
+return fragment;
+}
+function mount(component,target,props={}){
+const[node,dispose]=scope(()=>untrack(()=>component(props)));
+const nodes=node.nodeType===11?[...node.childNodes]:[node];
+target.appendChild(node);
+return()=>{
+dispose();
+for(const child of nodes)child.remove();
+};
+}
+function attr(el,name,value){
+if(name==="checked"){
+const next=truthy(value);
+if(el.checked!==next)el.checked=next;
+return;
+}
+if(name==="value"&&el.tagName!=="OPTION"){
+const next=value===null||value===undefined?"":str(value);
+if(el.value!==next)el.value=next;
+return;
+}
+if(value===null||value===undefined||value===false){
+if(el.hasAttribute(name))el.removeAttribute(name);
+return;
+}
+const next=value===true?"":str(value);
+if(el.getAttribute(name)!==next)el.setAttribute(name,next);
+}
+let THEME=null;
+function themeSignal(){
+if(!THEME){
+THEME=new Signal(shownTheme());
+addEventListener("spidder-theme",()=>THEME.set(shownTheme()));
+}
+return THEME;
+}
+function shownTheme(){
+return document.documentElement.dataset.theme==="dark"?"dark":"light";
+}
+function theme(){
+return themeSignal().get();
+}
+function setTheme(choice){
+if(choice!=="light"&&choice!=="dark"&&choice!=="auto"){
+throw pyError("ValueError",`set_theme() takes "light", "dark" or "auto", not ${repr(choice)}`);
+}
+if(typeof window.__spidderTheme==="function"){
+window.__spidderTheme(choice);
+}else{
+const dark=choice==="dark"||(choice==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+showTheme(dark?"dark":"light");
+}
+themeSignal().set(shownTheme());
+return null;
+}
+function showTheme(shown){
+const root=document.documentElement;
+root.dataset.theme=shown;
+root.style.colorScheme=shown;
+if(THEME)THEME.set(shown);
+}
+function value(event){
+if(event.type==="keydown"||event.type==="keyup")return event.key;
+const el=event.target;
+if(el.type==="checkbox"||el.type==="radio")return el.checked;
+if(el.type==="number"||el.type==="range")return el.value===""?null:Number(el.value);
+return el.value;
+}
+const FILE=Symbol("file");
+function longestIncreasing(values){
+const tails=[];
+const previous=new Int32Array(values.length).fill(-1);
+for(let i=0;i<values.length;i++){
+const value=values[i];
+if(value<0)continue;
+let low=0;
+let high=tails.length;
+while(low<high){
+const mid=(low+high)>>1;
+if(values[tails[mid]]<value)low=mid+1;
+else high=mid;
+}
+if(low>0)previous[i]=tails[low-1];
+tails[low]=i;
+}
+const marks=new Uint8Array(values.length);
+for(let k=tails.length?tails[tails.length-1]:-1;k>=0;k=previous[k]){
+marks[k]=1;
+}
+return marks;
+}
+const NOT_DICT=Symbol("not a dict");
+const isDict=(value)=>
+value!==null&&typeof value==="object"&&!Array.isArray(value)&&value[NOT_DICT]===undefined;
+const isIterator=(value)=>value!=null&&value[NOT_DICT]==="iterator";
+const RECORD=Symbol("record");
+const isRecord=(value)=>value!==null&&typeof value==="object"&&value[RECORD]!==undefined;
+class PySet{
+constructor(items=[]){
+this.items=new Map();
+for(const item of items)this.add(item);
+}
+add(item){
+const key=hashKey(item);
+if(!this.items.has(key))this.items.set(key,item);
+}
+has(item){
+return this.items.has(hashKey(item));
+}
+delete(item){
+return this.items.delete(hashKey(item));
+}
+get size(){
+return this.items.size;
+}
+values(){
+return[...this.items.values()];
+}
+}
+PySet.prototype[NOT_DICT]="set";
+function hashKey(value){
+if(value===null||value===undefined)return"N";
+if(typeof value==="boolean"||typeof value==="number")return"n:"+Number(value);
+if(typeof value==="string")return"s:"+value;
+if(isTuple(value))return"t:"+JSON.stringify(value.map(hashKey));
+throw pyError("TypeError",`unhashable type: '${typeOf(value)}'`);
+}
+function keyName(key){
+if(typeof key==="string")return key;
+return"\0";
+}
+const isSet=(value)=>value instanceof PySet;
+function set(items){
+return new PySet(items);
+}
+const TUPLE=Symbol("tuple");
+const isTuple=(value)=>Array.isArray(value)&&value[TUPLE]===true;
+const typeName=(value)=>
+value===null||value===undefined
+?"NoneType"
+:Array.isArray(value)
+?isTuple(value)?"tuple":"list"
+:value instanceof PySet
+?"set"
+:isRecord(value)
+?Object.getPrototypeOf(value).constructor.name
+:isIterator(value)
+?"generator"
+:isDict(value)
+?"dict"
+:{string:"str",number:"int",boolean:"bool"}[typeof value]??typeof value;
+function truthy(value){
+if(Array.isArray(value)||typeof value==="string")return value.length>0;
+if(isSet(value))return value.size>0;
+if(isRecord(value))return true;
+if(isDict(value))return Object.keys(value).length>0;
+return Boolean(value);
+}
+function eq(a,b){
+if(a===b)return true;
+if(Array.isArray(a)){
+return Array.isArray(b)&&isTuple(a)===isTuple(b)&&a.length===b.length&&a.every((x,i)=>eq(x,b[i]));
+}
+if(isRecord(a)){
+return isRecord(b)&&Object.getPrototypeOf(a)===Object.getPrototypeOf(b)&&
+a[RECORD].fields.every((field)=>eq(a[field],b[field]));
+}
+if(isSet(a))return isSet(b)&&a.size===b.size&&a.values().every((item)=>b.has(item));
+if(isDict(a)){
+if(!isDict(b)||a[FILE]!==b[FILE])return false;
+const keys=Object.keys(a);
+return keys.length===Object.keys(b).length&&
+keys.every((key)=>Object.hasOwn(b,key)&&eq(a[key],b[key]));
+}
+return false;
+}
+function toList(value){
+if(Array.isArray(value))return value;
+if(isSet(value))return value.values();
+if(typeof value==="string")return[...value];
+if(isDict(value))return Object.keys(value);
+if(isIterator(value))return[...value];
+throw new TypeError(`'${typeName(value)}' object is not iterable`);
+}
+function str(value){
+if(value===true)return"True";
+if(value===false)return"False";
+if(value===null||value===undefined)return"None";
+if(Array.isArray(value)||isDict(value)||isSet(value)||isRecord(value))return repr(value);
+if(typeof value==="number"){
+if(!Number.isFinite(value))return value>0?"inf":value<0?"-inf":"nan";
+if(value%1&&Math.abs(value)<1e-4)return value.toExponential().replace(/e-(\d)$/,"e-0$1");
+}
+return String(value);
+}
+function repr(value){
+if(typeof value==="string"){
+const quote=value.includes("'")&&!value.includes('"')?'"':"'";
+let body=value
+.replace(/\\/g,"\\\\")
+.replace(/\n/g,"\\n")
+.replace(/\r/g,"\\r")
+.replace(/\t/g,"\\t");
+if(quote==="'")body=body.replace(/'/g,"\\'");
+return quote+body+quote;
+}
+if(isTuple(value))return"("+value.map(repr).join(", ")+(value.length===1?",)":")");
+if(isRecord(value)){
+const fields=value[RECORD].fields.map((field)=>`${field}=${repr(value[field])}`);
+return`${typeOf(value)}(${fields.join(", ")})`;
+}
+if(isSet(value))return value.size===0?"set()":"{"+value.values().map(repr).join(", ")+"}";
+if(Array.isArray(value))return"["+value.map(repr).join(", ")+"]";
+if(isDict(value)){
+return"{"+Object.entries(value).map(([k,v])=>`${repr(k)}: ${repr(v)}`).join(", ")+"}";
+}
+return str(value);
+}
+function pyError(name,message){
+const error=new Error(message);
+error.name=name;
+return error;
+}
+const isInt=(value)=>typeof value==="boolean"||Number.isInteger(value);
+const typeOf=(value)=>
+typeof value==="number"&&!Number.isInteger(value)?"float":typeName(value);
+function receiver(value,kind,method){
+const ok=kind==="str"?typeof value==="string":kind==="set"?isSet(value):isDict(value);
+if(!ok){
+throw pyError("AttributeError",`'${typeOf(value)}' object has no attribute '${method}'`);
+}
+return value;
+}
+function pyGet(dict,key,fallback=null){
+receiver(dict,"dict","get");
+const name=keyName(key);
+return Object.hasOwn(dict,name)?dict[name]:fallback;
+}
+function position(items,index,problem){
+if(!isInt(index)){
+throw pyError("TypeError",`list indices must be integers or slices, not ${typeOf(index)}`);
+}
+const at=Number(index)<0?items.length+Number(index):Number(index);
+if(at<0||at>=items.length)throw pyError("IndexError",problem);
+return at;
+}
+function sequence(value,what){
+if(typeof value==="string"||Array.isArray(value))return value;
+throw pyError("TypeError",`'${typeOf(value)}' object is not ${what}`);
+}
+function pyAt(base,index){
+if(isDict(base)){
+const name=keyName(index);
+if(Object.hasOwn(base,name))return base[name];
+throw pyError("KeyError",repr(index));
+}
+sequence(base,"subscriptable");
+const kind=typeof base==="string"?"string":isTuple(base)?"tuple":base[NOT_DICT]==="deque"?"deque":"list";
+if(!isInt(index)){
+const type=typeOf(index);
+throw pyError(
+"TypeError",
+kind==="string"?`string indices must be integers, not '${type}'`
+:kind==="deque"?`sequence index must be integer, not '${type}'`
+:`${kind} indices must be integers or slices, not ${type}`,
+);
+}
+const position=Number(index)<0?base.length+Number(index):Number(index);
+if(position<0||position>=base.length){
+throw pyError("IndexError",`${kind} index out of range`);
+}
+return base[position];
+}
+function pyKey(base,key){
+const value=base[key];
+return value!==undefined&&typeof value!=="function"&&base.constructor===Object?value:pyAt(base,key);
+}
+function scope(fn){
+const cleanups=[];
+const previous=OWNER;
+OWNER=cleanups;
+const stop=()=>cleanUp(cleanups);
+try{
+return[fn(),stop];
+}catch(error){
+stop();
+throw error;
+}finally{
+OWNER=previous;
+}
+}
+function cleanUp(cleanups){
+for(const cleanup of cleanups.splice(0)){
+if(typeof cleanup==="function")cleanup();
+else dispose(cleanup);
+}
+}
+function run(node){
+if(node.disposed)return;
+if(node.sources.size)unsubscribe(node);
+const previous=CURRENT;
+CURRENT=node;
+try{
+node.fn();
+}catch(error){
+report(error);
+node.catcher?.(error);
+}finally{
+CURRENT=previous;
+}
+}
+function report(error){
+const object=typeof error==="object"&&error!==null;
+if(object&&REPORTED.has(error))return;
+if(object)REPORTED.add(error);
+(globalThis.reportError??console.error)(error);
+}
+function unsubscribe(node){
+for(const subscribers of node.sources)subscribers.delete(node);
+node.sources.clear();
+}
+function dispose(node){
+node.disposed=true;
+unsubscribe(node);
+}
+function schedule(node){
+if(node.queued)return;
+node.queued=true;
+heapPush(node);
+if(flushing)return;
+flushing=true;
+queueMicrotask(flush);
+}
+function flush(){
+while(QUEUE.length){
+const node=heapPop();
+node.queued=false;
+run(node);
+}
+flushing=false;
+}
+function heapPush(node){
+let at=QUEUE.push(node)-1;
+for(let up;at&&QUEUE[(up=(at-1)>>1)].order>node.order;at=up)QUEUE[at]=QUEUE[up];
+QUEUE[at]=node;
+}
+function heapPop(){
+const top=QUEUE[0];
+const last=QUEUE.pop();
+let at=0;
+for(let child=1;child<QUEUE.length;at=child,child=2*at+1){
+if(QUEUE[child+1]?.order<QUEUE[child].order)child++;
+if(QUEUE[child].order>=last.order)break;
+QUEUE[at]=QUEUE[child];
+}
+if(QUEUE.length)QUEUE[at]=last;
+return top;
+}
+return{effect,attr,str,pyGet,computed,theme,setTheme,pyKey,eq,value,when,each,mount,signal};
+})();
+const __m_spidder_ui=(()=>{
+const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
+const ICONS=({"check":"M5 12.5l4.5 4.5L19 7.5","x":"M6 6l12 12M18 6L6 18","plus":"M12 5v14M5 12h14","minus":"M5 12h14","chevron-down":"M6 9l6 6 6-6","chevron-up":"M6 15l6-6 6 6","chevron-right":"M9 6l6 6-6 6","chevron-left":"M15 6l-6 6 6 6","chevrons-up-down":"M8 9l4-4 4 4M8 15l4 4 4-4","arrow-right":"M5 12h14M13 6l6 6-6 6","info":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01","success":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5","warning":"M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01","error":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5","search":"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4","mail":"M4 6h16v12H4zM4 7l8 6 8-6","user":"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0","settings":"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8","users":"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.4a6.5 6.5 0 0 1 3 5.6","home":"M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM10 20v-5.5h4V20","folder":"M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z","chart":"M4 4v15a1 1 0 0 0 1 1h15M8.5 16v-4M12.5 16V8M16.5 16v-6","help":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5M12 17v.01","log-out":"M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9","panel-left":"M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9.5 4v16","trending-up":"M3 17l6-6 4 4 8-8M15 7h6v6","trending-down":"M3 7l6 6 4-4 8 8M15 17h6v-6","clock":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2","edit":"M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4","copy":"M9 9h11v11H9zM5 15H4V4h11v1","trash":"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3","download":"M12 4v11M7 10l5 5 5-5M5 20h14","upload":"M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3","file":"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5","image":"M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01","more":"M5 12h.01M12 12h.01M19 12h.01","calendar":"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4","play":"M7 4.5v15l12-7.5z","pause":"M6.5 5h3.5v14H6.5zM14 5h3.5v14H14z","volume":"M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13","volume-off":"M11 5L6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5","external-link":"M20 4l-9 9M15 4h5v5M18 14v5H5V5h5","eye":"M2 12c2.5-4 6-6 10-6s7.5 2 10 6c-2.5 4-6 6-10 6S4.5 16 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z","eye-off":"M4 4l16 16M10.6 6.2A9.6 9.6 0 0 1 12 6c4 0 7.5 2 10 6a16.4 16.4 0 0 1-3.4 3.8M6.9 7.9A16 16 0 0 0 2 12c2.5 4 6 6 10 6a9.7 9.7 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2","menu":"M4 7h16M4 12h16M4 17h16","bell":"M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0","sun":"M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4","moon":"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"});
+function Icon(__props={}){
+const name=__props.name;
+const size=__props.size??(()=>"md");
+const className=__props.className??(()=>"");
+const __el1=document.createElementNS("http://www.w3.org/2000/svg","svg");
+__rt.effect(()=>__rt.attr(__el1,"class",("shrink-0 "+__rt.str(((size()==="sm")?"size-3.5":((size()==="lg")?"size-5":"size-4"))))));
+__el1.setAttribute("viewBox","0 0 24 24");
+__el1.setAttribute("fill","none");
+__el1.setAttribute("stroke","currentColor");
+__el1.setAttribute("stroke-width","2");
+__el1.setAttribute("stroke-linecap","round");
+__el1.setAttribute("stroke-linejoin","round");
+__el1.setAttribute("aria-hidden","true");
+const __el2=document.createElementNS("http://www.w3.org/2000/svg","path");
+__rt.effect(()=>__rt.attr(__el2,"d",__rt.pyGet(ICONS,name(),"")));
+__el1.appendChild(__el2);
+return __el1;
+}
+function ThemeToggle(__props={}){
+const className=__props.className??(()=>"");
+const dark=__rt.computed(()=>(__rt.theme()==="dark"));
+const __el1=document.createElement("button");
+__rt.attr(__el1,"class",("inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg text-zinc-600 transition hover:bg-zinc-950/5 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-50 motion-reduce:transition-none "+__rt.str(ACCENT_RING)));
+__el1.setAttribute("type","button");
+__el1.setAttribute("aria-label","Dark theme");
+__rt.effect(()=>__rt.attr(__el1,"aria-pressed",(dark.get()?"true":"false")));
+__rt.effect(()=>__rt.attr(__el1,"title",(dark.get()?"Switch to light":"Switch to dark")));
+__el1.addEventListener("click",()=>__rt.setTheme((dark.get()?"light":"dark")));
+const __c2=Icon({name:()=>(dark.get()?"sun":"moon")});
+__el1.appendChild(__c2);
+return __el1;
+}
+return{ACCENT_RING,ICONS,Icon,ThemeToggle};
+})();
+const __m_app=(()=>{
+const Icon=__m_spidder_ui.Icon;
+const ThemeToggle=__m_spidder_ui.ThemeToggle;
+const THEMES=[({"value":"light","label":"Light","window":"bg-white ring-zinc-950/10","bar":"bg-zinc-300","line":"bg-zinc-200"}),({"value":"dark","label":"Dark","window":"bg-zinc-900 ring-white/10","bar":"bg-zinc-600","line":"bg-zinc-700"})];
+function Picture(__props={}){
+const look=__props.look;
+const __el1=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el1,"class",("block rounded-lg p-3.5 ring-1 "+__rt.str(__rt.pyKey(look(),"window")))));
+__el1.setAttribute("aria-hidden","true");
+const __el2=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el2,"class",("block h-2 w-10 rounded-full "+__rt.str(__rt.pyKey(look(),"bar")))));
+__el1.appendChild(__el2);
+const __el3=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el3,"class",("mt-2.5 block h-1.5 w-20 rounded-full "+__rt.str(__rt.pyKey(look(),"line")))));
+__el1.appendChild(__el3);
+const __el4=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el4,"class",("mt-1.5 block h-1.5 w-14 rounded-full "+__rt.str(__rt.pyKey(look(),"line")))));
+__el1.appendChild(__el4);
+return __el1;
+}
+function Tile(__props={}){
+const look=__props.look;
+const picked=__rt.computed(()=>__rt.eq(__rt.theme(),__rt.pyKey(look(),"value")));
+const __el1=document.createElement("label");
+__rt.effect(()=>__rt.attr(__el1,"class",("cursor-pointer rounded-xl p-2.5 transition has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-zinc-900 dark:has-focus-visible:outline-zinc-100 "+__rt.str((picked.get()?"ring-2 ring-zinc-900 dark:ring-zinc-100":"ring-1 ring-zinc-200 hover:ring-zinc-300 dark:ring-zinc-700 dark:hover:ring-zinc-600")))));
+const __el2=document.createElement("input");
+__el2.className="peer sr-only";
+__el2.setAttribute("type","radio");
+__el2.setAttribute("name","theme");
+__rt.effect(()=>__rt.attr(__el2,"value",__rt.pyKey(look(),"value")));
+__rt.effect(()=>__rt.attr(__el2,"checked",picked.get()));
+__el2.addEventListener("change",(__e)=>{const _=__rt.value(__e);__rt.setTheme(__rt.pyKey(look(),"value"));});
+__el1.appendChild(__el2);
+const __c3=Picture({look:()=>look()});
+__el1.appendChild(__c3);
+const __el4=document.createElement("span");
+__el4.className="mt-2.5 flex h-5 items-center justify-between text-sm font-medium text-zinc-950 dark:text-zinc-50";
+const __el5=document.createElement("span");
+const __txt6=document.createTextNode("");
+__rt.effect(()=>{__txt6.data=__rt.str(__rt.pyKey(look(),"label"));});
+__el5.appendChild(__txt6);
+__el4.appendChild(__el5);
+const __show7=__rt.when(()=>picked.get(),()=>{
+const __c8=Icon({name:()=>"check",size:()=>"sm"});
+return __c8;
+},null);
+__el4.appendChild(__show7);
+__el1.appendChild(__el4);
+return __el1;
+}
+function Appearance(){
+const __el1=document.createElement("div");
+__el1.className="w-full max-w-md rounded-2xl bg-white p-6 ring-1 ring-zinc-950/[0.07] dark:bg-zinc-900 dark:ring-white/10 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] dark:shadow-black/60";
+const __el2=document.createElement("div");
+__el2.className="flex items-start justify-between gap-4";
+const __el3=document.createElement("div");
+const __el4=document.createElement("h1");
+__el4.className="text-base font-semibold text-zinc-950 dark:text-zinc-50";
+const __txt5=document.createTextNode("Appearance");
+__el4.appendChild(__txt5);
+__el3.appendChild(__el4);
+const __el6=document.createElement("p");
+__el6.className="mt-1 text-sm text-zinc-500 dark:text-zinc-400";
+const __txt7=document.createTextNode("Choose how Orbit looks to you. Your choice is kept in this browser.");
+__el6.appendChild(__txt7);
+__el3.appendChild(__el6);
+__el2.appendChild(__el3);
+const __c8=ThemeToggle();
+__el2.appendChild(__c8);
+__el1.appendChild(__el2);
+const __el9=document.createElement("fieldset");
+__el9.className="mt-5";
+const __el10=document.createElement("legend");
+__el10.className="sr-only";
+const __txt11=document.createTextNode("Theme");
+__el10.appendChild(__txt11);
+__el9.appendChild(__el10);
+const __el12=document.createElement("div");
+__el12.className="grid grid-cols-2 gap-3";
+const __list13=__rt.each(()=>THEMES,(look)=>__rt.pyKey(look,"value"),(look)=>{
+const __c14=Tile({look:()=>look.get()});
+return __c14;
+});
+__el12.appendChild(__list13);
+__el9.appendChild(__el12);
+__el1.appendChild(__el9);
+const __el15=document.createElement("p");
+__el15.className="mt-4 text-sm text-zinc-500 dark:text-zinc-400";
+__el15.setAttribute("role","status");
+const __txt16=document.createTextNode("");
+__rt.effect(()=>{__txt16.data=("Showing the "+__rt.str(__rt.theme())+" theme.");});
+__el15.appendChild(__txt16);
+__el1.appendChild(__el15);
+return __el1;
+}
+return{THEMES,Picture,Tile,Appearance};
+})();
+const __x_THEMES=__m_app.THEMES;
+const __x_Picture=__m_app.Picture;
+const __x_Tile=__m_app.Tile;
+const __x_Appearance=__m_app.Appearance;
+const __x_mount=__rt.mount;
+const __x_signal=__rt.signal;
+const __x_effect=__rt.effect;
+return{THEMES:__x_THEMES,Picture:__x_Picture,Tile:__x_Tile,Appearance:__x_Appearance,mount:__x_mount,signal:__x_signal,effect:__x_effect}})();
+      const typed = keepTyped(document.getElementById("app"));
+      mount(Appearance, Object.assign(document.getElementById("app"), { textContent: "" }));
+      typed();
+
+      // What a visitor typed before the app's code arrived, put back in the app.
+      function keepTyped(app) {
+        const fields = () => [...app.querySelectorAll("input:not([type=file]), textarea, select")];
+        const ticked = (field) => field.type === "checkbox" || field.type === "radio";
+        const kind = (field) => field.tagName + " " + field.type;
+        const keys = (field) => ["id", "name", "aria-label", "placeholder"]
+          .map((key) => [key, field.getAttribute(key)]).filter(([, value]) => value);
+        // A radio counts once checked: picking one unchecks another, which a
+        // browser sends no event, and an app may take any change as a pick.
+        const changed = (field) => field.type === "radio" ? field.checked && !field.defaultChecked
+          : ticked(field) ? field.checked !== field.defaultChecked
+          : field.tagName === "SELECT" ? [...field.options].some((option) => option.selected !== option.defaultSelected)
+          : field.value !== field.defaultValue;
+        const focused = document.activeElement;
+        const saved = fields().flatMap((field, index) => {
+          if (!changed(field) && field !== focused) return [];
+          let start = null, end = null;
+          try { start = field.selectionStart; end = field.selectionEnd; } catch {}
+          return [{ keys: keys(field), kind: kind(field), index, value: field.value, checked: field.checked,
+                    changed: changed(field), focus: field === focused, start, end }];
+        });
+        const used = new Set();
+        const put = (typed) => {
+          const now = fields();
+          const fits = (field) => field && !used.has(field) && kind(field) === typed.kind
+            && (!ticked(field) || field.value === typed.value);
+          const field = typed.keys.map(([key, value]) => now.find((f) => fits(f) && f.getAttribute(key) === value)).find(Boolean)
+            ?? (fits(now[typed.index]) ? now[typed.index] : null);
+          if (!field) return false;
+          used.add(field);
+          if (typed.changed) {
+            if (ticked(field)) field.checked = typed.checked; else field.value = typed.value;
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            if (ticked(field) || field.tagName === "SELECT") field.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (typed.focus) {
+            field.focus();
+            try { if (typed.start !== null) field.setSelectionRange(typed.start, typed.end); } catch {}
+          }
+          return true;
+        };
+        return () => {
+          let left = saved.filter((typed) => !put(typed));
+          if (!left.length) return;
+          const later = new MutationObserver(() => {
+            left = left.filter((typed) => !put(typed));
+            if (!left.length) later.disconnect();
+          });
+          later.observe(app, { childList: true, subtree: true });
+          setTimeout(() => later.disconnect(), 5000);
+        };
+      }
+    </script>
+  </body>
+</html>

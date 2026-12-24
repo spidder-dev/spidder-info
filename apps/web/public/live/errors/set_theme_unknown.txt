@@ -1,0 +1,5 @@
+error: `set_theme()` takes "light", "dark" or "auto" (follow the device), not "sepia"
+  --> set_theme_unknown.py:6:45
+  |
+6 |     return button("Sepia", on_click=lambda: set_theme("sepia"))
+  |                                             ^

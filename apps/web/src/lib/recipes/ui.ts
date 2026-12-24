@@ -891,6 +891,104 @@ div(
     ],
     related: ["sales-dashboard", "live-refresh", "server-table"],
   },
+  "light-dark-switch": {
+    exportName: "Appearance",
+    intro:
+      "An Appearance setting: a picture of each theme to pick from, and the sun-and-moon button in the corner. Both read `theme()` and call `set_theme()`, so picking one moves the other, and the whole page turns with them, spidder.ui's components included. The choice is kept in the browser: reload, or open the recipe in a tab of its own, and it starts in the theme last picked. The Light/Dark switch above the preview is the site's, and does the same from outside.",
+    uses: [
+      { label: "Dark mode", href: "/docs/dark-mode" },
+      { label: "ThemeToggle", href: "/components/theme-toggle" },
+      { label: "Icon", href: "/components/icon" },
+      { label: "Lists and keys", href: "/docs/lists" },
+      { label: "Accessibility", href: "/docs/accessibility" },
+    ],
+    frameHeight: 420,
+    keyLines: [
+      {
+        title: "Two controls, one theme",
+        from: "def Tile(look: dict):",
+        to: "picked = theme() == look[\"value\"]",
+        text: "Each tile asks `theme()` whether it is the one showing. `ThemeToggle` reads the same, so a click on either updates both: there is no state of your own to keep in step, and nothing passed between them.",
+      },
+      {
+        title: "A real radio button under each picture",
+        from: "input(",
+        to: "className=\"peer sr-only\",",
+        text: "The tiles are radio buttons with the same `name`, so the arrow keys move between them and a screen reader hears \"Light, radio button, 1 of 2\", in a group the `legend` names. The button is hidden from sight, not from screen readers, and the tile around it shows its focus with `has-focus-visible:`. Its `on_change` calls `set_theme` with the tile's own value.",
+      },
+      {
+        title: "Pictures in their own colours",
+        from: "# Each theme's picture is drawn",
+        to: "{\"value\": \"dark\"",
+        text: "The pictures have no `dark:` classes: each shows its theme whatever the page is in, so the Dark one stays dark on a light page. Everything else on the page has a dark partner for each colour it sets.",
+      },
+      {
+        title: "Every colour with its dark partner",
+        from: "className=\"w-full max-w-md rounded-2xl bg-white",
+        to: "dark:shadow-black/60",
+        text: "`bg-white dark:bg-zinc-900`, `text-zinc-500 dark:text-zinc-400`, a ring of `white/10` in place of a dark one: a `dark:` class applies while the page shows dark. `Icon` and `ThemeToggle`, from spidder.ui, bring their own.",
+      },
+      {
+        title: "Say it out loud",
+        from: "p(f\"Showing the {theme()} theme.\"",
+        to: "p(f\"Showing the {theme()} theme.\"",
+        text: "The line reads `theme()` too, and `role=\"status\"` makes a screen reader say it when it changes, so a click on the sun-and-moon button is heard as well as seen.",
+      },
+    ],
+    variations: [
+      {
+        title: "Follow the device until they choose",
+        text: "The page starts light until a visitor picks. Set `theme` to `\"auto\"` and it starts as the device is set, light or dark, and follows it while open, until a visitor picks one here.",
+        code: `# pyproject.toml
+[tool.spidder]
+theme = "auto"`,
+      },
+      {
+        title: "A button for the device's setting",
+        text: "`set_theme(\"auto\")` hands the choice back to the device. `theme()` then says which of the two the device shows, so one tile stays ticked: it tells what is showing, not what was picked.",
+        code: `Button("Match my device", variant="secondary", on_click=lambda: set_theme("auto"))`,
+      },
+      {
+        title: "Only the button, made yourself",
+        text: "`ThemeToggle` is a few lines: an icon picked by `theme()`, and a click that sets the other one.",
+        code: `dark = theme() == "dark"
+button(
+    Icon("sun" if dark else "moon"),
+    aria_label="Dark theme",
+    aria_pressed="true" if dark else "false",
+    on_click=lambda: set_theme("light" if dark else "dark"),
+)`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Setting the theme while the page is built",
+        text: "A component's body runs once, to build the page, and a call on a line of its own there is refused. Set the theme in a handler, when the visitor picks. The theme a page starts in is the `theme` setting.",
+        mistake: "set_in_body",
+        fix: `on_change=lambda _: set_theme(look["value"])`,
+      },
+      {
+        title: "A theme of your own",
+        text: "`set_theme` takes `\"light\"`, `\"dark\"` or `\"auto\"`, and any other word is an error when you build. A look of your own is `dark:` classes on the dark theme, not a third theme.",
+        mistake: "unknown_choice",
+        fix: `set_theme("dark")`,
+      },
+      {
+        title: "Reading theme() outside a component",
+        text: "`DARK = theme() == \"dark\"` at the top of the file reads it once, when the app starts, and never again: it compiles, so watch for it. Read `theme()` in the component, where it updates.",
+      },
+      {
+        title: "dark: on a picture of a theme",
+        text: "Give the Light picture `dark:` classes and it turns dark with the page, so both tiles show the same thing. A picture of a theme keeps its own colours.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "To the sun-and-moon button, then to the picked tile" },
+      { keys: ["Enter", "Space"], action: "Switch from the button" },
+      { keys: ["←", "→"], action: "Move between Light and Dark, which picks it" },
+    ],
+    related: ["remember-settings", "shared-cart", "pages-with-menu"],
+  },
   "sales-dashboard": {
     exportName: "SalesDashboard",
     intro:
