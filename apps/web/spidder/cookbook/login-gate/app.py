@@ -11,8 +11,8 @@ from urllib.parse import urlencode
 from spidder import Router, a, button, component, div, focus, form, h1, h2, header, li, location, main, nav, navigate, on_mount, p, span, state, ul
 from spidder.ui import Alert, Avatar, Badge, Button, Icon, TextField
 
-PANEL = "rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] sm:p-8"
-PLAIN = "bg-none bg-zinc-100 text-zinc-700 shadow-none"
+PANEL = "rounded-2xl bg-white dark:bg-zinc-900 p-6 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10 sm:p-8"
+PLAIN = "bg-none bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shadow-none"
 
 # Who is signed in, for the whole app: None, or their account. State made at the top of a file is shared by
 # every component that reads it, so the header, the pages and the sign-in form all see the same one.
@@ -55,14 +55,14 @@ def SignInFirst():
     # replace=True: the private address doesn't stay in the history, so Back from the sign-in page
     # doesn't bounce you straight back to it.
     on_mount(lambda: navigate("/login?" + urlencode({"next": here}), replace=True))
-    return p("Taking you to sign in…", role="status", className="py-16 text-center text-sm text-zinc-500")
+    return p("Taking you to sign in…", role="status", className="py-16 text-center text-sm text-zinc-500 dark:text-zinc-400")
 
 
 @component
 def Heading(text: str, sub: str):
     return div(
-        h1(text, className="text-2xl font-semibold tracking-tight text-zinc-950"),
-        p(sub, className="mt-1 text-sm text-zinc-500"),
+        h1(text, className="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+        p(sub, className="mt-1 text-sm text-zinc-500 dark:text-zinc-400"),
         className="mb-6",
     )
 
@@ -71,16 +71,16 @@ def Heading(text: str, sub: str):
 def Home():
     return div(
         Badge("New: reminders that send themselves", tone="slate", className="mb-5"),
-        h1("Send invoices. Get paid on time.", className="text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl"),
+        h1("Send invoices. Get paid on time.", className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl"),
         p(
             "Ledger keeps every invoice, client and payment in one place, and nudges the people who owe you.",
-            className="mx-auto mt-3 max-w-md text-zinc-500",
+            className="mx-auto mt-3 max-w-md text-zinc-500 dark:text-zinc-400",
         ),
         div(
             a("Open your invoices", href="/invoices",
-              className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800"),
+              className="rounded-lg bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-sm font-medium text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200"),
             a("See pricing", href="/pricing",
-              className="rounded-lg px-4 py-2 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-50"),
+              className="rounded-lg px-4 py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-200 dark:ring-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"),
             className="mt-7 flex flex-wrap justify-center gap-3",
         ),
         className="mx-auto max-w-2xl py-10 text-center sm:py-14",
@@ -91,24 +91,24 @@ def Home():
 def Plan(name: str, price: str, points: list, best: bool):
     return div(
         div(
-            p(name, className="text-sm font-medium text-zinc-950"),
+            p(name, className="text-sm font-medium text-zinc-950 dark:text-zinc-50"),
             Badge("Popular", tone="slate") if best else None,
             className="flex items-center justify-between",
         ),
         p(
-            span(price, className="text-3xl font-semibold tracking-tight text-zinc-950"),
-            span(" / month", className="text-sm text-zinc-500"),
+            span(price, className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+            span(" / month", className="text-sm text-zinc-500 dark:text-zinc-400"),
             className="mt-2",
         ),
         ul(
             [
-                li(Icon("check", size="sm", className="text-zinc-900"), span(point), className="flex items-center gap-2", key=point)
+                li(Icon("check", size="sm", className="text-zinc-900 dark:text-zinc-100"), span(point), className="flex items-center gap-2", key=point)
                 for point in points
             ],
-            className="mt-4 flex flex-col gap-2 text-sm text-zinc-600",
+            className="mt-4 flex flex-col gap-2 text-sm text-zinc-600 dark:text-zinc-400",
         ),
-        className="flex flex-col rounded-xl border bg-white p-5 shadow-xs "
-        + ("border-zinc-900" if best else "border-zinc-200"),
+        className="flex flex-col rounded-xl border bg-white dark:bg-zinc-900 p-5 shadow-xs "
+        + ("border-zinc-900 dark:border-zinc-100" if best else "border-zinc-200 dark:border-zinc-800"),
     )
 
 
@@ -135,23 +135,23 @@ def InvoiceList():
                 li(
                     a(
                         div(
-                            p(invoice["client"], className="truncate text-sm font-medium text-zinc-900"),
-                            p(f"{invoice['id']} · Due {invoice['due']}", className="text-xs text-zinc-500"),
+                            p(invoice["client"], className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100"),
+                            p(f"{invoice['id']} · Due {invoice['due']}", className="text-xs text-zinc-500 dark:text-zinc-400"),
                             className="min-w-0 flex-1",
                         ),
                         div(
-                            span(money(invoice["amount"]), className="text-right text-sm tabular-nums text-zinc-900 sm:w-24"),
+                            span(money(invoice["amount"]), className="text-right text-sm tabular-nums text-zinc-900 dark:text-zinc-100 sm:w-24"),
                             Badge(invoice["status"], tone=TONES[invoice["status"]]),
                             className="flex shrink-0 flex-col items-end gap-1 sm:flex-row-reverse sm:items-center sm:gap-4",
                         ),
                         href=f"/invoices/{invoice['id']}",
-                        className="flex items-center gap-4 px-4 py-3 hover:bg-zinc-50",
+                        className="flex items-center gap-4 px-4 py-3 hover:bg-zinc-50 dark:hover:bg-zinc-800/50",
                     ),
                     key=invoice["id"],
                 )
                 for invoice in INVOICES
             ],
-            className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 bg-white shadow-xs",
+            className="divide-y divide-zinc-100 dark:divide-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs",
         ),
     )
 
@@ -169,20 +169,20 @@ def InvoiceDetail(invoice: dict):
             Icon("chevron-left", size="sm"),
             span("All invoices"),
             href="/invoices",
-            className="mb-4 inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-950",
+            className="mb-4 inline-flex items-center gap-1 text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50",
         ),
         div(
             div(
                 div(
-                    h1(invoice["client"], className="text-lg font-semibold tracking-tight text-zinc-950"),
-                    p(f"{invoice['id']} · Due {invoice['due']}", className="mt-0.5 text-sm text-zinc-500"),
+                    h1(invoice["client"], className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+                    p(f"{invoice['id']} · Due {invoice['due']}", className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400"),
                 ),
                 Badge(invoice["status"], tone=TONES[invoice["status"]], dot=True),
                 className="flex items-start justify-between gap-4",
             ),
-            p(money(invoice["amount"]), className="mt-6 text-3xl font-semibold tracking-tight tabular-nums text-zinc-950"),
-            p("Amount due", className="text-sm text-zinc-500"),
-            className="rounded-xl border border-zinc-200 bg-white p-5 shadow-xs",
+            p(money(invoice["amount"]), className="mt-6 text-3xl font-semibold tracking-tight tabular-nums text-zinc-950 dark:text-zinc-50"),
+            p("Amount due", className="text-sm text-zinc-500 dark:text-zinc-400"),
+            className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xs",
         ),
         className="max-w-xl",
     )
@@ -201,10 +201,10 @@ def Settings():
         div(
             Avatar(account["name"], className=PLAIN),
             div(
-                p(account["name"], className="text-sm font-medium text-zinc-950"),
-                p(account["email"], className="text-sm text-zinc-500"),
+                p(account["name"], className="text-sm font-medium text-zinc-950 dark:text-zinc-50"),
+                p(account["email"], className="text-sm text-zinc-500 dark:text-zinc-400"),
             ),
-            className="flex items-center gap-4 rounded-xl border border-zinc-200 bg-white p-5 shadow-xs",
+            className="flex items-center gap-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xs",
         ),
         className="max-w-xl",
     ) if account else SignInFirst()
@@ -237,9 +237,9 @@ def Login():
 
     return div(
         div(
-            h1("Sign in to Ledger", className="text-xl font-semibold tracking-tight text-zinc-950"),
+            h1("Sign in to Ledger", className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
             p("Sign in to see that page." if asked else "Welcome back. Enter your details to continue.",
-              className="mt-1 text-sm text-zinc-500"),
+              className="mt-1 text-sm text-zinc-500 dark:text-zinc-400"),
             className="mb-6 text-center",
         ),
         form(
@@ -253,10 +253,10 @@ def Login():
         div(
             p(
                 span("Try "),
-                span(DEMO["email"], className="font-mono text-zinc-800"),
+                span(DEMO["email"], className="font-mono text-zinc-800 dark:text-zinc-200"),
                 span(" with "),
-                span(DEMO["password"], className="font-mono text-zinc-800"),
-                className="text-center text-xs text-zinc-500",
+                span(DEMO["password"], className="font-mono text-zinc-800 dark:text-zinc-200"),
+                className="text-center text-xs text-zinc-500 dark:text-zinc-400",
             ),
             Button("Use demo account", on_click=use_demo, variant="secondary", size="sm", icon="user"),
             className="mt-5 flex flex-col items-center gap-3",
@@ -269,9 +269,9 @@ def Login():
 def NotFound():
     path, _ = location()
     return div(
-        p("404", className="text-sm font-semibold text-zinc-500"),
-        h1("Page not found", className="mt-1 text-xl font-semibold tracking-tight text-zinc-950"),
-        p(f"Nothing lives at {path}.", className="mt-1 text-sm text-zinc-500"),
+        p("404", className="text-sm font-semibold text-zinc-500 dark:text-zinc-400"),
+        h1("Page not found", className="mt-1 text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+        p(f"Nothing lives at {path}.", className="mt-1 text-sm text-zinc-500 dark:text-zinc-400"),
         className="py-16 text-center",
     )
 
@@ -285,7 +285,7 @@ def MenuLink(label: str, to: str):
         href=to,
         aria_current="page" if here else None,
         className="block rounded-md px-2 py-1.5 text-sm font-medium whitespace-nowrap sm:px-2.5 "
-        + ("bg-zinc-100 text-zinc-950" if here else "text-zinc-600 hover:text-zinc-950"),
+        + ("bg-zinc-100 dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50" if here else "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50"),
     )
 
 
@@ -300,10 +300,10 @@ def App():
         header(
             div(
                 a(
-                    span("L", aria_hidden="true", className="grid size-7 place-items-center rounded-lg bg-zinc-900 text-xs font-semibold text-white"),
+                    span("L", aria_hidden="true", className="grid size-7 place-items-center rounded-lg bg-zinc-900 dark:bg-zinc-100 text-xs font-semibold text-white dark:text-zinc-900"),
                     span("Ledger", className="hidden sm:inline"),
                     href="/",
-                    className="flex items-center gap-2 text-sm font-semibold text-zinc-950",
+                    className="flex items-center gap-2 text-sm font-semibold text-zinc-950 dark:text-zinc-50",
                 ),
                 nav(
                     ul(
@@ -323,10 +323,10 @@ def App():
                 )
                 if account
                 else a("Sign in", href="/login",
-                       className="shrink-0 rounded-lg bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-zinc-800"),
+                       className="shrink-0 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-3 py-1.5 text-sm font-medium text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200"),
                 className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-4 sm:gap-4 sm:px-6",
             ),
-            className="border-b border-zinc-200 bg-white",
+            className="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900",
         ),
         main(
             Router(
@@ -342,5 +342,5 @@ def App():
             ),
             className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6",
         ),
-        className="flex min-h-dvh w-full flex-col bg-zinc-50",
+        className="flex min-h-dvh w-full flex-col bg-zinc-50 dark:bg-zinc-950",
     )

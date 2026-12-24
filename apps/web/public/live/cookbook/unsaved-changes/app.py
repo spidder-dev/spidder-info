@@ -25,8 +25,8 @@ TIMEZONES = ["America/New_York", "America/Los_Angeles", "Europe/London", "Europe
 def Section(title: str, description: str, *children):
     return div(
         div(
-            h2(title, className="text-sm font-semibold text-zinc-950"),
-            p(description, className="mt-1 text-sm text-zinc-500"),
+            h2(title, className="text-sm font-semibold text-zinc-950 dark:text-zinc-50"),
+            p(description, className="mt-1 text-sm text-zinc-500 dark:text-zinc-400"),
         ),
         div(children, className="flex flex-col gap-4"),
         className="grid gap-4 px-5 py-6 sm:grid-cols-[13rem_1fr] sm:gap-8 sm:px-6",
@@ -59,9 +59,9 @@ def Settings():
     return div(
         form(
             div(
-                h1("Workspace settings", className="text-base font-semibold tracking-tight text-zinc-950"),
-                p("These apply to everyone in Orbit Labs.", className="mt-0.5 text-sm text-zinc-500"),
-                className="border-b border-zinc-100 px-5 py-5 sm:px-6",
+                h1("Workspace settings", className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+                p("These apply to everyone in Orbit Labs.", className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400"),
+                className="border-b border-zinc-100 dark:border-zinc-800 px-5 py-5 sm:px-6",
             ),
             div(
                 Section(
@@ -87,7 +87,7 @@ def Settings():
                     Switch(draft["digest"], on_change=lambda on: change("digest", on), label="Weekly digest",
                            description="A summary of the week, every Friday."),
                 ),
-                className="divide-y divide-zinc-100",
+                className="divide-y divide-zinc-100 dark:divide-zinc-800",
             ),
             # The bar: only while something differs from what was saved.
             div(
@@ -104,8 +104,8 @@ def Settings():
             if changes
             else None,
             on_submit=save,
-            className="overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
-            "ring-1 ring-zinc-950/[0.07]",
+            className="overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
+            "ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
         ),
         Toast("Your settings are saved.", on_close=lambda: set_toast(False), seconds=3, tone="success") if toast else None,
         on_keydown=lambda key: discard() if key == "Escape" and changes else None,

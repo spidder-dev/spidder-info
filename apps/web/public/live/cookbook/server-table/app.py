@@ -50,12 +50,12 @@ def SortHeader(label: str, column: str, sort: str, on_sort: Callable[[str], None
             Icon(
                 "chevron-up" if sorted_as == "ascending" else "chevron-down" if sorted_as == "descending" else "chevrons-up-down",
                 size="sm",
-                className="" if sorted_as != "none" else "text-zinc-400",
+                className="" if sorted_as != "none" else "text-zinc-400 dark:text-zinc-500",
             ),
             type="button",
             on_click=lambda: on_sort(column),
-            className="-mx-1.5 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 hover:bg-zinc-100 hover:text-zinc-900 "
-            "focus-visible:outline-3 focus-visible:outline-zinc-950/20 " + ("text-zinc-900" if sorted_as != "none" else ""),
+            className="-mx-1.5 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 "
+            "focus-visible:outline-3 focus-visible:outline-zinc-950/20 dark:focus-visible:outline-white/[0.28] " + ("text-zinc-900 dark:text-zinc-100" if sorted_as != "none" else ""),
         ),
         scope="col",
         aria_sort=sorted_as,
@@ -67,9 +67,9 @@ def SortHeader(label: str, column: str, sort: str, on_sort: Callable[[str], None
 def InvoiceRow(invoice: dict):
     return tr(
         td(
-            p(invoice["customer"], className="truncate text-sm font-medium text-zinc-900"),
+            p(invoice["customer"], className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100"),
             div(
-                span(invoice["number"], className="text-xs text-zinc-500 tabular-nums"),
+                span(invoice["number"], className="text-xs text-zinc-500 dark:text-zinc-400 tabular-nums"),
                 # On a phone the status sits here, and the customer's name gets the Status column's room.
                 span(Badge(invoice["status"], tone=TONES.get(invoice["status"], "slate"), dot=True), className="sm:hidden"),
                 className="mt-0.5 flex items-center gap-2",
@@ -77,9 +77,9 @@ def InvoiceRow(invoice: dict):
             className="py-3 pr-3 pl-5 sm:pl-6",
         ),
         td(Badge(invoice["status"], tone=TONES.get(invoice["status"], "slate"), dot=True), className="hidden px-3 py-3 sm:table-cell"),
-        td(short_date(invoice["issued"]), className="hidden px-3 py-3 text-sm whitespace-nowrap text-zinc-600 tabular-nums sm:table-cell"),
-        td(money(invoice["amount"]), className="py-3 pr-5 pl-3 text-right text-sm font-medium whitespace-nowrap text-zinc-900 tabular-nums sm:pr-6"),
-        className="border-t border-zinc-100",
+        td(short_date(invoice["issued"]), className="hidden px-3 py-3 text-sm whitespace-nowrap text-zinc-600 dark:text-zinc-400 tabular-nums sm:table-cell"),
+        td(money(invoice["amount"]), className="py-3 pr-5 pl-3 text-right text-sm font-medium whitespace-nowrap text-zinc-900 dark:text-zinc-100 tabular-nums sm:pr-6"),
+        className="border-t border-zinc-100 dark:border-zinc-800",
     )
 
 
@@ -90,7 +90,7 @@ def LoadingRow():
         td(Skeleton("4rem", "1.25rem", className="rounded-full"), className="hidden px-3 sm:table-cell"),
         td(Skeleton("5rem"), className="hidden px-3 sm:table-cell"),
         td(Skeleton("4.5rem", className="ml-auto"), className="pr-5 pl-3 sm:pr-6"),
-        className="border-t border-zinc-100",
+        className="border-t border-zinc-100 dark:border-zinc-800",
     )
 
 
@@ -122,11 +122,11 @@ def Invoices():
     return div(
         div(
             div(
-                h1("Invoices", className="text-base font-semibold tracking-tight text-zinc-950"),
+                h1("Invoices", className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
                 p(
                     "Loading…" if loading and answer is not None else summary,
                     aria_live="polite",
-                    className="mt-0.5 text-sm text-zinc-500 tabular-nums",
+                    className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums",
                 ),
             ),
             div(Tabs(FILTERS, status, on_select=show), className="-mx-1 overflow-x-auto px-1"),
@@ -136,17 +136,17 @@ def Invoices():
             span(f"Couldn't load page {page} ({error})."),
             Button("Try again", on_click=reload, variant="ghost", size="sm"),
             role="alert",
-            className="mx-5 mb-4 flex items-center justify-between gap-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800 ring-1 ring-amber-200 sm:mx-6",
+            className="mx-5 mb-4 flex items-center justify-between gap-3 rounded-lg bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-200 ring-1 ring-amber-200 dark:ring-amber-500/30 sm:mx-6",
         )
         if error and answer is not None
         else None,
         div(
-            span(Icon("error", size="lg"), className="mb-1 grid size-10 place-items-center rounded-full bg-red-50 text-red-600"),
-            p("Couldn't load the invoices", className="text-sm font-semibold text-zinc-900"),
-            p(error, className="text-sm text-zinc-500"),
+            span(Icon("error", size="lg"), className="mb-1 grid size-10 place-items-center rounded-full bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400"),
+            p("Couldn't load the invoices", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
+            p(error, className="text-sm text-zinc-500 dark:text-zinc-400"),
             Button("Try again", on_click=reload, variant="secondary", size="sm", loading=loading, className="mt-3"),
             role="alert",
-            className="flex flex-col items-center gap-2 border-t border-zinc-100 px-6 py-14 text-center",
+            className="flex flex-col items-center gap-2 border-t border-zinc-100 dark:border-zinc-800 px-6 py-14 text-center",
         )
         if error and answer is None
         else div(
@@ -158,7 +158,7 @@ def Invoices():
                         SortHeader("Issued", "issued", sort, on_sort=sort_by, extra="hidden w-36 sm:table-cell"),
                         SortHeader("Amount", "amount", sort, on_sort=sort_by, align="right", extra="w-28 sm:w-32"),
                     ),
-                    className="bg-zinc-50/80 text-xs text-zinc-500",
+                    className="bg-zinc-50/80 dark:bg-zinc-800/40 text-xs text-zinc-500 dark:text-zinc-400",
                 ),
                 tbody([LoadingRow(key=str(n)) for n in range(PAGE_SIZE)], aria_hidden="true")
                 if answer is None
@@ -173,7 +173,7 @@ def Invoices():
             ),
             p(
                 f"No {status.lower()} invoices." if status != "All" else "No invoices yet.",
-                className="border-t border-zinc-100 px-6 py-12 text-center text-sm text-zinc-500",
+                className="border-t border-zinc-100 dark:border-zinc-800 px-6 py-12 text-center text-sm text-zinc-500 dark:text-zinc-400",
             )
             if answer is not None and answer["total"] == 0
             else None,
@@ -181,10 +181,10 @@ def Invoices():
         ),
         div(
             Pagination(page, answer["pages"], on_change=set_page, label="Invoice pages"),
-            className="flex justify-center border-t border-zinc-100 px-5 py-3 sm:justify-end sm:px-6",
+            className="flex justify-center border-t border-zinc-100 dark:border-zinc-800 px-5 py-3 sm:justify-end sm:px-6",
         )
         if answer is not None and answer["pages"] > 1
         else None,
-        className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white "
-        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
+        className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 "
+        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
     )

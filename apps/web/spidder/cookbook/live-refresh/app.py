@@ -27,8 +27,8 @@ def ago(seconds: int) -> str:
 def ServiceRow(service: dict):
     return li(
         span(className="size-2 shrink-0 rounded-full " + DOTS[service["status"]], aria_hidden="true"),
-        p(service["name"], className="min-w-0 flex-1 truncate text-sm font-medium text-zinc-900"),
-        span(f"{service['latency']} ms", className="hidden w-16 text-right text-xs tabular-nums text-zinc-500 sm:block"),
+        p(service["name"], className="min-w-0 flex-1 truncate text-sm font-medium text-zinc-900 dark:text-zinc-100"),
+        span(f"{service['latency']} ms", className="hidden w-16 text-right text-xs tabular-nums text-zinc-500 dark:text-zinc-400 sm:block"),
         Badge(service["status"], tone=TONES[service["status"]]),
         className="flex items-center gap-3 px-5 py-3 sm:px-6",
     )
@@ -78,18 +78,18 @@ def Status():
     return div(
         div(
             div(
-                h1("System status", className="text-base font-semibold tracking-tight text-zinc-950"),
-                p(headline or "Checking…", className="mt-0.5 text-sm " + ("text-amber-700" if down else "text-zinc-500")),
+                h1("System status", className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+                p(headline or "Checking…", className="mt-0.5 text-sm " + ("text-amber-700 dark:text-amber-300" if down else "text-zinc-500 dark:text-zinc-400")),
                 className="min-w-0 flex-1",
             ),
             Badge("Live", tone="green", dot=True) if not paused else Badge("Paused", tone="slate", dot=True),
-            className="flex items-center gap-3 border-b border-zinc-100 px-5 py-5 sm:px-6",
+            className="flex items-center gap-3 border-b border-zinc-100 dark:border-zinc-800 px-5 py-5 sm:px-6",
         ),
         div(
             [
                 div(
-                    p(label, className="text-xs text-zinc-500"),
-                    p(value, className="mt-0.5 text-base font-semibold tabular-nums text-zinc-950"),
+                    p(label, className="text-xs text-zinc-500 dark:text-zinc-400"),
+                    p(value, className="mt-0.5 text-base font-semibold tabular-nums text-zinc-950 dark:text-zinc-50"),
                     className="px-5 py-3.5 sm:px-6",
                     key=label,
                 )
@@ -99,7 +99,7 @@ def Status():
                     ("Fastest", f"{fastest} ms"),
                 ]
             ],
-            className="grid grid-cols-3 divide-x divide-zinc-100 border-b border-zinc-100",
+            className="grid grid-cols-3 divide-x divide-zinc-100 dark:divide-zinc-800 border-b border-zinc-100 dark:border-zinc-800",
         )
         if services
         else None,
@@ -109,23 +109,23 @@ def Status():
                 for n in range(6)
             ],
             aria_hidden="true",
-            className="divide-y divide-zinc-100",
+            className="divide-y divide-zinc-100 dark:divide-zinc-800",
         )
         if status is None and not error
-        else p(f"Couldn't load the status ({error}).", role="alert", className="px-6 py-12 text-center text-sm text-red-600")
+        else p(f"Couldn't load the status ({error}).", role="alert", className="px-6 py-12 text-center text-sm text-red-600 dark:text-red-400")
         if status is None
-        else ul([ServiceRow(service, key=service["name"]) for service in services], className="divide-y divide-zinc-100"),
+        else ul([ServiceRow(service, key=service["name"]) for service in services], className="divide-y divide-zinc-100 dark:divide-zinc-800"),
         footer(
             p(
                 [span(part if i == 0 else f" · {part}", className="whitespace-nowrap", key=str(i)) for i, part in enumerate(note)],
-                className="min-w-0 flex-1 text-xs tabular-nums " + ("text-amber-700" if error else "text-zinc-500"),
+                className="min-w-0 flex-1 text-xs tabular-nums " + ("text-amber-700 dark:text-amber-300" if error else "text-zinc-500 dark:text-zinc-400"),
             ),
             Button("Resume" if paused else "Pause", on_click=lambda: set_paused(not paused), variant="ghost", size="sm"),
             Button("Refresh", on_click=refresh, variant="secondary", size="sm", loading=loading),
-            className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-zinc-100 bg-zinc-50/70 px-5 py-3 sm:px-6",
+            className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/35 px-5 py-3 sm:px-6",
         ),
         # Read out when the headline changes, not at every tick.
         span(headline, aria_live="polite", className="sr-only"),
-        className="w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
-        "ring-1 ring-zinc-950/[0.07]",
+        className="w-full max-w-xl overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
+        "ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
     )

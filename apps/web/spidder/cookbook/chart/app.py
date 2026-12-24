@@ -95,8 +95,8 @@ def Revenue():
 
     return div(
         div(
-            h1("Revenue", className="text-base font-semibold tracking-tight text-zinc-950"),
-            p(f"Orbit store · {data['dates']}", className="mt-0.5 text-sm text-zinc-500"),
+            h1("Revenue", className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+            p(f"Orbit store · {data['dates']}", className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400"),
             className="px-5 pt-5 sm:px-6",
         ),
         Tabs(
@@ -111,7 +111,7 @@ def Revenue():
                     className="grid gap-3 sm:grid-cols-3",
                 ),
                 Switch(compare, set_compare, label="Compare with the period before"),
-                p(describe(data), className="text-sm text-zinc-600"),
+                p(describe(data), className="text-sm text-zinc-600 dark:text-zinc-400"),
                 # One more key draws the period before, in grey behind this one.
                 LineChart(
                     rows,
@@ -126,6 +126,6 @@ def Revenue():
             variant="pills",
             className="mx-5 mt-4 sm:mx-6",
         ),
-        className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white pb-1 "
-        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
+        className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 pb-1 "
+        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
     )

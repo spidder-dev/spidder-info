@@ -41,7 +41,7 @@ export const server: Record<string, RecipeReady> = {
       {
         title: "The view picks by phase",
         from: 'if phase == "loading"',
-        to: 'className="divide-y divide-zinc-100",',
+        to: 'className="divide-y divide-zinc-100 dark:divide-zinc-800",',
         before: 5,
         text: "An element can't be kept in a variable, so the choice is made in the view, as a chain of conditional expressions. Only the branch that shows is on the page; when `phase` changes, spidder swaps that part and leaves the header and the button alone. The placeholder rows are hidden from screen readers, which hear the status line instead.",
       },
@@ -269,7 +269,7 @@ Dialog(
       {
         title: "A toggle that screen readers understand",
         from: "aria_pressed=",
-        to: '+ ("bg-rose-50 text-rose-700 ring-rose-200 hover:bg-rose-100"',
+        to: '+ ("bg-rose-50 dark:bg-rose-500/10 text-rose-700',
         before: 5,
         text: "`aria-pressed` makes the button a toggle, so a screen reader says \"Like, toggle button, pressed\". The visible label is only a count, so a hidden \"Like\" names the button, and the heart, which is decoration, is hidden from screen readers.",
       },

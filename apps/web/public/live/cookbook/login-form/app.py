@@ -15,7 +15,7 @@ from spidder.ui import Alert, Avatar, Button, Checkbox, Icon, TextField
 DEMO = {"email": "ada@example.com", "password": "analytical"}
 
 # The panel both views sit in.
-PANEL = "rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] sm:p-8"
+PANEL = "rounded-2xl bg-white dark:bg-zinc-900 p-6 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10 sm:p-8"
 
 
 def problem(error: str) -> str:
@@ -32,11 +32,11 @@ def Stat(label: str, value: int, icon: str):
     return div(
         div(
             span(label),
-            Icon(icon, className="text-zinc-400"),
-            className="flex items-center justify-between text-sm text-zinc-500",
+            Icon(icon, className="text-zinc-400 dark:text-zinc-500"),
+            className="flex items-center justify-between text-sm text-zinc-500 dark:text-zinc-400",
         ),
-        p(str(value), className="mt-2 text-3xl font-semibold tracking-tight tabular-nums text-zinc-950"),
-        className="rounded-xl border border-zinc-200 p-4",
+        p(str(value), className="mt-2 text-3xl font-semibold tracking-tight tabular-nums text-zinc-950 dark:text-zinc-50"),
+        className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-4",
     )
 
 
@@ -45,16 +45,16 @@ def Dashboard(account: dict, heading: str, on_signed_out: Callable[[], None]):
     leave, leaving, leave_error = post("/api/logout", then=lambda answer: on_signed_out())
     return div(
         div(
-            Avatar(account["name"], className="bg-none bg-zinc-100 text-zinc-700 shadow-none"),
+            Avatar(account["name"], className="bg-none bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shadow-none"),
             div(
                 # Focus moves here on signing in, so a screen reader says where the user is now.
                 h2(
                     f"Welcome back, {account['name'].split(' ')[0]}",
                     id=heading,
                     tabindex="-1",
-                    className="truncate text-base font-semibold text-zinc-950 outline-none",
+                    className="truncate text-base font-semibold text-zinc-950 dark:text-zinc-50 outline-none",
                 ),
-                p(account["email"], className="truncate text-sm text-zinc-500"),
+                p(account["email"], className="truncate text-sm text-zinc-500 dark:text-zinc-400"),
                 className="min-w-0 flex-1",
             ),
             Button("Sign out", on_click=lambda: leave(), variant="secondary", size="sm", icon="log-out", loading=leaving),
@@ -68,7 +68,7 @@ def Dashboard(account: dict, heading: str, on_signed_out: Callable[[], None]):
         p(
             span(className="size-1.5 rounded-full bg-emerald-500"),
             span("Signed in on this device just now"),
-            className="flex items-center gap-2 text-xs text-zinc-500",
+            className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400",
         ),
         Alert("Couldn't sign you out", f"{leave_error}. Try again.", tone="error") if leave_error else None,
         className="flex w-full max-w-md flex-col gap-5 " + PANEL,
@@ -81,10 +81,10 @@ def Demo(on_use: Callable[[], None]):
     return div(
         p(
             span("Try "),
-            code(DEMO["email"], className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10"),
+            code(DEMO["email"], className="rounded-md bg-white dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-950/10 dark:ring-white/[0.14]"),
             span(" with "),
-            code(DEMO["password"], className="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs text-zinc-800 ring-1 ring-zinc-950/10"),
-            className="text-center text-sm text-zinc-500",
+            code(DEMO["password"], className="rounded-md bg-white dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-950/10 dark:ring-white/[0.14]"),
+            className="text-center text-sm text-zinc-500 dark:text-zinc-400",
         ),
         Button("Use demo account", on_click=on_use, variant="secondary", size="sm", icon="user"),
         className="mt-6 flex flex-col items-center gap-3",
@@ -133,9 +133,9 @@ def Login():
         if account
         else div(
             div(
-                span("O", aria_hidden="true", className="grid size-10 place-items-center rounded-xl bg-zinc-900 text-base font-semibold text-white shadow-sm"),
-                h1("Sign in to Orbit", className="mt-5 text-xl font-semibold tracking-tight text-zinc-950"),
-                p("Welcome back. Enter your details to continue.", className="mt-1 text-sm text-zinc-500"),
+                span("O", aria_hidden="true", className="grid size-10 place-items-center rounded-xl bg-zinc-900 dark:bg-zinc-100 text-base font-semibold text-white dark:text-zinc-900 shadow-sm"),
+                h1("Sign in to Orbit", className="mt-5 text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+                p("Welcome back. Enter your details to continue.", className="mt-1 text-sm text-zinc-500 dark:text-zinc-400"),
                 className="mb-8 flex flex-col items-center text-center",
             ),
             form(

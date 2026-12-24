@@ -50,7 +50,7 @@ def Rule(text: str, met: bool, flagged: bool):
         Icon("check" if met else "x" if flagged else "minus", size="sm"),
         span(text),
         className="flex items-center gap-2 "
-        + ("text-emerald-700" if met else "font-medium text-red-600" if flagged else "text-zinc-500"),
+        + ("text-emerald-700 dark:text-emerald-300" if met else "font-medium text-red-600 dark:text-red-400" if flagged else "text-zinc-500 dark:text-zinc-400"),
     )
 
 
@@ -59,10 +59,10 @@ def Welcome(name: str, email: str, on_restart):
     return div(
         div(
             Icon("check", size="lg"),
-            className="flex size-12 items-center justify-center rounded-full bg-zinc-900 text-white ring-8 ring-zinc-100",
+            className="flex size-12 items-center justify-center rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 ring-8 ring-zinc-100 dark:ring-zinc-800",
         ),
-        p(f"Welcome aboard, {name.split()[0]}!", className="mt-6 text-xl font-semibold tracking-tight text-zinc-950"),
-        p(f"We sent a confirmation link to {email}.", className="mt-1.5 text-sm text-zinc-500"),
+        p(f"Welcome aboard, {name.split()[0]}!", className="mt-6 text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+        p(f"We sent a confirmation link to {email}.", className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400"),
         Button("Start over", on_click=on_restart, variant="secondary", className="mt-8"),
         className="flex flex-1 flex-col items-center justify-center py-10 text-center",
     )
@@ -79,7 +79,7 @@ def Pitch():
             "[background-size:18px_18px] [mask-image:linear-gradient(to_bottom,black,transparent)]",
         ),
         div(
-            span("O", aria_hidden="true", className="grid size-7 place-items-center rounded-md bg-white text-zinc-950"),
+            span("O", aria_hidden="true", className="grid size-7 place-items-center rounded-md bg-white dark:bg-zinc-900 text-zinc-950 dark:text-zinc-50"),
             span("Orbit"),
             className="relative flex items-center gap-2.5 text-sm font-semibold",
         ),
@@ -103,7 +103,7 @@ def Pitch():
             Avatar("Grace Hopper", size="sm", className="bg-none bg-white/10 text-white shadow-none ring-white/10"),
             p(
                 span("“We moved the whole team over in an afternoon.”", className="block text-sm text-zinc-200"),
-                span("Grace Hopper, Engineering manager", className="block text-xs text-zinc-400"),
+                span("Grace Hopper, Engineering manager", className="block text-xs text-zinc-400 dark:text-zinc-500"),
             ),
             className="relative flex items-center gap-3 border-t border-white/10 pt-6",
         ),
@@ -151,8 +151,8 @@ def SignupForm():
             Welcome(name, email, on_restart=restart)
             if done
             else div(
-                h1("Create your account", className="text-xl font-semibold tracking-tight text-zinc-950"),
-                p("Free for 14 days. No card needed.", className="mt-1 mb-6 text-sm text-zinc-500"),
+                h1("Create your account", className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+                p("Free for 14 days. No card needed.", className="mt-1 mb-6 text-sm text-zinc-500 dark:text-zinc-400"),
                 form(
                     Alert(
                         "Check your details",
@@ -186,7 +186,7 @@ def SignupForm():
                         p(
                             Icon("error", size="sm"),
                             span(shown["terms"]),
-                            className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600",
+                            className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-400",
                         )
                         if shown["terms"]
                         else None,
@@ -199,6 +199,6 @@ def SignupForm():
             className="flex flex-col p-6 sm:p-10",
         ),
         Pitch(),
-        className="grid w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
-        "ring-1 ring-zinc-950/[0.07] md:grid-cols-2",
+        className="grid w-full max-w-4xl overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
+        "ring-1 ring-zinc-950/[0.07] dark:ring-white/10 md:grid-cols-2",
     )

@@ -1100,13 +1100,13 @@ __rt.effect(()=>__rt.attr(__el2,"class",("size-2 shrink-0 rounded-full "+__rt.st
 __el2.setAttribute("aria-hidden","true");
 __el1.appendChild(__el2);
 const __el3=document.createElement("p");
-__el3.className="min-w-0 flex-1 truncate text-sm font-medium text-zinc-900";
+__el3.className="min-w-0 flex-1 truncate text-sm font-medium text-zinc-900 dark:text-zinc-100";
 const __txt4=document.createTextNode("");
 __rt.effect(()=>{__txt4.data=__rt.str(__rt.pyKey(service(),"name"));});
 __el3.appendChild(__txt4);
 __el1.appendChild(__el3);
 const __el5=document.createElement("span");
-__el5.className="hidden w-16 text-right text-xs tabular-nums text-zinc-500 sm:block";
+__el5.className="hidden w-16 text-right text-xs tabular-nums text-zinc-500 dark:text-zinc-400 sm:block";
 const __txt6=document.createTextNode("");
 __rt.effect(()=>{__txt6.data=(__rt.str(__rt.pyKey(service(),"latency"))+" ms");});
 __el5.appendChild(__txt6);
@@ -1171,18 +1171,18 @@ return null;
 }
 __rt.every(()=>1,()=>tick());
 const __el1=document.createElement("div");
-__el1.className="w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]";
+__el1.className="w-full max-w-xl overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10";
 const __el2=document.createElement("div");
-__el2.className="flex items-center gap-3 border-b border-zinc-100 px-5 py-5 sm:px-6";
+__el2.className="flex items-center gap-3 border-b border-zinc-100 dark:border-zinc-800 px-5 py-5 sm:px-6";
 const __el3=document.createElement("div");
 __el3.className="min-w-0 flex-1";
 const __el4=document.createElement("h1");
-__el4.className="text-base font-semibold tracking-tight text-zinc-950";
+__el4.className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50";
 const __txt5=document.createTextNode("System status");
 __el4.appendChild(__txt5);
 __el3.appendChild(__el4);
 const __el6=document.createElement("p");
-__rt.effect(()=>__rt.attr(__el6,"class",("mt-0.5 text-sm "+__rt.str((__rt.truthy(down.get())?"text-amber-700":"text-zinc-500")))));
+__rt.effect(()=>__rt.attr(__el6,"class",("mt-0.5 text-sm "+__rt.str((__rt.truthy(down.get())?"text-amber-700 dark:text-amber-300":"text-zinc-500 dark:text-zinc-400")))));
 const __txt7=document.createTextNode("");
 __rt.effect(()=>{__txt7.data=__rt.str(__rt.or(headline.get(),()=>"Checking…"));});
 __el6.appendChild(__txt7);
@@ -1199,18 +1199,18 @@ __el2.appendChild(__show8);
 __el1.appendChild(__el2);
 const __show11=__rt.when(()=>__rt.truthy(services.get()),()=>{
 const __el12=document.createElement("div");
-__el12.className="grid grid-cols-3 divide-x divide-zinc-100 border-b border-zinc-100";
+__el12.className="grid grid-cols-3 divide-x divide-zinc-100 dark:divide-zinc-800 border-b border-zinc-100 dark:border-zinc-800";
 const __list13=__rt.each(()=>[__rt.tuple(["Up",(__rt.str(__rt.pySub(__rt.len(services.get()),__rt.len(down.get())))+" of "+__rt.str(__rt.len(services.get())))]),__rt.tuple(["Average",(__rt.str(average.get())+" ms")]),__rt.tuple(["Fastest",(__rt.str(fastest.get())+" ms")])],([label,value])=>label,(__item0)=>{
 const __el14=document.createElement("div");
 __el14.className="px-5 py-3.5 sm:px-6";
 const __el15=document.createElement("p");
-__el15.className="text-xs text-zinc-500";
+__el15.className="text-xs text-zinc-500 dark:text-zinc-400";
 const __txt16=document.createTextNode("");
 __rt.effect(()=>{__txt16.data=__rt.str(__item0.get().at(0));});
 __el15.appendChild(__txt16);
 __el14.appendChild(__el15);
 const __el17=document.createElement("p");
-__el17.className="mt-0.5 text-base font-semibold tabular-nums text-zinc-950";
+__el17.className="mt-0.5 text-base font-semibold tabular-nums text-zinc-950 dark:text-zinc-50";
 const __txt18=document.createTextNode("");
 __rt.effect(()=>{__txt18.data=__rt.str(__item0.get().at(1));});
 __el17.appendChild(__txt18);
@@ -1223,7 +1223,7 @@ return __el12;
 __el1.appendChild(__show11);
 const __show19=__rt.when(()=>((status.get()===null)&&(!__rt.truthy(error.get()))),()=>{
 const __el20=document.createElement("ul");
-__el20.className="divide-y divide-zinc-100";
+__el20.className="divide-y divide-zinc-100 dark:divide-zinc-800";
 __el20.setAttribute("aria-hidden","true");
 const __list21=__rt.each(()=>__rt.pyRange(6),(n)=>__rt.str(n),(n)=>{
 const __el22=document.createElement("li");
@@ -1239,7 +1239,7 @@ return __el20;
 },()=>{
 const __show25=__rt.when(()=>(status.get()===null),()=>{
 const __el26=document.createElement("p");
-__el26.className="px-6 py-12 text-center text-sm text-red-600";
+__el26.className="px-6 py-12 text-center text-sm text-red-600 dark:text-red-400";
 __el26.setAttribute("role","alert");
 const __txt27=document.createTextNode("");
 __rt.effect(()=>{__txt27.data=("Couldn't load the status ("+__rt.str(error.get())+").");});
@@ -1247,7 +1247,7 @@ __el26.appendChild(__txt27);
 return __el26;
 },()=>{
 const __el28=document.createElement("ul");
-__el28.className="divide-y divide-zinc-100";
+__el28.className="divide-y divide-zinc-100 dark:divide-zinc-800";
 const __list29=__rt.each(()=>services.get(),(service)=>__rt.pyKey(service,"name"),(service)=>{
 const __c30=ServiceRow({service:()=>service.get()});
 return __c30;
@@ -1259,9 +1259,9 @@ return __show25;
 });
 __el1.appendChild(__show19);
 const __el31=document.createElement("footer");
-__el31.className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-zinc-100 bg-zinc-50/70 px-5 py-3 sm:px-6";
+__el31.className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/35 px-5 py-3 sm:px-6";
 const __el32=document.createElement("p");
-__rt.effect(()=>__rt.attr(__el32,"class",("min-w-0 flex-1 text-xs tabular-nums "+__rt.str((__rt.truthy(error.get())?"text-amber-700":"text-zinc-500")))));
+__rt.effect(()=>__rt.attr(__el32,"class",("min-w-0 flex-1 text-xs tabular-nums "+__rt.str((__rt.truthy(error.get())?"text-amber-700 dark:text-amber-300":"text-zinc-500 dark:text-zinc-400")))));
 const __list33=__rt.each(()=>__rt.pyEnumerate(note.get()),([i,part])=>__rt.str(i),(__item0)=>{
 const __el34=document.createElement("span");
 __el34.className="whitespace-nowrap";

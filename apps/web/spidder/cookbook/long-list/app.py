@@ -35,8 +35,8 @@ def Person(person: dict):
     return div(
         Avatar(person["name"], size="sm"),
         div(
-            p(person["name"], className="truncate text-sm font-medium text-zinc-900"),
-            p(person["role"], className="truncate text-xs text-zinc-500"),
+            p(person["name"], className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100"),
+            p(person["role"], className="truncate text-xs text-zinc-500 dark:text-zinc-400"),
             className="min-w-0 flex-1",
         ),
         className="flex h-full items-center gap-3 px-3",
@@ -50,12 +50,12 @@ def Directory():
     found = [person for person in PEOPLE if wanted in person["name"].lower() or wanted in person["role"].lower()]
 
     return div(
-        h1("Team directory", className="text-xl font-semibold tracking-tight text-zinc-950"),
+        h1("Team directory", className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
         # Read out when it changes, so a screen reader hears how many are left without leaving the box.
         p(
             f"{len(found):,} of {len(PEOPLE):,} people" if wanted else f"{len(PEOPLE):,} people",
             aria_live="polite",
-            className="mt-1 mb-4 text-sm text-zinc-500",
+            className="mt-1 mb-4 text-sm text-zinc-500 dark:text-zinc-400",
         ),
         TextField(query, set_query, label="Search", placeholder="Search by name or role", icon="search"),
         VirtualList(
@@ -66,7 +66,7 @@ def Directory():
             id_field="id",
             label="Team",
             empty="No one matches.",
-            className="mt-3 rounded-xl border border-zinc-200 bg-white",
+            className="mt-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900",
         ),
         className="w-full max-w-lg",
     )

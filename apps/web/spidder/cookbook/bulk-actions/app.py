@@ -24,7 +24,7 @@ ME = "You"
 
 BOX = (
     "grid size-[18px] shrink-0 cursor-pointer place-items-center rounded-[5px] ring-1 "
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 "
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100 "
 )
 
 
@@ -38,7 +38,7 @@ def SelectAll(checked: str, on_toggle: Callable[[], None]):
         aria_checked=checked,
         aria_label="Select all tickets",
         on_click=on_toggle,
-        className=BOX + ("bg-zinc-900 text-white ring-zinc-900" if checked != "false" else "bg-white ring-zinc-300 hover:ring-zinc-400"),
+        className=BOX + ("bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 ring-zinc-900 dark:ring-zinc-100" if checked != "false" else "bg-white dark:bg-zinc-900 ring-zinc-300 dark:ring-zinc-700 hover:ring-zinc-400 dark:hover:ring-zinc-500"),
     )
 
 
@@ -51,18 +51,18 @@ def TicketRow(ticket: dict, picked: bool, on_pick: Callable[[bool], None]):
                 checked=picked,
                 on_change=on_pick,
                 aria_label=f"Select “{ticket['subject']}”",
-                className="mt-0.5 size-[18px] cursor-pointer accent-zinc-900",
+                className="mt-0.5 size-[18px] cursor-pointer accent-zinc-900 dark:accent-zinc-100",
             ),
             className="w-12 py-3 pr-1 pl-5 align-top sm:pl-6",
         ),
         td(
-            p(ticket["subject"], className="text-sm font-medium text-zinc-900"),
-            p(f"#{ticket['id']} · {ticket['customer']}", className="mt-0.5 text-xs text-zinc-500"),
+            p(ticket["subject"], className="text-sm font-medium text-zinc-900 dark:text-zinc-100"),
+            p(f"#{ticket['id']} · {ticket['customer']}", className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400"),
             className="py-3 pr-3",
         ),
-        td(span(ticket["owner"]) if ticket["owner"] else span("Unassigned", className="text-zinc-400"), className="hidden py-3 pr-3 text-sm text-zinc-600 sm:table-cell"),
+        td(span(ticket["owner"]) if ticket["owner"] else span("Unassigned", className="text-zinc-400 dark:text-zinc-500"), className="hidden py-3 pr-3 text-sm text-zinc-600 dark:text-zinc-400 sm:table-cell"),
         td(Badge(ticket["status"], tone=TONES[ticket["status"]], dot=True), className="py-3 pr-5 text-right sm:pr-6"),
-        className="transition-colors " + ("bg-zinc-50" if picked else "hover:bg-zinc-50/60"),
+        className="transition-colors " + ("bg-zinc-50 dark:bg-zinc-800/50" if picked else "hover:bg-zinc-50/60 dark:hover:bg-zinc-800/30"),
     )
 
 
@@ -106,21 +106,21 @@ def Inbox():
         div(
             # The header turns into the action bar while anything is picked: the actions sit where the eye already is.
             div(
-                span(f"{count} selected", className="mr-2 text-sm font-semibold text-zinc-950 tabular-nums"),
+                span(f"{count} selected", className="mr-2 text-sm font-semibold text-zinc-950 dark:text-zinc-50 tabular-nums"),
                 Button("Close", on_click=lambda: update({"status": "Closed"}, "closed"), variant="secondary", size="sm", icon="check"),
                 Button("Assign to me", on_click=lambda: update({"owner": ME}, "assigned to you"), variant="secondary", size="sm", icon="user"),
                 Button("Delete", on_click=lambda: set_confirming(True), variant="secondary", size="sm", icon="trash",
-                       className="text-red-600"),
+                       className="text-red-600 dark:text-red-400"),
                 Button("Clear", on_click=lambda: set_selected(set()), variant="ghost", size="sm", className="ml-auto"),
                 className="flex flex-1 flex-wrap items-center gap-2",
             )
             if count
             else div(
-                h1("Inbox", id="inbox-title", tabindex="-1", className="text-base font-semibold tracking-tight text-zinc-950 outline-none"),
-                p(f"{waiting['Open']} open · {waiting['Pending']} pending", className="mt-0.5 text-sm text-zinc-500"),
+                h1("Inbox", id="inbox-title", tabindex="-1", className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 outline-none"),
+                p(f"{waiting['Open']} open · {waiting['Pending']} pending", className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400"),
                 className="flex-1",
             ),
-            className="flex min-h-[4.75rem] items-center gap-3 border-b border-zinc-100 px-5 py-3 sm:px-6",
+            className="flex min-h-[4.75rem] items-center gap-3 border-b border-zinc-100 dark:border-zinc-800 px-5 py-3 sm:px-6",
         ),
         table(
             thead(
@@ -130,18 +130,18 @@ def Inbox():
                     th("Owner", className="hidden py-2.5 pr-3 font-medium sm:table-cell"),
                     th("Status", className="py-2.5 pr-5 text-right font-medium sm:pr-6"),
                 ),
-                className="border-b border-zinc-100 bg-zinc-50/70 text-left text-xs font-medium text-zinc-500",
+                className="border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/35 text-left text-xs font-medium text-zinc-500 dark:text-zinc-400",
             ),
             tbody(
                 [
                     TicketRow(ticket, picked=ticket["id"] in selected, on_pick=lambda on: pick(ticket["id"], on), key=ticket["id"])
                     for ticket in tickets
                 ],
-                className="divide-y divide-zinc-100",
+                className="divide-y divide-zinc-100 dark:divide-zinc-800",
             ),
             className="w-full border-collapse",
         ),
-        p("No tickets. Nice work.", className="px-6 py-12 text-center text-sm text-zinc-500") if not tickets else None,
+        p("No tickets. Nice work.", className="px-6 py-12 text-center text-sm text-zinc-500 dark:text-zinc-400") if not tickets else None,
         # Said to screen readers as the selection changes.
         span(f"{count} selected" if count else "", aria_live="polite", className="sr-only"),
         Dialog(
@@ -166,6 +166,6 @@ def Inbox():
                 for note in ([done] if done["text"] else [])
             ],
         ),
-        className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
-        "ring-1 ring-zinc-950/[0.07]",
+        className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
+        "ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
     )

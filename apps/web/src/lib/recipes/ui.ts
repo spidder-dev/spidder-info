@@ -703,7 +703,7 @@ taken = nights_taken if nights_taken else []`,
       {
         title: "Only the rows in view are built",
         from: "VirtualList(",
-        to: "className=\"mt-3 rounded-xl border border-zinc-200 bg-white\",",
+        to: "className=\"mt-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900\",",
         text: "`VirtualList` takes the items and a `row` lambda that gives the elements for one. It builds the rows that fit in `height`, and a few more above and below, and builds the next ones as the list scrolls. `row_height` is every row's height, which is how it knows where each row is without building it. `id_field` keeps a row with its person when the list changes around it, and `label` names the list for screen readers.",
       },
       {
