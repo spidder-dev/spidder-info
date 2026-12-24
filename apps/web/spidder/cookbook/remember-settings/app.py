@@ -128,7 +128,7 @@ def Preview(prefs: dict):
             span(prefs["start_page"], className="font-semibold"),
             span(
                 "Week of Mon 21" if prefs["week_start"] == "Monday" else "Week of Sun 20",
-                className="text-[0.8em] " + ("text-zinc-400 dark:text-zinc-500" if dark else "text-zinc-500 dark:text-zinc-400"),
+                className="text-[0.8em] " + ("text-zinc-400" if dark else "text-zinc-500 dark:text-zinc-400"),
             ),
             className="flex items-center justify-between border-b px-4 py-2.5 "
             + ("border-white/10" if dark else "border-zinc-100 dark:border-zinc-800"),
@@ -138,10 +138,10 @@ def Preview(prefs: dict):
                 li(
                     div(
                         span(m["from"], className="truncate font-medium"),
-                        span(m["time"], className="text-[0.8em] " + ("text-zinc-500 dark:text-zinc-400" if dark else "text-zinc-400 dark:text-zinc-500")),
+                        span(m["time"], className="text-[0.8em] " + ("text-zinc-400" if dark else "text-zinc-500 dark:text-zinc-400")),
                         className="flex items-baseline justify-between gap-3",
                     ),
-                    p(m["subject"], className="truncate " + ("text-zinc-400 dark:text-zinc-500" if dark else "text-zinc-500 dark:text-zinc-400")),
+                    p(m["subject"], className="truncate " + ("text-zinc-400" if dark else "text-zinc-500 dark:text-zinc-400")),
                     key=m["subject"],
                     className="px-4 " + ("py-1.5" if compact else "py-3"),
                 )

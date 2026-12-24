@@ -164,7 +164,7 @@ def Issues():
                     # Plain links: each is a real address, so it can be opened in a new tab or copied.
                     a(
                         span(state.capitalize()),
-                        span(str(counts[state]), className="tabular-nums text-zinc-400 dark:text-zinc-500"),
+                        span(str(counts[state]), className="tabular-nums text-zinc-500 dark:text-zinc-400"),
                         href=address(settings, "state", state),
                         aria_current="page" if state == settings["state"] else None,
                         aria_label=f"{state.capitalize()}, {counts[state]}",

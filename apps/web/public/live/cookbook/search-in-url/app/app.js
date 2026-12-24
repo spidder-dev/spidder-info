@@ -1402,7 +1402,7 @@ __rt.effect(()=>{__txt26.data=__rt.str(__rt.pyCapitalize(state.get()));});
 __el25.appendChild(__txt26);
 __el24.appendChild(__el25);
 const __el27=document.createElement("span");
-__el27.className="tabular-nums text-zinc-400 dark:text-zinc-500";
+__el27.className="tabular-nums text-zinc-500 dark:text-zinc-400";
 const __txt28=document.createTextNode("");
 __rt.effect(()=>{__txt28.data=__rt.str(__rt.pyAt(counts.get(),state.get()));});
 __el27.appendChild(__txt28);

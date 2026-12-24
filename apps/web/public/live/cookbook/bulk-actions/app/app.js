@@ -1234,7 +1234,7 @@ __el11.appendChild(__txt12);
 return __el11;
 },()=>{
 const __el13=document.createElement("span");
-__el13.className="text-zinc-400 dark:text-zinc-500";
+__el13.className="text-zinc-500 dark:text-zinc-400";
 const __txt14=document.createTextNode("Unassigned");
 __el13.appendChild(__txt14);
 return __el13;
