@@ -10,15 +10,15 @@ export const site = {
   /** The version on PyPI. */
   version: "0.20.7",
   /** The next release: what is on the compiler's main line but not on PyPI yet. */
-  nextVersion: "0.20.7",
+  nextVersion: "0.21.0",
   /**
    * The chip above the landing page's headline: what the version above
    * shipped. Change it with the version, or it goes on naming an old one.
    */
   latest: {
-    short: "One round trip for small pages",
-    long: "A small page holds its stylesheet and code, so a phone has the app after one round trip",
-    href: "/changelog/0.20.7",
+    short: "Charts, in Python",
+    long: "Thirteen charts in spidder.ui, drawn in Python with no JavaScript library, each with a table and arrow keys",
+    href: "/changelog/0.21.0",
   },
   install: "pip install spidder",
   pypi: "https://pypi.org/project/spidder/",

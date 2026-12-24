@@ -168,6 +168,12 @@ const milestones: { phase: string; title: string; body: string; status: Status }
     status: "done",
   },
   {
+    phase: "0.21",
+    title: "Charts",
+    body: "Thirteen charts in spidder.ui, from BarChart and LineChart to Heatmap and ScatterChart, drawn in Python with no JavaScript library, a few KB each, and in the pre-rendered page. Each has a table of its numbers, tooltips, and arrow keys that read it to a screen reader. Released as 0.21.0, with spidder-ui 0.12.0.",
+    status: "done",
+  },
+  {
     phase: "Later",
     title: "A WebAssembly backend",
     body: "WASM changes only the final compile stage. It ships when real apps need faster computation between updates.",
