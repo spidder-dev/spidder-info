@@ -1465,7 +1465,7 @@ save(({"name":__rt.pyStrip(name.get()),"email":__rt.pyStrip(email.get())}));
 return null;
 }
 const __el1=document.createElement("li");
-__rt.effect(()=>__rt.attr(__el1,"class",("px-5 py-3 sm:px-6 "+__rt.str((editing.get()?"bg-zinc-50/80":"")))));
+__rt.effect(()=>__rt.attr(__el1,"class",("px-5 py-3 sm:px-6 "+__rt.str((editing.get()?"bg-zinc-50/80 dark:bg-zinc-800/40":"")))));
 const __show2=__rt.when(()=>editing.get(),()=>{
 const __el3=document.createElement("form");
 __el3.className="flex flex-col gap-3";
@@ -1490,18 +1490,18 @@ const __el10=document.createElement("div");
 __el10.className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
 __rt.attr(__el10,"id",row);
 __el10.setAttribute("tabindex","-1");
-const __c11=Avatar({name:()=>__rt.pyKey(contact(),"name"),size:()=>"sm",className:()=>"bg-none bg-zinc-100 text-zinc-700 shadow-none"});
+const __c11=Avatar({name:()=>__rt.pyKey(contact(),"name"),size:()=>"sm",className:()=>"bg-none bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shadow-none"});
 __el10.appendChild(__c11);
 const __el12=document.createElement("div");
 __el12.className="min-w-40 flex-1";
 const __el13=document.createElement("p");
-__el13.className="truncate text-sm font-medium text-zinc-900";
+__el13.className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100";
 const __txt14=document.createTextNode("");
 __rt.effect(()=>{__txt14.data=__rt.str(__rt.pyKey(contact(),"name"));});
 __el13.appendChild(__txt14);
 __el12.appendChild(__el13);
 const __el15=document.createElement("p");
-__el15.className="truncate text-xs text-zinc-500";
+__el15.className="truncate text-xs text-zinc-500 dark:text-zinc-400";
 const __txt16=document.createTextNode("");
 __rt.effect(()=>{__txt16.data=__rt.str(__rt.pyKey(contact(),"email"));});
 __el15.appendChild(__txt16);
@@ -1519,7 +1519,7 @@ return __el10;
 __el1.appendChild(__show2);
 const __show20=__rt.when(()=>__rt.truthy(error.get()),()=>{
 const __el21=document.createElement("p");
-__el21.className="mt-2 text-xs font-medium text-red-600";
+__el21.className="mt-2 text-xs font-medium text-red-600 dark:text-red-400";
 __el21.setAttribute("role","alert");
 const __txt22=document.createTextNode("");
 __rt.effect(()=>{__txt22.data=__rt.str(problem(error.get()));});
@@ -1563,19 +1563,19 @@ create(({"name":__rt.pyStrip(name.get()),"email":__rt.pyStrip(email.get())}));
 return null;
 }
 const __el1=document.createElement("div");
-__el1.className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]";
+__el1.className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10";
 const __el2=document.createElement("div");
-__el2.className="border-b border-zinc-100 px-5 pt-5 pb-6 sm:px-6";
+__el2.className="border-b border-zinc-100 dark:border-zinc-800 px-5 pt-5 pb-6 sm:px-6";
 const __el3=document.createElement("div");
 __el3.className="flex items-center gap-2";
 const __el4=document.createElement("h1");
-__el4.className="text-base font-semibold tracking-tight text-zinc-950";
+__el4.className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50";
 const __txt5=document.createTextNode("Contacts");
 __el4.appendChild(__txt5);
 __el3.appendChild(__el4);
 const __show6=__rt.when(()=>__rt.truthy(contacts.get()),()=>{
 const __el7=document.createElement("span");
-__el7.className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium tabular-nums text-zinc-600";
+__el7.className="rounded-full bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-xs font-medium tabular-nums text-zinc-600 dark:text-zinc-400";
 const __txt8=document.createTextNode("");
 __rt.effect(()=>{__txt8.data=__rt.str(__rt.len(contacts.get()));});
 __el7.appendChild(__txt8);
@@ -1584,7 +1584,7 @@ return __el7;
 __el3.appendChild(__show6);
 __el2.appendChild(__el3);
 const __el9=document.createElement("p");
-__el9.className="mt-0.5 mb-5 text-sm text-zinc-500";
+__el9.className="mt-0.5 mb-5 text-sm text-zinc-500 dark:text-zinc-400";
 const __txt10=document.createTextNode("Add someone, or edit and delete the people already here.");
 __el9.appendChild(__txt10);
 __el2.appendChild(__el9);
@@ -1599,7 +1599,7 @@ const __c14=Button({label:()=>"Add contact",type:()=>"submit",icon:()=>"plus",lo
 __el11.appendChild(__c14);
 const __show15=__rt.when(()=>__rt.truthy(create_error.get()),()=>{
 const __el16=document.createElement("p");
-__el16.className="text-xs font-medium text-red-600 sm:col-span-3";
+__el16.className="text-xs font-medium text-red-600 dark:text-red-400 sm:col-span-3";
 __el16.setAttribute("role","alert");
 const __txt17=document.createTextNode("");
 __rt.effect(()=>{__txt17.data=__rt.str(problem(create_error.get()));});
@@ -1611,7 +1611,7 @@ __el2.appendChild(__el11);
 __el1.appendChild(__el2);
 const __show18=__rt.when(()=>__rt.truthy(__rt.and(error.get(),()=>(contacts.get()===null))),()=>{
 const __el19=document.createElement("p");
-__el19.className="px-6 py-12 text-center text-sm text-red-600";
+__el19.className="px-6 py-12 text-center text-sm text-red-600 dark:text-red-400";
 __el19.setAttribute("role","alert");
 const __txt20=document.createTextNode("");
 __rt.effect(()=>{__txt20.data=("Couldn't load the contacts ("+__rt.str(error.get())+").");});
@@ -1620,7 +1620,7 @@ return __el19;
 },()=>{
 const __show21=__rt.when(()=>(contacts.get()===null),()=>{
 const __el22=document.createElement("p");
-__el22.className="px-6 py-12 text-center text-sm text-zinc-500";
+__el22.className="px-6 py-12 text-center text-sm text-zinc-500 dark:text-zinc-400";
 const __txt23=document.createTextNode("Loading…");
 __el22.appendChild(__txt23);
 return __el22;
@@ -1629,24 +1629,24 @@ const __show24=__rt.when(()=>(!__rt.truthy(contacts.get())),()=>{
 const __el25=document.createElement("div");
 __el25.className="flex flex-col items-center gap-2 px-6 py-12 text-center";
 const __el26=document.createElement("span");
-__el26.className="grid size-10 place-items-center rounded-full bg-zinc-100 text-zinc-500";
+__el26.className="grid size-10 place-items-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400";
 const __c27=Icon({name:()=>"users"});
 __el26.appendChild(__c27);
 __el25.appendChild(__el26);
 const __el28=document.createElement("p");
-__el28.className="text-sm font-medium text-zinc-900";
+__el28.className="text-sm font-medium text-zinc-900 dark:text-zinc-100";
 const __txt29=document.createTextNode("No contacts yet");
 __el28.appendChild(__txt29);
 __el25.appendChild(__el28);
 const __el30=document.createElement("p");
-__el30.className="text-sm text-zinc-500";
+__el30.className="text-sm text-zinc-500 dark:text-zinc-400";
 const __txt31=document.createTextNode("Add the first one above.");
 __el30.appendChild(__txt31);
 __el25.appendChild(__el30);
 return __el25;
 },()=>{
 const __el32=document.createElement("ul");
-__el32.className="divide-y divide-zinc-100";
+__el32.className="divide-y divide-zinc-100 dark:divide-zinc-800";
 const __list33=__rt.each(()=>contacts.get(),(contact)=>__rt.pyKey(contact,"id"),(contact)=>{
 const __c34=ContactRow({contact:()=>contact.get(),on_changed:reload});
 return __c34;

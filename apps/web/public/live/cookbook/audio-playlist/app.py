@@ -78,7 +78,7 @@ def AudioPlaylist():
             set_current(0)
             set_at(0.0)
 
-    control = "grid size-10 cursor-pointer place-items-center rounded-full text-zinc-700 transition hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-zinc-900 disabled:cursor-not-allowed disabled:opacity-40"
+    control = "grid size-10 cursor-pointer place-items-center rounded-full text-zinc-700 dark:text-zinc-300 transition hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100 disabled:cursor-not-allowed disabled:opacity-40"
 
     return section(
         # One audio for the track playing, keyed by it, so a new track is a new element that starts
@@ -102,10 +102,10 @@ def AudioPlaylist():
                 for t in [track]
             ],
         ),
-        p("Now playing" if playing else "Paused", className="text-xs font-medium uppercase tracking-wide text-zinc-500"),
-        h2(track["title"], className="mt-1 text-lg font-semibold text-zinc-900"),
-        p(f"{track['notes']} · track {current + 1} of {len(TRACKS)}", className="text-sm text-zinc-500"),
-        p(problem, role="alert", className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700") if problem else None,
+        p("Now playing" if playing else "Paused", className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400"),
+        h2(track["title"], className="mt-1 text-lg font-semibold text-zinc-900 dark:text-zinc-100"),
+        p(f"{track['notes']} · track {current + 1} of {len(TRACKS)}", className="text-sm text-zinc-500 dark:text-zinc-400"),
+        p(problem, role="alert", className="mt-3 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300") if problem else None,
         div(
             input(
                 type="range",
@@ -116,9 +116,9 @@ def AudioPlaylist():
                 aria_label="Position",
                 aria_valuetext=f"{clock(at)} of {clock(length)}",
                 on_input=lambda moved: set_at(float(moved)),
-                className="w-full cursor-pointer accent-zinc-900",
+                className="w-full cursor-pointer accent-zinc-900 dark:accent-zinc-100",
             ),
-            span(f"{clock(at)} / {clock(length)}", className="shrink-0 font-mono text-xs tabular-nums text-zinc-500"),
+            span(f"{clock(at)} / {clock(length)}", className="shrink-0 font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400"),
             className="mt-4 flex items-center gap-3",
         ),
         div(
@@ -127,7 +127,7 @@ def AudioPlaylist():
                 Icon(PAUSE if playing else PLAY),
                 aria_label="Pause" if playing else "Play",
                 on_click=lambda: set_playing(not playing),
-                className="grid size-12 cursor-pointer place-items-center rounded-full bg-zinc-900 text-white transition hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900",
+                className="grid size-12 cursor-pointer place-items-center rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 transition hover:bg-zinc-700 dark:hover:bg-zinc-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100",
             ),
             button(
                 Icon(NEXT),
@@ -147,20 +147,20 @@ def AudioPlaylist():
             [
                 li(
                     button(
-                        span(str(index + 1), className="w-4 font-mono text-xs text-zinc-400"),
+                        span(str(index + 1), className="w-4 font-mono text-xs text-zinc-400 dark:text-zinc-500"),
                         span(t["title"], className="flex-1 font-medium"),
-                        span(clock(t["seconds"]), className="font-mono text-xs tabular-nums text-zinc-500"),
+                        span(clock(t["seconds"]), className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400"),
                         aria_label=f"{t['title']}, {clock(t['seconds'])}",
                         aria_current="true" if index == current else None,
                         on_click=lambda: play(index),
-                        className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-zinc-900 "
-                        + ("bg-zinc-100 text-zinc-900" if index == current else "text-zinc-700"),
+                        className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100 "
+                        + ("bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100" if index == current else "text-zinc-700 dark:text-zinc-300"),
                     ),
                     key=t["id"],
                 )
                 for index, t in enumerate(TRACKS)
             ],
-            className="mt-5 grid gap-1 border-t border-zinc-100 pt-4",
+            className="mt-5 grid gap-1 border-t border-zinc-100 dark:border-zinc-800 pt-4",
         ),
-        className="w-full max-w-md rounded-2xl bg-white p-5 shadow-sm ring-1 ring-zinc-950/[0.06]",
+        className="w-full max-w-md rounded-2xl bg-white dark:bg-zinc-900 p-5 shadow-sm ring-1 ring-zinc-950/[0.06] dark:ring-white/10",
     )

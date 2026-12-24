@@ -1033,7 +1033,7 @@ set_muted(false);
 return null;
 }
 const __el1=document.createElement("section");
-__el1.className="@container w-full max-w-3xl overflow-hidden rounded-2xl @md:rounded-3xl bg-zinc-950 text-white shadow-2xl shadow-zinc-950/30 ring-1 ring-white/10";
+__el1.className="@container w-full max-w-3xl overflow-hidden rounded-2xl @md:rounded-3xl bg-zinc-950 text-white shadow-2xl shadow-zinc-950/30 dark:shadow-black/60 ring-1 ring-white/10";
 __el1.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const name=__rt.value(__e);(((name==="Escape")&&listing.get())?close_list():undefined);});
 const __el2=document.createElement("div");
 __el2.className="group relative bg-black";

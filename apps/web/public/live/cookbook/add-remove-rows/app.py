@@ -18,8 +18,8 @@ FIRST_LINES = [
 ]
 
 CELL = (
-    "h-9 w-full rounded-md bg-white px-2.5 text-sm text-zinc-950 ring-1 ring-inset ring-zinc-950/10 transition "
-    "placeholder:text-zinc-400 hover:ring-zinc-950/20 focus:outline-4 focus:outline-offset-0 focus:outline-zinc-900/10 focus:ring-zinc-900"
+    "h-9 w-full rounded-md bg-white dark:bg-zinc-900 px-2.5 text-sm text-zinc-950 dark:text-zinc-50 ring-1 ring-inset ring-zinc-950/10 dark:ring-white/[0.14] transition "
+    "placeholder:text-zinc-400 dark:placeholder:text-zinc-500 hover:ring-zinc-950/20 dark:hover:ring-white/[0.28] focus:outline-4 focus:outline-offset-0 focus:outline-zinc-900/10 dark:focus:outline-white/15 focus:ring-zinc-900 dark:focus:ring-zinc-100"
 )
 
 
@@ -55,7 +55,7 @@ def Line(line: dict, n: int, flagged: bool, only: bool, on_change, on_remove, id
                 placeholder="What it is for",
                 aria_label=f"Line {n}, description",
                 aria_invalid="true" if flagged else None,
-                className=CELL + (" ring-red-300 focus:ring-red-500" if flagged else ""),
+                className=CELL + (" ring-red-300 dark:ring-red-500/50 focus:ring-red-500" if flagged else ""),
             ),
             className="col-span-4 sm:col-span-1",
         ),
@@ -75,7 +75,7 @@ def Line(line: dict, n: int, flagged: bool, only: bool, on_change, on_remove, id
         ),
         p(
             money(amount(line)),
-            className="text-right text-sm font-medium tabular-nums text-zinc-950",
+            className="text-right text-sm font-medium tabular-nums text-zinc-950 dark:text-zinc-50",
         ),
         button(
             Icon("trash", size="sm"),
@@ -83,21 +83,21 @@ def Line(line: dict, n: int, flagged: bool, only: bool, on_change, on_remove, id
             aria_label=f"Remove line {n}",
             disabled=only,
             on_click=lambda: on_remove(line["id"]),
-            className="grid size-9 place-items-center justify-self-end rounded-md text-zinc-400 transition hover:bg-zinc-100 "
-            "hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-zinc-900 disabled:pointer-events-none disabled:opacity-30",
+            className="grid size-9 place-items-center justify-self-end rounded-md text-zinc-400 dark:text-zinc-500 transition hover:bg-zinc-100 dark:hover:bg-zinc-800 "
+            "hover:text-zinc-900 dark:hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100 disabled:pointer-events-none disabled:opacity-30",
         ),
         role="group",
         aria_label=f"Line {n}",
-        className=ROW + " border-b border-zinc-100 py-3 sm:py-2",
+        className=ROW + " border-b border-zinc-100 dark:border-zinc-800 py-3 sm:py-2",
     )
 
 
 @component
 def Total(term: str, value: str, strong: bool = False):
     return div(
-        span(term, className="font-medium text-zinc-950" if strong else "text-zinc-500"),
-        span(value, className="tabular-nums " + ("font-semibold text-zinc-950" if strong else "text-zinc-700")),
-        className="flex items-center justify-between gap-8 " + ("border-t border-zinc-200 pt-3 text-base" if strong else "text-sm"),
+        span(term, className="font-medium text-zinc-950 dark:text-zinc-50" if strong else "text-zinc-500 dark:text-zinc-400"),
+        span(value, className="tabular-nums " + ("font-semibold text-zinc-950 dark:text-zinc-50" if strong else "text-zinc-700 dark:text-zinc-300")),
+        className="flex items-center justify-between gap-8 " + ("border-t border-zinc-200 dark:border-zinc-800 pt-3 text-base" if strong else "text-sm"),
     )
 
 
@@ -140,18 +140,18 @@ def Invoice():
         div(
             div(
                 div(
-                    h1("Invoice INV-0042", className="text-lg font-semibold tracking-tight text-zinc-950"),
+                    h1("Invoice INV-0042", className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
                     Badge("Sent" if sent else "Draft", tone="green" if sent else "slate"),
                     className="flex items-center gap-2",
                 ),
-                p("Northwind Traders · Due 31 January", className="mt-0.5 text-sm text-zinc-500"),
+                p("Northwind Traders · Due 31 January", className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400"),
             ),
             p(
-                span("Amount due", className="block text-xs text-zinc-500"),
-                span(money(subtotal + tax), className="block text-lg font-semibold tabular-nums text-zinc-950"),
+                span("Amount due", className="block text-xs text-zinc-500 dark:text-zinc-400"),
+                span(money(subtotal + tax), className="block text-lg font-semibold tabular-nums text-zinc-950 dark:text-zinc-50"),
                 className="sm:text-right",
             ),
-            className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-100 px-5 py-5 sm:px-7",
+            className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-100 dark:border-zinc-800 px-5 py-5 sm:px-7",
         ),
         div(
             # Column headings for the eye; each box has its own label for a screen reader.
@@ -162,7 +162,7 @@ def Invoice():
                 span("Amount", className="text-right"),
                 span(""),
                 aria_hidden="true",
-                className=ROW + " border-b border-zinc-100 pt-4 pb-2 text-xs font-medium text-zinc-500",
+                className=ROW + " border-b border-zinc-100 dark:border-zinc-800 pt-4 pb-2 text-xs font-medium text-zinc-500 dark:text-zinc-400",
             ),
             div(
                 [
@@ -177,8 +177,8 @@ def Invoice():
                     id=f"{ids}-add",
                     type="button",
                     on_click=add,
-                    className="inline-flex items-center gap-1.5 self-start rounded-md px-2 py-1.5 text-sm font-medium text-zinc-700 "
-                    "transition hover:bg-zinc-100 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-zinc-900",
+                    className="inline-flex items-center gap-1.5 self-start rounded-md px-2 py-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 "
+                    "transition hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-950 dark:hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100",
                 ),
                 div(
                     Total("Subtotal", money(subtotal)),
@@ -194,12 +194,12 @@ def Invoice():
             p(
                 f"{len(blank)} line needs a description." if len(blank) == 1 else f"{len(blank)} lines need a description.",
                 role="alert",
-                className="flex items-center gap-1.5 text-sm font-medium text-red-600",
+                className="flex items-center gap-1.5 text-sm font-medium text-red-600 dark:text-red-400",
             )
             if tried and blank
-            else p(f"{len(lines)} line" if len(lines) == 1 else f"{len(lines)} lines", className="text-sm text-zinc-500"),
+            else p(f"{len(lines)} line" if len(lines) == 1 else f"{len(lines)} lines", className="text-sm text-zinc-500 dark:text-zinc-400"),
             Button("Sent to Northwind" if sent else "Send invoice", on_click=send, icon="check" if sent else "mail", variant="secondary" if sent else "primary"),
-            className="flex flex-col gap-3 rounded-b-2xl border-t border-zinc-100 bg-zinc-50/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7",
+            className="flex flex-col gap-3 rounded-b-2xl border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/35 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7",
         ),
-        className="w-full max-w-2xl rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
+        className="w-full max-w-2xl rounded-2xl bg-white dark:bg-zinc-900 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
     )

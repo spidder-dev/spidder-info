@@ -160,7 +160,7 @@ def SalesCard(label: str, now: float, before: float, goal: float, trend: list, p
         div(
             div(
                 # Rounded down: 99.7% of a goal isn't the goal.
-                span(f"{int(share)}% of goal", className="font-medium text-zinc-900"),
+                span(f"{int(share)}% of goal", className="font-medium text-zinc-900 dark:text-zinc-100"),
                 Badge(status, tone="green" if met else "slate" if close else "amber"),
                 className="flex items-center justify-between gap-2",
             ),
@@ -171,14 +171,14 @@ def SalesCard(label: str, now: float, before: float, goal: float, trend: list, p
                     className="h-full rounded-full " + ("bg-emerald-600" if met else "bg-accent" if close else "bg-amber-600"),
                 ),
                 aria_hidden="true",
-                className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-950/[0.07]",
+                className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-950/[0.07] dark:bg-white/[0.09]",
             ),
             div(
                 span(f"{number(abs(goal - now), prefix, cents)} {'over' if met else 'to go'}"),
                 span(span("Goal ", className="sr-only"), number(goal, prefix, cents)),
-                className="mt-2 flex justify-between gap-2 text-zinc-500 tabular-nums",
+                className="mt-2 flex justify-between gap-2 text-zinc-500 dark:text-zinc-400 tabular-nums",
             ),
-            className="border-t border-zinc-950/[0.06] pt-4 text-sm",
+            className="border-t border-zinc-950/[0.06] dark:border-white/10 pt-4 text-sm",
         ),
         className="gap-4 p-5",
     )
@@ -190,14 +190,14 @@ def SalesDashboard():
     data = figures(region)
 
     return div(
-        h1("Sales", className="text-2xl font-semibold tracking-tight text-zinc-950"),
-        p("Orbit store · Dec 2025 – Nov 2026", className="mt-1 mb-5 text-sm text-zinc-500"),
+        h1("Sales", className="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+        p("Orbit store · Dec 2025 – Nov 2026", className="mt-1 mb-5 text-sm text-zinc-500 dark:text-zinc-400"),
         Tabs(
             REGIONS,
             region,
             set_region,
             div(
-                p(describe(data), aria_live="polite", className="text-sm text-zinc-600"),
+                p(describe(data), aria_live="polite", className="text-sm text-zinc-600 dark:text-zinc-400"),
                 div(
                     SalesCard("Sales", data["sales"], data["sales_before"], data["sales_goal"], data["sales_trend"], prefix="$"),
                     SalesCard("Orders", data["orders"], data["orders_before"], data["orders_goal"], data["orders_trend"]),

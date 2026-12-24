@@ -79,25 +79,25 @@ def Issue(issue: dict):
             Icon("success", size="sm") if closed else span(className="size-1 rounded-full bg-emerald-600"),
             role="img",
             aria_label="Closed" if closed else "Open",
-            className="mt-0.5 shrink-0 text-zinc-400" if closed else "mt-[3px] grid size-3.5 shrink-0 place-items-center rounded-full ring-2 ring-emerald-600",
+            className="mt-0.5 shrink-0 text-zinc-400 dark:text-zinc-500" if closed else "mt-[3px] grid size-3.5 shrink-0 place-items-center rounded-full ring-2 ring-emerald-600",
         ),
         div(
             div(
-                h2(issue["title"], className="text-sm font-medium text-zinc-950"),
+                h2(issue["title"], className="text-sm font-medium text-zinc-950 dark:text-zinc-50"),
                 Badge(issue["label"], tone=TONES[issue["label"]]),
                 className="flex flex-wrap items-center gap-x-2 gap-y-1",
             ),
             p(
                 f"#{issue['number']} · {'closed' if closed else 'opened'} {when(issue['days'])} by {issue['author']}",
-                className="mt-1 text-xs text-zinc-500",
+                className="mt-1 text-xs text-zinc-500 dark:text-zinc-400",
             ),
             className="min-w-0 flex-1",
         ),
         span(
             f"{issue['comments']} comments" if issue["comments"] != 1 else "1 comment",
-            className="hidden shrink-0 self-center text-xs tabular-nums text-zinc-500 sm:block",
+            className="hidden shrink-0 self-center text-xs tabular-nums text-zinc-500 dark:text-zinc-400 sm:block",
         ),
-        className="flex gap-3 px-4 py-3.5 hover:bg-zinc-50 sm:px-5",
+        className="flex gap-3 px-4 py-3.5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 sm:px-5",
     )
 
 
@@ -113,10 +113,10 @@ def Issues():
     return div(
         div(
             div(
-                p("orbit / web", className="text-sm text-zinc-500"),
-                h1("Issues", className="text-xl font-semibold tracking-tight text-zinc-950"),
+                p("orbit / web", className="text-sm text-zinc-500 dark:text-zinc-400"),
+                h1("Issues", className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
             ),
-            a("Clear filters", href="/", className="text-sm font-medium text-zinc-600 underline-offset-4 hover:text-zinc-950 hover:underline")
+            a("Clear filters", href="/", className="text-sm font-medium text-zinc-600 dark:text-zinc-400 underline-offset-4 hover:text-zinc-950 dark:hover:text-zinc-50 hover:underline")
             if filtered
             else None,
             className="mb-5 flex items-end justify-between gap-4",
@@ -124,7 +124,7 @@ def Issues():
         div(
             div(
                 label("Search issues", for_=box, className="sr-only"),
-                span(Icon("search"), className="pointer-events-none absolute top-2.5 left-3 text-zinc-400"),
+                span(Icon("search"), className="pointer-events-none absolute top-2.5 left-3 text-zinc-400 dark:text-zinc-500"),
                 input(
                     id=box,
                     type="search",
@@ -133,9 +133,9 @@ def Issues():
                     on_input=lambda text: navigate(address(settings, "q", text), replace=True),
                     placeholder="Search titles…",
                     autocomplete="off",
-                    className="h-10 w-full rounded-lg bg-white pr-3 pl-9.5 text-sm text-zinc-950 shadow-[0_1px_2px_rgb(24_24_27/0.05)] "
-                    "ring-1 ring-inset ring-zinc-950/12 placeholder:text-zinc-500 hover:ring-zinc-950/20 focus:outline-4 "
-                    "focus:outline-offset-0 focus:outline-zinc-900/10 focus:ring-zinc-900 [&::-webkit-search-cancel-button]:appearance-none",
+                    className="h-10 w-full rounded-lg bg-white dark:bg-zinc-900 pr-3 pl-9.5 text-sm text-zinc-950 dark:text-zinc-50 shadow-[0_1px_2px_rgb(24_24_27/0.05)] "
+                    "ring-1 ring-inset ring-zinc-950/12 dark:ring-white/[0.17] placeholder:text-zinc-500 dark:placeholder:text-zinc-400 hover:ring-zinc-950/20 dark:hover:ring-white/[0.28] focus:outline-4 "
+                    "focus:outline-offset-0 focus:outline-zinc-900/10 dark:focus:outline-white/15 focus:ring-zinc-900 dark:focus:ring-zinc-100 [&::-webkit-search-cancel-button]:appearance-none",
                 ),
                 className="relative flex-1",
             ),
@@ -164,37 +164,37 @@ def Issues():
                     # Plain links: each is a real address, so it can be opened in a new tab or copied.
                     a(
                         span(state.capitalize()),
-                        span(str(counts[state]), className="tabular-nums text-zinc-400"),
+                        span(str(counts[state]), className="tabular-nums text-zinc-400 dark:text-zinc-500"),
                         href=address(settings, "state", state),
                         aria_current="page" if state == settings["state"] else None,
                         aria_label=f"{state.capitalize()}, {counts[state]}",
                         className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition "
-                        + ("bg-white text-zinc-950 shadow-xs ring-1 ring-zinc-950/10" if state == settings["state"] else "text-zinc-500 hover:text-zinc-950"),
+                        + ("bg-white dark:bg-zinc-900 text-zinc-950 dark:text-zinc-50 shadow-xs ring-1 ring-zinc-950/10 dark:ring-white/[0.14]" if state == settings["state"] else "text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50"),
                         key=state,
                     )
                     for state in STATES
                 ],
                 aria_label="Issue state",
-                className="flex gap-1 border-b border-zinc-100 bg-zinc-50/70 px-2 py-1.5",
+                className="flex gap-1 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/35 px-2 py-1.5",
             ),
-            ul([Issue(issue, key=issue["number"]) for issue in found], className="divide-y divide-zinc-100")
+            ul([Issue(issue, key=issue["number"]) for issue in found], className="divide-y divide-zinc-100 dark:divide-zinc-800")
             if found
             else div(
-                p("No issues match.", className="text-sm font-medium text-zinc-950"),
+                p("No issues match.", className="text-sm font-medium text-zinc-950 dark:text-zinc-50"),
                 p(
                     span("Try other words, or "),
-                    a("clear the filters", href="/", className="font-medium text-zinc-950 underline underline-offset-4"),
+                    a("clear the filters", href="/", className="font-medium text-zinc-950 dark:text-zinc-50 underline underline-offset-4"),
                     span("."),
-                    className="text-sm text-zinc-500",
+                    className="text-sm text-zinc-500 dark:text-zinc-400",
                 ),
                 className="flex flex-col items-center gap-1.5 px-6 py-14 text-center",
             ),
-            className="mt-5 overflow-hidden rounded-xl bg-white ring-1 ring-zinc-950/[0.08] shadow-[0_1px_2px_rgb(24_24_27/0.04)]",
+            className="mt-5 overflow-hidden rounded-xl bg-white dark:bg-zinc-900 ring-1 ring-zinc-950/[0.08] dark:ring-white/[0.11] shadow-[0_1px_2px_rgb(24_24_27/0.04)]",
         ),
         p(
             f"{len(found)} issue" if len(found) == 1 else f"{len(found)} issues",
             aria_live="polite",
-            className="mt-3 text-xs text-zinc-500",
+            className="mt-3 text-xs text-zinc-500 dark:text-zinc-400",
         ),
         className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-8",
     )
@@ -203,8 +203,8 @@ def Issues():
 @component
 def NotFound():
     return div(
-        h1("No page here", className="text-lg font-semibold text-zinc-950"),
-        a("Go to the issues", href="/", className="text-sm font-medium text-zinc-600 underline underline-offset-4 hover:text-zinc-950"),
+        h1("No page here", className="text-lg font-semibold text-zinc-950 dark:text-zinc-50"),
+        a("Go to the issues", href="/", className="text-sm font-medium text-zinc-600 dark:text-zinc-400 underline underline-offset-4 hover:text-zinc-950 dark:hover:text-zinc-50"),
         className="mx-auto flex max-w-md flex-col items-center gap-2 px-6 py-24 text-center",
     )
 
@@ -212,4 +212,4 @@ def NotFound():
 @component
 def App():
     # One page, at /: the router keeps the address in step with the page, and the preview shows it above.
-    return div(Router({"/": Issues}, not_found=NotFound), className="min-h-full w-full bg-zinc-50")
+    return div(Router({"/": Issues}, not_found=NotFound), className="min-h-full w-full bg-zinc-50 dark:bg-zinc-950")

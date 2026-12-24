@@ -40,11 +40,11 @@ def Photo(photo: dict):
     loading = not size and not failed
     return figure(
         div(
-            div(className="absolute inset-0 animate-pulse bg-zinc-200", aria_hidden="true") if loading else None,
+            div(className="absolute inset-0 animate-pulse bg-zinc-200 dark:bg-zinc-700", aria_hidden="true") if loading else None,
             p(
                 "This photo couldn't be loaded.",
                 role="alert",
-                className="absolute inset-0 grid place-items-center text-sm text-zinc-500",
+                className="absolute inset-0 grid place-items-center text-sm text-zinc-500 dark:text-zinc-400",
             )
             if failed
             else None,
@@ -60,13 +60,13 @@ def Photo(photo: dict):
                 className="relative size-full object-cover transition-opacity duration-300 "
                 + ("opacity-0" if loading or failed else "opacity-100"),
             ),
-            className="relative aspect-[3/2] overflow-hidden rounded-xl bg-zinc-100",
+            className="relative aspect-[3/2] overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800",
         ),
         figcaption(
-            span(photo["alt"], className="text-zinc-600"),
+            span(photo["alt"], className="text-zinc-600 dark:text-zinc-400"),
             span(
                 f"{size['width']} × {size['height']}" if size else "Loading…" if not failed else "",
-                className="shrink-0 font-mono text-xs tabular-nums text-zinc-400",
+                className="shrink-0 font-mono text-xs tabular-nums text-zinc-400 dark:text-zinc-500",
             ),
             className="flex items-baseline justify-between gap-4 text-sm",
         ),
@@ -107,10 +107,10 @@ def ImageGallery():
                             alt="",
                             className="aspect-[3/2] w-full rounded-lg object-cover transition duration-200 group-hover:scale-[1.03]",
                         ),
-                        span(photo["title"], className="mt-1.5 block text-left text-sm font-medium text-zinc-700"),
+                        span(photo["title"], className="mt-1.5 block text-left text-sm font-medium text-zinc-700 dark:text-zinc-300"),
                         aria_label=f"Open {photo['title']}",
                         on_click=lambda: set_showing(index),
-                        className="group block w-full cursor-pointer rounded-xl p-1 transition hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-zinc-900 [&_img]:overflow-hidden",
+                        className="group block w-full cursor-pointer rounded-xl p-1 transition hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100 [&_img]:overflow-hidden",
                     ),
                     key=photo["id"],
                 )
@@ -124,7 +124,7 @@ def ImageGallery():
             div([Photo(photo, key=photo["id"]) for photo in [PHOTOS[showing]]]),
             div(
                 Button("Previous", on_click=lambda: step(-1), variant="secondary", icon="chevron-left"),
-                span(f"{showing + 1} / {count}", aria_hidden="true", className="font-mono text-sm tabular-nums text-zinc-500"),
+                span(f"{showing + 1} / {count}", aria_hidden="true", className="font-mono text-sm tabular-nums text-zinc-500 dark:text-zinc-400"),
                 Button("Next", on_click=lambda: step(1), variant="secondary", end_icon="chevron-right"),
                 className="flex items-center justify-between gap-2",
             ),

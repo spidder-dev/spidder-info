@@ -31,20 +31,20 @@ def money(cents: int) -> str:
 @component
 def ItemRow(item: dict, on_quantity: Callable[[int], None], on_remove: Callable[[], None]):
     step = (
-        "grid size-8 cursor-pointer place-items-center text-zinc-600 transition hover:bg-zinc-100 disabled:cursor-not-allowed "
-        "disabled:text-zinc-300 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-900"
+        "grid size-8 cursor-pointer place-items-center text-zinc-600 dark:text-zinc-400 transition hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:cursor-not-allowed "
+        "disabled:text-zinc-300 dark:disabled:text-zinc-600 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100"
     )
     return li(
         # The product's colour, standing in for its photo.
-        span(className="size-16 shrink-0 rounded-xl ring-1 ring-inset ring-zinc-950/[0.06] " + item["swatch"], aria_hidden="true"),
+        span(className="size-16 shrink-0 rounded-xl ring-1 ring-inset ring-zinc-950/[0.06] dark:ring-white/10 " + item["swatch"], aria_hidden="true"),
         div(
             div(
                 div(
-                    p(item["name"], className="text-sm font-medium text-zinc-900"),
-                    p(item["detail"], className="mt-0.5 text-xs text-zinc-500"),
+                    p(item["name"], className="text-sm font-medium text-zinc-900 dark:text-zinc-100"),
+                    p(item["detail"], className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400"),
                     className="min-w-0",
                 ),
-                p(money(item["price"] * item["quantity"]), className="text-sm font-medium tabular-nums text-zinc-900"),
+                p(money(item["price"] * item["quantity"]), className="text-sm font-medium tabular-nums text-zinc-900 dark:text-zinc-100"),
                 className="flex items-start justify-between gap-3",
             ),
             div(
@@ -57,7 +57,7 @@ def ItemRow(item: dict, on_quantity: Callable[[int], None], on_remove: Callable[
                         on_click=lambda: on_quantity(item["quantity"] - 1),
                         className=step,
                     ),
-                    span(str(item["quantity"]), className="w-8 text-center text-sm tabular-nums text-zinc-900"),
+                    span(str(item["quantity"]), className="w-8 text-center text-sm tabular-nums text-zinc-900 dark:text-zinc-100"),
                     button(
                         Icon("plus", size="sm"),
                         type="button",
@@ -68,11 +68,11 @@ def ItemRow(item: dict, on_quantity: Callable[[int], None], on_remove: Callable[
                     ),
                     role="group",
                     aria_label=f"Quantity of {item['name']}",
-                    className="flex items-center overflow-hidden rounded-lg ring-1 ring-zinc-950/10",
+                    className="flex items-center overflow-hidden rounded-lg ring-1 ring-zinc-950/10 dark:ring-white/[0.14]",
                 ),
-                span(f"{money(item['price'])} each", className="hidden text-xs text-zinc-500 sm:inline") if item["quantity"] > 1 else None,
+                span(f"{money(item['price'])} each", className="hidden text-xs text-zinc-500 dark:text-zinc-400 sm:inline") if item["quantity"] > 1 else None,
                 button("Remove", type="button", on_click=on_remove,
-                       className="ml-auto cursor-pointer text-xs font-medium text-zinc-500 underline-offset-4 hover:text-zinc-900 hover:underline"),
+                       className="ml-auto cursor-pointer text-xs font-medium text-zinc-500 dark:text-zinc-400 underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline"),
                 className="flex items-center gap-3",
             ),
             className="flex min-w-0 flex-1 flex-col gap-3",
@@ -84,12 +84,12 @@ def ItemRow(item: dict, on_quantity: Callable[[int], None], on_remove: Callable[
 @component
 def Placed(count: int, total: int):
     return div(
-        span(Icon("check"), className="mb-2 grid size-11 place-items-center rounded-full bg-emerald-50 text-emerald-600"),
-        h1("Order placed", className="text-base font-semibold text-zinc-950"),
-        p(f"{count} items, {money(total)}. A receipt is on its way.", className="text-sm text-zinc-500"),
+        span(Icon("check"), className="mb-2 grid size-11 place-items-center rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"),
+        h1("Order placed", className="text-base font-semibold text-zinc-950 dark:text-zinc-50"),
+        p(f"{count} items, {money(total)}. A receipt is on its way.", className="text-sm text-zinc-500 dark:text-zinc-400"),
         role="status",
-        className="flex w-full max-w-md flex-col items-center gap-2 rounded-2xl bg-white px-6 py-10 text-center "
-        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
+        className="flex w-full max-w-md flex-col items-center gap-2 rounded-2xl bg-white dark:bg-zinc-900 px-6 py-10 text-center "
+        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
     )
 
 
@@ -126,9 +126,9 @@ def Cart():
     return Placed(count, total) if placed else div(
         div(
             div(
-                h1("Your cart", className="text-base font-semibold tracking-tight text-zinc-950"),
-                span(f"{count} {'item' if count == 1 else 'items'}", className="text-sm text-zinc-500 tabular-nums"),
-                className="flex items-baseline justify-between border-b border-zinc-100 py-5",
+                h1("Your cart", className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+                span(f"{count} {'item' if count == 1 else 'items'}", className="text-sm text-zinc-500 dark:text-zinc-400 tabular-nums"),
+                className="flex items-baseline justify-between border-b border-zinc-100 dark:border-zinc-800 py-5",
             ),
             ul(
                 [
@@ -140,15 +140,15 @@ def Cart():
                     )
                     for item in items
                 ],
-                className="divide-y divide-zinc-100",
+                className="divide-y divide-zinc-100 dark:divide-zinc-800",
             )
             if items
-            else p("Your cart is empty.", className="py-12 text-center text-sm text-zinc-500"),
-            className="rounded-2xl bg-white px-5 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
-            "ring-1 ring-zinc-950/[0.07] sm:px-6",
+            else p("Your cart is empty.", className="py-12 text-center text-sm text-zinc-500 dark:text-zinc-400"),
+            className="rounded-2xl bg-white dark:bg-zinc-900 px-5 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
+            "ring-1 ring-zinc-950/[0.07] dark:ring-white/10 sm:px-6",
         ),
         div(
-            h2("Summary", className="text-sm font-semibold text-zinc-950"),
+            h2("Summary", className="text-sm font-semibold text-zinc-950 dark:text-zinc-50"),
             form(
                 TextField(typed, on_input=set_typed, label="Discount code", placeholder="WELCOME10", error=code_error,
                           autocomplete="off", className=""),
@@ -160,32 +160,32 @@ def Cart():
             else div(
                 Badge(f"{code} · {offer['label']}", tone="green"),
                 button("Remove", type="button", on_click=lambda: set_code(""),
-                       className="cursor-pointer text-xs font-medium text-zinc-500 hover:text-zinc-900 hover:underline"),
+                       className="cursor-pointer text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline"),
                 className="flex items-center justify-between gap-2",
             ),
             div(
-                div(span("Subtotal", className="text-zinc-500"), span(money(subtotal), className="tabular-nums text-zinc-900"), className="flex justify-between"),
-                div(span(f"Discount ({offer['label']})", className="text-zinc-500"), span(money(-discount), className="tabular-nums text-emerald-700"), className="flex justify-between")
+                div(span("Subtotal", className="text-zinc-500 dark:text-zinc-400"), span(money(subtotal), className="tabular-nums text-zinc-900 dark:text-zinc-100"), className="flex justify-between"),
+                div(span(f"Discount ({offer['label']})", className="text-zinc-500 dark:text-zinc-400"), span(money(-discount), className="tabular-nums text-emerald-700 dark:text-emerald-300"), className="flex justify-between")
                 if discount
                 else None,
                 div(
-                    span("Shipping", className="text-zinc-500"),
-                    span("Free" if shipping == 0 else money(shipping), className="tabular-nums text-zinc-900"),
+                    span("Shipping", className="text-zinc-500 dark:text-zinc-400"),
+                    span("Free" if shipping == 0 else money(shipping), className="tabular-nums text-zinc-900 dark:text-zinc-100"),
                     className="flex justify-between",
                 ),
-                p(f"Add {money(FREE_SHIPPING_FROM - subtotal)} more for free shipping.", className="text-xs text-zinc-500")
+                p(f"Add {money(FREE_SHIPPING_FROM - subtotal)} more for free shipping.", className="text-xs text-zinc-500 dark:text-zinc-400")
                 if shipping and subtotal < FREE_SHIPPING_FROM
                 else None,
-                className="flex flex-col gap-2 border-t border-zinc-100 pt-4 text-sm",
+                className="flex flex-col gap-2 border-t border-zinc-100 dark:border-zinc-800 pt-4 text-sm",
             ),
             div(
-                span("Total", className="text-sm font-medium text-zinc-900"),
-                span(money(total), aria_live="polite", className="text-xl font-semibold tracking-tight tabular-nums text-zinc-950"),
-                className="flex items-baseline justify-between border-t border-zinc-100 pt-4",
+                span("Total", className="text-sm font-medium text-zinc-900 dark:text-zinc-100"),
+                span(money(total), aria_live="polite", className="text-xl font-semibold tracking-tight tabular-nums text-zinc-950 dark:text-zinc-50"),
+                className="flex items-baseline justify-between border-t border-zinc-100 dark:border-zinc-800 pt-4",
             ),
             Button("Check out", on_click=lambda: set_placed(True), disabled=not items, end_icon="arrow-right", className="w-full"),
-            className="flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
-            "ring-1 ring-zinc-950/[0.07] sm:p-6",
+            className="flex flex-col gap-4 rounded-2xl bg-white dark:bg-zinc-900 p-5 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] "
+            "ring-1 ring-zinc-950/[0.07] dark:ring-white/10 sm:p-6",
         ),
         className="grid w-full max-w-4xl items-start gap-6 md:grid-cols-[1fr_20rem]",
     )

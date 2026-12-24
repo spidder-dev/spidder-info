@@ -461,13 +461,22 @@ font = ('@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("
         'font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;'
         '--default-font-family:var(--font-sans)}')
 if sys.argv[3]:
-    style = f"<style>{font}body{{margin:0;min-height:100dvh}}#app{{min-height:100dvh;display:flex}}</style>"
+    style = (f"<style>{font}body{{margin:0;min-height:100dvh}}html[data-theme=dark] body{{background:#09090b}}"
+             "#app{min-height:100dvh;display:flex}</style>")
 else:
     style = (f"<style>{font}body{{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);"
              "place-items:center;padding:24px;box-sizing:border-box;background:#fafafa}"
+             "html[data-theme=dark] body{background:#09090b}"
              "#app{width:100%;display:flex;justify-content:center}</style>")
 start, end = page.index("<title>"), page.index("</title>") + len("</title>")
 page = page[:start] + f"<title>{title} · spidder cookbook</title>\n    {style}" + page[end:]
+# In the cookbook's frame, the recipe shows the theme the site's previews are switched to (lib/preview-theme.ts), from
+# its first paint: this line, the site's, comes right after spidder's head script and calls the __spidderTheme it
+# makes, which also keeps it for the recipe: opened in a tab of its own, it starts in the theme it was last shown in.
+hook = page.index("window.__spidderTheme")
+after = page.index("</script>", hook) + len("</script>")
+page = (page[:after] + '\n    <script>try{if(parent!==window)__spidderTheme(localStorage.getItem("spidder-site-preview-theme")'
+        '==="dark"?"dark":"light")}catch(e){}</script>' + page[after:])
 # The stand-in is named from the site's root: a Router app's frame puts the app's path in the address before
 # this script loads, and a relative ./standin.js would then be looked for under it, as at /products/standin.js.
 if os.path.exists(os.path.join(os.path.dirname(sys.argv[2]), "standin.js")):

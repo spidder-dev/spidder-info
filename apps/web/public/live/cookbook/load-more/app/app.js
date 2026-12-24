@@ -1132,7 +1132,7 @@ const __m_app=(()=>{
 const Avatar=__m_spidder_ui.Avatar;
 const Button=__m_spidder_ui.Button;
 const Skeleton=__m_spidder_ui.Skeleton;
-const PLAIN="bg-none bg-zinc-100 text-zinc-700 shadow-none";
+const PLAIN="bg-none bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shadow-none";
 function Event(__props={}){
 const event=__props.event;
 const __el1=document.createElement("li");
@@ -1142,9 +1142,9 @@ __el1.appendChild(__c2);
 const __el3=document.createElement("div");
 __el3.className="min-w-0 flex-1";
 const __el4=document.createElement("p");
-__el4.className="text-sm text-zinc-600";
+__el4.className="text-sm text-zinc-600 dark:text-zinc-400";
 const __el5=document.createElement("span");
-__el5.className="font-medium text-zinc-900";
+__el5.className="font-medium text-zinc-900 dark:text-zinc-100";
 const __txt6=document.createTextNode("");
 __rt.effect(()=>{__txt6.data=__rt.str(__rt.pyKey(event(),"who"));});
 __el5.appendChild(__txt6);
@@ -1153,14 +1153,14 @@ const __txt7=document.createTextNode("");
 __rt.effect(()=>{__txt7.data=(" "+__rt.str(__rt.pyKey(event(),"did"))+" ");});
 __el4.appendChild(__txt7);
 const __el8=document.createElement("span");
-__el8.className="font-medium text-zinc-900";
+__el8.className="font-medium text-zinc-900 dark:text-zinc-100";
 const __txt9=document.createTextNode("");
 __rt.effect(()=>{__txt9.data=__rt.str(__rt.pyKey(event(),"what"));});
 __el8.appendChild(__txt9);
 __el4.appendChild(__el8);
 __el3.appendChild(__el4);
 const __el10=document.createElement("p");
-__el10.className="mt-0.5 text-xs text-zinc-500";
+__el10.className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400";
 const __txt11=document.createTextNode("");
 __rt.effect(()=>{__txt11.data=__rt.str(__rt.pyKey(event(),"when"));});
 __el10.appendChild(__txt11);
@@ -1193,13 +1193,13 @@ const error=__rt.signal(null);
 const more=__rt.computed(()=>((answer.get()!==null)&&__rt.pyLt(__rt.pyKey(answer.get(),"page"),__rt.pyKey(answer.get(),"pages"))));
 const reload=__rt.fetchJson(()=>("/api/activity?page="+__rt.str(number())),answer,loading,error);
 const __el1=document.createElement("div");
-__el1.className="border-t border-zinc-100 focus:outline-none";
+__el1.className="border-t border-zinc-100 dark:border-zinc-800 focus:outline-none";
 __rt.effect(()=>__rt.attr(__el1,"id",anchor()));
 __el1.setAttribute("tabindex","-1");
 __rt.effect(()=>__rt.attr(__el1,"aria-busy",(loading.get()?"true":"false")));
 const __show2=__rt.when(()=>((answer.get()===null)&&(!__rt.truthy(error.get()))),()=>{
 const __el3=document.createElement("ul");
-__el3.className="divide-y divide-zinc-100";
+__el3.className="divide-y divide-zinc-100 dark:divide-zinc-800";
 __el3.setAttribute("aria-hidden","true");
 const __list4=__rt.each(()=>__rt.pyRange(3),(n)=>__rt.str(n),(n)=>{
 const __c5=LoadingEvent();
@@ -1210,7 +1210,7 @@ return __el3;
 },()=>{
 const __show6=__rt.when(()=>(answer.get()!==null),()=>{
 const __el7=document.createElement("ul");
-__el7.className="divide-y divide-zinc-100";
+__el7.className="divide-y divide-zinc-100 dark:divide-zinc-800";
 const __list8=__rt.each(()=>__rt.pyKey(answer.get(),"items"),(event)=>__rt.pyKey(event,"id"),(event)=>{
 const __c9=Event({event:()=>event.get()});
 return __c9;
@@ -1223,9 +1223,9 @@ return __show6;
 __el1.appendChild(__show2);
 const __show10=__rt.when(()=>last(),()=>{
 const __el11=document.createElement("div");
-__el11.className="flex flex-col items-center gap-2 border-t border-zinc-100 px-5 py-4 text-center sm:px-6";
+__el11.className="flex flex-col items-center gap-2 border-t border-zinc-100 dark:border-zinc-800 px-5 py-4 text-center sm:px-6";
 const __el12=document.createElement("p");
-__rt.effect(()=>__rt.attr(__el12,"class",("text-xs "+__rt.str((__rt.truthy(error.get())?"text-red-600":"text-zinc-500")))));
+__rt.effect(()=>__rt.attr(__el12,"class",("text-xs "+__rt.str((__rt.truthy(error.get())?"text-red-600 dark:text-red-400":"text-zinc-500 dark:text-zinc-400")))));
 __rt.effect(()=>__rt.attr(__el12,"role",(__rt.truthy(error.get())?"alert":null)));
 const __show13=__rt.when(()=>__rt.truthy(error.get()),()=>{
 const __txt14=document.createTextNode("");
@@ -1247,7 +1247,7 @@ const __c19=Button({label:()=>"Load more",on_click:on_more,variant:()=>"secondar
 return __c19;
 },()=>{
 const __el20=document.createElement("p");
-__el20.className="text-sm text-zinc-500";
+__el20.className="text-sm text-zinc-500 dark:text-zinc-400";
 const __txt21=document.createTextNode("That's everything since the workspace was made.");
 __el20.appendChild(__txt21);
 return __el20;
@@ -1272,16 +1272,16 @@ __rt.focus((__rt.str(log)+"-"+__rt.str(coming)));
 return null;
 }
 const __el1=document.createElement("div");
-__el1.className="w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]";
+__el1.className="w-full max-w-xl overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10";
 const __el2=document.createElement("div");
 __el2.className="px-5 py-5 sm:px-6";
 const __el3=document.createElement("h1");
-__el3.className="text-base font-semibold tracking-tight text-zinc-950";
+__el3.className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50";
 const __txt4=document.createTextNode("Activity");
 __el3.appendChild(__txt4);
 __el2.appendChild(__el3);
 const __el5=document.createElement("p");
-__el5.className="mt-0.5 text-sm text-zinc-500";
+__el5.className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400";
 const __txt6=document.createTextNode("Everything that happened in the Orbit workspace, newest first.");
 __el5.appendChild(__txt6);
 __el2.appendChild(__el5);

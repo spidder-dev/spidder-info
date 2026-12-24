@@ -30,7 +30,7 @@ export const structure: Record<string, RecipeReady> = {
       {
         title: "Links are plain links",
         from: "def SideLink(label: str, to: str, icon: str = \"\", on_go=None):",
-        to: "+ (\"bg-zinc-200/70 text-zinc-950\" if current else \"text-zinc-600 hover:bg-zinc-200/50 hover:text-zinc-950\"),",
+        to: "+ (\"bg-zinc-200/70 dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50\" if current else \"text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/60 hover:text-zinc-950 dark:hover:text-zinc-50\"),",
         text: "A sidebar item is an ordinary `a` with an `href`. Once the app has a Router, a click on a link to one of its pages changes the page in place, and Ctrl-click, middle-click and Copy link address still do what they always do. `location()` gives the path as a live value, so every link re-marks itself when it changes: `aria-current=\"page\"` on the page you are on, `\"true\"` on the section it sits in.",
       },
       {
@@ -312,7 +312,7 @@ def SignInFirst():
       {
         title: "The count in the header",
         from: "def CartLink():",
-        to: "className=\"relative flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-zinc-700 ring-1 ring-zinc-200 hover:bg-zinc-50\",",
+        to: "className=\"relative flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-200 dark:ring-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50\",",
         text: "The header sits outside the Router, beside every page. It reads `cart`, so it updates whichever page did the adding. The visible number is hidden from screen readers; the link's name says it in words: \"Cart, 3 items\".",
       },
       {
@@ -324,7 +324,7 @@ def SignInFirst():
       {
         title: "Saying it was added",
         from: "# Always on the page, so screen readers hear what appears in it.",
-        to: "className=\"mt-3 flex min-h-5 items-center gap-1.5 text-sm text-zinc-600\",",
+        to: "className=\"mt-3 flex min-h-5 items-center gap-1.5 text-sm text-zinc-600 dark:text-zinc-400\",",
         text: "The status line is always on the page and fills when you add, so screen readers announce \"Added. 3 in your cart.\" without the focus moving.",
       },
     ],
@@ -673,7 +673,7 @@ def Billing():
       {
         title: "Details for whoever fixes it",
         from: "a(\"Report it\", href=f\"mailto:",
-        to: "className=\"mt-6 w-full rounded-lg border border-zinc-200 bg-white text-left\",",
+        to: "className=\"mt-6 w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-left\",",
         text: "The technical part is folded away under a `details`, out of the way but there to copy. **Report it** opens an email with the address and the error already in it; `quote` escapes them for a link.",
       },
       {

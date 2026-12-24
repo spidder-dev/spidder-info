@@ -38,12 +38,12 @@ def problem(error: str) -> str:
 def Picture(url: Optional[str], name: str, size: str = "size-8", text: str = "text-xs"):
     """You, as everyone sees you: the picture if there is one, your initials if not."""
     return (
-        img(src=url, alt="", className=f"{size} shrink-0 rounded-full object-cover ring-1 ring-zinc-950/10")
+        img(src=url, alt="", className=f"{size} shrink-0 rounded-full object-cover ring-1 ring-zinc-950/10 dark:ring-white/[0.14]")
         if url
         else span(
             initials(name),
             aria_hidden="true",
-            className=f"{size} {text} grid shrink-0 place-items-center rounded-full bg-zinc-100 font-medium text-zinc-700",
+            className=f"{size} {text} grid shrink-0 place-items-center rounded-full bg-zinc-100 dark:bg-zinc-800 font-medium text-zinc-700 dark:text-zinc-300",
         )
     )
 
@@ -72,9 +72,9 @@ def Settings():
         # The app's top bar, where your picture is the first place you see it change.
         header(
             div(
-                span("Orbit", className="text-sm font-semibold tracking-tight text-zinc-950"),
+                span("Orbit", className="text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
                 div(
-                    span(me["name"], className="hidden text-sm text-zinc-600 sm:inline"),
+                    span(me["name"], className="hidden text-sm text-zinc-600 dark:text-zinc-400 sm:inline"),
                     Picture(me["picture"], me["name"]),
                     className="flex items-center gap-2.5",
                 )
@@ -82,27 +82,27 @@ def Settings():
                 else Skeleton("2rem", "2rem", round=True),
                 className="flex h-14 items-center justify-between px-5 sm:px-6",
             ),
-            className="border-b border-zinc-200/70 bg-white",
+            className="border-b border-zinc-200/70 dark:border-zinc-800 bg-white dark:bg-zinc-900",
         ),
         main(
-            h1("Profile", className="text-lg font-semibold tracking-tight text-zinc-950"),
+            h1("Profile", className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
             div(
                 span(f"Couldn't load your profile ({error})."),
                 Button("Try again", on_click=reload, variant="ghost", size="sm", loading=loading),
                 role="alert",
-                className="flex items-center justify-between gap-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-red-200",
+                className="flex items-center justify-between gap-3 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300 ring-1 ring-red-200 dark:ring-red-500/30",
             )
             if error and me is None
             else None,
             div(
-                h2("Picture", className="text-sm font-semibold text-zinc-950"),
-                p("Shown next to your name across the workspace.", className="mt-0.5 text-sm text-zinc-500"),
+                h2("Picture", className="text-sm font-semibold text-zinc-950 dark:text-zinc-50"),
+                p("Shown next to your name across the workspace.", className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400"),
                 div(
                     div(
                         Picture(showing, me["name"], size="size-24", text="text-2xl")
                         if me
                         else Skeleton("6rem", "6rem", round=True),
-                        span("Preview" if picked else "Current", className="text-xs text-zinc-500"),
+                        span("Preview" if picked else "Current", className="text-xs text-zinc-500 dark:text-zinc-400"),
                         className="flex flex-col items-center gap-2",
                     ),
                     div(
@@ -129,28 +129,28 @@ def Settings():
                             else None,
                             className="flex flex-wrap justify-end gap-2",
                         ),
-                        p(f"Couldn't remove it ({remove_error}).", role="alert", className="text-xs text-red-600")
+                        p(f"Couldn't remove it ({remove_error}).", role="alert", className="text-xs text-red-600 dark:text-red-400")
                         if remove_error
                         else None,
                         className="flex min-w-0 flex-1 flex-col gap-3",
                     ),
                     className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start",
                 ),
-                className="rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgb(24_24_27/0.04)] ring-1 ring-zinc-950/[0.07] sm:p-6",
+                className="rounded-2xl bg-white dark:bg-zinc-900 p-5 shadow-[0_1px_2px_rgb(24_24_27/0.04)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10 sm:p-6",
             ),
             div(
-                h2("Your recent comments", className="px-5 pt-5 pb-2 text-sm font-semibold text-zinc-950 sm:px-6"),
+                h2("Your recent comments", className="px-5 pt-5 pb-2 text-sm font-semibold text-zinc-950 dark:text-zinc-50 sm:px-6"),
                 ul(
                     [
                         li(
                             Picture(me["picture"], me["name"]) if me else Skeleton("2rem", "2rem", round=True),
                             div(
                                 p(
-                                    span(me["name"] if me else "You", className="font-medium text-zinc-900"),
+                                    span(me["name"] if me else "You", className="font-medium text-zinc-900 dark:text-zinc-100"),
                                     f" on {project} · {when}",
-                                    className="text-xs text-zinc-500",
+                                    className="text-xs text-zinc-500 dark:text-zinc-400",
                                 ),
-                                p(text, className="mt-0.5 text-sm text-zinc-700"),
+                                p(text, className="mt-0.5 text-sm text-zinc-700 dark:text-zinc-300"),
                                 className="min-w-0",
                             ),
                             key=project,
@@ -158,9 +158,9 @@ def Settings():
                         )
                         for project, text, when in COMMENTS
                     ],
-                    className="divide-y divide-zinc-100",
+                    className="divide-y divide-zinc-100 dark:divide-zinc-800",
                 ),
-                className="rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04)] ring-1 ring-zinc-950/[0.07]",
+                className="rounded-2xl bg-white dark:bg-zinc-900 shadow-[0_1px_2px_rgb(24_24_27/0.04)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
             ),
             className="flex flex-col gap-5 px-5 py-6 sm:px-6",
         ),
@@ -177,6 +177,6 @@ def Settings():
                 for n in ([saves] if toast_open else [])
             ],
         ),
-        className="w-full max-w-2xl overflow-hidden rounded-2xl bg-zinc-50 "
-        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
+        className="w-full max-w-2xl overflow-hidden rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 "
+        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
     )

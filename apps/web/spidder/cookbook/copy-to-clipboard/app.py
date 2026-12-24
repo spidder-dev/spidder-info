@@ -69,13 +69,13 @@ def CopiedFor(seconds: int, on_done: Callable[[], None]):
 def KeyRow(key_info: dict, copied: bool, refused: bool, on_copy: Callable[[dict], None]):
     return li(
         div(
-            span(key_info["name"], className="text-sm font-medium text-zinc-950"),
+            span(key_info["name"], className="text-sm font-medium text-zinc-950 dark:text-zinc-50"),
             Badge(key_info["badge"], tone=key_info["tone"]),
             className="flex flex-wrap items-center gap-x-2 gap-y-1",
         ),
-        p(key_info["about"], className="mt-0.5 text-xs text-zinc-500"),
+        p(key_info["about"], className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400"),
         div(
-            span(masked(key_info["value"]), className="min-w-0 flex-1 truncate font-mono text-[13px] text-zinc-700"),
+            span(masked(key_info["value"]), className="min-w-0 flex-1 truncate font-mono text-[13px] text-zinc-700 dark:text-zinc-300"),
             Button(
                 "Copied!" if copied else "Copy",
                 on_click=lambda: on_copy(key_info),
@@ -84,7 +84,7 @@ def KeyRow(key_info: dict, copied: bool, refused: bool, on_copy: Callable[[dict]
                 icon="check" if copied else "copy",
                 className="w-[6.5rem] justify-center",
             ),
-            className="mt-3 flex items-center gap-2 rounded-lg bg-zinc-50 py-1.5 pr-1.5 pl-3 ring-1 ring-zinc-950/[0.06]",
+            className="mt-3 flex items-center gap-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/50 py-1.5 pr-1.5 pl-3 ring-1 ring-zinc-950/[0.06] dark:ring-white/10",
         ),
         div(
             Alert(
@@ -94,8 +94,8 @@ def KeyRow(key_info: dict, copied: bool, refused: bool, on_copy: Callable[[dict]
                     value=key_info["value"],
                     readonly=True,
                     aria_label=f"{key_info['name']} key",
-                    className="mt-2 w-full rounded-md bg-white px-2.5 py-1.5 font-mono text-[13px] text-zinc-900 "
-                    "ring-1 ring-zinc-950/10 focus-visible:outline-2 focus-visible:outline-zinc-900",
+                    className="mt-2 w-full rounded-md bg-white dark:bg-zinc-900 px-2.5 py-1.5 font-mono text-[13px] text-zinc-900 dark:text-zinc-100 "
+                    "ring-1 ring-zinc-950/10 dark:ring-white/[0.14] focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100",
                 ),
                 tone="warning",
             )
@@ -133,16 +133,16 @@ def ApiKeys(clipboard: str = "browser"):
         div(
             span(
                 Icon("settings"),
-                className="grid size-10 shrink-0 place-items-center rounded-xl bg-zinc-900 text-white",
+                className="grid size-10 shrink-0 place-items-center rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900",
             ),
             div(
-                h1("API keys", className="text-base font-semibold tracking-tight text-zinc-950"),
+                h1("API keys", className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
                 p(
                     "Keep these secret: anyone with a key can act as your workspace.",
-                    className="mt-0.5 text-sm text-zinc-500",
+                    className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400",
                 ),
             ),
-            className="flex items-start gap-3 border-b border-zinc-100 px-5 py-5 sm:px-6",
+            className="flex items-start gap-3 border-b border-zinc-100 dark:border-zinc-800 px-5 py-5 sm:px-6",
         ),
         ul(
             [
@@ -155,7 +155,7 @@ def ApiKeys(clipboard: str = "browser"):
                 )
                 for k in KEYS
             ],
-            className="divide-y divide-zinc-100",
+            className="divide-y divide-zinc-100 dark:divide-zinc-800",
         ),
         # Said to screen readers when it changes: the button's new label alone may not be read out.
         p(
@@ -169,6 +169,6 @@ def ApiKeys(clipboard: str = "browser"):
                 for n in ([answer["n"]] if showing else [])
             ],
         ),
-        className="w-full max-w-xl overflow-hidden rounded-2xl bg-white "
-        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
+        className="w-full max-w-xl overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 "
+        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
     )

@@ -103,18 +103,18 @@ def Section(title: str, children: list, saved: bool = False):
     # `saved` marks the section whose setting was saved last, next to what changed.
     return div(
         div(
-            h2(title, className="text-sm font-semibold text-zinc-950"),
+            h2(title, className="text-sm font-semibold text-zinc-950 dark:text-zinc-50"),
             span(
                 Icon("check", size="sm"),
                 span("Saved"),
-                className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700",
+                className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-300",
             )
             if saved
             else None,
             className="flex items-center justify-between gap-3",
         ),
         div(children, className="mt-4 flex flex-col gap-5"),
-        className="border-t border-zinc-100 px-5 py-5 first:border-t-0 sm:px-6",
+        className="border-t border-zinc-100 dark:border-zinc-800 px-5 py-5 first:border-t-0 sm:px-6",
     )
 
 
@@ -128,31 +128,31 @@ def Preview(prefs: dict):
             span(prefs["start_page"], className="font-semibold"),
             span(
                 "Week of Mon 21" if prefs["week_start"] == "Monday" else "Week of Sun 20",
-                className="text-[0.8em] " + ("text-zinc-400" if dark else "text-zinc-500"),
+                className="text-[0.8em] " + ("text-zinc-400 dark:text-zinc-500" if dark else "text-zinc-500 dark:text-zinc-400"),
             ),
             className="flex items-center justify-between border-b px-4 py-2.5 "
-            + ("border-white/10" if dark else "border-zinc-100"),
+            + ("border-white/10" if dark else "border-zinc-100 dark:border-zinc-800"),
         ),
         ul(
             [
                 li(
                     div(
                         span(m["from"], className="truncate font-medium"),
-                        span(m["time"], className="text-[0.8em] " + ("text-zinc-500" if dark else "text-zinc-400")),
+                        span(m["time"], className="text-[0.8em] " + ("text-zinc-500 dark:text-zinc-400" if dark else "text-zinc-400 dark:text-zinc-500")),
                         className="flex items-baseline justify-between gap-3",
                     ),
-                    p(m["subject"], className="truncate " + ("text-zinc-400" if dark else "text-zinc-500")),
+                    p(m["subject"], className="truncate " + ("text-zinc-400 dark:text-zinc-500" if dark else "text-zinc-500 dark:text-zinc-400")),
                     key=m["subject"],
                     className="px-4 " + ("py-1.5" if compact else "py-3"),
                 )
                 for m in MESSAGES
             ],
-            className="divide-y " + ("divide-white/10" if dark else "divide-zinc-100"),
+            className="divide-y " + ("divide-white/10" if dark else "divide-zinc-100 dark:divide-zinc-800"),
         ),
         aria_label="Preview",
         role="img",
         className="overflow-hidden rounded-xl ring-1 transition-colors "
-        + ("bg-zinc-950 text-zinc-100 ring-white/10" if dark else "bg-white text-zinc-900 ring-zinc-950/10"),
+        + ("bg-zinc-950 text-zinc-100 ring-white/10" if dark else "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 ring-zinc-950/10 dark:ring-white/[0.14]"),
         style=f"font-size: {prefs['text_size']}px",
     )
 
@@ -202,13 +202,13 @@ def Preferences(store: str = "orbit.preferences.v1"):
     return div(
         div(
             div(
-                h1("Preferences", className="text-base font-semibold tracking-tight text-zinc-950"),
+                h1("Preferences", className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
                 p(
                     Icon("warning" if status == "failed" else "check", size="sm"),
                     span(note),
                     role="status",
                     className="mt-1 flex items-center gap-1.5 text-sm "
-                    + ("text-amber-700" if status == "failed" else "text-zinc-500"),
+                    + ("text-amber-700 dark:text-amber-300" if status == "failed" else "text-zinc-500 dark:text-zinc-400"),
                 ),
                 className="min-w-0 flex-1",
             ),
@@ -219,7 +219,7 @@ def Preferences(store: str = "orbit.preferences.v1"):
                 size="sm",
                 disabled=changed == 0,
             ),
-            className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-zinc-100 px-5 py-5 sm:px-6",
+            className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-zinc-100 dark:border-zinc-800 px-5 py-5 sm:px-6",
         ),
         div(
             div(
@@ -261,25 +261,25 @@ def Preferences(store: str = "orbit.preferences.v1"):
                 ),
             ),
             div(
-                h2("Preview", className="text-sm font-semibold text-zinc-950"),
-                p("How your inbox looks with these settings.", className="mt-1 text-sm text-zinc-500"),
+                h2("Preview", className="text-sm font-semibold text-zinc-950 dark:text-zinc-50"),
+                p("How your inbox looks with these settings.", className="mt-1 text-sm text-zinc-500 dark:text-zinc-400"),
                 div(Preview(prefs), className="mt-4"),
-                h2("In local storage", className="mt-6 text-sm font-semibold text-zinc-950"),
+                h2("In local storage", className="mt-6 text-sm font-semibold text-zinc-950 dark:text-zinc-50"),
                 p(
                     span("Under "),
-                    span(store, className="font-mono text-[13px] text-zinc-700"),
-                    className="mt-1 text-sm text-zinc-500",
+                    span(store, className="font-mono text-[13px] text-zinc-700 dark:text-zinc-300"),
+                    className="mt-1 text-sm text-zinc-500 dark:text-zinc-400",
                 ),
                 div(
                     p(json.dumps(kept, indent=2), className="whitespace-pre") if kept
-                    else p("Nothing yet: change a setting.", className="font-sans text-zinc-500"),
-                    className="mt-3 overflow-x-auto rounded-lg bg-white px-3 py-2.5 font-mono text-xs leading-5 "
-                    "text-zinc-700 ring-1 ring-zinc-950/10",
+                    else p("Nothing yet: change a setting.", className="font-sans text-zinc-500 dark:text-zinc-400"),
+                    className="mt-3 overflow-x-auto rounded-lg bg-white dark:bg-zinc-900 px-3 py-2.5 font-mono text-xs leading-5 "
+                    "text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-950/10 dark:ring-white/[0.14]",
                 ),
-                className="border-t border-zinc-100 bg-zinc-50/70 px-5 py-5 md:border-t-0 md:border-l sm:px-6",
+                className="border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/35 px-5 py-5 md:border-t-0 md:border-l sm:px-6",
             ),
             className="grid md:grid-cols-[minmax(0,1fr)_300px]",
         ),
-        className="w-full max-w-4xl overflow-hidden rounded-2xl bg-white "
-        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
+        className="w-full max-w-4xl overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 "
+        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
     )

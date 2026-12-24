@@ -22,7 +22,7 @@ PLANS = [
 PRICES = {"starter": 0, "team": 8, "business": 15}
 
 # The panel the form sits in.
-PANEL = "rounded-2xl bg-white shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]"
+PANEL = "rounded-2xl bg-white dark:bg-zinc-900 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10"
 
 
 def slug(name: str) -> str:
@@ -73,23 +73,23 @@ def Steps(current: int):
                     Icon("check", size="sm") if i < current else span(str(i + 1)),
                     className="grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold "
                     + (
-                        "bg-zinc-900 text-white"
+                        "bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900"
                         if i < current
-                        else "bg-zinc-900 text-white ring-4 ring-zinc-900/10"
+                        else "bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 ring-4 ring-zinc-900/10 dark:ring-white/10"
                         if i == current
-                        else "bg-white text-zinc-500 ring-1 ring-inset ring-zinc-300"
+                        else "bg-white dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 ring-1 ring-inset ring-zinc-300 dark:ring-zinc-700"
                     ),
                 ),
                 span(
                     title,
                     # On a phone only the current step is named; the numbers say where the others are.
-                    className="text-sm " + ("font-medium text-zinc-950" if i == current else "hidden text-zinc-500 sm:inline"),
+                    className="text-sm " + ("font-medium text-zinc-950 dark:text-zinc-50" if i == current else "hidden text-zinc-500 dark:text-zinc-400 sm:inline"),
                 ),
                 span(
                     "(done)" if i < current else "",
                     className="sr-only",
                 ),
-                span(aria_hidden="true", className="mx-1 h-px flex-1 " + ("bg-zinc-900" if i < current else "bg-zinc-200"))
+                span(aria_hidden="true", className="mx-1 h-px flex-1 " + ("bg-zinc-900 dark:bg-zinc-100" if i < current else "bg-zinc-200 dark:bg-zinc-700"))
                 if i < len(STEPS) - 1
                 else None,
                 aria_current="step" if i == current else None,
@@ -107,8 +107,8 @@ def Steps(current: int):
 def Row(term: str, value: str, step: int, on_edit):
     return div(
         div(
-            dt(term, className="text-xs text-zinc-500"),
-            dd(value, className="mt-0.5 text-sm font-medium break-words text-zinc-950"),
+            dt(term, className="text-xs text-zinc-500 dark:text-zinc-400"),
+            dd(value, className="mt-0.5 text-sm font-medium break-words text-zinc-950 dark:text-zinc-50"),
             className="min-w-0",
         ),
         button(
@@ -116,8 +116,8 @@ def Row(term: str, value: str, step: int, on_edit):
             type="button",
             aria_label=f"Edit {term.lower()}",
             on_click=lambda: on_edit(step),
-            className="shrink-0 rounded-md px-2 py-1 text-sm font-medium text-zinc-600 hover:bg-zinc-100 "
-            "hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-zinc-900",
+            className="shrink-0 rounded-md px-2 py-1 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 "
+            "hover:text-zinc-950 dark:hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:focus-visible:outline-zinc-100",
         ),
         className="flex items-start justify-between gap-4 py-3",
     )
@@ -128,14 +128,14 @@ def Done(name: str, address: str, on_restart):
     return div(
         div(
             Icon("check", size="lg"),
-            className="grid size-12 place-items-center rounded-full bg-zinc-900 text-white ring-8 ring-zinc-100",
+            className="grid size-12 place-items-center rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 ring-8 ring-zinc-100 dark:ring-zinc-800",
         ),
-        h2(f"{name.strip()} is ready", className="mt-6 text-xl font-semibold tracking-tight text-zinc-950"),
+        h2(f"{name.strip()} is ready", className="mt-6 text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
         p(
             span("Your team can find it at "),
-            span(f"orbit.app/{address}", className="font-medium text-zinc-950"),
+            span(f"orbit.app/{address}", className="font-medium text-zinc-950 dark:text-zinc-50"),
             span("."),
-            className="mt-1.5 text-sm text-zinc-500",
+            className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400",
         ),
         Button("Set up another", on_click=on_restart, variant="secondary", className="mt-8"),
         className="flex flex-col items-center px-6 py-14 text-center sm:px-10 " + PANEL,
@@ -203,17 +203,17 @@ def NewWorkspace():
         if done
         else form(
             div(
-                p("New workspace", className="text-sm text-zinc-500"),
-                h1("Set up your team's home in Orbit", className="mt-0.5 text-lg font-semibold tracking-tight text-zinc-950"),
+                p("New workspace", className="text-sm text-zinc-500 dark:text-zinc-400"),
+                h1("Set up your team's home in Orbit", className="mt-0.5 text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
                 div(Steps(step), className="mt-5"),
-                className="border-b border-zinc-100 px-6 pt-6 pb-5 sm:px-8",
+                className="border-b border-zinc-100 dark:border-zinc-800 px-6 pt-6 pb-5 sm:px-8",
             ),
             div(
                 h2(
                     ["Name your workspace", "Pick a plan", "Check and create"][step],
                     id=f"{ids}-heading",
                     tabindex="-1",
-                    className="text-base font-semibold text-zinc-950 outline-none",
+                    className="text-base font-semibold text-zinc-950 dark:text-zinc-50 outline-none",
                 ),
                 # One step's fields at a time. The others are gone from the page, but their values are
                 # state up here, so Back finds them as they were.
@@ -236,8 +236,8 @@ def NewWorkspace():
                     RadioGroup(PLANS, plan, on_change=set_plan, label="Plan", variant="cards"),
                     div(
                         p(
-                            span("Pay yearly", className="block text-sm font-medium text-zinc-950"),
-                            span("Two months free.", className="block text-xs text-zinc-500"),
+                            span("Pay yearly", className="block text-sm font-medium text-zinc-950 dark:text-zinc-50"),
+                            span("Two months free.", className="block text-xs text-zinc-500 dark:text-zinc-400"),
                         ),
                         div(
                             [
@@ -247,16 +247,16 @@ def NewWorkspace():
                                     aria_pressed="true" if yearly == (choice == "Yearly") else "false",
                                     on_click=lambda: set_yearly(choice == "Yearly"),
                                     className="rounded-md px-3 py-1 text-sm font-medium "
-                                    + ("bg-zinc-900 text-white" if yearly == (choice == "Yearly") else "text-zinc-600 hover:text-zinc-950"),
+                                    + ("bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900" if yearly == (choice == "Yearly") else "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50"),
                                     key=choice,
                                 )
                                 for choice in ["Monthly", "Yearly"]
                             ],
                             role="group",
                             aria_label="Billing",
-                            className="flex rounded-lg bg-white p-0.5 ring-1 ring-zinc-950/10",
+                            className="flex rounded-lg bg-white dark:bg-zinc-900 p-0.5 ring-1 ring-zinc-950/10 dark:ring-white/[0.14]",
                         ),
-                        className="flex items-center justify-between rounded-lg bg-zinc-50 px-4 py-3",
+                        className="flex items-center justify-between rounded-lg bg-zinc-50 dark:bg-zinc-800/50 px-4 py-3",
                     ),
                     div(
                         Alert("This plan is too small", shown["plan"], tone="error"),
@@ -275,20 +275,20 @@ def NewWorkspace():
                     Row("Team size", size, 0, on_edit=go),
                     Row("Plan", [choice["label"] for choice in PLANS if choice["value"] == plan][0], 1, on_edit=go),
                     Row("Price", price(plan, yearly), 1, on_edit=go),
-                    className="divide-y divide-zinc-100 rounded-xl border border-zinc-200 px-4",
+                    className="divide-y divide-zinc-100 dark:divide-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800 px-4",
                 ),
                 className="flex flex-col gap-5 px-6 py-6 sm:px-8",
             ),
             div(
                 Button("Back", on_click=lambda: go(step - 1), variant="ghost", icon="chevron-left")
                 if step > 0
-                else p(f"Step 1 of {len(STEPS)}", className="text-sm text-zinc-500"),
+                else p(f"Step 1 of {len(STEPS)}", className="text-sm text-zinc-500 dark:text-zinc-400"),
                 Button(
                     "Create workspace" if step == len(STEPS) - 1 else "Next",
                     type="submit",
                     end_icon="" if step == len(STEPS) - 1 else "chevron-right",
                 ),
-                className="flex items-center justify-between gap-3 rounded-b-2xl border-t border-zinc-100 bg-zinc-50/70 px-6 py-4 sm:px-8",
+                className="flex items-center justify-between gap-3 rounded-b-2xl border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/35 px-6 py-4 sm:px-8",
             ),
             on_submit=next_step,
             className=PANEL,

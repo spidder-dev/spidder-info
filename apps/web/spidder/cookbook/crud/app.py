@@ -75,10 +75,10 @@ def ContactRow(contact: dict, on_changed: Callable[[], None]):
         )
         if editing
         else div(
-            Avatar(contact["name"], size="sm", className="bg-none bg-zinc-100 text-zinc-700 shadow-none"),
+            Avatar(contact["name"], size="sm", className="bg-none bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shadow-none"),
             div(
-                p(contact["name"], className="truncate text-sm font-medium text-zinc-900"),
-                p(contact["email"], className="truncate text-xs text-zinc-500"),
+                p(contact["name"], className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100"),
+                p(contact["email"], className="truncate text-xs text-zinc-500 dark:text-zinc-400"),
                 className="min-w-40 flex-1",
             ),
             # On a narrow screen the buttons wrap under the name, rather than squeeze it.
@@ -92,8 +92,8 @@ def ContactRow(contact: dict, on_changed: Callable[[], None]):
             tabindex="-1",
             className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50",
         ),
-        p(problem(error), role="alert", className="mt-2 text-xs font-medium text-red-600") if error else None,
-        className="px-5 py-3 sm:px-6 " + ("bg-zinc-50/80" if editing else ""),
+        p(problem(error), role="alert", className="mt-2 text-xs font-medium text-red-600 dark:text-red-400") if error else None,
+        className="px-5 py-3 sm:px-6 " + ("bg-zinc-50/80 dark:bg-zinc-800/40" if editing else ""),
     )
 
 
@@ -126,13 +126,13 @@ def Contacts():
     return div(
         div(
             div(
-                h1("Contacts", className="text-base font-semibold tracking-tight text-zinc-950"),
-                span(str(len(contacts)), className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium tabular-nums text-zinc-600")
+                h1("Contacts", className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
+                span(str(len(contacts)), className="rounded-full bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-xs font-medium tabular-nums text-zinc-600 dark:text-zinc-400")
                 if contacts
                 else None,
                 className="flex items-center gap-2",
             ),
-            p("Add someone, or edit and delete the people already here.", className="mt-0.5 mb-5 text-sm text-zinc-500"),
+            p("Add someone, or edit and delete the people already here.", className="mt-0.5 mb-5 text-sm text-zinc-500 dark:text-zinc-400"),
             form(
                 TextField(name, on_input=set_name, label="Name", placeholder="Ada Lovelace", error=name_error if tried else ""),
                 TextField(
@@ -141,28 +141,28 @@ def Contacts():
                 ),
                 # Lined up with the boxes, under the labels.
                 Button("Add contact", type="submit", icon="plus", loading=creating, className="sm:mt-[1.625rem]"),
-                p(problem(create_error), role="alert", className="text-xs font-medium text-red-600 sm:col-span-3")
+                p(problem(create_error), role="alert", className="text-xs font-medium text-red-600 dark:text-red-400 sm:col-span-3")
                 if create_error
                 else None,
                 on_submit=submit,
                 className="grid items-start gap-3 sm:grid-cols-[1fr_1fr_auto]",
             ),
-            className="border-b border-zinc-100 px-5 pt-5 pb-6 sm:px-6",
+            className="border-b border-zinc-100 dark:border-zinc-800 px-5 pt-5 pb-6 sm:px-6",
         ),
-        p(f"Couldn't load the contacts ({error}).", role="alert", className="px-6 py-12 text-center text-sm text-red-600")
+        p(f"Couldn't load the contacts ({error}).", role="alert", className="px-6 py-12 text-center text-sm text-red-600 dark:text-red-400")
         if error and contacts is None
-        else p("Loading…", className="px-6 py-12 text-center text-sm text-zinc-500")
+        else p("Loading…", className="px-6 py-12 text-center text-sm text-zinc-500 dark:text-zinc-400")
         if contacts is None
         else div(
-            span(Icon("users"), className="grid size-10 place-items-center rounded-full bg-zinc-100 text-zinc-500"),
-            p("No contacts yet", className="text-sm font-medium text-zinc-900"),
-            p("Add the first one above.", className="text-sm text-zinc-500"),
+            span(Icon("users"), className="grid size-10 place-items-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400"),
+            p("No contacts yet", className="text-sm font-medium text-zinc-900 dark:text-zinc-100"),
+            p("Add the first one above.", className="text-sm text-zinc-500 dark:text-zinc-400"),
             className="flex flex-col items-center gap-2 px-6 py-12 text-center",
         )
         if not contacts
         else ul(
             [ContactRow(contact, key=contact["id"], on_changed=reload) for contact in contacts],
-            className="divide-y divide-zinc-100",
+            className="divide-y divide-zinc-100 dark:divide-zinc-800",
         ),
         span(f"{len(contacts)} contacts" if contacts else "", aria_live="polite", className="sr-only"),
         # The new contact goes at the end of the list, which may be out of sight: this says it is there.
@@ -178,6 +178,6 @@ def Contacts():
                 for note in ([just_added] if just_added["name"] else [])
             ],
         ),
-        className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white "
-        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07]",
+        className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white dark:bg-zinc-900 "
+        "shadow-[0_1px_2px_rgb(24_24_27/0.04),0_16px_40px_-12px_rgb(24_24_27/0.12)] ring-1 ring-zinc-950/[0.07] dark:ring-white/10",
     )

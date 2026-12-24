@@ -334,5 +334,5 @@ def VideoPlayer():
         ),
         # Escape closes the chapters list from anywhere in the player, the Chapters button included.
         on_keydown=lambda name: close_list() if name == "Escape" and listing else None,
-        className="@container w-full max-w-3xl overflow-hidden rounded-2xl @md:rounded-3xl bg-zinc-950 text-white shadow-2xl shadow-zinc-950/30 ring-1 ring-white/10",
+        className="@container w-full max-w-3xl overflow-hidden rounded-2xl @md:rounded-3xl bg-zinc-950 text-white shadow-2xl shadow-zinc-950/30 dark:shadow-black/60 ring-1 ring-white/10",
     )

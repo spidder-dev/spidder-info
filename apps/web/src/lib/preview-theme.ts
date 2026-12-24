@@ -3,9 +3,9 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * The theme the live previews of spidder.ui's components show, each in its own box, apart from the site's own
- * theme. Light until a visitor picks dark; the pick is kept, so the next page's
- * previews start in it, and every preview on a page follows it.
+ * The theme the live previews show, apart from the site's own theme: spidder.ui's components, each in its own
+ * box, and the Cookbook's recipes, each a built app in a frame. Light until a visitor picks dark; the pick is
+ * kept, so the next page's previews start in it, and every preview on a page follows it.
  */
 export type PreviewTheme = "light" | "dark";
 
@@ -50,6 +50,14 @@ function subscribe(listener: () => void) {
     listeners.delete(listener);
     removeEventListener("storage", onStorage);
   };
+}
+
+/**
+ * Call `show` with each new pick, made on this page or in another tab; not with the pick a page starts with.
+ * For a preview that is a page of its own, which shows that one from its first paint. Returns the way to stop.
+ */
+export function watchPreviewTheme(show: (theme: PreviewTheme) => void): () => void {
+  return subscribe(() => show(read()));
 }
 
 /** The previews' theme. The server's HTML is light; a kept pick of dark shows once the page runs. */

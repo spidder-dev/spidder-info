@@ -11,7 +11,7 @@ const choices = [
 
 /**
  * Light or dark, for the previews only: the site's own theme stays as it is. The pick shows on every preview
- * on the page and is kept for the next one. Sits in a preview's dark header bar.
+ * on the page and is kept for the next one. Sits in a preview's dark header bar, and in a recipe's toolbar.
  */
 export function PreviewThemeSwitch({ className }: { className?: string }) {
   const shown = usePreviewTheme();
