@@ -786,4 +786,109 @@ VirtualList(
     ],
     related: ["search-as-you-type", "server-table", "load-more"],
   },
+  chart: {
+    exportName: "Revenue",
+    intro:
+      "A shop's revenue as a line chart: `spidder.ui`'s **LineChart**, drawn in Python with no JavaScript library. Pick **7 days**, **30 days** or **12 months** and it shows that range's numbers, under totals worked out in Python. Turn on **Compare with the period before** and the previous period is drawn behind it, in grey. The chart is summed up in a sentence, the arrow keys read it point by point, and its **Table** button shows the same numbers.",
+    uses: [
+      { label: "LineChart", href: "/components/line-chart" },
+      { label: "Stat", href: "/components/stat" },
+      { label: "Tabs", href: "/components/tabs" },
+      { label: "Switch", href: "/components/switch" },
+      { label: "Computed values", href: "/docs/computed" },
+      { label: "Charts", href: "/docs/learn/charts" },
+    ],
+    frameHeight: 800,
+    keyLines: [
+      {
+        title: "The numbers are plain Python",
+        from: "def change(current: list, previous: list) -> float:",
+        to: "return round((sum(current)",
+        text: "Totals, averages and changes are worked out in Python, from the same lists the chart is drawn from, so they are tested like any other function and can't disagree with the picture.",
+      },
+      {
+        title: "The chart in a sentence",
+        from: "def describe(data: dict) -> str:",
+        to: "f\"Highest {when(",
+        text: "The dates, the total, which way it moved, and the best day, shown under the switch. It's the chart's point for anyone in a hurry, and a screen reader reads it before the chart, whose arrow keys then read each day.",
+      },
+      {
+        title: "A row per point",
+        from: "# A row per point, as LineChart takes them",
+        to: "for i, label in enumerate(data[\"labels\"])",
+        text: "`LineChart` takes rows, as `Table` does, and keys to read from them: `x=\"when\"` along the bottom, and the value up. Picking a range makes new rows, and the chart shows them.",
+      },
+      {
+        title: "Three numbers at the top",
+        from: "Stat(\"Total\"",
+        to: "Stat(f\"Best {data['per']}\"",
+        text: "`Stat` shows a number with how it moved: `change=20.2` reads ▲ 20.2% in green, with `since` after it. Its arrow and words say which way, so the colour is never the only sign.",
+      },
+      {
+        title: "Comparing is one more key",
+        from: "# One more key draws the period before",
+        to: "prefix=\"$\",",
+        text: "With the switch on, `y` is two keys: the first line in the accent and the second in grey behind it, as a period before is drawn, with a legend. `prefix=\"$\"` reads $5,410 in the tooltip and the table, and $5k on the axis.",
+      },
+    ],
+    variations: [
+      {
+        title: "Bars instead of a line",
+        text: "`BarChart` takes the same rows and keys: a bar for each point, from zero, with the period before in grey beside it.",
+        code: `BarChart(rows, x="when", y=["this", "before"] if compare else "this", label=f"Revenue, {data['dates']}", prefix="$")`,
+      },
+      {
+        title: "Numbers that arrive while you watch",
+        text: "Load the points from your server and load them again every minute. Each load gives new rows, so the chart shows them by itself.",
+        code: `@component
+def OrdersNow():
+    # [{"minute": "9:00", "orders": 12}, ...]: the last hour, a point a minute.
+    hour, loading, error, reload = fetch("/api/orders/last-hour")
+    every(60, lambda: reload())
+    return LineChart(hour or [], x="minute", y="orders", label="Orders a minute, the last hour", empty="Loading…")`,
+      },
+      {
+        title: "With a JavaScript chart library",
+        text: "For a chart `spidder.ui` doesn't have, call a library through `@js`. This recipe used to draw its line with Chart.js: chart.js, beside app.py, makes the chart, and `use=` hands it the element and draws again when a list it reads changes. Chart.js 4.4.1, as the recipe loaded it, is 70 KB gzipped with its colour library, on top of the recipe's own 22 KB, and loads from a CDN, so the chart is blank until the CDN answers. Drawn by `LineChart`, the recipe is 28 KB gzipped in all, and its chart is in the pre-rendered page.",
+        code: `@js("./chart.js", name="drawChart")
+def draw_chart(element, labels: list, current: list, previous: list, kind: str): ...
+
+div(
+    className="relative h-64",
+    role="img",
+    aria_label=describe(data),
+    use=lambda element: draw_chart(element, data["labels"], current, data["previous"] if compare else [], "line"),
+)`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Adding a point to the list in place",
+        text: "The chart shows new rows when the rows it was drawn from are replaced. `days.append(...)` would change the list the chart already has, so spidder refuses it: make a new list.",
+        mistake: "append_in_place",
+        fix: `def add_day():
+    set_days(days + [{"day": "Thu", "revenue": 4670}])`,
+      },
+      {
+        title: "With Chart.js: handing use= the function itself",
+        text: "`use=` passes one thing, the element. A lambda says what else `draw_chart` needs, and so which state it reads, which is how spidder knows when to draw again.",
+        mistake: "use_without_lambda",
+        fix: `div(className="h-64", use=lambda element: draw_chart(element, labels, values, [], "line"))`,
+      },
+      {
+        title: "With Chart.js: declaring its class with @js",
+        text: "`@js(\"https://cdn.jsdelivr.net/npm/chart.js@4.4.1/auto/+esm\", name=\"Chart\")` builds, but the browser refuses to call a class without `new`. Wrap it in a function of your own, as chart.js does.",
+      },
+      {
+        title: "With Chart.js: not taking the chart down",
+        text: "What the function returns runs before each new draw and when the element leaves. Without it, every range picked would add another canvas, and Chart.js would keep the old charts and their listeners alive.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "To the ranges, the switch and Show as a table" },
+      { keys: ["←", "→"], action: "Pick the previous or next range" },
+      { keys: ["Space"], action: "Turn the comparison on or off" },
+    ],
+    related: ["live-refresh", "server-table", "remember-settings"],
+  },
 };

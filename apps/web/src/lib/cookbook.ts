@@ -17,8 +17,8 @@ export const categories = [
   { id: "forms", title: "Forms and input", blurb: "Fields, checks and the moment a user presses submit." },
   { id: "server", title: "Data from a server", blurb: "Loading, saving and what to show while you wait." },
   { id: "structure", title: "App structure", blurb: "Pages, layouts and state more than one page shares." },
-  { id: "ui", title: "Everyday UI", blurb: "Dialogs, tabs, timers and the other pieces apps are made of." },
-  { id: "browser", title: "Browser and JavaScript", blurb: "Storage, the clipboard and JavaScript libraries, through @js." },
+  { id: "ui", title: "Everyday UI", blurb: "Dialogs, tabs, charts, timers and the other pieces apps are made of." },
+  { id: "browser", title: "Browser and JavaScript", blurb: "Storage and the clipboard, through @js." },
   { id: "media", title: "Images, video and audio", blurb: "Players, playlists and galleries, driven by state." },
 ] as const;
 
@@ -103,9 +103,9 @@ const list: Omit<Recipe, "ready">[] = [
   { id: "cart-totals", number: 26, title: "Shopping cart totals", summary: "Quantities, a discount code, and money formatted properly.", category: "ui", level: "Beginner" },
   { id: "booking-dates", number: 27, title: "Booking dates", summary: "Check-in and check-out, a count of nights, and no dates in the past.", category: "ui", level: "Intermediate" },
   { id: "long-list", number: 28, title: "A long list that stays fast", summary: "5,000 people that show and search at once: only the rows on screen are built.", category: "ui", level: "Intermediate" },
-  { id: "remember-settings", number: 29, title: "Remember settings across visits", summary: "Save to the browser's local storage through @js.", category: "browser", level: "Intermediate" },
-  { id: "copy-to-clipboard", number: 30, title: "Copy to clipboard", summary: "A copy button that says \"Copied!\" for two seconds.", category: "browser", level: "Beginner" },
-  { id: "chart", number: 31, title: "A chart from your data", summary: "Chart.js through @js, redrawn when the data changes.", category: "browser", level: "Advanced" },
+  { id: "chart", number: 29, title: "A chart from your data", summary: "Revenue as a line chart: pick a range, compare it with the period before, or read it as a table.", category: "ui", level: "Intermediate" },
+  { id: "remember-settings", number: 30, title: "Remember settings across visits", summary: "Save to the browser's local storage through @js.", category: "browser", level: "Intermediate" },
+  { id: "copy-to-clipboard", number: 31, title: "Copy to clipboard", summary: "A copy button that says \"Copied!\" for two seconds.", category: "browser", level: "Beginner" },
   { id: "video-player", number: 32, title: "Video player with chapters", summary: "Your own controls, a chapter list that jumps and follows, and keys to play, skip and mute.", category: "media", level: "Intermediate" },
   { id: "audio-playlist", number: 33, title: "Audio playlist", summary: "Previous, next and a track list, the next track at the end, and Repeat.", category: "media", level: "Intermediate" },
   { id: "image-gallery", number: 34, title: "Image gallery with a lightbox", summary: "Thumbnails sized by srcset and loaded lazily, opening large with arrow keys.", category: "media", level: "Beginner" },
