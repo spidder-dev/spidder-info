@@ -409,7 +409,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     wide: true,
     props: [
       { name: "url", type: "str", description: "The address of a route made with `table_route`, from `spidder.server`: see [Tables from your server](/docs/server-tables)." },
-      { name: "columns", type: "list", default: "None", description: "Changes how some columns look, as a list of `Table`'s column dicts. Name only those you change, by their `key`: the server says which columns there are, with their labels and types. One it doesn't send comes last, for `cell` to fill." },
+      { name: "columns", type: "list", default: "None", description: "Changes how some columns look, as a list of `Table`'s column dicts. Name only those you change, by their `key`: the server says which columns there are, with their labels and types. One it doesn't send comes last, for `cell` to fill. A `\"filter\"` puts the column in a panel of [filters](/docs/server-tables#filters): a list of choices, or `True` for a from and a to on numbers and dates, and Yes and No on true or false." },
       { name: "label", type: "str", default: '""', description: 'Names the table for screen readers, and its search box: `label="Sales"`.' },
       { name: "empty", type: "str", default: '"Nothing here yet"', description: "Shown when there are no rows." },
       { name: "striped", type: "bool", default: "False", description: "Shades every other row." },
@@ -426,6 +426,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
       "The rows stay while the next ones load. An answer that comes late, after a newer one was asked for, is dropped.",
       "If the rows can't load it says why, with a button to try again. Without sign-in (401) or access (403), it says that instead.",
       "The search asks a quarter of a second after the last key, not at every one.",
+      "A row of totals shows under the others when the server's route has `totals=[\"total\"]`: see [Totals](/docs/server-tables#totals).",
       "The server says how many rows a download has at most, 100,000 unless you change it. When more match, the button says so before anyone clicks it.",
       "In a test, `mock_fetch` stands in for the server: see [Testing it](/docs/server-tables#testing).",
       "A build can't ask your server, so a page with a `DataTable` has no HTML of its own, and no rows end up in it.",
