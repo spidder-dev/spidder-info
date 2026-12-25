@@ -1394,7 +1394,10 @@ button("Save", disabled=busy, aria_label=None if busy else "Save now")`}
       <>
                 <P>
                   A keyword starting with <C>on_</C> binds the DOM event of that name: <C>on_click</C> listens for{" "}
-                  <C>click</C>, <C>on_submit</C> for <C>submit</C>, and so on.
+                  <C>click</C>, <C>on_submit</C> for <C>submit</C>, and so on. The names are the browser&apos;s, in small
+                  letters and with no more underscores: <C>on_mouseenter</C>, <C>on_dblclick</C>. From 0.23.2, one that is
+                  close to a real event but isn&apos;t, such as <C>on_clik</C> or <C>on_mouse_enter</C>, stops the build
+                  with the name you meant.
                 </P>
                 <CodeBlock
                   lang="python"

@@ -1721,6 +1721,7 @@ const on_sort=__props.on_sort;
 const cell=__props.cell??null;
 const striped=__props.striped??(()=>false);
 const label=__props.label??(()=>"");
+const children=__props.children??null;
 const __el1=document.createElement("table");
 __el1.className="w-full border-collapse text-left text-sm";
 __rt.effect(()=>__rt.attr(__el1,"aria-label",(label()?label():null)));
@@ -1797,6 +1798,8 @@ return __el19;
 });
 __el17.appendChild(__list18);
 __el1.appendChild(__el17);
+const __slot26=children?children():document.createDocumentFragment();
+__el1.appendChild(__slot26);
 return __el1;
 }
 function _TableEmpty(__props={}){

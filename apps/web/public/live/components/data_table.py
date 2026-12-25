@@ -18,8 +18,9 @@ def DataTableDemo():
             download=True,
             columns=[
                 {"key": "customer", "avatar": True},
-                {"key": "status", "badge": {"Paid": "green", "Open": "amber"}},
-                {"key": "total", "format": lambda value: f"${value:,.2f}"},
+                {"key": "placed", "filter": True},
+                {"key": "status", "badge": {"Paid": "green", "Open": "amber"}, "filter": ["Open", "Paid", "Refunded", None]},
+                {"key": "total", "format": lambda value: f"${value:,.2f}", "filter": True},
             ],
         ),
         className="w-[46rem] max-w-full",

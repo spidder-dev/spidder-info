@@ -1,4 +1,4 @@
-error: write `Home`, not `Home(...)`: `Router()` builds the page when its path is visited, and gives it the path's params as props
+error: write `Home`, not `Home(...)`: `Router()` builds it when its path is visited, and gives it the path's params as props
   --> route_page_called.py:11:25
    |
 11 |     return Router({"/": Home()})

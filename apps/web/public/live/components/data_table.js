@@ -8,7 +8,7 @@ export const pretend_sales = __rt.jsFunction(__js_pretend_sales);
 export function DataTableDemo() {
   const __el1 = document.createElement("div");
   __el1.className = "w-[46rem] max-w-full";
-  const __c2 = DataTable({ url: () => pretend_sales(), columns: () => [({"key": "customer", "avatar": true}), ({"key": "status", "badge": ({"Paid": "green", "Open": "amber"})}), ({"key": "total", "format": ((value) => ("$" + __rt.pyFormat(value, ",.2f", false)))})], label: () => "Orders", search: () => true, download: () => true, page_size: () => 6 });
+  const __c2 = DataTable({ url: () => pretend_sales(), columns: () => [({"key": "customer", "avatar": true}), ({"key": "placed", "filter": true}), ({"key": "status", "badge": ({"Paid": "green", "Open": "amber"}), "filter": ["Open", "Paid", "Refunded", null]}), ({"key": "total", "format": ((value) => ("$" + __rt.pyFormat(value, ",.2f", false))), "filter": true})], label: () => "Orders", search: () => true, download: () => true, page_size: () => 6 });
   __el1.appendChild(__c2);
   return __el1;
 }

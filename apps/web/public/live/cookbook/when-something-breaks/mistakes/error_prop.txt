@@ -1,4 +1,4 @@
-error: the `error` page is given only `message`, the error's text, but `Broken()` needs `error`. Give it a default
+error: the `error` page is given only `message`, the error's text, but `Broken()` needs `error`. Name it `message`, so the page sees the error: `def Broken(message: str)`
   --> error_prop.py:16:58
    |
 16 |     return div(Router({"/orders/<number>": Order}, error=Broken))

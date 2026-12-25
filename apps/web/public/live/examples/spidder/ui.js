@@ -160,6 +160,16 @@ export function _calendar_long(day) {
   return (__rt.str(weekday) + ", " + __rt.str(__rt.pyInt(__rt.pySlice(day, 8, null, null))) + " " + __rt.str(__rt.pyAt(_MONTHS, __rt.pySub(__rt.pyInt(__rt.pySlice(day, 5, 7, null)), 1))) + " " + __rt.str(__rt.pySlice(day, null, 4, null)));
 }
 
+export function _table_filters(filters, key, value) {
+  let rest;
+  rest = __rt.pyDictFrom(__rt.list(filters).filter((name) => (!__rt.eq(name, key))).map((name) => [name, __rt.pyAt(filters, name)]));
+  return (__rt.truthy(value) ? __rt.pyDictOf([rest], [key, value]) : rest);
+}
+
+export function _table_range(low, high, number) {
+  return ({...(__rt.truthy(low) ? ({"min": (__rt.truthy(number) ? __rt.pyFloat(low) : low)}) : ({})), ...(__rt.truthy(high) ? ({"max": (__rt.truthy(number) ? __rt.pyFloat(high) : high)}) : ({}))});
+}
+
 export function _table_refused(error) {
   return ((!__rt.truthy(error)) ? "" : (__rt.pyStartswith(error, "401") ? "You need to sign in to see this." : (__rt.pyStartswith(error, "403") ? "You don't have access to this." : "")));
 }
@@ -2497,6 +2507,7 @@ export function _TableGrid(__props = {}) {
   const cell = __props.cell ?? null;
   const striped = __props.striped ?? (() => false);
   const label = __props.label ?? (() => "");
+  const children = __props.children ?? null;
 
   const __el1 = document.createElement("table");
   __el1.className = "w-full border-collapse text-left text-sm";
@@ -2574,6 +2585,8 @@ export function _TableGrid(__props = {}) {
   });
   __el17.appendChild(__list18);
   __el1.appendChild(__el17);
+  const __slot26 = children ? children() : document.createDocumentFragment();
+  __el1.appendChild(__slot26);
   return __el1;
 }
 
@@ -2670,27 +2683,36 @@ export function DataTable(__props = {}) {
   const headers = __props.headers ?? (() => null);
   const className = __props.className ?? (() => "");
 
+  const opener = __rt.uniqueId("table-filters");
   const sort_by = __rt.devState("DataTable.sort_by", "");
   const set_sort_by = (v) => sort_by.set(v);
   const descending = __rt.devState("DataTable.descending", false);
   const set_descending = (v) => descending.set(v);
   const sought = __rt.devState("DataTable.sought", "");
   const set_sought = (v) => sought.set(v);
+  const filters = __rt.devState("DataTable.filters", ({}));
+  const set_filters = (v) => filters.set(v);
+  const filtering = __rt.devState("DataTable.filtering", false);
+  const set_filtering = (v) => filtering.set(v);
+  const cleared = __rt.devState("DataTable.cleared", 0);
+  const set_cleared = (v) => cleared.set(v);
   const turned = __rt.devState("DataTable.turned", ({"of": "", "page": 1}));
   const set_turned = (v) => turned.set(v);
   const route = __rt.computed(() => (url() + (__rt.contains(url(), "?") ? "&" : "?")));
-  const view = __rt.computed(() => ((sort_by.get() ? ("&sort=" + __rt.str(__rt.pyQuote(sort_by.get(), "")) + "&dir=" + __rt.str((descending.get() ? "desc" : "asc"))) : "") + (sought.get() ? ("&search=" + __rt.str(__rt.pyQuote(sought.get(), ""))) : "")));
+  const view = __rt.computed(() => ((sort_by.get() ? ("&sort=" + __rt.str(__rt.pyQuote(sort_by.get(), "")) + "&dir=" + __rt.str((descending.get() ? "desc" : "asc"))) : "") + (sought.get() ? ("&search=" + __rt.str(__rt.pyQuote(sought.get(), ""))) : "") + (__rt.truthy(filters.get()) ? ("&filters=" + __rt.str(__rt.pyQuote(__rt.pyJsonDumps(filters.get(), false, false, true, null, null, false), ""))) : "")));
   const asked = __rt.computed(() => (__rt.str(route.get()) + "size=" + __rt.str(page_size()) + __rt.str(view.get())));
   const page = __rt.computed(() => (__rt.eq(__rt.pyKey(turned.get(), "of"), asked.get()) ? __rt.pyKey(turned.get(), "page") : 1));
   const answer = __rt.signal(null);
   const loading = __rt.signal(true);
   const error = __rt.signal(null);
   const own = __rt.computed(() => __rt.pyDictFrom(__rt.list(__rt.or(columns(), () => [])).map((column) => [__rt.pyKey(column, "key"), column])));
+  const narrows = __rt.computed(() => __rt.pyAny(__rt.list(__rt.or(columns(), () => [])).map((column) => __rt.pyGet(column, "filter"))));
   const sent = __rt.computed(() => (__rt.truthy(answer.get()) ? __rt.list(__rt.pyKey(answer.get(), "columns")).map((column) => __rt.pyKey(column, "key")) : []));
   const shown = __rt.computed(() => (__rt.truthy(answer.get()) ? [...__rt.list(__rt.pyKey(answer.get(), "columns")).map((column) => ({...column, ..._sent_as(__rt.pyKey(column, "type")), ...__rt.pyGet(own.get(), __rt.pyKey(column, "key"), ({}))})), ...__rt.list(__rt.or(columns(), () => [])).filter((column) => (!__rt.contains(sent.get(), __rt.pyKey(column, "key"))))] : []));
+  const filterable = __rt.computed(() => shown.get().filter((column) => __rt.truthy(__rt.and(__rt.pyGet(column, "filter"), () => __rt.contains(sent.get(), __rt.pyKey(column, "key"))))).map((column) => ({...column, "made": cleared.get()})));
   const first = __rt.computed(() => (__rt.truthy(answer.get()) ? (__rt.pyMul(__rt.pySub(__rt.pyKey(answer.get(), "page"), 1), __rt.pyKey(answer.get(), "size")) + 1) : 1));
   const total = __rt.computed(() => (__rt.truthy(answer.get()) ? __rt.pyKey(answer.get(), "total") : 0));
-  const nothing = __rt.computed(() => (sought.get() ? ("No matches for “" + __rt.str(sought.get()) + "”") : empty()));
+  const nothing = __rt.computed(() => (sought.get() ? ("No matches for “" + __rt.str(sought.get()) + "”") : (__rt.truthy(filters.get()) ? "No matches" : empty())));
   const refused = __rt.computed(() => _table_refused(error.get()));
   const most = __rt.computed(() => (__rt.truthy(__rt.and(answer.get(), () => download())) ? __rt.pyGet(answer.get(), "download", 0) : 0));
   const reload = __rt.fetchJson(() => (__rt.str(asked.get()) + "&page=" + __rt.str(page.get())), answer, loading, error, { headers: () => headers() });
@@ -2701,6 +2723,12 @@ export function DataTable(__props = {}) {
     set_sort_by((__rt.truthy(stop) ? "" : key));
     set_descending(__rt.and(again, () => (!__rt.truthy(stop))));
     set_turned(({"of": "", "page": 1}));
+    return null;
+  }
+  function clear() {
+    set_filters(({}));
+    set_cleared((cleared.get() + 1));
+    __rt.focus(opener);
     return null;
   }
 
@@ -2726,7 +2754,7 @@ export function DataTable(__props = {}) {
   });
   __el2.appendChild(__show3);
   __el1.appendChild(__el2);
-  const __show8 = __rt.when(() => __rt.truthy(__rt.and(__rt.or(search(), () => most.get()), () => (!__rt.truthy(refused.get())))), () => {
+  const __show8 = __rt.when(() => __rt.truthy(__rt.and(__rt.or(search(), () => __rt.or(narrows.get(), () => most.get())), () => (!__rt.truthy(refused.get())))), () => {
     const __el9 = document.createElement("div");
     __el9.className = "flex flex-wrap items-center gap-3 border-b border-zinc-950/[0.06] dark:border-white/10 p-3";
     const __show10 = __rt.when(() => search(), () => {
@@ -2734,67 +2762,141 @@ export function DataTable(__props = {}) {
       return __c11;
     }, null);
     __el9.appendChild(__show10);
-    const __show12 = __rt.when(() => __rt.truthy(most.get()), () => {
-      const __c13 = _TableDownload({ url: () => (__rt.str(route.get()) + "format=csv" + __rt.str(view.get())), headers: () => headers(), most: () => most.get(), total: () => total.get(), loading: () => loading.get() });
+    const __show12 = __rt.when(() => narrows.get(), () => {
+      const __c13 = Button({ label: () => (__rt.truthy(filters.get()) ? ("Filters (" + __rt.str(__rt.len(filters.get())) + ")") : "Filters"), on_click: () => set_filtering((!filtering.get())), variant: () => "secondary", disabled: () => (!__rt.truthy(filterable.get())), end_icon: () => (filtering.get() ? "chevron-up" : "chevron-down"), expanded: () => filtering.get(), id: () => opener });
       return __c13;
     }, null);
     __el9.appendChild(__show12);
+    const __show14 = __rt.when(() => __rt.truthy(most.get()), () => {
+      const __c15 = _TableDownload({ url: () => (__rt.str(route.get()) + "format=csv" + __rt.str(view.get())), headers: () => headers(), most: () => most.get(), total: () => total.get(), loading: () => loading.get() });
+      return __c15;
+    }, null);
+    __el9.appendChild(__show14);
     return __el9;
   }, null);
   __el1.appendChild(__show8);
-  const __show14 = __rt.when(() => __rt.truthy(error.get()), () => {
-    const __el15 = document.createElement("div");
-    __el15.className = "p-4";
-    const __show16 = __rt.when(() => __rt.truthy(refused.get()), () => {
-      const __c17 = Alert({ title: () => refused.get(), tone: () => "warning" });
-      return __c17;
-    }, () => {
-      const __c18 = Alert({ title: () => "The rows didn't load", children: () => {
-        const __el19 = document.createElement("div");
-        __el19.className = "flex flex-col items-start gap-3";
-        const __el20 = document.createElement("p");
-        const __txt21 = document.createTextNode("");
-        __rt.effect(() => { __txt21.data = __rt.str(error.get()); });
-        __el20.appendChild(__txt21);
-        __el19.appendChild(__el20);
-        const __c22 = Button({ label: () => "Try again", on_click: reload, variant: () => "secondary", size: () => "sm" });
-        __el19.appendChild(__c22);
-        return __el19;
-      }, tone: () => "error" });
-      return __c18;
+  const __show16 = __rt.when(() => __rt.truthy(__rt.and(filterable.get(), () => (!__rt.truthy(refused.get())))), () => {
+    const __el17 = document.createElement("div");
+    __el17.className = "border-b border-zinc-950/[0.06] dark:border-white/10 bg-zinc-50/70 dark:bg-white/[0.02] p-4";
+    __rt.effect(() => __rt.attr(__el17, "hidden", (!filtering.get())));
+    const __el18 = document.createElement("div");
+    __el18.className = "flex flex-wrap items-end gap-x-8 gap-y-5";
+    const __list19 = __rt.each(() => filterable.get(), (column) => (__rt.str(__rt.pyKey(column, "made")) + " " + __rt.str(__rt.pyKey(column, "key"))), (column) => {
+      const __c20 = _TableFilter({ column: () => column.get(), value: () => __rt.pyGet(filters.get(), __rt.pyKey(column.get(), "key")), on_change: (value) => set_filters(_table_filters(filters.get(), __rt.pyKey(column.get(), "key"), value)) });
+      return __c20;
     });
-    __el15.appendChild(__show16);
-    return __el15;
+    __el18.appendChild(__list19);
+    __el17.appendChild(__el18);
+    const __show21 = __rt.when(() => __rt.truthy(filters.get()), () => {
+      const __el22 = document.createElement("div");
+      __el22.className = "-ml-3 mt-4";
+      const __c23 = Button({ label: () => "Clear filters", on_click: clear, variant: () => "ghost", size: () => "sm" });
+      __el22.appendChild(__c23);
+      return __el22;
+    }, null);
+    __el17.appendChild(__show21);
+    return __el17;
   }, null);
-  __el1.appendChild(__show14);
-  const __show23 = __rt.when(() => __rt.truthy(__rt.and(answer.get(), () => (!__rt.truthy(refused.get())))), () => {
-    const __el24 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el24, "class", ("relative overflow-x-auto transition-opacity motion-reduce:transition-none " + __rt.str((loading.get() ? "opacity-50 delay-200" : "")))));
-    const __c25 = _TableGrid({ columns: () => shown.get(), rows: () => __rt.pyKey(answer.get(), "rows"), sort_by: () => sort_by.get(), descending: () => descending.get(), on_sort: sort, cell: cell, striped: () => striped(), label: () => label() });
-    __el24.appendChild(__c25);
-    const __show26 = __rt.when(() => (!__rt.truthy(total.get())), () => {
-      const __c27 = _TableEmpty({ text: () => nothing.get() });
+  __el1.appendChild(__show16);
+  const __show24 = __rt.when(() => __rt.truthy(error.get()), () => {
+    const __el25 = document.createElement("div");
+    __el25.className = "p-4";
+    const __show26 = __rt.when(() => __rt.truthy(refused.get()), () => {
+      const __c27 = Alert({ title: () => refused.get(), tone: () => "warning" });
       return __c27;
-    }, null);
-    __el24.appendChild(__show26);
-    return __el24;
-  }, () => {
-    const __show28 = __rt.when(() => loading.get(), () => {
-      const __el29 = document.createElement("div");
-      __el29.className = "flex justify-center py-14";
-      __el29.setAttribute("aria-hidden", "true");
-      const __c30 = Spinner({ label: () => "Loading" });
-      __el29.appendChild(__c30);
-      return __el29;
-    }, null);
-    return __show28;
-  });
-  __el1.appendChild(__show23);
-  const __show31 = __rt.when(() => __rt.truthy(__rt.and(answer.get(), () => __rt.and((!__rt.truthy(refused.get())), () => __rt.pyGt(total.get(), __rt.pyKey(answer.get(), "size"))))), () => {
-    const __c32 = _TableFooter({ first: () => first.get(), last: () => __rt.pySub((first.get() + __rt.len(__rt.pyKey(answer.get(), "rows"))), 1), total: () => (__rt.pyFormat(total.get(), ",", false)), page: () => (loading.get() ? page.get() : __rt.pyKey(answer.get(), "page")), pages: () => __rt.pyFloordiv(__rt.pySub(__rt.pyAdd(total.get(), __rt.pyKey(answer.get(), "size")), 1), __rt.pyKey(answer.get(), "size")), on_page: (number) => set_turned(({"of": asked.get(), "page": number})), label: () => label() });
-    return __c32;
+    }, () => {
+      const __c28 = Alert({ title: () => "The rows didn't load", children: () => {
+        const __el29 = document.createElement("div");
+        __el29.className = "flex flex-col items-start gap-3";
+        const __el30 = document.createElement("p");
+        const __txt31 = document.createTextNode("");
+        __rt.effect(() => { __txt31.data = __rt.str(error.get()); });
+        __el30.appendChild(__txt31);
+        __el29.appendChild(__el30);
+        const __c32 = Button({ label: () => "Try again", on_click: reload, variant: () => "secondary", size: () => "sm" });
+        __el29.appendChild(__c32);
+        return __el29;
+      }, tone: () => "error" });
+      return __c28;
+    });
+    __el25.appendChild(__show26);
+    return __el25;
   }, null);
-  __el1.appendChild(__show31);
+  __el1.appendChild(__show24);
+  const __show33 = __rt.when(() => __rt.truthy(__rt.and(answer.get(), () => (!__rt.truthy(refused.get())))), () => {
+    const __el34 = document.createElement("div");
+    __rt.effect(() => __rt.attr(__el34, "class", ("relative overflow-x-auto transition-opacity motion-reduce:transition-none " + __rt.str((loading.get() ? "opacity-50 delay-200" : "")))));
+    const __c35 = _TableGrid({ columns: () => shown.get(), rows: () => __rt.pyKey(answer.get(), "rows"), sort_by: () => sort_by.get(), descending: () => descending.get(), on_sort: sort, cell: cell, striped: () => striped(), label: () => label(), children: () => {
+      const __show36 = __rt.when(() => __rt.truthy(__rt.and(total.get(), () => __rt.pyGet(answer.get(), "totals"))), () => {
+        const __c37 = _TableTotals({ columns: () => shown.get(), totals: () => __rt.pyKey(answer.get(), "totals") });
+        return __c37;
+      }, null);
+      return __show36;
+    } });
+    __el34.appendChild(__c35);
+    const __show38 = __rt.when(() => (!__rt.truthy(total.get())), () => {
+      const __c39 = _TableEmpty({ text: () => nothing.get() });
+      return __c39;
+    }, null);
+    __el34.appendChild(__show38);
+    return __el34;
+  }, () => {
+    const __show40 = __rt.when(() => loading.get(), () => {
+      const __el41 = document.createElement("div");
+      __el41.className = "flex justify-center py-14";
+      __el41.setAttribute("aria-hidden", "true");
+      const __c42 = Spinner({ label: () => "Loading" });
+      __el41.appendChild(__c42);
+      return __el41;
+    }, null);
+    return __show40;
+  });
+  __el1.appendChild(__show33);
+  const __show43 = __rt.when(() => __rt.truthy(__rt.and(answer.get(), () => __rt.and((!__rt.truthy(refused.get())), () => __rt.pyGt(total.get(), __rt.pyKey(answer.get(), "size"))))), () => {
+    const __c44 = _TableFooter({ first: () => first.get(), last: () => __rt.pySub((first.get() + __rt.len(__rt.pyKey(answer.get(), "rows"))), 1), total: () => (__rt.pyFormat(total.get(), ",", false)), page: () => (loading.get() ? page.get() : __rt.pyKey(answer.get(), "page")), pages: () => __rt.pyFloordiv(__rt.pySub(__rt.pyAdd(total.get(), __rt.pyKey(answer.get(), "size")), 1), __rt.pyKey(answer.get(), "size")), on_page: (number) => set_turned(({"of": asked.get(), "page": number})), label: () => label() });
+    return __c44;
+  }, null);
+  __el1.appendChild(__show43);
+  return __el1;
+}
+
+export function _TableTotals(__props = {}) {
+  const columns = __props.columns;
+  const totals = __props.totals;
+
+  const first = __rt.computed(() => __rt.pyPosition(columns(), 0));
+  function text(column) {
+    let value;
+    value = __rt.pyGet(totals(), __rt.pyKey(column, "key"));
+    return ((value === null) ? "–" : (__rt.truthy(__rt.pyGet(column, "format")) ? __rt.pyCall(__rt.pyKey(column, "format"), value) : __rt.str(value)));
+  }
+
+  const __el1 = document.createElement("tfoot");
+  __el1.className = "border-t border-zinc-950/[0.06] dark:border-white/10 bg-zinc-50/80 dark:bg-zinc-800/40 font-semibold text-zinc-950 dark:text-zinc-50";
+  const __el2 = document.createElement("tr");
+  const __el3 = document.createElement("th");
+  __el3.className = "px-5 py-3.5 text-left font-semibold whitespace-nowrap tabular-nums";
+  __el3.setAttribute("scope", "row");
+  const __txt4 = document.createTextNode("");
+  __rt.effect(() => { __txt4.data = __rt.str((__rt.contains(totals(), __rt.pyKey(first.get(), "key")) ? ("Total " + __rt.str(text(first.get()))) : "Total")); });
+  __el3.appendChild(__txt4);
+  __el2.appendChild(__el3);
+  const __list5 = __rt.each(() => __rt.pySlice(columns(), 1, null, null), (column) => __rt.pyKey(column, "key"), (column) => {
+    const __el6 = document.createElement("td");
+    __rt.effect(() => __rt.attr(__el6, "class", ("px-5 py-3.5 whitespace-nowrap tabular-nums " + __rt.str(((__rt.pyGet(column.get(), "align", "left") === "right") ? "text-right" : "")))));
+    const __show7 = __rt.when(() => __rt.contains(totals(), __rt.pyKey(column.get(), "key")), () => {
+      const __txt8 = document.createTextNode("");
+      __rt.effect(() => { __txt8.data = __rt.str(text(column.get())); });
+      return __txt8;
+    }, () => {
+      const __txt9 = document.createTextNode("");
+      return __txt9;
+    });
+    __el6.appendChild(__show7);
+    return __el6;
+  });
+  __el2.appendChild(__list5);
+  __el1.appendChild(__el2);
   return __el1;
 }
 
@@ -2827,6 +2929,114 @@ export function _TableSearchWait(__props = {}) {
   __rt.after(() => 0.25, () => on_pause());
 
   const __el1 = document.createElement("span");
+  return __el1;
+}
+
+export function _TableFilter(__props = {}) {
+  const column = __props.column;
+  const value = __props.value;
+  const on_change = __props.on_change;
+
+  const group = __rt.uniqueId("table-filter");
+  const name = __rt.computed(() => __rt.or(__rt.pyKey(column(), "label"), () => __rt.pyKey(column(), "key")));
+  const kind = __rt.computed(() => __rt.pyKey(column(), "type"));
+  const choices = __rt.computed(() => ((__rt.pyKey(column(), "filter") !== true) ? __rt.pyKey(column(), "filter") : ((kind.get() === "bool") ? [true, false] : [])));
+  const ranged = __rt.computed(() => ((!__rt.truthy(choices.get())) && ((kind.get() === "number") || (kind.get() === "date") || (kind.get() === "datetime"))));
+  const chosen = __rt.computed(() => __rt.or(value(), () => []));
+
+  const __el1 = document.createElement("div");
+  __el1.className = "min-w-0";
+  const __show2 = __rt.when(() => ranged.get(), () => {
+    const __c3 = _TableRange({ name: () => name.get(), number: () => (kind.get() === "number"), value: () => __rt.or(value(), () => ({})), on_change: on_change });
+    return __c3;
+  }, () => {
+    const __el4 = document.createElement("div");
+    __el4.className = "flex flex-col gap-1.5";
+    __el4.setAttribute("role", "group");
+    __rt.attr(__el4, "aria-labelledby", group);
+    const __el5 = document.createElement("span");
+    __el5.className = "text-sm font-medium text-zinc-800 dark:text-zinc-200";
+    __rt.attr(__el5, "id", group);
+    const __txt6 = document.createTextNode("");
+    __rt.effect(() => { __txt6.data = __rt.str(name.get()); });
+    __el5.appendChild(__txt6);
+    __el4.appendChild(__el5);
+    const __el7 = document.createElement("div");
+    __el7.className = "flex min-h-10 flex-wrap items-center gap-2";
+    const __list8 = __rt.each(() => choices.get(), null, (choice) => {
+      const __el9 = document.createElement("button");
+      __rt.effect(() => __rt.attr(__el9, "class", ("h-8 cursor-pointer rounded-full px-3 text-sm ring-1 ring-inset transition motion-reduce:transition-none " + __rt.str(ACCENT_RING) + __rt.str((__rt.contains(chosen.get(), choice.get()) ? " bg-accent text-accent-contrast ring-accent-strong forced-colors:border-4" : " bg-white text-zinc-700 ring-zinc-950/12 hover:ring-zinc-950/25 forced-colors:border dark:bg-zinc-900 dark:text-zinc-300 dark:ring-white/[0.17] dark:hover:ring-white/[0.28]")))));
+      __el9.setAttribute("type", "button");
+      __rt.effect(() => __rt.attr(__el9, "aria-pressed", (__rt.contains(chosen.get(), choice.get()) ? "true" : "false")));
+      __el9.addEventListener("click", () => on_change(__rt.list(choices.get()).filter((one) => (__rt.contains(chosen.get(), one) !== __rt.eq(one, choice.get())))));
+      const __show10 = __rt.when(() => (choice.get() === null), () => {
+        const __txt11 = document.createTextNode("No value");
+        return __txt11;
+      }, () => {
+        const __show12 = __rt.when(() => __rt.truthy(__rt.pyGet(column(), "format")), () => {
+          const __txt13 = document.createTextNode("");
+          __rt.effect(() => { __txt13.data = __rt.str(__rt.pyCall(__rt.pyKey(column(), "format"), choice.get())); });
+          return __txt13;
+        }, () => {
+          const __txt14 = document.createTextNode("");
+          __rt.effect(() => { __txt14.data = __rt.str(choice.get()); });
+          return __txt14;
+        });
+        return __show12;
+      });
+      __el9.appendChild(__show10);
+      return __el9;
+    });
+    __el7.appendChild(__list8);
+    const __show15 = __rt.when(() => (!__rt.truthy(choices.get())), () => {
+      const __el16 = document.createElement("p");
+      __el16.className = "text-sm text-zinc-500 dark:text-zinc-400";
+      const __txt17 = document.createTextNode("A text column needs its choices: \"filter\": [\"Open\", \"Paid\"]");
+      __el16.appendChild(__txt17);
+      return __el16;
+    }, null);
+    __el7.appendChild(__show15);
+    __el4.appendChild(__el7);
+    return __el4;
+  });
+  __el1.appendChild(__show2);
+  return __el1;
+}
+
+export function _TableRange(__props = {}) {
+  const name = __props.name;
+  const number = __props.number;
+  const value = __props.value;
+  const on_change = __props.on_change;
+
+  const low = __rt.devState("_TableRange.low", "");
+  const set_low = (v) => low.set(v);
+  const high = __rt.devState("_TableRange.high", "");
+  const set_high = (v) => high.set(v);
+  const kind = __rt.computed(() => (number() ? "number" : "date"));
+  const width = __rt.computed(() => (number() ? "w-32" : "w-38"));
+  const asked = __rt.computed(() => _table_range(low.get(), high.get(), number()));
+
+  const __el1 = document.createElement("div");
+  __el1.className = "flex flex-wrap items-end gap-3";
+  const __el2 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el2, "class", width.get()));
+  const __c3 = TextField({ value: () => low.get(), on_input: set_low, label: () => (__rt.str(name()) + " from"), type: () => kind.get() });
+  __el2.appendChild(__c3);
+  __el1.appendChild(__el2);
+  const __el4 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el4, "class", width.get()));
+  const __c5 = TextField({ value: () => high.get(), on_input: set_high, label: () => (__rt.str(name()) + " to"), type: () => kind.get() });
+  __el4.appendChild(__c5);
+  __el1.appendChild(__el4);
+  const __el6 = document.createElement("div");
+  __el6.setAttribute("hidden", "");
+  const __list7 = __rt.each(() => [(__rt.str(low.get()) + " " + __rt.str(high.get()))].filter((text) => (!__rt.eq(asked.get(), value()))), (text) => text, (text) => {
+    const __c8 = _TableSearchWait({ on_pause: () => on_change(asked.get()) });
+    return __c8;
+  });
+  __el6.appendChild(__list7);
+  __el1.appendChild(__el6);
   return __el1;
 }
 
