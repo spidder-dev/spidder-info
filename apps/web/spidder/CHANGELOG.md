@@ -4,6 +4,40 @@ What changed in each release of spidder on
 [PyPI](https://pypi.org/project/spidder/). Install or upgrade with
 `pip install -U spidder`.
 
+## 0.23.6
+
+People can pick rows in a `DataTable` and act on all of them with one button.
+spidder now needs spidder-ui 0.15.3, so `pip install -U spidder` brings it.
+Also, back and forward keep their place in a site that shows a spidder table
+in its own pages. No working code needs to change.
+
+### Added
+
+- **The server's part of picking rows in a table.** `table_route` and
+  `table_page` take `pick=order` in the address: the column that tells the
+  rows apart. They check that it does, among all the rows, so that marking
+  one order as paid can't mark another. `?format=keys&pick=order` answers
+  with every row that matches, up to `table_route(..., pick_all=10_000)`, and
+  `table_keys` does that for another web framework.
+
+### Changed
+
+- **The built-in `spidder.ui` is spidder-ui 0.15.3**, and spidder needs
+  `spidder-ui>=0.15.3`. `DataTable(pick="order", actions={"Mark as paid":
+  "/api/orders/paid"})` puts a box to tick in each row, and a button that
+  sends the picked ones to your route in one request. It can ask "Are you
+  sure?" first, and "Pick all 312" picks every row that matches.
+
+### Fixed
+
+- **Back and forward keep their place in a site that isn't spidder's.** A
+  component that reads the address, such as `DataTable(link=True)`, switched
+  off the browser's memory of where each page was scrolled. In a site made
+  with React or Next.js, going back then landed at the top of the site's
+  other pages, even after the component was gone. spidder now leaves back and
+  forward to the browser. In a spidder app they return to the same places as
+  before, and so does a reload.
+
 ## 0.23.5
 
 A table can keep its view in the page's link: `DataTable(link=True)`. spidder

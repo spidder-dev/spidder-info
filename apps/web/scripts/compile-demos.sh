@@ -115,14 +115,15 @@ done
 # the site dark, and a DataTable that keeps its view in the page's link would change the site's address and take over
 # its back button. These are built the way an app is shipped, with `spidder build`, from spidder/<path>.py, or from
 # the components repository's preview, into public/live/<path>/, and the page shows each in a frame (FramedExample),
-# set as the cookbook sets its recipes (below). Each is a path and the title of its tab.
+# set as the cookbook sets its recipes (below). Each is a path, the title of its tab and, where a preview needs the
+# width, the space around it (24px).
 framed=(
   "components/theme_toggle|ThemeToggle · spidder.ui"   # framed in lib/components.ts
-  "components/data_table|DataTable · spidder.ui"       # framed in lib/components.ts
+  "components/data_table|DataTable · spidder.ui|24px 12px"  # framed in lib/components.ts
   "learn/article|Field Notes · spidder tutorial"       # the Dark mode chapter
 )
 for entry in "${framed[@]}"; do
-  path="${entry%%|*}"
+  IFS="|" read -r path title padding <<<"$entry"
   scratch="$(mktemp -d)"
   if [ -f "$here/spidder/$path.py" ]; then
     cp "$here/spidder/$path.py" "$scratch/app.py"
@@ -134,13 +135,13 @@ for entry in "${framed[@]}"; do
   (cd "$scratch" && "$repo/target/debug/spidder" build app.py --out-dir "$out/$path") >/dev/null
   rm -rf "$scratch"
   rm -f "$out/$path/.spidder-files" "$out/$path/404.html"
-  python3 - "$out/$path/index.html" "${entry#*|}" <<'PY'
+  python3 - "$out/$path/index.html" "$title" "${padding:-24px}" <<'PY'
 import sys
 page = open(sys.argv[1]).read()
 font = ('@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;'
         'font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;'
         '--default-font-family:var(--font-sans)}')
-style = (f"<style>{font}body{{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px;"
+style = (f"<style>{font}body{{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:{sys.argv[3]};"
          "box-sizing:border-box;background:#fafafa}body>*{max-width:100%}html[data-theme=dark] body{background:#09090b}</style>")
 start, end = page.index("<title>"), page.index("</title>") + len("</title>")
 page = page[:start] + f"<title>{sys.argv[2]}</title>\n    {style}" + page[end:]

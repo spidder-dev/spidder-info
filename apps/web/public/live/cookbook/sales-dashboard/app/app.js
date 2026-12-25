@@ -1335,7 +1335,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{pyAbs,eq,pyInt,pyFormat,pyAdd,str,pyRound,tuple,pyGe,pyDiv,pyLe,pyMin,pySub,pyMul,pyGt,pyFloordiv,pyNeg,pyRange,list,pyAt,len,pyPosition,pyJoin,pyZip,pyMax,truthy,pySum,pyItem,pySlice,and,floatStr,pyKey,pyEnumerate,effect,attr,mergeClasses,pyGet,when,each,computed,pyUpper,pySplit,pyMod,pyFind,uniqueId,widgetKeys,value,focus,signal,sorted,pick,pyCall,or,pyCapitalize,pyReplace,pyDictFrom,pyIsinstance,pyMinBy,pyMaxBy,pyIndex,contains,mount};
+return{pyAbs,eq,pyInt,pyFormat,pyAdd,str,pyRound,tuple,pyGe,pyDiv,pyLe,pyMin,pySub,pyMul,pyGt,pyFloordiv,pyNeg,pyRange,list,pyAt,len,pyPosition,pyJoin,pyZip,pyMax,truthy,pySum,pyItem,pySlice,and,floatStr,pyKey,pyEnumerate,effect,attr,mergeClasses,pyGet,when,each,computed,pyUpper,pySplit,pyMod,pyFind,uniqueId,widgetKeys,value,focus,signal,sorted,or,pick,pyCall,pyCapitalize,pyReplace,pyDictFrom,pyIsinstance,pyMinBy,pyMaxBy,pyIndex,contains,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -1343,6 +1343,11 @@ const SURFACE="bg-white dark:bg-zinc-900 ring-1 ring-zinc-950/[0.07] dark:ring-w
 const ICONS=({"check":"M5 12.5l4.5 4.5L19 7.5","x":"M6 6l12 12M18 6L6 18","plus":"M12 5v14M5 12h14","minus":"M5 12h14","chevron-down":"M6 9l6 6 6-6","chevron-up":"M6 15l6-6 6 6","chevron-right":"M9 6l6 6-6 6","chevron-left":"M15 6l-6 6 6 6","chevrons-up-down":"M8 9l4-4 4 4M8 15l4 4 4-4","arrow-right":"M5 12h14M13 6l6 6-6 6","info":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.5v.01","success":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 4.5-5","warning":"M10.3 4.2L2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0zM12 9.5v4M12 17v.01","error":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5l5 5M14.5 9.5l-5 5","search":"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4","mail":"M4 6h16v12H4zM4 7l8 6 8-6","user":"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0","settings":"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8","users":"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.4a6.5 6.5 0 0 1 3 5.6","home":"M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM10 20v-5.5h4V20","folder":"M3.5 6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z","chart":"M4 4v15a1 1 0 0 0 1 1h15M8.5 16v-4M12.5 16V8M16.5 16v-6","help":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5M12 17v.01","log-out":"M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9","panel-left":"M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9.5 4v16","trending-up":"M3 17l6-6 4 4 8-8M15 7h6v6","trending-down":"M3 7l6 6 4-4 8 8M15 17h6v-6","clock":"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2","edit":"M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4","copy":"M9 9h11v11H9zM5 15H4V4h11v1","trash":"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3","download":"M12 4v11M7 10l5 5 5-5M5 20h14","upload":"M7 17.5A4.5 4.5 0 0 1 6.3 8.55 6 6 0 0 1 17.75 9.1 4 4 0 0 1 17 17.5M12 12v8M9 15l3-3 3 3","file":"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5","image":"M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 16l4.5-4.5 3.5 3.5 2.5-2.5L20 18M15.5 8.5v.01","more":"M5 12h.01M12 12h.01M19 12h.01","calendar":"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4","play":"M7 4.5v15l12-7.5z","pause":"M6.5 5h3.5v14H6.5zM14 5h3.5v14H14z","volume":"M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13","volume-off":"M11 5L6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5","external-link":"M20 4l-9 9M15 4h5v5M18 14v5H5V5h5","eye":"M2 12c2.5-4 6-6 10-6s7.5 2 10 6c-2.5 4-6 6-10 6S4.5 16 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z","eye-off":"M4 4l16 16M10.6 6.2A9.6 9.6 0 0 1 12 6c4 0 7.5 2 10 6a16.4 16.4 0 0 1-3.4 3.8M6.9 7.9A16 16 0 0 0 2 12c2.5 4 6 6 10 6a9.7 9.7 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2","menu":"M4 7h16M4 12h16M4 17h16","bell":"M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0","sun":"M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4","moon":"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"});
 const AVATAR_TONES=["bg-linear-to-br from-zinc-600 to-zinc-900","bg-linear-to-br from-emerald-700 to-teal-800","bg-linear-to-br from-amber-700 to-orange-800","bg-linear-to-br from-sky-700 to-blue-800","bg-linear-to-br from-rose-700 to-pink-800","bg-linear-to-br from-lime-700 to-green-800"];
 const _STEP="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition duration-150 select-none motion-reduce:transition-none ";
+const TABLE="w-full border-collapse text-left text-sm";
+const TABLE_HEAD="border-b border-zinc-950/[0.06] dark:border-white/10 bg-zinc-50/80 dark:bg-zinc-800/40";
+const TABLE_BODY="divide-y divide-zinc-950/[0.05] dark:divide-white/10";
+const TABLE_ROW="transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 hover:shadow-[inset_3px_0_0_var(--color-accent)] ";
+const TABLE_STRIPE="even:bg-zinc-50/60 dark:even:bg-zinc-800/30";
 const _CHART_FILLS=["bg-accent","bg-zinc-400 dark:bg-zinc-500","bg-[#f47230] dark:bg-[#e76624]","bg-[#00b894] dark:bg-[#00a888]"];
 const _CHART_PARTS=["bg-[#257de0] dark:bg-[#338ced]","bg-[#f47230] dark:bg-[#e76624]","bg-[#00b894] dark:bg-[#00a888]","bg-[#f2a600] dark:bg-[#d28e05]","bg-[#ee7fac] dark:bg-[#e24d8b]","bg-[#008a17] dark:bg-[#0aac23]"];
 const _CHART_GUTTER=52;
@@ -1864,108 +1869,99 @@ return null;
 }
 const __el1=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el1,"class",__rt.mergeClasses(("relative overflow-x-auto rounded-2xl "+__rt.str(SURFACE)),className())));
-const __c2=_TableGrid({columns:()=>columns(),rows:()=>(page_size()?__rt.pySlice(shown.get(),start.get(),end.get(),null):shown.get()),sort_by:()=>sort_by.get(),descending:()=>descending.get(),on_sort:sort,cell:cell,striped:()=>striped(),label:()=>label()});
-__el1.appendChild(__c2);
-const __show3=__rt.when(()=>(!__rt.truthy(shown.get())),()=>{
-const __c4=_TableEmpty({text:()=>empty()});
-return __c4;
-},null);
-__el1.appendChild(__show3);
-const __show5=__rt.when(()=>(pages.get()>1),()=>{
-const __c6=_TableFooter({first:()=>(start.get()+1),last:()=>end.get(),total:()=>__rt.str(__rt.len(rows())),page:()=>current.get(),pages:()=>pages.get(),on_page:set_page,label:()=>label()});
+const __el2=document.createElement("table");
+__rt.attr(__el2,"class",TABLE);
+__rt.effect(()=>__rt.attr(__el2,"aria-label",(label()||null)));
+const __el3=document.createElement("thead");
+__rt.attr(__el3,"class",TABLE_HEAD);
+const __el4=document.createElement("tr");
+const __list5=__rt.each(()=>columns(),(column)=>__rt.pyKey(column,"key"),(column)=>{
+const __c6=_TableHeader({column:()=>column.get(),order:()=>(__rt.eq(__rt.pyKey(column.get(),"key"),sort_by.get())?(descending.get()?"descending":"ascending"):""),on_sort:sort});
 return __c6;
+});
+__el4.appendChild(__list5);
+__el3.appendChild(__el4);
+__el2.appendChild(__el3);
+const __el7=document.createElement("tbody");
+__rt.attr(__el7,"class",TABLE_BODY);
+const __list8=__rt.each(()=>(page_size()?__rt.pySlice(shown.get(),start.get(),end.get(),null):shown.get()),null,(row)=>{
+const __el9=document.createElement("tr");
+__rt.effect(()=>__rt.attr(__el9,"class",(TABLE_ROW+(striped()?TABLE_STRIPE:""))));
+const __list10=__rt.each(()=>columns(),(column)=>__rt.pyKey(column,"key"),(column)=>{
+const __c11=_TableData({column:()=>column.get(),row:()=>row.get(),first:()=>__rt.eq(__rt.pyKey(column.get(),"key"),__rt.pyKey(__rt.pyPosition(columns(),0),"key")),cell:cell});
+return __c11;
+});
+__el9.appendChild(__list10);
+return __el9;
+});
+__el7.appendChild(__list8);
+__el2.appendChild(__el7);
+__el1.appendChild(__el2);
+const __show12=__rt.when(()=>(!__rt.truthy(shown.get())),()=>{
+const __c13=_TableEmpty({text:()=>empty()});
+return __c13;
 },null);
-__el1.appendChild(__show5);
+__el1.appendChild(__show12);
+const __show14=__rt.when(()=>(pages.get()>1),()=>{
+const __c15=_TableFooter({first:()=>(start.get()+1),last:()=>end.get(),total:()=>__rt.str(__rt.len(rows())),page:()=>current.get(),pages:()=>pages.get(),on_page:set_page,label:()=>label()});
+return __c15;
+},null);
+__el1.appendChild(__show14);
 return __el1;
 }
-function _TableGrid(__props={}){
-const columns=__props.columns;
-const rows=__props.rows;
-const sort_by=__props.sort_by;
-const descending=__props.descending;
+function _TableHeader(__props={}){
+const column=__props.column;
+const order=__props.order;
 const on_sort=__props.on_sort;
-const cell=__props.cell??null;
-const striped=__props.striped??(()=>false);
-const label=__props.label??(()=>"");
-const children=__props.children??null;
-const __el1=document.createElement("table");
-__el1.className="w-full border-collapse text-left text-sm";
-__rt.effect(()=>__rt.attr(__el1,"aria-label",(label()?label():null)));
-const __el2=document.createElement("thead");
-__el2.className="border-b border-zinc-950/[0.06] dark:border-white/10 bg-zinc-50/80 dark:bg-zinc-800/40";
-const __el3=document.createElement("tr");
-const __list4=__rt.each(()=>columns(),(column)=>__rt.pyKey(column,"key"),(column)=>{
-const __el5=document.createElement("th");
-__rt.effect(()=>__rt.attr(__el5,"class",("px-5 py-3 text-[11px] font-semibold tracking-wider text-zinc-500 dark:text-zinc-400 uppercase "+__rt.str(((__rt.pyGet(column.get(),"align","left")==="right")?"text-right":"text-left")))));
-__el5.setAttribute("scope","col");
-__rt.effect(()=>__rt.attr(__el5,"aria-sort",(__rt.eq(__rt.pyKey(column.get(),"key"),sort_by())?(descending()?"descending":"ascending"):null)));
-const __show6=__rt.when(()=>__rt.truthy(__rt.pyGet(column.get(),"sortable",true)),()=>{
-const __el7=document.createElement("button");
-__rt.effect(()=>__rt.attr(__el7,"class",("group -mx-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 uppercase transition hover:text-zinc-950 dark:hover:text-zinc-50 "+__rt.str(ACCENT_RING)+" "+__rt.str((__rt.eq(__rt.pyKey(column.get(),"key"),sort_by())?"text-zinc-950 dark:text-zinc-50":"")))));
-__el7.setAttribute("type","button");
-__el7.addEventListener("click",()=>on_sort(__rt.pyKey(column.get(),"key")));
+const __el1=document.createElement("th");
+__rt.effect(()=>__rt.attr(__el1,"class",("px-5 py-3 text-[11px] font-semibold tracking-wider text-zinc-500 dark:text-zinc-400 uppercase "+__rt.str(((__rt.pyGet(column(),"align","left")==="right")?"text-right":"text-left")))));
+__el1.setAttribute("scope","col");
+__rt.effect(()=>__rt.attr(__el1,"aria-sort",(order()||null)));
+const __show2=__rt.when(()=>__rt.truthy(__rt.pyGet(column(),"sortable",true)),()=>{
+const __el3=document.createElement("button");
+__rt.effect(()=>__rt.attr(__el3,"class",("group -mx-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 uppercase transition hover:text-zinc-950 dark:hover:text-zinc-50 "+__rt.str(ACCENT_RING)+" "+__rt.str((order()?"text-zinc-950 dark:text-zinc-50":"")))));
+__el3.setAttribute("type","button");
+__el3.addEventListener("click",()=>on_sort(__rt.pyKey(column(),"key")));
+const __el4=document.createElement("span");
+const __txt5=document.createTextNode("");
+__rt.effect(()=>{__txt5.data=__rt.str(__rt.pyKey(column(),"label"));});
+__el4.appendChild(__txt5);
+__el3.appendChild(__el4);
+const __el6=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el6,"class",("transition "+__rt.str((order()?"opacity-100":"opacity-0 group-hover:opacity-50")))));
+const __c7=Icon({name:()=>((order()==="ascending")?"chevron-up":"chevron-down"),size:()=>"sm"});
+__el6.appendChild(__c7);
+__el3.appendChild(__el6);
+return __el3;
+},()=>{
 const __el8=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el8,"class",(__rt.truthy(__rt.pyKey(column(),"label"))?"":"sr-only")));
 const __txt9=document.createTextNode("");
-__rt.effect(()=>{__txt9.data=__rt.str(__rt.pyKey(column.get(),"label"));});
+__rt.effect(()=>{__txt9.data=__rt.str(__rt.or(__rt.pyKey(column(),"label"),()=>__rt.pyKey(column(),"key")));});
 __el8.appendChild(__txt9);
-__el7.appendChild(__el8);
-const __el10=document.createElement("span");
-__rt.effect(()=>__rt.attr(__el10,"class",("transition "+__rt.str((__rt.eq(__rt.pyKey(column.get(),"key"),sort_by())?"opacity-100":"opacity-0 group-hover:opacity-50")))));
-const __c11=Icon({name:()=>((__rt.eq(__rt.pyKey(column.get(),"key"),sort_by())&&(!descending()))?"chevron-up":"chevron-down"),size:()=>"sm"});
-__el10.appendChild(__c11);
-__el7.appendChild(__el10);
-return __el7;
+return __el8;
+});
+__el1.appendChild(__show2);
+return __el1;
+}
+function _TableData(__props={}){
+const column=__props.column;
+const row=__props.row;
+const first=__props.first;
+const cell=__props.cell;
+const __el1=document.createElement("td");
+__rt.effect(()=>__rt.attr(__el1,"class",("px-5 py-3.5 whitespace-nowrap "+__rt.str(((__rt.pyGet(column(),"align","left")==="right")?"text-right text-zinc-700 dark:text-zinc-300 tabular-nums":(first()?"font-medium text-zinc-950 dark:text-zinc-50":"text-zinc-600 dark:text-zinc-400"))))));
+const __show2=__rt.when(()=>__rt.truthy(cell),()=>{
+const __pick3=__rt.pick(cell,[{get:()=>row()},{get:()=>__rt.pyKey(column(),"key")}],()=>{
+const __c4=TableCell({column:()=>column(),row:()=>row()});
+return __c4;
+});
+return __pick3;
 },()=>{
-const __show12=__rt.when(()=>__rt.truthy(__rt.pyKey(column.get(),"label")),()=>{
-const __el13=document.createElement("span");
-const __txt14=document.createTextNode("");
-__rt.effect(()=>{__txt14.data=__rt.str(__rt.pyKey(column.get(),"label"));});
-__el13.appendChild(__txt14);
-return __el13;
-},()=>{
-const __el15=document.createElement("span");
-__el15.className="sr-only";
-const __txt16=document.createTextNode("");
-__rt.effect(()=>{__txt16.data=__rt.str(__rt.pyKey(column.get(),"key"));});
-__el15.appendChild(__txt16);
-return __el15;
+const __c5=TableCell({column:()=>column(),row:()=>row()});
+return __c5;
 });
-return __show12;
-});
-__el5.appendChild(__show6);
-return __el5;
-});
-__el3.appendChild(__list4);
-__el2.appendChild(__el3);
-__el1.appendChild(__el2);
-const __el17=document.createElement("tbody");
-__el17.className="divide-y divide-zinc-950/[0.05] dark:divide-white/10";
-const __list18=__rt.each(()=>rows(),null,(row)=>{
-const __el19=document.createElement("tr");
-__rt.effect(()=>__rt.attr(__el19,"class",("transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 hover:shadow-[inset_3px_0_0_var(--color-accent)] "+__rt.str((striped()?"even:bg-zinc-50/60 dark:even:bg-zinc-800/30":"")))));
-const __list20=__rt.each(()=>columns(),(column)=>__rt.pyKey(column,"key"),(column)=>{
-const __el21=document.createElement("td");
-__rt.effect(()=>__rt.attr(__el21,"class",("px-5 py-3.5 whitespace-nowrap "+__rt.str(((__rt.pyGet(column.get(),"align","left")==="right")?"text-right text-zinc-700 dark:text-zinc-300 tabular-nums":(__rt.eq(__rt.pyKey(column.get(),"key"),__rt.pyKey(__rt.pyPosition(columns(),0),"key"))?"font-medium text-zinc-950 dark:text-zinc-50":"text-zinc-600 dark:text-zinc-400"))))));
-const __show22=__rt.when(()=>__rt.truthy(cell),()=>{
-const __pick23=__rt.pick(cell,[{get:()=>row.get()},{get:()=>__rt.pyKey(column.get(),"key")}],()=>{
-const __c24=TableCell({column:()=>column.get(),row:()=>row.get()});
-return __c24;
-});
-return __pick23;
-},()=>{
-const __c25=TableCell({column:()=>column.get(),row:()=>row.get()});
-return __c25;
-});
-__el21.appendChild(__show22);
-return __el21;
-});
-__el19.appendChild(__list20);
-return __el19;
-});
-__el17.appendChild(__list18);
-__el1.appendChild(__el17);
-const __slot26=children?children():document.createDocumentFragment();
-__el1.appendChild(__slot26);
+__el1.appendChild(__show2);
 return __el1;
 }
 function _TableEmpty(__props={}){
@@ -2766,7 +2762,7 @@ return __el5;
 });
 return __show1;
 }
-return{ACCENT_RING,SURFACE,ICONS,AVATAR_TONES,_STEP,_CHART_FILLS,_CHART_PARTS,_CHART_GUTTER,_CHART_ACROSS,_CHART_ACROSS_GROUPED,_CHART_RINGS,_chart_number,_chart_compact,_chart_ticks,_chart_shift,_chart_y,_chart_said,_chart_move,_chart_total,_chart_bar,_chart_percent,_chart_parts,_chart_share,_chart_percent_of,Icon,Spinner,Button,Badge,Avatar,Card,Tabs,Pagination,Table,_TableGrid,_TableEmpty,_TableFooter,TableCell,_ChartAxis,_ChartXLabels,_ChartHeader,_ChartTable,_ChartTooltip,BarChart,Sparkline,Stat,_ChartLegend,Donut,GoalBars};
+return{ACCENT_RING,SURFACE,ICONS,AVATAR_TONES,_STEP,TABLE,TABLE_HEAD,TABLE_BODY,TABLE_ROW,TABLE_STRIPE,_CHART_FILLS,_CHART_PARTS,_CHART_GUTTER,_CHART_ACROSS,_CHART_ACROSS_GROUPED,_CHART_RINGS,_chart_number,_chart_compact,_chart_ticks,_chart_shift,_chart_y,_chart_said,_chart_move,_chart_total,_chart_bar,_chart_percent,_chart_parts,_chart_share,_chart_percent_of,Icon,Spinner,Button,Badge,Avatar,Card,Tabs,Pagination,Table,_TableHeader,_TableData,_TableEmpty,_TableFooter,TableCell,_ChartAxis,_ChartXLabels,_ChartHeader,_ChartTable,_ChartTooltip,BarChart,Sparkline,Stat,_ChartLegend,Donut,GoalBars};
 })();
 const __m_app=(()=>{
 const Badge=__m_spidder_ui.Badge;

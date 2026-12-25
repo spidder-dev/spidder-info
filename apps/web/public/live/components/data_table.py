@@ -18,6 +18,11 @@ def DataTableDemo():
             download=True,
             # Named, since the page isn't only this table: ?orders.sort=total
             link="orders",
+            pick="order",
+            actions={
+                "Mark as paid": f"{pretend_sales()}/paid",
+                "Delete": {"url": f"{pretend_sales()}/delete", "confirm": "Delete these orders?"},
+            },
             columns=[
                 {"key": "customer", "avatar": True},
                 {"key": "placed", "filter": True},
