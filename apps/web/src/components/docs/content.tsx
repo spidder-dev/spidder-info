@@ -121,6 +121,7 @@ export const docsAnchors: Record<string, string> = {
   "fetching": "/docs/fetching",
   "sending": "/docs/sending",
   "uploads": "/docs/uploads",
+  "server-tables": "/docs/server-tables",
   "imports": "/docs/imports",
   "pages": "/docs/pages",
   "testing": "/docs/testing",
@@ -2899,6 +2900,295 @@ MultiFilePicker(files, set_files, label="Attachments", max_files=5)`}
       </>
     ),
   },
+  "server-tables": {
+    title: "Tables from your server",
+    body: () => (
+      <>
+                <P>
+                  A pandas DataFrame with a million rows can&apos;t go to the browser, and doesn&apos;t need to: nobody reads
+                  more than a page. Your server keeps the rows and answers for one page at a time, sorted and searched.{" "}
+                  <C>table_route</C> is the server&apos;s half, and spidder.ui&apos;s{" "}
+                  <A href="/components/data-table">DataTable</A> is the browser&apos;s. New in 0.23.1.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="server.py"
+                  code={`import pandas as pd
+from fastapi import FastAPI
+from spidder.server import table_route
+
+app = FastAPI()
+df = pd.read_csv("sales.csv", parse_dates=["date"])
+
+table_route(app, "/api/sales", df, columns=["order", "date", "customer", "total"])`}
+                />
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`from spidder import component
+from spidder.ui import DataTable
+
+
+@component
+def App():
+    return DataTable("/api/sales", label="Sales", search=True, download=True)`}
+                />
+                <P>
+                  That is the whole table: a page at a time, sorted by clicking a header, with a search box and a Download
+                  button. The server says which columns there are and what type each is, so numbers go to the right and
+                  dates read as dates. A list of dicts works in place of the DataFrame, with no pandas installed.
+                </P>
+                <P>
+                  For rows the app already has, use <A href="/components/table">Table</A> instead. It is smaller, and needs
+                  no server.
+                </P>
+
+                <H3 id="login">A whole app, with a login</H3>
+                <Callout kind="warning" title="Anyone who can open the address gets the data">
+                  <P>
+                    <C>/api/sales</C> is an ordinary address: hiding the table in your app hides nothing. Give{" "}
+                    <C>table_route</C> your login check, as you would any other route.
+                  </P>
+                </Callout>
+                <P>
+                  Here the server asks for a token, and the app sends it with <C>headers=</C>. Without a good one, the
+                  server answers 401 and the table says &quot;You need to sign in to see this.&quot;
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="server.py"
+                  code={`import pandas as pd
+from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.staticfiles import StaticFiles
+from spidder.server import table_route
+
+app = FastAPI()
+df = pd.read_csv("sales.csv", parse_dates=["date"])
+
+SESSIONS = {"demo-token": "ada"}  # yours come from your login
+
+
+def signed_in(authorization: str = Header("")) -> str:
+    user = SESSIONS.get(authorization.removeprefix("Bearer "))
+    if user is None:
+        raise HTTPException(401, "Sign in first.")
+    return user
+
+
+table_route(
+    app,
+    "/api/sales",
+    df,
+    columns=["order", "date", "customer", "total"],
+    dependencies=[Depends(signed_in)],
+)
+
+# The built app, last, so it doesn't answer for /api.
+app.mount("/", StaticFiles(directory="dist", html=True))`}
+                />
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`from spidder import component, div, h1
+from spidder.ui import DataTable
+
+
+@component
+def Sales(token: str):
+    return div(
+        h1("Sales", className="text-xl font-semibold"),
+        DataTable(
+            "/api/sales",
+            label="Sales",
+            headers={"Authorization": f"Bearer {token}"},
+            search=True,
+            download=True,
+            columns=[{"key": "total", "format": lambda value: f"\${value:,.2f}"}],
+        ),
+        className="mx-auto flex max-w-4xl flex-col gap-4 p-8",
+    )
+
+
+@component
+def App():
+    return Sales(token="demo-token")`}
+                />
+                <P>
+                  <C>table_route</C> passes <C>dependencies=</C> to FastAPI, which runs the check before each page and each
+                  download. If your login keeps a cookie rather than a token, the browser sends it by itself and the app
+                  needs no <C>headers=</C>.
+                </P>
+                <P>To work on it, run the server, and the app beside it:</P>
+                <CodeBlock lang="bash" code={`uvicorn server:app --reload`} />
+                <CodeBlock lang="bash" code={`spidder dev app.py --api http://localhost:8000`} />
+                <P>
+                  To put it online, <C>spidder build app.py</C> writes <C>dist/</C>, which the last line of{" "}
+                  <C>server.py</C> serves from the same address as the data.
+                </P>
+
+                <H3 id="columns">What leaves the server</H3>
+                <P>
+                  Only the columns you list. The sales above have a <C>cost</C> column too; it isn&apos;t listed, so it is
+                  never sent, the search doesn&apos;t look in it, and sorting or filtering by it is refused, as for a column that
+                  doesn&apos;t exist.
+                </P>
+                <Callout kind="warning" title={'columns="all" is for a prototype'}>
+                  <P>
+                    It sends every column, and one added to the data later is public the same day, without anyone deciding
+                    so. List the columns before anyone else can open the app.
+                  </P>
+                </Callout>
+                <P>
+                  <C>columns=</C> on <C>DataTable</C> is another thing: it changes how some of them look, by their{" "}
+                  <C>key</C>, and leaves the rest as they are.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`DataTable(
+    "/api/sales",
+    label="Sales",
+    columns=[
+        {"key": "total", "label": "Total (USD)", "format": lambda value: f"\${value:,.2f}"},
+        {"key": "status", "badge": {"Paid": "green", "Open": "amber"}},
+    ],
+)`}
+                />
+
+                <H3 id="values">Dates, times and missing values</H3>
+                <List>
+                  <li>
+                    <Strong>A date</Strong> shows as &quot;24 Dec 2026&quot;.
+                  </li>
+                  <li>
+                    <Strong>A time</Strong> shows as your server sent it, with its offset if it has one: &quot;24 Dec 2026,
+                    18:00 +05:30&quot;. It is not moved to the visitor&apos;s time zone, so two people looking at one row
+                    read the same time. To show another zone, convert the column on the server.
+                  </li>
+                  <li>
+                    <Strong>A missing value</Strong> (<C>None</C>, <C>NaN</C>, <C>NaT</C>) shows as &quot;–&quot;, and sorts
+                    last in both directions. A <C>format</C> isn&apos;t called for it.
+                  </li>
+                </List>
+
+                <H3 id="changes">Data that changes, or differs for each person</H3>
+                <P>
+                  A DataFrame is read once, when the server starts. For anything else, pass a function: it is called for
+                  each request, and takes what a FastAPI dependency can, such as the person who is signed in.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`def my_sales(user: str = Depends(signed_in)):
+    return pd.read_sql("SELECT * FROM sales WHERE seller = %s ORDER BY id", database, params=[user])
+
+
+table_route(app, "/api/my-sales", my_sales, columns=["order", "date", "total"])`}
+                />
+                <P>
+                  It must give its rows in the same order every time, so a database query needs an <C>ORDER BY</C>. Without
+                  one, a row can be on two pages, or on none.
+                </P>
+
+                <H3 id="address">What the table asks</H3>
+                <P>
+                  <C>DataTable</C> writes these for you. They are here for a test, or for a page of your own that asks the
+                  same route:
+                </P>
+                <Table
+                  head={["In the address", "Means"]}
+                  rows={[
+                    [<C key="a">page=2&amp;size=50</C>, <>The second fifty rows. A page past the end gives the last one. <C key="b">max_size=</C> on the route caps <C key="c">size</C>, at 500 unless you change it.</>],
+                    [<C key="a">sort=total&amp;dir=desc</C>, <>Largest first; <C key="b">dir=asc</C>, or none, is smallest first.</>],
+                    [<C key="a">search=ada</C>, "Rows with these letters in any text column, in any case. It doesn't look in numbers or dates."],
+                    [<C key="a">{'filters={"status": ["Open", null]}'}</C>, <>Rows with any of these values, where <C key="b">null</C> is a missing one. For numbers and dates, <C key="c">{'{"total": {"min": 10, "max": 50}}'}</C>.</>],
+                    [<C key="a">format=csv</C>, <>Every matching row as a file, not a page: the first 100,000 at most, or <C key="b">download=5000</C> on the route, or none with <C key="c">download=0</C>.</>],
+                  ]}
+                />
+                <P>
+                  A request the route can&apos;t serve, such as a column that isn&apos;t listed, gets a 422 that says why, and
+                  the table shows that.
+                </P>
+
+                <H3 id="frameworks">Without FastAPI</H3>
+                <P>
+                  <C>table_page</C> gives the same answer as a dict, for a route of your own in any framework, and{" "}
+                  <C>table_csv</C> gives the file. A request they can&apos;t serve raises <C>TableError</C>, whose text says
+                  why:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="Flask"
+                  code={`from flask import Flask, request
+from spidder.server import TableError, table_page
+
+app = Flask(__name__)
+
+
+@app.get("/api/sales")
+def sales():
+    try:
+        return table_page(df, request.args, columns=["order", "total"])
+    except TableError as error:
+        return {"detail": str(error)}, 422`}
+                />
+
+                <H3 id="testing">Testing it</H3>
+                <P>
+                  <C>mock_fetch</C> stands in for the server, so the tests need neither it nor pandas. Give it one page, in
+                  the shape the route answers with, and look at what the table asked for:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="test_app.py"
+                  code={`from spidder.testing import click, mock_fetch, render
+
+from app import Sales
+
+COLUMNS = [
+    {"key": "customer", "label": "Customer", "type": "text"},
+    {"key": "total", "label": "Total", "type": "number"},
+]
+
+
+def page(rows: list, total: int) -> dict:
+    return {"rows": rows, "total": total, "page": 1, "size": 50, "columns": COLUMNS}
+
+
+def test_shows_the_sales():
+    sales = mock_fetch("/api/sales", json=page([{"customer": "Ada", "total": 97.02}], total=120))
+    screen = render(Sales(token="abc"))
+    assert screen.find(role="cell", name="$97.02")
+    assert sales.requests[0].headers["Authorization"] == "Bearer abc"
+
+
+def test_sorting_asks_the_server():
+    mock_fetch("/api/sales", json=page([{"customer": "Ada", "total": 97.02}], total=120))
+    screen = render(Sales(token="abc"))
+    sorted_by_total = mock_fetch("/api/sales", json=page([{"customer": "Bo", "total": 5}], total=120))
+    click(screen.find(role="button", name="Total"))
+    assert "sort=total" in sorted_by_total.requests[0].url
+    assert screen.find(role="cell", name="$5.00")
+
+
+def test_says_when_you_are_signed_out():
+    mock_fetch("/api/sales", status=401)
+    screen = render(Sales(token=""))
+    assert "You need to sign in" in screen.find(role="alert").text`}
+                />
+                <P>
+                  <C>mock_fetch</C> matches the address without what follows its <C>?</C>, so one mock answers for every
+                  page and sort. The <A href="/docs/testing#server">testing docs</A> have the rest.
+                </P>
+
+                <H3 id="prerendered">In a pre-rendered page</H3>
+                <P>
+                  <C>spidder build</C> writes each page&apos;s HTML ahead of time, on your machine, with no server to ask. So
+                  the rows are never in that HTML: no customer&apos;s name ends up in a file anyone can open, and a search
+                  engine doesn&apos;t see them. A page with a <C>DataTable</C> on it has no HTML of its own for now, and is
+                  drawn when the app loads. Its title is still in the page, and its description if you gave it one.
+                </P>
+      </>
+    ),
+  },
   imports: {
     title: "Multiple files",
     body: () => (
@@ -4285,6 +4575,7 @@ Card(
                     [<C key="a">Menu</C>, "label, items, on_select, align, variant, icon", "A list of actions, driven by the arrow keys, Home, End, Enter and Escape"],
                     [<C key="a">ThemeToggle</C>, "className", <>Turns the page dark and light again, and keeps the visitor&apos;s choice: see <A key="b" href="/docs/dark-mode">Dark mode</A>. New in 0.22.1</>],
                     [<C key="a">Table</C>, "columns, rows, empty, striped, cell", <>Click a header to sort, reverse, then restore. Stable, as Python sorts. Avatar and badge columns. <C key="b">cell</C> puts your own elements in cells; see <A key="c" href="/docs/builders">Props that build elements</A></>],
+                    [<C key="a">DataTable</C>, "url, columns, label, search, download, page_size, headers", <>Rows that stay on your server, a page at a time: see <A key="b" href="/docs/server-tables">Tables from your server</A></>],
                     [<C key="a">Alert</C>, "title, children, tone", <><C key="b">tone</C>: info, success, warning, error</>],
                     [<C key="a">Spinner</C>, "label, size, variant", <>A ring, or bouncing dots with <C key="b">variant=&quot;dots&quot;</C>; screen readers announce the label</>],
                     [<C key="a">Progress</C>, "value, label, tone", "A bar from 0 to 100, with the percentage"],

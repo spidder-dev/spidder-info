@@ -2,7 +2,7 @@
  * The spidder.ui components, as the components page shows them.
  *
  * Props, types and defaults are copied from the components in github.com/spidder-dev/components (as released in
- * spidder-ui 0.13.0, with spidder 0.22.1 or newer). Keep them in step with it: the page states them as fact. `since` is the
+ * spidder-ui 0.14.0, with spidder 0.23.1 or newer). Keep them in step with it: the page states them as fact. `since` is the
  * spidder version that added a component or prop; one equal to `site.nextVersion`, while that is ahead of `site.version`,
  * is not on PyPI yet.
  */
@@ -373,7 +373,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
     exportName: "TableDemo",
     since: "0.4.0",
     props: [
-      { name: "columns", type: "list", description: 'A list of dicts: `{"key": "age", "label": "Age"}`, plus any of `"align": "right"` for numbers, `"sortable": False`, `"avatar": True` to show a name with its `Avatar`, and `"badge": {"Active": "green", "Away": "amber"}` to show the value as a `Badge` in that tone (others are grey).' },
+      { name: "columns", type: "list", description: 'A list of dicts: `{"key": "age", "label": "Age"}`, plus any of `"align": "right"` for numbers, `"sortable": False`, `"format": money` for a function that gives the text to show for a value (new in 0.23.1), `"avatar": True` to show a name with its `Avatar`, and `"badge": {"Active": "green", "Away": "amber"}` to show the value as a `Badge` in that tone (others are grey).' },
       { name: "rows", type: "list", description: "A list of dicts, one per row. Each column's `key` picks the value shown." },
       { name: "empty", type: "str", default: '"Nothing here yet"', description: "Shown when there are no rows." },
       { name: "striped", type: "bool", default: "False", description: "Shades every other row." },
@@ -386,6 +386,9 @@ export const componentDocs: Record<string, ComponentDoc> = {
       "It sorts as Python's `sorted` does: numbers as numbers, and rows with equal values keep their order, reversed too. In the demo, Ada and Linus are both 36 and never swap.",
       "Sorting moves the rows' elements; it doesn't rebuild them. The sorted column has `aria-sort`.",
       "A bar marks the row under the pointer.",
+      "`\"format\"` takes a function of yours by name, or a lambda: `{\"key\": \"total\", \"format\": lambda value: f\"${value:,.2f}\"}`. It changes only what is shown: sorting still goes by the value.",
+      "A missing value, `None`, shows as \"–\" and sorts last either way.",
+      "For rows that stay on your server, such as a big pandas DataFrame, use [DataTable](/components/data-table).",
       "Without `cell`, a cell shows `str(value)`, or its `Avatar` or `Badge`. A column only your `cell` lambda fills, such as `{\"key\": \"actions\", \"label\": \"\", \"sortable\": False}`, needs no value in the rows if it isn't sortable.",
       "`TableCell(column, row)` is what the table shows in a cell when `cell` gives `None`: text, an `Avatar` or a `Badge`, as the column says. Put it in your lambda to show the table's own cell beside a button of yours: `div(TableCell(STATUS, row), Button(...))`.",
       "When a row's data changes, what your lambda built is updated in place; it is rebuilt only when the lambda's choice for that cell changes.",
@@ -393,6 +396,40 @@ export const componentDocs: Record<string, ComponentDoc> = {
       "A header with no label, such as the actions column's, is still named for screen readers, by its key.",
       "A Table app ships `Pagination` too, about 2 KB gzipped, whether it sets `page_size` or not.",
       "There is no selection yet. A column mixing numbers and text can't be sorted, as in Python.",
+    ],
+  },
+  "data-table": {
+    id: "data-table",
+    name: "DataTable",
+    alias: "server table, dataframe, pandas, data grid",
+    summary: "A table of rows that stay on your server, however many there are. It asks for one page at a time, and again when someone sorts, searches or turns the page. The preview's 1,240 orders come from a pretend server.",
+    file: "data_table",
+    exportName: "DataTableDemo",
+    since: "0.23.1",
+    wide: true,
+    props: [
+      { name: "url", type: "str", description: "The address of a route made with `table_route`, from `spidder.server`: see [Tables from your server](/docs/server-tables)." },
+      { name: "columns", type: "list", default: "None", description: "Changes how some columns look, as a list of `Table`'s column dicts. Name only those you change, by their `key`: the server says which columns there are, with their labels and types. One it doesn't send comes last, for `cell` to fill." },
+      { name: "label", type: "str", default: '""', description: 'Names the table for screen readers, and its search box: `label="Sales"`.' },
+      { name: "empty", type: "str", default: '"Nothing here yet"', description: "Shown when there are no rows." },
+      { name: "striped", type: "bool", default: "False", description: "Shades every other row." },
+      { name: "cell", type: "Callable[[dict, str], Element]", default: "None", description: "Your own elements in cells, as in [Table](/components/table)." },
+      { name: "search", type: "bool", default: "False", description: "Puts a search box above the rows. It looks in the text columns, for the letters in any case." },
+      { name: "download", type: "bool", default: "False", description: "Puts a Download button there: every row that matches the search, in the order showing, as a CSV file that opens in Excel." },
+      { name: "page_size", type: "int", default: "50", description: "How many rows each page asks for." },
+      { name: "headers", type: "dict", default: "None", description: 'Sent with each request, such as a sign-in token\'s: `headers={"Authorization": f"Bearer {token}"}`.' },
+      className(),
+    ],
+    notes: [
+      "Anyone who can open the address gets the data. Give `table_route` your login check: [a whole app with a login](/docs/server-tables#login).",
+      "Numbers go to the right, a date shows as \"24 Dec 2026\", and a missing value as \"–\". A time shows as your server sent it, with its offset if it has one; it isn't moved to the visitor's time zone.",
+      "The rows stay while the next ones load. An answer that comes late, after a newer one was asked for, is dropped.",
+      "If the rows can't load it says why, with a button to try again. Without sign-in (401) or access (403), it says that instead.",
+      "The search asks a quarter of a second after the last key, not at every one.",
+      "The server says how many rows a download has at most, 100,000 unless you change it. When more match, the button says so before anyone clicks it.",
+      "In a test, `mock_fetch` stands in for the server: see [Testing it](/docs/server-tables#testing).",
+      "A build can't ask your server, so a page with a `DataTable` has no HTML of its own, and no rows end up in it.",
+      "For rows the app already has, [Table](/components/table) is smaller and needs no server.",
     ],
   },
   "virtual-list": {
@@ -1413,6 +1450,7 @@ export const componentsToc = [
     group: "Display",
     items: [
       { id: "table", label: "Table" },
+      { id: "data-table", label: "DataTable" },
       { id: "virtual-list", label: "VirtualList" },
       { id: "pagination", label: "Pagination" },
       { id: "badge", label: "Badge" },

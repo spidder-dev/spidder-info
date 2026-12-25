@@ -182,6 +182,13 @@ export const componentsIntro: Record<"overview" | "usage" | "customise", { title
                   <A href="/docs/dark-mode">Dark mode</A>). The previews start light; the Light/Dark switch above each one
                   shows the other look.
                 </P>
+                <Callout kind="note" title="New in 0.23.1">
+                  <P>
+                    <A href="/components/data-table">DataTable</A> shows rows that stay on your server, a page at a time, and
+                    a column of a <A href="/components/table">Table</A> can have a <C>format</C>. They are in spidder-ui
+                    0.14.0, which spidder 0.23.1 installs: <C>pip install -U spidder</C>.
+                  </P>
+                </Callout>
                 <Callout kind="note" title="New in 0.22.1">
                   <P>
                     Every component has a dark look, and <A href="/components/theme-toggle">ThemeToggle</A> is a button that

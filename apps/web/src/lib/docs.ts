@@ -186,6 +186,11 @@ export const docsToc = [
         label: "Files and uploads",
         description: "Pick or drop files, preview an image before it goes, and send files with progress and a way to cancel.",
       },
+      {
+        id: "server-tables",
+        label: "Tables from your server",
+        description: "Show a pandas DataFrame a page at a time: table_route answers from your server, sorted and searched, and DataTable shows it.",
+      },
     ],
   },
   {
