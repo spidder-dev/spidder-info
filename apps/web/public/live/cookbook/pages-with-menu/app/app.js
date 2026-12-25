@@ -282,11 +282,9 @@ if(!PATH){
 PATH=signal(appPath());
 QUERY=signal(readQuery());
 startHistory();
-addEventListener("popstate",(event)=>{
-leaveEntry();
-ENTRY=event.state?.spidder??newEntry();
+addEventListener("popstate",()=>{
 readLocation();
-restoreScroll(location.hash);
+queueMicrotask(()=>document.documentElement.getBoundingClientRect());
 });
 document.addEventListener("click",followLink);
 }
@@ -320,7 +318,6 @@ PATH.set(appPath());
 const next=readQuery();
 if(!eq(QUERY.get(),next))QUERY.set(next);
 }
-let ENTRY=null;
 let SCROLLS=new Map();
 let ENTRIES_MADE=0;
 const MAX_SCROLLS=50;
@@ -328,19 +325,15 @@ function newEntry(){
 return`${Date.now().toString(36)}.${ENTRIES_MADE++}`;
 }
 function startHistory(){
-if("scrollRestoration"in history)history.scrollRestoration="manual";
 try{
 SCROLLS=new Map(JSON.parse(sessionStorage.getItem("spidder-scroll")??"[]"));
 }catch{
 SCROLLS=new Map();
 }
-ENTRY=history.state?.spidder;
-if(!ENTRY){
-ENTRY=newEntry();
-history.replaceState({...history.state,spidder:ENTRY},"");
-}else if(SCROLLS.has(ENTRY)){
-restoreScroll(location.hash);
-}
+const entry=history.state?.spidder;
+const position=SCROLLS.get(entry);
+if(!entry)history.replaceState({...history.state,spidder:newEntry()},"");
+else if(position&&document.readyState!=="complete")queueMicrotask(()=>scrollTo(...position));
 addEventListener("pagehide",()=>{
 leaveEntry();
 try{
@@ -350,11 +343,13 @@ sessionStorage.setItem("spidder-scroll",JSON.stringify([...SCROLLS]));
 });
 }
 function leaveEntry(){
-SCROLLS.delete(ENTRY);
-SCROLLS.set(ENTRY,[scrollX,scrollY]);
+const entry=history.state?.spidder;
+if(!entry)return;
+SCROLLS.delete(entry);
+SCROLLS.set(entry,[scrollX,scrollY]);
 if(SCROLLS.size>MAX_SCROLLS)SCROLLS.delete(SCROLLS.keys().next().value);
 }
-function restoreScroll(hash,saved=true){
+function showTop(hash){
 queueMicrotask(()=>{
 let target=null;
 try{
@@ -362,9 +357,7 @@ target=hash&&document.getElementById(decodeURIComponent(hash.slice(1)));
 }catch{
 target=null;
 }
-const position=saved&&SCROLLS.get(ENTRY);
-if(position)scrollTo(position[0],position[1]);
-else if(target)target.scrollIntoView();
+if(target)target.scrollIntoView();
 else scrollTo(0,0);
 });
 }
@@ -388,19 +381,18 @@ function goTo(target,replace,scroll=true){
 urlSignals();
 const next=target.pathname+target.search+target.hash;
 if(next===location.pathname+location.search+location.hash){
-if(scroll)restoreScroll(target.hash,false);
+if(scroll)showTop(target.hash);
 return;
 }
 if(replace){
-history.replaceState({...history.state,spidder:ENTRY},"",next);
+history.replaceState(history.state,"",next);
 readLocation();
 return;
 }
 leaveEntry();
-ENTRY=newEntry();
-history.pushState({spidder:ENTRY},"",next);
+history.pushState({spidder:newEntry()},"",next);
 readLocation();
-if(scroll)restoreScroll(target.hash,false);
+if(scroll)showTop(target.hash);
 }
 function router(routes,notFound,failed=null){
 PAGED=true;
@@ -1352,7 +1344,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{effect,attr,mergeClasses,str,pyGet,computed,pyMin,pyMax,when,pyRound,pyUpper,pyJoin,pySlice,pySplit,pyItem,pyMod,pyFind,len,pyAt,uniqueId,modal,focusSoon,pyRange,eq,pyAbs,pySub,each,pyEnumerate,signal,pyFloordiv,pyMul,sorted,and,truthy,pyKey,pyPosition,pick,pyCall,or,tuple,pyStartswith,list,pyDiv,pySum,appUrl,urlPath,urlQuery,pyDestructureAll,router,mount};
+return{effect,attr,mergeClasses,str,pyGet,computed,pyMin,pyMax,when,pyRound,pyUpper,pyJoin,pySlice,pySplit,pyItem,pyMod,pyFind,len,pyAt,uniqueId,modal,focusSoon,pyRange,eq,pyAbs,pySub,each,pyEnumerate,signal,pyFloordiv,pyMul,sorted,and,truthy,pyKey,pyPosition,or,pick,pyCall,tuple,pyStartswith,list,pyDiv,pySum,appUrl,urlPath,urlQuery,pyDestructureAll,router,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -1364,6 +1356,11 @@ const _FLOATING=({"right":"inset-y-3 right-3 h-[calc(100dvh-1.5rem)] w-[calc(100
 const _SLIDE_FROM=({"right":"starting:translate-x-full","left":"starting:-translate-x-full","bottom":"starting:translate-y-full"});
 const _WIDTH=({"sm":"max-w-sm","md":"max-w-md","lg":"max-w-xl"});
 const _STEP="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition duration-150 select-none motion-reduce:transition-none ";
+const TABLE="w-full border-collapse text-left text-sm";
+const TABLE_HEAD="border-b border-zinc-950/[0.06] dark:border-white/10 bg-zinc-50/80 dark:bg-zinc-800/40";
+const TABLE_BODY="divide-y divide-zinc-950/[0.05] dark:divide-white/10";
+const TABLE_ROW="transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 hover:shadow-[inset_3px_0_0_var(--color-accent)] ";
+const TABLE_STRIPE="even:bg-zinc-50/60 dark:even:bg-zinc-800/30";
 function Icon(__props={}){
 const name=__props.name;
 const size=__props.size??(()=>"md");
@@ -1674,108 +1671,99 @@ return null;
 }
 const __el1=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el1,"class",__rt.mergeClasses(("relative overflow-x-auto rounded-2xl "+__rt.str(SURFACE)),className())));
-const __c2=_TableGrid({columns:()=>columns(),rows:()=>(page_size()?__rt.pySlice(shown.get(),start.get(),end.get(),null):shown.get()),sort_by:()=>sort_by.get(),descending:()=>descending.get(),on_sort:sort,cell:cell,striped:()=>striped(),label:()=>label()});
-__el1.appendChild(__c2);
-const __show3=__rt.when(()=>(!__rt.truthy(shown.get())),()=>{
-const __c4=_TableEmpty({text:()=>empty()});
-return __c4;
-},null);
-__el1.appendChild(__show3);
-const __show5=__rt.when(()=>(pages.get()>1),()=>{
-const __c6=_TableFooter({first:()=>(start.get()+1),last:()=>end.get(),total:()=>__rt.str(__rt.len(rows())),page:()=>current.get(),pages:()=>pages.get(),on_page:set_page,label:()=>label()});
+const __el2=document.createElement("table");
+__rt.attr(__el2,"class",TABLE);
+__rt.effect(()=>__rt.attr(__el2,"aria-label",(label()||null)));
+const __el3=document.createElement("thead");
+__rt.attr(__el3,"class",TABLE_HEAD);
+const __el4=document.createElement("tr");
+const __list5=__rt.each(()=>columns(),(column)=>__rt.pyKey(column,"key"),(column)=>{
+const __c6=_TableHeader({column:()=>column.get(),order:()=>(__rt.eq(__rt.pyKey(column.get(),"key"),sort_by.get())?(descending.get()?"descending":"ascending"):""),on_sort:sort});
 return __c6;
+});
+__el4.appendChild(__list5);
+__el3.appendChild(__el4);
+__el2.appendChild(__el3);
+const __el7=document.createElement("tbody");
+__rt.attr(__el7,"class",TABLE_BODY);
+const __list8=__rt.each(()=>(page_size()?__rt.pySlice(shown.get(),start.get(),end.get(),null):shown.get()),null,(row)=>{
+const __el9=document.createElement("tr");
+__rt.effect(()=>__rt.attr(__el9,"class",(TABLE_ROW+(striped()?TABLE_STRIPE:""))));
+const __list10=__rt.each(()=>columns(),(column)=>__rt.pyKey(column,"key"),(column)=>{
+const __c11=_TableData({column:()=>column.get(),row:()=>row.get(),first:()=>__rt.eq(__rt.pyKey(column.get(),"key"),__rt.pyKey(__rt.pyPosition(columns(),0),"key")),cell:cell});
+return __c11;
+});
+__el9.appendChild(__list10);
+return __el9;
+});
+__el7.appendChild(__list8);
+__el2.appendChild(__el7);
+__el1.appendChild(__el2);
+const __show12=__rt.when(()=>(!__rt.truthy(shown.get())),()=>{
+const __c13=_TableEmpty({text:()=>empty()});
+return __c13;
 },null);
-__el1.appendChild(__show5);
+__el1.appendChild(__show12);
+const __show14=__rt.when(()=>(pages.get()>1),()=>{
+const __c15=_TableFooter({first:()=>(start.get()+1),last:()=>end.get(),total:()=>__rt.str(__rt.len(rows())),page:()=>current.get(),pages:()=>pages.get(),on_page:set_page,label:()=>label()});
+return __c15;
+},null);
+__el1.appendChild(__show14);
 return __el1;
 }
-function _TableGrid(__props={}){
-const columns=__props.columns;
-const rows=__props.rows;
-const sort_by=__props.sort_by;
-const descending=__props.descending;
+function _TableHeader(__props={}){
+const column=__props.column;
+const order=__props.order;
 const on_sort=__props.on_sort;
-const cell=__props.cell??null;
-const striped=__props.striped??(()=>false);
-const label=__props.label??(()=>"");
-const children=__props.children??null;
-const __el1=document.createElement("table");
-__el1.className="w-full border-collapse text-left text-sm";
-__rt.effect(()=>__rt.attr(__el1,"aria-label",(label()?label():null)));
-const __el2=document.createElement("thead");
-__el2.className="border-b border-zinc-950/[0.06] dark:border-white/10 bg-zinc-50/80 dark:bg-zinc-800/40";
-const __el3=document.createElement("tr");
-const __list4=__rt.each(()=>columns(),(column)=>__rt.pyKey(column,"key"),(column)=>{
-const __el5=document.createElement("th");
-__rt.effect(()=>__rt.attr(__el5,"class",("px-5 py-3 text-[11px] font-semibold tracking-wider text-zinc-500 dark:text-zinc-400 uppercase "+__rt.str(((__rt.pyGet(column.get(),"align","left")==="right")?"text-right":"text-left")))));
-__el5.setAttribute("scope","col");
-__rt.effect(()=>__rt.attr(__el5,"aria-sort",(__rt.eq(__rt.pyKey(column.get(),"key"),sort_by())?(descending()?"descending":"ascending"):null)));
-const __show6=__rt.when(()=>__rt.truthy(__rt.pyGet(column.get(),"sortable",true)),()=>{
-const __el7=document.createElement("button");
-__rt.effect(()=>__rt.attr(__el7,"class",("group -mx-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 uppercase transition hover:text-zinc-950 dark:hover:text-zinc-50 "+__rt.str(ACCENT_RING)+" "+__rt.str((__rt.eq(__rt.pyKey(column.get(),"key"),sort_by())?"text-zinc-950 dark:text-zinc-50":"")))));
-__el7.setAttribute("type","button");
-__el7.addEventListener("click",()=>on_sort(__rt.pyKey(column.get(),"key")));
+const __el1=document.createElement("th");
+__rt.effect(()=>__rt.attr(__el1,"class",("px-5 py-3 text-[11px] font-semibold tracking-wider text-zinc-500 dark:text-zinc-400 uppercase "+__rt.str(((__rt.pyGet(column(),"align","left")==="right")?"text-right":"text-left")))));
+__el1.setAttribute("scope","col");
+__rt.effect(()=>__rt.attr(__el1,"aria-sort",(order()||null)));
+const __show2=__rt.when(()=>__rt.truthy(__rt.pyGet(column(),"sortable",true)),()=>{
+const __el3=document.createElement("button");
+__rt.effect(()=>__rt.attr(__el3,"class",("group -mx-1.5 inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 uppercase transition hover:text-zinc-950 dark:hover:text-zinc-50 "+__rt.str(ACCENT_RING)+" "+__rt.str((order()?"text-zinc-950 dark:text-zinc-50":"")))));
+__el3.setAttribute("type","button");
+__el3.addEventListener("click",()=>on_sort(__rt.pyKey(column(),"key")));
+const __el4=document.createElement("span");
+const __txt5=document.createTextNode("");
+__rt.effect(()=>{__txt5.data=__rt.str(__rt.pyKey(column(),"label"));});
+__el4.appendChild(__txt5);
+__el3.appendChild(__el4);
+const __el6=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el6,"class",("transition "+__rt.str((order()?"opacity-100":"opacity-0 group-hover:opacity-50")))));
+const __c7=Icon({name:()=>((order()==="ascending")?"chevron-up":"chevron-down"),size:()=>"sm"});
+__el6.appendChild(__c7);
+__el3.appendChild(__el6);
+return __el3;
+},()=>{
 const __el8=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el8,"class",(__rt.truthy(__rt.pyKey(column(),"label"))?"":"sr-only")));
 const __txt9=document.createTextNode("");
-__rt.effect(()=>{__txt9.data=__rt.str(__rt.pyKey(column.get(),"label"));});
+__rt.effect(()=>{__txt9.data=__rt.str(__rt.or(__rt.pyKey(column(),"label"),()=>__rt.pyKey(column(),"key")));});
 __el8.appendChild(__txt9);
-__el7.appendChild(__el8);
-const __el10=document.createElement("span");
-__rt.effect(()=>__rt.attr(__el10,"class",("transition "+__rt.str((__rt.eq(__rt.pyKey(column.get(),"key"),sort_by())?"opacity-100":"opacity-0 group-hover:opacity-50")))));
-const __c11=Icon({name:()=>((__rt.eq(__rt.pyKey(column.get(),"key"),sort_by())&&(!descending()))?"chevron-up":"chevron-down"),size:()=>"sm"});
-__el10.appendChild(__c11);
-__el7.appendChild(__el10);
-return __el7;
+return __el8;
+});
+__el1.appendChild(__show2);
+return __el1;
+}
+function _TableData(__props={}){
+const column=__props.column;
+const row=__props.row;
+const first=__props.first;
+const cell=__props.cell;
+const __el1=document.createElement("td");
+__rt.effect(()=>__rt.attr(__el1,"class",("px-5 py-3.5 whitespace-nowrap "+__rt.str(((__rt.pyGet(column(),"align","left")==="right")?"text-right text-zinc-700 dark:text-zinc-300 tabular-nums":(first()?"font-medium text-zinc-950 dark:text-zinc-50":"text-zinc-600 dark:text-zinc-400"))))));
+const __show2=__rt.when(()=>__rt.truthy(cell),()=>{
+const __pick3=__rt.pick(cell,[{get:()=>row()},{get:()=>__rt.pyKey(column(),"key")}],()=>{
+const __c4=TableCell({column:()=>column(),row:()=>row()});
+return __c4;
+});
+return __pick3;
 },()=>{
-const __show12=__rt.when(()=>__rt.truthy(__rt.pyKey(column.get(),"label")),()=>{
-const __el13=document.createElement("span");
-const __txt14=document.createTextNode("");
-__rt.effect(()=>{__txt14.data=__rt.str(__rt.pyKey(column.get(),"label"));});
-__el13.appendChild(__txt14);
-return __el13;
-},()=>{
-const __el15=document.createElement("span");
-__el15.className="sr-only";
-const __txt16=document.createTextNode("");
-__rt.effect(()=>{__txt16.data=__rt.str(__rt.pyKey(column.get(),"key"));});
-__el15.appendChild(__txt16);
-return __el15;
+const __c5=TableCell({column:()=>column(),row:()=>row()});
+return __c5;
 });
-return __show12;
-});
-__el5.appendChild(__show6);
-return __el5;
-});
-__el3.appendChild(__list4);
-__el2.appendChild(__el3);
-__el1.appendChild(__el2);
-const __el17=document.createElement("tbody");
-__el17.className="divide-y divide-zinc-950/[0.05] dark:divide-white/10";
-const __list18=__rt.each(()=>rows(),null,(row)=>{
-const __el19=document.createElement("tr");
-__rt.effect(()=>__rt.attr(__el19,"class",("transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 hover:shadow-[inset_3px_0_0_var(--color-accent)] "+__rt.str((striped()?"even:bg-zinc-50/60 dark:even:bg-zinc-800/30":"")))));
-const __list20=__rt.each(()=>columns(),(column)=>__rt.pyKey(column,"key"),(column)=>{
-const __el21=document.createElement("td");
-__rt.effect(()=>__rt.attr(__el21,"class",("px-5 py-3.5 whitespace-nowrap "+__rt.str(((__rt.pyGet(column.get(),"align","left")==="right")?"text-right text-zinc-700 dark:text-zinc-300 tabular-nums":(__rt.eq(__rt.pyKey(column.get(),"key"),__rt.pyKey(__rt.pyPosition(columns(),0),"key"))?"font-medium text-zinc-950 dark:text-zinc-50":"text-zinc-600 dark:text-zinc-400"))))));
-const __show22=__rt.when(()=>__rt.truthy(cell),()=>{
-const __pick23=__rt.pick(cell,[{get:()=>row.get()},{get:()=>__rt.pyKey(column.get(),"key")}],()=>{
-const __c24=TableCell({column:()=>column.get(),row:()=>row.get()});
-return __c24;
-});
-return __pick23;
-},()=>{
-const __c25=TableCell({column:()=>column.get(),row:()=>row.get()});
-return __c25;
-});
-__el21.appendChild(__show22);
-return __el21;
-});
-__el19.appendChild(__list20);
-return __el19;
-});
-__el17.appendChild(__list18);
-__el1.appendChild(__el17);
-const __slot26=children?children():document.createDocumentFragment();
-__el1.appendChild(__slot26);
+__el1.appendChild(__show2);
 return __el1;
 }
 function _TableEmpty(__props={}){
@@ -1851,7 +1839,7 @@ return __show4;
 });
 return __show1;
 }
-return{ACCENT_RING,SURFACE,ICONS,AVATAR_TONES,_PANEL,_FLOATING,_SLIDE_FROM,_WIDTH,_STEP,Icon,Progress,Badge,Avatar,Drawer,Pagination,Table,_TableGrid,_TableEmpty,_TableFooter,TableCell};
+return{ACCENT_RING,SURFACE,ICONS,AVATAR_TONES,_PANEL,_FLOATING,_SLIDE_FROM,_WIDTH,_STEP,TABLE,TABLE_HEAD,TABLE_BODY,TABLE_ROW,TABLE_STRIPE,Icon,Progress,Badge,Avatar,Drawer,Pagination,Table,_TableHeader,_TableData,_TableEmpty,_TableFooter,TableCell};
 })();
 const __m_app=(()=>{
 const Avatar=__m_spidder_ui.Avatar;
