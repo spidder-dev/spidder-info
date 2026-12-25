@@ -421,6 +421,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
       { name: "download", type: "bool", default: "False", description: "Puts a Download button there: every row that matches the search, in the order showing, as a CSV file that opens in Excel." },
       { name: "page_size", type: "int", default: "50", description: "How many rows each page asks for." },
       { name: "headers", type: "dict", default: "None", description: 'Sent with each request, such as a sign-in token\'s: `headers={"Authorization": f"Bearer {token}"}`.' },
+      { name: "link", type: "bool | str", default: "False", description: "Keeps the sorting, the search, the filters and the page in the page's link, so a refresh, the Back button and a copied link return to them. A name, `link=\"orders\"`, goes in front of the table's words, for two tables on one page. See [The view in the link](/docs/server-tables#link). New in 0.23.5." },
       className(),
     ],
     notes: [
