@@ -182,6 +182,14 @@ export const componentsIntro: Record<"overview" | "usage" | "customise", { title
                   <A href="/docs/dark-mode">Dark mode</A>). The previews start light; the Light/Dark switch above each one
                   shows the other look.
                 </P>
+                <Callout kind="note" title="New in 0.23.3">
+                  <P>
+                    A column of a <A href="/components/data-table">DataTable</A> can draw a{" "}
+                    <A href="/docs/server-tables#charts">small chart</A> in each row, and{" "}
+                    <A href="/components/chart-cell">ChartCell</A> draws one in a <C>Table</C>. They are in spidder-ui 0.15.1,
+                    which spidder 0.23.3 installs: <C>pip install -U spidder</C>.
+                  </P>
+                </Callout>
                 <Callout kind="note" title="New in 0.23.2">
                   <P>
                     <A href="/components/data-table">DataTable</A> has <A href="/docs/server-tables#filters">filters</A>, and
