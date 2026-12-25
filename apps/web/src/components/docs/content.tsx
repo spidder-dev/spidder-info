@@ -3175,8 +3175,9 @@ def test_says_when_you_are_signed_out():
     assert "You need to sign in" in screen.find(role="alert").text`}
                 />
                 <P>
-                  <C>mock_fetch</C> matches the address without what follows its <C>?</C>, so one mock answers for every
-                  page and sort. The <A href="/docs/testing#server">testing docs</A> have the rest.
+                  A mock for <C>/api/sales</C> answers whatever comes after the <C>?</C>, so one does for every page and
+                  sort. With a query, <C>/api/sales?size=50&amp;page=2</C>, it answers only for that. The{" "}
+                  <A href="/docs/testing#server">testing docs</A> have the rest.
                 </P>
 
                 <H3 id="prerendered">In a pre-rendered page</H3>
