@@ -439,7 +439,7 @@ const init=requestInit({method,body},options,controller.signal);
 const address=untrack(url);
 const attempt=()=>(transport?transport(address,init,progress):fetch(address,init));
 (options&&options.retrying?options.retrying(attempt,options,init.signal):attempt())
-.then(readResponse)
+.then((options&&options.reading)||readResponse)
 .then((value)=>{
 if(!alive()||request!==latest)return;
 controller=null;

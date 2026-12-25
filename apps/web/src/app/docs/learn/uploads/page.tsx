@@ -381,9 +381,8 @@ def photos():
         </P>
         <CodeBlock
           lang="python"
-          code={`button("Cancel", disabled=not uploading, on_click=upload.cancel)            # on an element
-Button("Cancel", disabled=not uploading, on_click=lambda: upload.cancel())  # on a component's callback prop
-on_click=lambda: (upload.cancel(), set_files([]))                             # and do something else too`}
+          code={`Button("Cancel", disabled=not uploading, on_click=upload.cancel)
+on_click=lambda: (upload.cancel(), set_files([]))   # and do something else too`}
         />
         <Table
           head={["After cancel()", "Is"]}
@@ -445,8 +444,7 @@ on_click=lambda: (upload.cancel(), set_files([]))                             # 
             reads &quot;2 MB&quot;.
           </li>
           <li>
-            <C>Button</C>&apos;s <C>on_click</C> is a component&apos;s callback prop, so Cancel is written{" "}
-            <C>lambda: upload.cancel()</C>. See the mistakes below.
+            Cancel is <C>on_click=upload.cancel</C>, on spidder.ui&apos;s <C>Button</C> as on a plain <C>button</C>.
           </li>
         </List>
         <P>
@@ -460,7 +458,7 @@ on_click=lambda: (upload.cancel(), set_files([]))                             # 
           <ErrorTerminal
             errors={[
               { id: "file_value", label: "value= on a file input", file: "file_value.py", output: fileValue },
-              { id: "cancel_prop", label: "upload.cancel on a component", file: "cancel_prop.py", output: cancelProp },
+              { id: "cancel_prop", label: "Calling cancel, not passing it", file: "cancel_prop.py", output: cancelProp },
               { id: "fetch_progress", label: "Progress from fetch", file: "fetch_progress.py", output: fetchProgress },
             ]}
           />
@@ -471,9 +469,8 @@ on_click=lambda: (upload.cancel(), set_files([]))                             # 
             state.
           </li>
           <li>
-            <Strong>Passing <C>upload.cancel</C> to a component.</Strong> An element&apos;s <C>on_click</C> takes it as it
-            is. A component&apos;s callback prop, such as <C>Button</C>&apos;s, takes a lambda:{" "}
-            <C>on_click=lambda: upload.cancel()</C>.
+            <Strong>Calling <C>upload.cancel</C> instead of passing it.</Strong> With the brackets it runs while the page
+            is built, not on the click. Leave them out: <C>on_click=upload.cancel</C>.
           </li>
           <li>
             <Strong>Asking <C>fetch</C> for progress.</Strong> Progress is for bodies going up, so only <C>post</C>,{" "}

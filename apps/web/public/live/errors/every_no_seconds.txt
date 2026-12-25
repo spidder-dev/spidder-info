@@ -1,4 +1,4 @@
-error: `every()` takes a lambda with no parameters, after the number of seconds, e.g. `every(1, lambda: set_ready(True))`
+error: `every()` takes a lambda with no parameters, or a function of the component's that needs none, after the number of seconds, e.g. `every(1, lambda: set_ready(True))` or `every(1, tick)`
   --> every_no_seconds.py:7:5
   |
 7 |     every(lambda: set_seconds(seconds + 1))

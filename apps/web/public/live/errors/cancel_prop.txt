@@ -1,5 +1,5 @@
 error: callback prop `on_click` takes the function to run: a `def` of the component's, `on_click=save`; a lambda, `on_click=lambda: set_count(count + 1)`; a state setter, `on_click=set_count`; or a callback prop of this component's
   --> cancel_prop.py:8:76
   |
-8 |     return div(children=[Button("Cancel", disabled=not uploading, on_click=upload.cancel)])
+8 |     return div(children=[Button("Cancel", disabled=not uploading, on_click=upload.cancel())])
   |                                                                            ^

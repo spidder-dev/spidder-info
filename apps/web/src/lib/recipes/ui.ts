@@ -83,10 +83,10 @@ return div(
     ],
     pitfalls: [
       {
-        title: "Handing after() the callback itself",
-        text: "`after` takes a lambda with no parameters, so the compiler knows exactly what runs when the time is up. A callback prop given as it is gets refused; wrap it.",
+        title: "Calling the callback instead of handing it over",
+        text: "`on_done()` runs the callback while the bar is being built, not five seconds later, so it is refused. Give `after` the callback itself, or a lambda that calls it.",
         mistake: "after_callback",
-        fix: `after(UNDO_SECONDS, lambda: on_done())`,
+        fix: `after(UNDO_SECONDS, on_done)`,
       },
       {
         title: "Starting the timer in the handler",
@@ -386,10 +386,10 @@ every(1, lambda: tick())
     ],
     pitfalls: [
       {
-        title: "Handing every() a def by name",
-        text: "`every` and `after` take a lambda with no parameters, even when the work is in a `def` of the component's. Wrap the call.",
+        title: "Calling tick instead of handing it over",
+        text: "`tick()` runs the function once, while the component is being built, so it is refused. Give `every` the function's name, and it calls it each second.",
         mistake: "every_def",
-        fix: `every(1, lambda: tick())`,
+        fix: `every(1, tick)`,
       },
       {
         title: "Keeping the clock in the top component",
@@ -477,10 +477,10 @@ def tick():
     ],
     pitfalls: [
       {
-        title: "Handing every() the reload function",
-        text: "`reload` looks like exactly what `every` wants, but `every` takes a lambda with no parameters. Wrap it, or, as here, have the lambda call a function of yours that decides.",
+        title: "Calling reload instead of handing it over",
+        text: "`reload()` fetches once, while the component is being built, so it is refused. Give `every` the function itself, or, as here, one of yours that decides whether to fetch.",
         mistake: "every_reload",
-        fix: `every(1, lambda: tick())`,
+        fix: `every(30, reload)`,
       },
       {
         title: "Starting and stopping the timer with an if",

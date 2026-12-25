@@ -180,6 +180,12 @@ const milestones: { phase: string; title: string; body: string; status: Status }
     status: "done",
   },
   {
+    phase: "0.23",
+    title: "Tables from your server",
+    body: "A pandas DataFrame, or a list of dicts, shown in the browser while its rows stay on your server. spidder.server answers a page at a time, sorted, searched and filtered, with only the columns you list, and table_route adds it to a FastAPI app in one line, with your login check. download() saves a file from the server with a sign-in token. Timers take a function by name, and an optional callback can be tested in a handler. Released as 0.23.0; 0.23.1 builds in spidder-ui 0.14.0, with DataTable, the table that asks for the pages.",
+    status: "done",
+  },
+  {
     phase: "Later",
     title: "A WebAssembly backend",
     body: "WASM changes only the final compile stage. It ships when real apps need faster computation between updates.",

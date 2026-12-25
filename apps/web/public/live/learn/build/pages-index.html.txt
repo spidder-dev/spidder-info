@@ -40,11 +40,15 @@
   <body>
     <div id="app" data-prerendered="/live/learn/pages"><div class="min-h-screen bg-zinc-950 p-5 text-zinc-100"><nav class="mb-6 flex gap-4 border-b border-white/10 pb-3 text-sm"><a class="font-semibold text-white" href="/live/learn/pages/">Home</a><a class="text-zinc-400" href="/live/learn/pages/people">People</a><a class="text-zinc-400" href="/live/learn/pages/search">Search</a><a class="ml-auto text-zinc-500" href="https://github.com/spidder-dev/spidder" target="_blank">spidder on GitHub</a></nav><div><h1 class="text-2xl font-semibold">The team</h1><p class="mt-2 text-zinc-400">Twelve people, one page each. Every link here changes the page without reloading it.</p><a class="mt-4 inline-block text-red-400 underline" href="/live/learn/pages/people">See everyone</a></div><!----></div></div>
     <script>
-      // Made for /live/learn/pages: shown for another path, it is not that page.
+      // Made for /live/learn/pages: shown for another path, it is not that page, nor
+      // named as it is. The project's title until a page_title() names it.
       (() => {
         const app = document.getElementById("app");
         const here = decodeURIComponent(location.pathname).replace(/\/+$/, "") || "/";
-        if (here !== app.dataset.prerendered) app.replaceChildren();
+        if (here === app.dataset.prerendered) return;
+        app.replaceChildren();
+        const own = document.querySelector('meta[name="spidder-title"]');
+        if (own) document.title = own.content;
       })();
     </script>
     <script type="module">

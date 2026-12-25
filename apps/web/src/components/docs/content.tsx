@@ -2390,6 +2390,10 @@ Toolbar(on_pick=lambda c: set_color(c))      # the parent owns the state`}
                     State read inside a callback is read when it is called, so it always sees the current value.
                   </li>
                   <li>
+                    <C>= None</C> makes a callback optional. Test it before you call it: <C>if on_open:</C> in a handler
+                    (new in 0.23.0), or <C>... if on_open else None</C> in the view.
+                  </li>
+                  <li>
                     A callback passed straight to an element&apos;s handler receives what that event gives: nothing for{" "}
                     <C>button(on_click=on_delete)</C>, the text for <C>input(on_input=on_text)</C>. That is how{" "}
                     <C>spidder.ui</C>&apos;s <C>TextField</C> passes typing up to you.
@@ -2493,7 +2497,8 @@ def Game():
                 <P>
                   A component&apos;s <Strong>lifetime</Strong> runs from when it appears on the page to when it leaves: hidden
                   by a conditional, its list row removed, or the app unmounted. Four functions run code over that span. Each
-                  is a statement in the component&apos;s body, and takes a lambda with no parameters:
+                  is a statement in the component&apos;s body, and takes a lambda with no parameters, or the name of a function that
+                  needs none:
                 </P>
                 <CodeBlock
                   lang="python"
@@ -2526,6 +2531,10 @@ def Clock():
                   </li>
                   <li>
                     The lambda&apos;s body is like a handler&apos;s: a call, a tuple of calls, or a call in a conditional.
+                  </li>
+                  <li>
+                    <Strong>By name.</Strong> A <C>def</C> of the component&apos;s, a <C>reload</C> or a callback prop goes
+                    in as it is, <C>every(1, tick)</C>, with no brackets. New in 0.23.0; before, it needed a lambda.
                   </li>
                 </List>
                 <Callout kind="note" title="Timing">
@@ -2855,15 +2864,15 @@ p(f"{len(text.splitlines())} lines") if text else p(error or "Pick a CSV")`}
                 <H3 id="cancel">Cancelling</H3>
                 <P>
                   The function <C>post</C>, <C>put</C>, <C>patch</C> or <C>delete</C> gives has a <C>cancel</C> method:{" "}
-                  <C>upload.cancel()</C> in a lambda, or <C>on_click=upload.cancel</C> on an element. It stops that
+                  <C>on_click=upload.cancel</C>, or <C>upload.cancel()</C> in a handler. It stops that
                   function&apos;s request if one is out: <C>uploading</C> goes back to <C>False</C> and <C>progress</C> to 0,
                   <C>error</C> stays <C>None</C>, <C>then=</C> doesn&apos;t run, and a late answer is ignored. With nothing
                   out it does nothing.
                 </P>
                 <P>
-                  A component&apos;s callback prop takes a lambda, not the method itself:{" "}
-                  <C>Button(&quot;Cancel&quot;, on_click=lambda: upload.cancel())</C>. Leaving the page cancels a request
-                  too, as before.
+                  A component&apos;s callback prop takes it too, from 0.23.0:{" "}
+                  <C>Button(&quot;Cancel&quot;, on_click=upload.cancel)</C>. Leaving the page cancels a request too, as
+                  before.
                 </P>
 
                 <H3 id="pickers">The file pickers</H3>
@@ -3059,7 +3068,7 @@ def Sales(points: list):
                     [<C key="a">@js(module, name=...)</C>, <>Declares a JavaScript export. <C key="b">module</C> is a file beside the Python file (<C key="c">./chart.js</C>) or a URL; <C key="d">name</C> is its name in JavaScript when it differs, or <C key="e">&quot;default&quot;</C>. The body stays <C key="f">...</C>: the compiler checks calls against the parameters and writes an <C key="g">import</C>.</>],
                     ["Calling it", <>Anywhere a helper goes: a view (<C key="a">p(format_date(ts))</C>), a handler, <C key="b">on_mount</C>, or a helper&apos;s own line. A default written in Python is passed along, and <C key="c">-&gt; str</C> says what comes back.</>],
                     [<C key="a">use=lambda el: ...</C>, <>Gives the element to JavaScript once it is on the page, and again when what it reads changes. A function it returns is called before the next run and when the element leaves, so a chart or a map takes itself down.</>],
-                    ["Setting state from JavaScript", <>Pass it a setter, <C key="a">locate(set_place)</C>, and it can call it whenever its answer is ready.</>],
+                    ["Setting state from JavaScript", <>Pass it a setter, <C key="a">locate(set_place)</C>, and it can call it whenever its answer is ready. From 0.23.0, a parameter hinted <C key="b">Callable</C> also takes a handler: a lambda, <C key="c">watch_clicks(el, lambda n: set_clicks(clicks + n))</C>, or a <C key="d">def</C> of the component&apos;s by name.</>],
                     ["The files", <>A local file is served by <C key="a">spidder dev</C> and copied by <C key="b">spidder build</C>, with the app&apos;s own files it imports. A bare package name (<C key="c">&quot;chart.js&quot;</C>) needs a bundler, so it is an error that suggests a CDN URL.</>],
                   ]}
                 />

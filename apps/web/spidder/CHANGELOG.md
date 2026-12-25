@@ -4,7 +4,95 @@ What changed in each release of spidder on
 [PyPI](https://pypi.org/project/spidder/). Install or upgrade with
 `pip install -U spidder`.
 
-## Unreleased
+## 0.23.1
+
+`DataTable` in `spidder.ui`: the table that shows what 0.23.0's
+`table_route` answers. spidder now needs spidder-ui 0.14.0, so
+`pip install -U spidder` brings it. No app code needs to change. One thing
+looks different: a missing value in a `Table` is "–", where it said "None".
+
+### Changed
+
+- **The built-in `spidder.ui` is spidder-ui 0.14.0**, and spidder needs
+  `spidder-ui>=0.14.0`. `DataTable("/api/sales", label="Sales")` shows what
+  `table_route` answers: a page at a time, sorted by clicking a header, with
+  a search box (`search=True`) and a Download button (`download=True`). A
+  `Table` column can have a `format`, and a missing value shows as "–".
+
+## 0.23.0
+
+Tables of data that stays on your server. `spidder.server` answers a table's
+requests from a pandas DataFrame, a page at a time, and `download()` saves a
+file from the server with a sign-in token. Handlers and callbacks also work
+in more places. No app code needs to change: `pip install -U spidder`.
+
+### Added
+
+- **A dict can hold a function, and you can call it from there** (#299).
+  `COLUMNS = [{"key": "total", "format": money}]`, then
+  `column["format"](row["total"])`, where `money` is a helper of yours or
+  one you import, or a lambda, `lambda value: f"{value}%"`. A lambda a
+  component makes can read its state, and what it shows follows. Before,
+  both were compile errors. Apps that don't use it ship nothing for it.
+- **`spidder.server`, with `table_page`** (#301): one page of a pandas
+  DataFrame or a list of dicts, sorted, searched and filtered as the address
+  asks, to answer a table's request with. It sends only the columns you
+  list. It runs on your server, with any web framework:
+
+      @app.get("/api/sales")
+      def sales(request: Request):
+          return table_page(df, request.query_params, columns=["order", "total"])
+
+- **`table_route`, the same in one line for FastAPI** (#305). It checks the
+  columns as the app starts, answers a request it can't serve with a 422
+  that says why, and takes your login check:
+
+      table_route(app, "/api/sales", df, columns=["order", "total"], dependencies=[Depends(signed_in)])
+
+- **A table's rows as a CSV file** (#308): `?format=csv` on a
+  `table_route`, or `table_csv` in a route of your own. It has every row
+  that matches the search and filters, in the order asked, up to 100,000.
+  It opens in Excel with accents right, and text someone typed can't run as
+  a formula.
+- **`download()` saves a file from the server** (#317), with the headers a
+  link can't send, such as a sign-in token's:
+
+      save, saving, error = download("/api/sales.csv", headers={"Authorization": f"Bearer {token}"})
+      button("Download", on_click=save, disabled=saving)
+
+  It works as `post` does. An error saves nothing and says why. The file is
+  called what the server says, or the end of the URL, or `name=`. An app
+  that doesn't use it doesn't ship it, and an app's own `download()` stays
+  its own.
+- **`every`, `after`, `on_mount` and `on_cleanup` take a function by name**
+  (#189): `every(1, tick)`, as well as `every(1, lambda: tick())`.
+- **An optional callback prop can be tested in a handler** (#205):
+  `if on_open:` or `if on_open is None:`, before calling it. The view takes
+  `on_open is None` too.
+- **A JavaScript function can call a handler of yours** (#203), where its
+  parameter is annotated `Callable`: a lambda,
+  `watch_clicks(el, lambda n: set_clicks(clicks + n))`, or a `def` by name.
+  Before, it could only be given a setter.
+- **A component's callback prop takes `upload.cancel`** (#192), as an
+  element's event does: `Button("Cancel", on_click=upload.cancel)`.
+
+### Changed
+
+- **`after()`, `every()`, `on_mount()` and `on_cleanup()` in a `def` handler,
+  or under an `if`, say where they go** (#188), and how to start a timer
+  after a click.
+- **`location()` outside a component's body says where it goes** (#185).
+- **Importing `spidder.server` in a component's file is an error** (#303)
+  that says where it belongs: it runs on your server, and a component gets
+  the data with `fetch()`. `spidder lsp` leaves your server's own files
+  alone.
+
+## 0.22.2
+
+spidder.ui's dark look, and `ThemeToggle()`. spidder now needs spidder-ui
+0.13.0, so `pip install -U spidder` brings it, where before it kept an
+installed 0.12. No app code needs to change, and light pages look as
+before.
 
 ### Changed
 

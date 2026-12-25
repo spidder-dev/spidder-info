@@ -42,11 +42,15 @@
   <body>
     <div id="app" data-prerendered="/live/learn/pages_url"><div class="min-h-screen bg-zinc-950 p-5 text-zinc-100"><nav class="mb-6 flex gap-4 border-b border-white/10 pb-3 text-sm"><a class="text-red-400 underline" href="/live/learn/pages_url/">Tags</a><a class="text-red-400 underline" href="/live/learn/pages_url/search">Search</a></nav><div><h1 class="text-2xl font-semibold">Tags</h1><p class="mt-2 text-zinc-400">Each link's address holds its tag, encoded with quote().</p><ul class="mt-4 flex flex-col gap-1 text-sm"><li class="flex justify-between gap-4"><a class="text-red-400 underline" href="/live/learn/pages_url/tags/C%2B%2B">C++</a><span class="font-mono text-xs text-zinc-500">/tags/C%2B%2B</span></li><li class="flex justify-between gap-4"><a class="text-red-400 underline" href="/live/learn/pages_url/tags/R%26D">R&amp;D</a><span class="font-mono text-xs text-zinc-500">/tags/R%26D</span></li><li class="flex justify-between gap-4"><a class="text-red-400 underline" href="/live/learn/pages_url/tags/UI%2FUX">UI/UX</a><span class="font-mono text-xs text-zinc-500">/tags/UI%2FUX</span></li><li class="flex justify-between gap-4"><a class="text-red-400 underline" href="/live/learn/pages_url/tags/Q%26A%20%231">Q&amp;A #1</a><span class="font-mono text-xs text-zinc-500">/tags/Q%26A%20%231</span></li><li class="flex justify-between gap-4"><a class="text-red-400 underline" href="/live/learn/pages_url/tags/50%25%20off">50% off</a><span class="font-mono text-xs text-zinc-500">/tags/50%25%20off</span></li><li class="flex justify-between gap-4"><a class="text-red-400 underline" href="/live/learn/pages_url/tags/Zo%C3%AB">Zoë</a><span class="font-mono text-xs text-zinc-500">/tags/Zo%C3%AB</span></li><!----></ul><p class="mt-5 text-sm text-zinc-400">Not encoded, a / splits the tag in two:</p><a class="text-sm text-red-400 underline" href="/live/learn/pages_url/tags/UI/UX">UI/UX, as typed</a></div><!----></div></div>
     <script>
-      // Made for /live/learn/pages_url: shown for another path, it is not that page.
+      // Made for /live/learn/pages_url: shown for another path, it is not that page, nor
+      // named as it is. The project's title until a page_title() names it.
       (() => {
         const app = document.getElementById("app");
         const here = decodeURIComponent(location.pathname).replace(/\/+$/, "") || "/";
-        if (here !== app.dataset.prerendered) app.replaceChildren();
+        if (here === app.dataset.prerendered) return;
+        app.replaceChildren();
+        const own = document.querySelector('meta[name="spidder-title"]');
+        if (own) document.title = own.content;
       })();
     </script>
     <script type="module">
