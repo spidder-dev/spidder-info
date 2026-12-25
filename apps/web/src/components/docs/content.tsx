@@ -3112,6 +3112,77 @@ def App():
                   <C>columns=</C> to be added up, so a total can&apos;t give away one you keep private.
                 </P>
 
+                <H3 id="charts">Small charts</H3>
+                <P>
+                  Give a column a <C>chart</C>, and each row draws its own, beside the numbers it explains. New in 0.23.3.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+DataTable(
+    "/api/customers",
+    label="Customers",
+    columns=[
+        {
+            "key": "sales",
+            "chart": "line",
+            "points": MONTHS,
+            "format": lambda value: f"\${value:,.0f}",
+        },
+        {"key": "share", "chart": "progress", "label": "Share of sales"},
+    ],
+)`}
+                />
+                <List>
+                  <li>
+                    <Strong>
+                      <C>&quot;line&quot;</C>
+                    </Strong>{" "}
+                    and{" "}
+                    <Strong>
+                      <C>&quot;bars&quot;</C>
+                    </Strong>{" "}
+                    draw a list of numbers that the row holds, from zero. Bars below zero are red.
+                  </li>
+                  <li>
+                    <Strong>
+                      <C>&quot;progress&quot;</C>
+                    </Strong>{" "}
+                    draws one number out of 100, or out of the column&apos;s <C>max</C>.
+                  </li>
+                </List>
+                <P>
+                  Hovering or tapping a line or bars shows the value there, named by <C>points</C> and written by{" "}
+                  <C>format</C>. On the server, make the lists before the route reads them. This gives each customer twelve
+                  numbers, one for each month:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="server.py"
+                  code={`# A column for each month, so a month without sales is a gap in the line.
+months = (
+    df.groupby(["customer", df["date"].dt.month])["total"].sum()
+    .unstack()
+    .reindex(columns=range(1, 13))
+)
+customers = months.apply(list, axis=1).reset_index(name="sales")
+customers["share"] = (months.sum(axis=1) / df["total"].sum() * 100).to_numpy()
+
+table_route(
+    app,
+    "/api/customers",
+    customers,
+    columns=["customer", "sales", "share"],
+)`}
+                />
+                <P>
+                  Each list goes with its row, so keep it to what a small chart can show: twelve months, not every reading.
+                  A column of lists can&apos;t be sorted or filtered, so put a number beside it to sort by. For a{" "}
+                  <C>Table</C>, whose rows are in the app, <A href="/components/chart-cell">ChartCell</A> draws the same.
+                </P>
+
                 <H3 id="values">Dates, times and missing values</H3>
                 <List>
                   <li>
@@ -4634,7 +4705,8 @@ Card(
                     [<C key="a">Menu</C>, "label, items, on_select, align, variant, icon", "A list of actions, driven by the arrow keys, Home, End, Enter and Escape"],
                     [<C key="a">ThemeToggle</C>, "className", <>Turns the page dark and light again, and keeps the visitor&apos;s choice: see <A key="b" href="/docs/dark-mode">Dark mode</A>. New in 0.22.1</>],
                     [<C key="a">Table</C>, "columns, rows, empty, striped, cell", <>Click a header to sort, reverse, then restore. Stable, as Python sorts. Avatar and badge columns. <C key="b">cell</C> puts your own elements in cells; see <A key="c" href="/docs/builders">Props that build elements</A></>],
-                    [<C key="a">DataTable</C>, "url, columns, label, search, download, page_size, headers", <>Rows that stay on your server, a page at a time, with filters and totals: see <A key="b" href="/docs/server-tables">Tables from your server</A></>],
+                    [<C key="a">DataTable</C>, "url, columns, label, search, download, page_size, headers", <>Rows that stay on your server, a page at a time, with filters, totals and small charts: see <A key="b" href="/docs/server-tables">Tables from your server</A></>],
+                    [<C key="a">ChartCell</C>, "column, row", <>A line, bars or progress in a table&apos;s cell, by the column&apos;s <C key="b">chart</C>. New in 0.23.3</>],
                     [<C key="a">Alert</C>, "title, children, tone", <><C key="b">tone</C>: info, success, warning, error</>],
                     [<C key="a">Spinner</C>, "label, size, variant", <>A ring, or bouncing dots with <C key="b">variant=&quot;dots&quot;</C>; screen readers announce the label</>],
                     [<C key="a">Progress</C>, "value, label, tone", "A bar from 0 to 100, with the percentage"],
