@@ -3219,6 +3219,76 @@ table_route(
                   <C>link</C> off where they should stay private.
                 </P>
 
+                <H3 id="pick">Picking rows</H3>
+                <P>
+                  <C>pick</C> puts a box to tick in each row, and <C>actions</C> the buttons for the picked rows, each with
+                  the address it calls. New in 0.23.6.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`DataTable("/api/sales", label="Sales", pick="order", actions={
+    "Mark as paid": "/api/sales/paid",
+    "Delete": {"url": "/api/sales/delete", "confirm": "Delete these orders?"},
+})`}
+                />
+                <P>
+                  <C>pick</C> is the column that tells the rows apart, such as an order&apos;s number. One click sends its
+                  values for every picked row, as a list, to a route of yours:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="server.py"
+                  code={`# A function, so that the table gets the rows as they are now.
+table_route(app, "/api/sales", lambda: df, columns=["order", "status", "total"])
+
+
+@app.post("/api/sales/paid", dependencies=[Depends(signed_in)])
+def paid(picked: list[int]):
+    df.loc[df["order"].isin(picked), "status"] = "Paid"`}
+                />
+                <Callout kind="warning" title="The route decides who may do it">
+                  <P>
+                    The boxes and buttons are only in the browser. Give the route your login check, and check there that this
+                    person may change these rows, as you would for any other.
+                  </P>
+                </Callout>
+                <P>
+                  After an action the table loads its rows again, with none picked, and says &quot;Mark as paid: done for 2
+                  rows&quot;. In these cases it does something else:
+                </P>
+                <List>
+                  <li>
+                    <Strong>Your route returns a text</Strong>, such as{" "}
+                    <C>return &quot;2 sent, 1 has no email&quot;</C>: the table shows that instead.
+                  </li>
+                  <li>
+                    <Strong>Your route refuses</Strong>, with{" "}
+                    <C>raise HTTPException(409, &quot;S-3 is already paid&quot;)</C>: the table shows why, and the rows stay
+                    picked.
+                  </li>
+                  <li>
+                    <Strong>
+                      The action has a <C>confirm</C>
+                    </Strong>
+                    : it asks that first, with Cancel ready to press.
+                  </li>
+                </List>
+                <P>
+                  Rows stay picked on the other pages and through a search or a filter, and the table says how many
+                  aren&apos;t on this page. The box in the header picks the whole page. Then &quot;Pick all 312&quot; picks
+                  every row that matches, up to 10,000: change that with <C>table_route(..., pick_all=500)</C>, or turn it
+                  off with <C>pick_all=0</C>.
+                </P>
+                <P>
+                  The server checks that the column has a different value in every row. If two orders had the same number,
+                  marking one as paid would mark both, so the table says so and shows no rows.
+                </P>
+                <P>
+                  To do something else with the picked rows, <C>on_pick</C> is given the list each time someone picks:{" "}
+                  <C>{'DataTable("/api/sales", pick="order", on_pick=set_picked)'}</C>.
+                </P>
+
                 <H3 id="values">Dates, times and missing values</H3>
                 <List>
                   <li>
@@ -3266,6 +3336,8 @@ table_route(app, "/api/my-sales", my_sales, columns=["order", "date", "total"])`
                     [<C key="a">search=ada</C>, "Rows with these letters in any text column, in any case. It doesn't look in numbers or dates."],
                     [<C key="a">{'filters={"status": ["Open", null]}'}</C>, <>Rows with any of these values, where <C key="b">null</C> is a missing one. For numbers and dates, <C key="c">{'{"total": {"min": 10, "max": 50}}'}</C>.</>],
                     [<C key="a">format=csv</C>, <>Every matching row as a file, not a page: the first 100,000 at most, or <C key="b">download=5000</C> on the route, or none with <C key="c">download=0</C>.</>],
+                    [<C key="a">pick=order</C>, <>The column that tells the rows apart, for <A key="b" href="#pick">picking rows</A>. The route checks that it does.</>],
+                    [<C key="a">format=keys&amp;pick=order</C>, <>That column&apos;s value in every matching row, for &quot;Pick all&quot;: 10,000 at most, or <C key="b">pick_all=500</C> on the route.</>],
                   ]}
                 />
                 <P>
@@ -3275,9 +3347,9 @@ table_route(app, "/api/my-sales", my_sales, columns=["order", "date", "total"])`
 
                 <H3 id="frameworks">Without FastAPI</H3>
                 <P>
-                  <C>table_page</C> gives the same answer as a dict, for a route of your own in any framework, and{" "}
-                  <C>table_csv</C> gives the file. A request they can&apos;t serve raises <C>TableError</C>, whose text says
-                  why:
+                  <C>table_page</C> gives the same answer as a dict, for a route of your own in any framework,{" "}
+                  <C>table_csv</C> gives the file, and <C>table_keys</C> gives the values for &quot;Pick all&quot;. A
+                  request they can&apos;t serve raises <C>TableError</C>, whose text says why:
                 </P>
                 <CodeBlock
                   lang="python"

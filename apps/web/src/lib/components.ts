@@ -422,6 +422,9 @@ export const componentDocs: Record<string, ComponentDoc> = {
       { name: "page_size", type: "int", default: "50", description: "How many rows each page asks for." },
       { name: "headers", type: "dict", default: "None", description: 'Sent with each request, such as a sign-in token\'s: `headers={"Authorization": f"Bearer {token}"}`.' },
       { name: "link", type: "bool | str", default: "False", description: "Keeps the sorting, the search, the filters and the page in the page's link, so a refresh, the Back button and a copied link return to them. A name, `link=\"orders\"`, goes in front of the table's words, for two tables on one page. See [The view in the link](/docs/server-tables#link). New in 0.23.5." },
+      { name: "pick", type: "str", default: '""', description: "Puts a box to tick in each row. It names the column that tells the rows apart, such as an order's number. See [Picking rows](/docs/server-tables#pick). New in 0.23.6." },
+      { name: "actions", type: "dict", default: "None", description: "The buttons for the picked rows, by their text. Each has the address of a route of yours, which gets the picked values as a list: `{\"Mark as paid\": \"/api/orders/paid\"}`. One that should ask first is a dict: `{\"url\": \"/api/orders/delete\", \"confirm\": \"Delete these orders?\"}`. New in 0.23.6." },
+      { name: "on_pick", type: "Callable[[list], None]", default: "None", description: "Called with the picked values each time someone picks, to use them yourself. New in 0.23.6." },
       className(),
     ],
     notes: [
@@ -432,6 +435,7 @@ export const componentDocs: Record<string, ComponentDoc> = {
       "The search asks a quarter of a second after the last key, not at every one.",
       "A column with a `\"chart\"` draws a line, bars or progress in each row: see [Small charts](/docs/server-tables#charts). New in 0.23.3.",
       "A row of totals shows under the others when the server's route has `totals=[\"total\"]`: see [Totals](/docs/server-tables#totals).",
+      "Picked rows stay picked on the other pages and through a search or a filter. After an action the rows load again; if your route refuses, the table says why and they stay picked: see [Picking rows](/docs/server-tables#pick).",
       "The server says how many rows a download has at most, 100,000 unless you change it. When more match, the button says so before anyone clicks it.",
       "In a test, `mock_fetch` stands in for the server: see [Testing it](/docs/server-tables#testing).",
       "A build can't ask your server, so a page with a `DataTable` has no HTML of its own, and no rows end up in it.",
