@@ -75,7 +75,7 @@ export async function ComponentBody({ doc }: { doc: ComponentDoc }) {
         </>
       )}
       {doc.framed ? (
-        <FramedExample src={`/live/components/${doc.file}/index.html`} title={`${doc.name}, live`} />
+        <FramedExample src={`/live/components/${doc.file}/index.html`} title={`${doc.name}, live`} height={doc.frameHeight} />
       ) : (
         <LiveExample src={`/live/components/${doc.file}.js`} exportName={doc.exportName} light showWrites={false} wide={doc.wide} title={`${doc.name}, live`} />
       )}

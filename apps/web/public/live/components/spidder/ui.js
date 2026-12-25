@@ -187,14 +187,45 @@ export function _cell_shift(at) {
   return ((at < 0.2) ? "-12px" : ((at > 0.8) ? "calc(-100% + 12px)" : "-50%"));
 }
 
-export function _table_filters(filters, key, value) {
-  let rest;
-  rest = __rt.pyDictFrom(__rt.list(filters).filter((name) => (!__rt.eq(name, key))).map((name) => [name, __rt.pyAt(filters, name)]));
-  return (__rt.truthy(value) ? __rt.pyDictOf([rest], [key, value]) : rest);
+export function _link_name(key) {
+  return (__rt.contains(["sort", "dir", "search", "page"], key) ? ("filter." + __rt.str(key)) : key);
 }
 
-export function _table_range(low, high, number) {
-  return ({...(__rt.truthy(low) ? ({"min": (__rt.truthy(number) ? __rt.pyFloat(low) : low)}) : ({})), ...(__rt.truthy(high) ? ({"max": (__rt.truthy(number) ? __rt.pyFloat(high) : high)}) : ({}))});
+export function _choice_text(choice) {
+  return ((choice === null) ? "none" : ((choice === true) ? "yes" : ((choice === false) ? "no" : __rt.pyReplace(__rt.str(choice), ",", "%2C"))));
+}
+
+export function _range_end(text) {
+  let value;
+  if (((__rt.len(text) === 10) && (__rt.pyItem(text, 4) === "-") && (__rt.pyItem(text, 7) === "-"))) {
+    return text;
+  }
+  try {
+    value = __rt.pyFloat(text);
+  } catch (__e1) {
+    if (__rt.pyCatches(__e1, ["ValueError"])) {
+      return null;
+    } else {
+      throw __e1;
+    }
+  }
+  return ((__rt.pyAbs(value) < 1e300) ? value : null);
+}
+
+export function _shown_filter(choices, text) {
+  let low, high, ends;
+  if (((choices === true) && __rt.contains(text, ".."))) {
+    [low, high] = __rt.pyUnpack(__rt.pySlice(__rt.pySplit(text, ".."), null, 2, null), 2);
+    ends = ({"min": _range_end(low), "max": _range_end(high)});
+    return __rt.pyDictFrom(__rt.list(ends).filter((name) => (__rt.pyAt(ends, name) !== null)).map((name) => [name, __rt.pyAt(ends, name)]));
+  }
+  return __rt.list(((choices === true) ? [true, false] : choices)).filter((choice) => __rt.truthy(__rt.and(text, () => __rt.contains(__rt.pySplit(text, ","), _choice_text(choice)))));
+}
+
+export function _shown_filters(showing, columns) {
+  let found;
+  found = __rt.pyDictFrom(__rt.list(columns).filter((column) => __rt.truthy(__rt.pyGet(column, "filter"))).map((column) => [__rt.pyKey(column, "key"), _shown_filter(__rt.pyKey(column, "filter"), __rt.pyGet(showing, _link_name(__rt.pyKey(column, "key")), ""))]));
+  return __rt.pyDictFrom(__rt.list(found).filter((key) => __rt.truthy(__rt.pyAt(found, key))).map((key) => [key, __rt.pyAt(found, key)]));
 }
 
 export function _table_refused(error) {
@@ -2870,27 +2901,86 @@ export function DataTable(__props = {}) {
   const download = __props.download ?? (() => false);
   const page_size = __props.page_size ?? (() => 50);
   const headers = __props.headers ?? (() => null);
+  const link = __props.link ?? (() => false);
+  const className = __props.className ?? (() => "");
+
+  const kept = __rt.devState("DataTable.kept", ({}));
+  const set_kept = (v) => kept.set(v);
+
+  const __show1 = __rt.when(() => link(), () => {
+    const __c2 = _TableInLink({ prefix: () => ((link() === true) ? "" : (__rt.str(link()) + ".")), url: () => url(), columns: () => columns(), label: () => label(), empty: () => empty(), striped: () => striped(), cell: cell, search: () => search(), download: () => download(), page_size: () => page_size(), headers: () => headers(), className: () => className() });
+    return __c2;
+  }, () => {
+    const __c3 = _TableShown({ showing: () => kept.get(), on_show: (changes, again) => set_kept(({...kept.get(), ...changes})), linked: () => false, url: () => url(), columns: () => columns(), label: () => label(), empty: () => empty(), striped: () => striped(), cell: cell, search: () => search(), download: () => download(), page_size: () => page_size(), headers: () => headers(), className: () => className() });
+    return __c3;
+  });
+  return __show1;
+}
+
+export function _TableInLink(__props = {}) {
+  const prefix = __props.prefix;
+  const url = __props.url;
+  const columns = __props.columns;
+  const label = __props.label;
+  const empty = __props.empty;
+  const striped = __props.striped;
+  const cell = __props.cell;
+  const search = __props.search;
+  const download = __props.download;
+  const page_size = __props.page_size;
+  const headers = __props.headers;
+  const className = __props.className ?? (() => "");
+
+  const _ = __rt.urlPath(false);
+  const query = __rt.urlQuery();
+  function show(changes, again) {
+    let written, after_it, words, to;
+    written = __rt.pyDictFrom(__rt.list(changes).map((name) => [__rt.pyAdd(prefix(), name), __rt.pyAt(changes, name)]));
+    after_it = ({...query.get(), ...written});
+    words = __rt.list(after_it).filter((name) => __rt.truthy(__rt.or(__rt.pyAt(after_it, name), () => (!__rt.contains(written, name))))).map((name) => (__rt.str(__rt.pyQuotePlus(name, "")) + "=" + __rt.str(__rt.pyQuotePlus(__rt.pyAt(after_it, name), ","))));
+    to = ("?" + __rt.str(__rt.pyJoin("&", words)));
+    if (__rt.truthy(again)) {
+      __rt.navigate(to, true, false);
+    } else {
+      __rt.navigate(to, false, false);
+    }
+    return null;
+  }
+
+  const __c1 = _TableShown({ showing: () => __rt.pyDictFrom(__rt.list(query.get()).filter((name) => __rt.pyStartswith(name, prefix())).map((name) => [__rt.pySlice(name, __rt.len(prefix()), null, null), __rt.pyAt(query.get(), name)])), on_show: show, linked: () => true, url: () => url(), columns: () => columns(), label: () => label(), empty: () => empty(), striped: () => striped(), cell: cell, search: () => search(), download: () => download(), page_size: () => page_size(), headers: () => headers(), className: () => className() });
+  return __c1;
+}
+
+export function _TableShown(__props = {}) {
+  const showing = __props.showing;
+  const on_show = __props.on_show;
+  const linked = __props.linked;
+  const url = __props.url;
+  const columns = __props.columns;
+  const label = __props.label;
+  const empty = __props.empty;
+  const striped = __props.striped;
+  const cell = __props.cell;
+  const search = __props.search;
+  const download = __props.download;
+  const page_size = __props.page_size;
+  const headers = __props.headers;
   const className = __props.className ?? (() => "");
 
   const opener = __rt.uniqueId("table-filters");
-  const sort_by = __rt.devState("DataTable.sort_by", "");
-  const set_sort_by = (v) => sort_by.set(v);
-  const descending = __rt.devState("DataTable.descending", false);
-  const set_descending = (v) => descending.set(v);
-  const sought = __rt.devState("DataTable.sought", "");
-  const set_sought = (v) => sought.set(v);
-  const filters = __rt.devState("DataTable.filters", ({}));
-  const set_filters = (v) => filters.set(v);
-  const filtering = __rt.devState("DataTable.filtering", false);
+  const sort_by = __rt.computed(() => __rt.pyGet(showing(), "sort", ""));
+  const descending = __rt.computed(() => (__rt.pyGet(showing(), "dir", "") === "desc"));
+  const sought = __rt.computed(() => __rt.pyGet(showing(), "search", ""));
+  const filters = __rt.computed(() => _shown_filters(showing(), __rt.or(columns(), () => [])));
+  const filtering = __rt.devState("_TableShown.filtering", false);
   const set_filtering = (v) => filtering.set(v);
-  const cleared = __rt.devState("DataTable.cleared", 0);
-  const set_cleared = (v) => cleared.set(v);
-  const turned = __rt.devState("DataTable.turned", ({"of": "", "page": 1}));
-  const set_turned = (v) => turned.set(v);
+  const source = __rt.computed(() => (__rt.str(url()) + " " + __rt.str(page_size())));
+  const turned_in = __rt.devState("_TableShown.turned_in", source.get());
+  const set_turned_in = (v) => turned_in.set(v);
+  const turned = __rt.computed(() => __rt.pyGet(showing(), "page", ""));
+  const page = __rt.computed(() => ((__rt.pyIsdecimal(turned.get()) && (linked() || (turned_in.get() === source.get()))) ? __rt.pyMax(1, __rt.pyInt(turned.get())) : 1));
   const route = __rt.computed(() => (url() + (__rt.contains(url(), "?") ? "&" : "?")));
-  const view = __rt.computed(() => ((sort_by.get() ? ("&sort=" + __rt.str(__rt.pyQuote(sort_by.get(), "")) + "&dir=" + __rt.str((descending.get() ? "desc" : "asc"))) : "") + (sought.get() ? ("&search=" + __rt.str(__rt.pyQuote(sought.get(), ""))) : "") + (__rt.truthy(filters.get()) ? ("&filters=" + __rt.str(__rt.pyQuote(__rt.pyJsonDumps(filters.get(), false, false, true, null, null, false), ""))) : "")));
-  const asked = __rt.computed(() => (__rt.str(route.get()) + "size=" + __rt.str(page_size()) + __rt.str(view.get())));
-  const page = __rt.computed(() => (__rt.eq(__rt.pyKey(turned.get(), "of"), asked.get()) ? __rt.pyKey(turned.get(), "page") : 1));
+  const view = __rt.computed(() => ((__rt.truthy(sort_by.get()) ? ("&sort=" + __rt.str(__rt.pyQuote(sort_by.get(), "")) + "&dir=" + __rt.str((descending.get() ? "desc" : "asc"))) : "") + (__rt.truthy(sought.get()) ? ("&search=" + __rt.str(__rt.pyQuote(sought.get(), ""))) : "") + (__rt.truthy(filters.get()) ? ("&filters=" + __rt.str(__rt.pyQuote(__rt.pyJsonDumps(filters.get(), false, false, true, null, null, false), ""))) : "")));
   const answer = __rt.signal(null);
   const loading = __rt.signal(true);
   const error = __rt.signal(null);
@@ -2899,26 +2989,33 @@ export function DataTable(__props = {}) {
   const sent = __rt.computed(() => (__rt.truthy(answer.get()) ? __rt.list(__rt.pyKey(answer.get(), "columns")).map((column) => __rt.pyKey(column, "key")) : []));
   const shown = __rt.computed(() => (__rt.truthy(answer.get()) ? [...__rt.list(__rt.pyKey(answer.get(), "columns")).map((column) => ({...column, ..._sent_as(__rt.pyKey(column, "type")), ...(__rt.truthy(__rt.pyGet(__rt.pyGet(own.get(), __rt.pyKey(column, "key"), ({})), "chart")) ? ({"align": "left"}) : ({})), ...__rt.pyGet(own.get(), __rt.pyKey(column, "key"), ({}))})), ...__rt.list(__rt.or(columns(), () => [])).filter((column) => (!__rt.contains(sent.get(), __rt.pyKey(column, "key"))))] : []));
   const by_key = __rt.computed(() => __rt.pyDictFrom(shown.get().map((column) => [__rt.pyKey(column, "key"), column])));
-  const filterable = __rt.computed(() => shown.get().filter((column) => __rt.truthy(__rt.and(__rt.pyGet(column, "filter"), () => __rt.contains(sent.get(), __rt.pyKey(column, "key"))))).map((column) => ({...column, "made": cleared.get()})));
+  const filterable = __rt.computed(() => shown.get().filter((column) => __rt.truthy(__rt.and(__rt.pyGet(column, "filter"), () => __rt.contains(sent.get(), __rt.pyKey(column, "key"))))));
   const first = __rt.computed(() => (__rt.truthy(answer.get()) ? (__rt.pyMul(__rt.pySub(__rt.pyKey(answer.get(), "page"), 1), __rt.pyKey(answer.get(), "size")) + 1) : 1));
   const total = __rt.computed(() => (__rt.truthy(answer.get()) ? __rt.pyKey(answer.get(), "total") : 0));
-  const nothing = __rt.computed(() => (sought.get() ? ("No matches for “" + __rt.str(sought.get()) + "”") : (__rt.truthy(filters.get()) ? "No matches" : empty())));
+  const nothing = __rt.computed(() => (__rt.truthy(sought.get()) ? ("No matches for “" + __rt.str(sought.get()) + "”") : (__rt.truthy(filters.get()) ? "No matches" : empty())));
   const refused = __rt.computed(() => _table_refused(error.get()));
   const most = __rt.computed(() => (__rt.truthy(__rt.and(answer.get(), () => download())) ? __rt.pyGet(answer.get(), "download", 0) : 0));
-  const reload = __rt.fetchJson(() => (__rt.str(asked.get()) + "&page=" + __rt.str(page.get())), answer, loading, error, { headers: () => headers() });
+  const unfiltered = __rt.computed(() => __rt.pyDictFrom(__rt.list(__rt.or(columns(), () => [])).filter((column) => __rt.truthy(__rt.pyGet(column, "filter"))).map((column) => [_link_name(__rt.pyKey(column, "key")), ""])));
+  const reload = __rt.fetchJson(() => (__rt.str(route.get()) + "size=" + __rt.str(page_size()) + __rt.str(view.get()) + "&page=" + __rt.str(page.get())), answer, loading, error, { headers: () => headers() });
+  function show(changes, typing) {
+    set_turned_in(source.get());
+    on_show(({"page": "", ...changes}), __rt.and(typing, () => __rt.pyAll(__rt.list(changes).map((name) => __rt.and(__rt.pyAt(changes, name), () => __rt.pyGet(showing(), name))))));
+    return null;
+  }
   function sort(key) {
     let again, stop;
     again = __rt.eq(sort_by.get(), key);
     stop = __rt.and(again, () => descending.get());
-    set_sort_by((__rt.truthy(stop) ? "" : key));
-    set_descending(__rt.and(again, () => (!__rt.truthy(stop))));
-    set_turned(({"of": "", "page": 1}));
+    show(({"sort": (__rt.truthy(stop) ? "" : key), "dir": (__rt.truthy(__rt.and(again, () => (!__rt.truthy(stop)))) ? "desc" : "")}), false);
     return null;
   }
   function clear() {
-    set_filters(({}));
-    set_cleared((cleared.get() + 1));
+    show(unfiltered.get(), false);
     __rt.focus(opener);
+    return null;
+  }
+  function start_over() {
+    show(({"sort": "", "dir": "", "search": "", ...unfiltered.get()}), false);
     return null;
   }
 
@@ -2948,7 +3045,7 @@ export function DataTable(__props = {}) {
     const __el9 = document.createElement("div");
     __el9.className = "flex flex-wrap items-center gap-3 border-b border-zinc-950/[0.06] dark:border-white/10 p-3";
     const __show10 = __rt.when(() => search(), () => {
-      const __c11 = _TableSearch({ name: () => (label() ? ("Search " + __rt.str(label())) : "Search"), sought: () => sought.get(), on_search: set_sought });
+      const __c11 = _TableSearch({ name: () => (label() ? ("Search " + __rt.str(label())) : "Search"), sought: () => sought.get(), on_search: (text) => show(({"search": text}), true) });
       return __c11;
     }, null);
     __el9.appendChild(__show10);
@@ -2971,8 +3068,8 @@ export function DataTable(__props = {}) {
     __rt.effect(() => __rt.attr(__el17, "hidden", (!filtering.get())));
     const __el18 = document.createElement("div");
     __el18.className = "flex flex-wrap items-end gap-x-8 gap-y-5";
-    const __list19 = __rt.each(() => filterable.get(), (column) => (__rt.str(__rt.pyKey(column, "made")) + " " + __rt.str(__rt.pyKey(column, "key"))), (column) => {
-      const __c20 = _TableFilter({ column: () => column.get(), value: () => __rt.pyGet(filters.get(), __rt.pyKey(column.get(), "key")), on_change: (value) => set_filters(_table_filters(filters.get(), __rt.pyKey(column.get(), "key"), value)) });
+    const __list19 = __rt.each(() => filterable.get(), (column) => __rt.pyKey(column, "key"), (column) => {
+      const __c20 = _TableFilter({ column: () => column.get(), value: () => __rt.pyGet(filters.get(), __rt.pyKey(column.get(), "key")), text: () => __rt.pyGet(showing(), _link_name(__rt.pyKey(column.get(), "key")), ""), on_change: (text, typing) => show(__rt.pyDictOf([_link_name(__rt.pyKey(column.get(), "key")), text]), typing) });
       return __c20;
     });
     __el18.appendChild(__list19);
@@ -3003,8 +3100,16 @@ export function DataTable(__props = {}) {
         __rt.effect(() => { __txt31.data = __rt.str(error.get()); });
         __el30.appendChild(__txt31);
         __el29.appendChild(__el30);
-        const __c32 = Button({ label: () => "Try again", on_click: reload, variant: () => "secondary", size: () => "sm" });
-        __el29.appendChild(__c32);
+        const __el32 = document.createElement("div");
+        __el32.className = "flex flex-wrap gap-2";
+        const __c33 = Button({ label: () => "Try again", on_click: reload, variant: () => "secondary", size: () => "sm" });
+        __el32.appendChild(__c33);
+        const __show34 = __rt.when(() => (linked() && (view.get() || (page.get() > 1))), () => {
+          const __c35 = Button({ label: () => "Start over", on_click: start_over, variant: () => "ghost", size: () => "sm" });
+          return __c35;
+        }, null);
+        __el32.appendChild(__show34);
+        __el29.appendChild(__el32);
         return __el29;
       }, tone: () => "error" });
       return __c28;
@@ -3013,51 +3118,51 @@ export function DataTable(__props = {}) {
     return __el25;
   }, null);
   __el1.appendChild(__show24);
-  const __show33 = __rt.when(() => __rt.truthy(__rt.and(answer.get(), () => (!__rt.truthy(refused.get())))), () => {
-    const __el34 = document.createElement("div");
-    __rt.effect(() => __rt.attr(__el34, "class", ("relative overflow-x-auto transition-opacity motion-reduce:transition-none " + __rt.str((loading.get() ? "opacity-50 delay-200" : "")))));
-    const __c35 = _TableGrid({ columns: () => shown.get(), rows: () => __rt.pyKey(answer.get(), "rows"), sort_by: () => sort_by.get(), descending: () => descending.get(), on_sort: sort, cell: (row, key) => {
-      const __given36 = __rt.given(cell, [{ get: () => row.get() }, { get: () => key.get() }]);
-      const __build38 = () => {
-        const __c37 = ChartCell({ column: () => __rt.pyAt(by_key.get(), key.get()), row: () => row.get() });
-        return __c37;
+  const __show36 = __rt.when(() => __rt.truthy(__rt.and(answer.get(), () => (!__rt.truthy(refused.get())))), () => {
+    const __el37 = document.createElement("div");
+    __rt.effect(() => __rt.attr(__el37, "class", ("relative overflow-x-auto transition-opacity motion-reduce:transition-none " + __rt.str((loading.get() ? "opacity-50 delay-200" : "")))));
+    const __c38 = _TableGrid({ columns: () => shown.get(), rows: () => __rt.pyKey(answer.get(), "rows"), sort_by: () => sort_by.get(), descending: () => descending.get(), on_sort: sort, cell: (row, key) => {
+      const __given39 = __rt.given(cell, [{ get: () => row.get() }, { get: () => key.get() }]);
+      const __build41 = () => {
+        const __c40 = ChartCell({ column: () => __rt.pyAt(by_key.get(), key.get()), row: () => row.get() });
+        return __c40;
       };
-      const __build40 = () => {
-        const __c39 = ChartCell({ column: () => __rt.pyAt(by_key.get(), key.get()), row: () => row.get() });
-        return __c39;
-      };
-      return () => (__rt.truthy(cell) ? (__given36() ?? __build38) : __build40);
-    }, striped: () => striped(), label: () => label(), children: () => {
-      const __show41 = __rt.when(() => __rt.truthy(__rt.and(total.get(), () => __rt.pyGet(answer.get(), "totals"))), () => {
-        const __c42 = _TableTotals({ columns: () => shown.get(), totals: () => __rt.pyKey(answer.get(), "totals") });
+      const __build43 = () => {
+        const __c42 = ChartCell({ column: () => __rt.pyAt(by_key.get(), key.get()), row: () => row.get() });
         return __c42;
+      };
+      return () => (__rt.truthy(cell) ? (__given39() ?? __build41) : __build43);
+    }, striped: () => striped(), label: () => label(), children: () => {
+      const __show44 = __rt.when(() => __rt.truthy(__rt.and(total.get(), () => __rt.pyGet(answer.get(), "totals"))), () => {
+        const __c45 = _TableTotals({ columns: () => shown.get(), totals: () => __rt.pyKey(answer.get(), "totals") });
+        return __c45;
       }, null);
-      return __show41;
+      return __show44;
     } });
-    __el34.appendChild(__c35);
-    const __show43 = __rt.when(() => (!__rt.truthy(total.get())), () => {
-      const __c44 = _TableEmpty({ text: () => nothing.get() });
-      return __c44;
+    __el37.appendChild(__c38);
+    const __show46 = __rt.when(() => (!__rt.truthy(total.get())), () => {
+      const __c47 = _TableEmpty({ text: () => nothing.get() });
+      return __c47;
     }, null);
-    __el34.appendChild(__show43);
-    return __el34;
+    __el37.appendChild(__show46);
+    return __el37;
   }, () => {
-    const __show45 = __rt.when(() => loading.get(), () => {
-      const __el46 = document.createElement("div");
-      __el46.className = "flex justify-center py-14";
-      __el46.setAttribute("aria-hidden", "true");
-      const __c47 = Spinner({ label: () => "Loading" });
-      __el46.appendChild(__c47);
-      return __el46;
+    const __show48 = __rt.when(() => loading.get(), () => {
+      const __el49 = document.createElement("div");
+      __el49.className = "flex justify-center py-14";
+      __el49.setAttribute("aria-hidden", "true");
+      const __c50 = Spinner({ label: () => "Loading" });
+      __el49.appendChild(__c50);
+      return __el49;
     }, null);
-    return __show45;
+    return __show48;
   });
-  __el1.appendChild(__show33);
-  const __show48 = __rt.when(() => __rt.truthy(__rt.and(answer.get(), () => __rt.and((!__rt.truthy(refused.get())), () => __rt.pyGt(total.get(), __rt.pyKey(answer.get(), "size"))))), () => {
-    const __c49 = _TableFooter({ first: () => first.get(), last: () => __rt.pySub((first.get() + __rt.len(__rt.pyKey(answer.get(), "rows"))), 1), total: () => (__rt.pyFormat(total.get(), ",", false)), page: () => (loading.get() ? page.get() : __rt.pyKey(answer.get(), "page")), pages: () => __rt.pyFloordiv(__rt.pySub(__rt.pyAdd(total.get(), __rt.pyKey(answer.get(), "size")), 1), __rt.pyKey(answer.get(), "size")), on_page: (number) => set_turned(({"of": asked.get(), "page": number})), label: () => label() });
-    return __c49;
+  __el1.appendChild(__show36);
+  const __show51 = __rt.when(() => __rt.truthy(__rt.and(answer.get(), () => __rt.and((!__rt.truthy(refused.get())), () => __rt.pyGt(total.get(), __rt.pyKey(answer.get(), "size"))))), () => {
+    const __c52 = _TableFooter({ first: () => first.get(), last: () => __rt.pySub((first.get() + __rt.len(__rt.pyKey(answer.get(), "rows"))), 1), total: () => (__rt.pyFormat(total.get(), ",", false)), page: () => (loading.get() ? page.get() : __rt.pyKey(answer.get(), "page")), pages: () => __rt.pyFloordiv(__rt.pySub(__rt.pyAdd(total.get(), __rt.pyKey(answer.get(), "size")), 1), __rt.pyKey(answer.get(), "size")), on_page: (number) => show(({"page": ((number > 1) ? __rt.str(number) : "")}), false), label: () => label() });
+    return __c52;
   }, null);
-  __el1.appendChild(__show48);
+  __el1.appendChild(__show51);
   return __el1;
 }
 
@@ -3106,17 +3211,23 @@ export function _TableSearch(__props = {}) {
   const sought = __props.sought;
   const on_search = __props.on_search;
 
-  const typed = __rt.devState("_TableSearch.typed", sought());
+  const typed = __rt.devState("_TableSearch.typed", null);
   const set_typed = (v) => typed.set(v);
+  const now = __rt.computed(() => ((typed.get() === null) ? sought() : typed.get()));
+  function search() {
+    on_search(now.get());
+    set_typed(null);
+    return null;
+  }
 
   const __el1 = document.createElement("div");
   __el1.className = "w-full max-w-xs";
-  const __c2 = TextField({ value: () => typed.get(), on_input: set_typed, placeholder: () => name(), type: () => "search", icon: () => "search", autocomplete: () => "off" });
+  const __c2 = TextField({ value: () => now.get(), on_input: set_typed, placeholder: () => name(), type: () => "search", icon: () => "search", autocomplete: () => "off" });
   __el1.appendChild(__c2);
   const __el3 = document.createElement("div");
   __el3.setAttribute("hidden", "");
-  const __list4 = __rt.each(() => [typed.get()].filter((text) => (!__rt.eq(text, sought()))), (text) => text, (text) => {
-    const __c5 = _TableSearchWait({ on_pause: () => on_search(text.get()) });
+  const __list4 = __rt.each(() => [now.get()].filter((text) => (!__rt.eq(text, sought()))), (text) => text, (text) => {
+    const __c5 = _TableSearchWait({ on_pause: search });
     return __c5;
   });
   __el3.appendChild(__list4);
@@ -3136,6 +3247,7 @@ export function _TableSearchWait(__props = {}) {
 export function _TableFilter(__props = {}) {
   const column = __props.column;
   const value = __props.value;
+  const text = __props.text;
   const on_change = __props.on_change;
 
   const group = __rt.uniqueId("table-filter");
@@ -3148,7 +3260,7 @@ export function _TableFilter(__props = {}) {
   const __el1 = document.createElement("div");
   __el1.className = "min-w-0";
   const __show2 = __rt.when(() => ranged.get(), () => {
-    const __c3 = _TableRange({ name: () => name.get(), number: () => (kind.get() === "number"), value: () => __rt.or(value(), () => ({})), on_change: on_change });
+    const __c3 = _TableRange({ name: () => name.get(), number: () => (kind.get() === "number"), text: () => text(), on_change: (now) => on_change(now, true) });
     return __c3;
   }, () => {
     const __el4 = document.createElement("div");
@@ -3169,7 +3281,7 @@ export function _TableFilter(__props = {}) {
       __rt.effect(() => __rt.attr(__el9, "class", ("h-8 cursor-pointer rounded-full px-3 text-sm ring-1 ring-inset transition motion-reduce:transition-none " + __rt.str(ACCENT_RING) + __rt.str((__rt.contains(chosen.get(), choice.get()) ? " bg-accent text-accent-contrast ring-accent-strong forced-colors:border-4" : " bg-white text-zinc-700 ring-zinc-950/12 hover:ring-zinc-950/25 forced-colors:border dark:bg-zinc-900 dark:text-zinc-300 dark:ring-white/[0.17] dark:hover:ring-white/[0.28]")))));
       __el9.setAttribute("type", "button");
       __rt.effect(() => __rt.attr(__el9, "aria-pressed", (__rt.contains(chosen.get(), choice.get()) ? "true" : "false")));
-      __el9.addEventListener("click", () => on_change(__rt.list(choices.get()).filter((one) => (__rt.contains(chosen.get(), one) !== __rt.eq(one, choice.get())))));
+      __el9.addEventListener("click", () => on_change(__rt.pyJoin(",", __rt.list(choices.get()).filter((one) => (__rt.contains(chosen.get(), one) !== __rt.eq(one, choice.get()))).map((one) => _choice_text(one))), false));
       const __show10 = __rt.when(() => (choice.get() === null), () => {
         const __txt11 = document.createTextNode("No value");
         return __txt11;
@@ -3207,33 +3319,48 @@ export function _TableFilter(__props = {}) {
 export function _TableRange(__props = {}) {
   const name = __props.name;
   const number = __props.number;
-  const value = __props.value;
+  const text = __props.text;
   const on_change = __props.on_change;
 
-  const low = __rt.devState("_TableRange.low", "");
-  const set_low = (v) => low.set(v);
-  const high = __rt.devState("_TableRange.high", "");
-  const set_high = (v) => high.set(v);
+  const typed = __rt.devState("_TableRange.typed", null);
+  const set_typed = (v) => typed.set(v);
+  const now = __rt.computed(() => ((typed.get() === null) ? text() : typed.get()));
+  const $values1 = __rt.computed(() => $block1());
+  const low = __rt.computed(() => $values1.get().at(0));
+  const high = __rt.computed(() => $values1.get().at(1));
   const kind = __rt.computed(() => (number() ? "number" : "date"));
   const width = __rt.computed(() => (number() ? "w-32" : "w-38"));
-  const asked = __rt.computed(() => _table_range(low.get(), high.get(), number()));
+  function $block1() {
+    let low, high;
+    [low, high] = __rt.pyUnpack((__rt.contains(now.get(), "..") ? __rt.pySlice(__rt.pySplit(now.get(), ".."), null, 2, null) : ["", ""]), 2);
+    return [low, high];
+  }
+  function narrow() {
+    on_change(now.get());
+    set_typed(null);
+    return null;
+  }
+  function write(start, end) {
+    set_typed((__rt.truthy(__rt.or(start, () => end)) ? (__rt.str(start) + ".." + __rt.str(end)) : ""));
+    return null;
+  }
 
   const __el1 = document.createElement("div");
   __el1.className = "flex flex-wrap items-end gap-3";
   const __el2 = document.createElement("div");
   __rt.effect(() => __rt.attr(__el2, "class", width.get()));
-  const __c3 = TextField({ value: () => low.get(), on_input: set_low, label: () => (__rt.str(name()) + " from"), type: () => kind.get() });
+  const __c3 = TextField({ value: () => low.get(), on_input: (start) => write(start, high.get()), label: () => (__rt.str(name()) + " from"), type: () => kind.get() });
   __el2.appendChild(__c3);
   __el1.appendChild(__el2);
   const __el4 = document.createElement("div");
   __rt.effect(() => __rt.attr(__el4, "class", width.get()));
-  const __c5 = TextField({ value: () => high.get(), on_input: set_high, label: () => (__rt.str(name()) + " to"), type: () => kind.get() });
+  const __c5 = TextField({ value: () => high.get(), on_input: (end) => write(low.get(), end), label: () => (__rt.str(name()) + " to"), type: () => kind.get() });
   __el4.appendChild(__c5);
   __el1.appendChild(__el4);
   const __el6 = document.createElement("div");
   __el6.setAttribute("hidden", "");
-  const __list7 = __rt.each(() => [(__rt.str(low.get()) + " " + __rt.str(high.get()))].filter((text) => (!__rt.eq(asked.get(), value()))), (text) => text, (text) => {
-    const __c8 = _TableSearchWait({ on_pause: () => on_change(asked.get()) });
+  const __list7 = __rt.each(() => [now.get()].filter((one) => (!__rt.eq(one, text()))), (one) => one, (one) => {
+    const __c8 = _TableSearchWait({ on_pause: narrow });
     return __c8;
   });
   __el6.appendChild(__list7);
@@ -3591,15 +3718,15 @@ export function BarChart(__props = {}) {
     }, () => {
       const __show9 = __rt.when(() => horizontal(), () => {
         const __el10 = document.createElement("div");
-        __el10.className = "rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+        __el10.className = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
         __el10.setAttribute("role", "group");
         __rt.effect(() => __rt.attr(__el10, "aria-label", named.get()));
         __el10.setAttribute("tabindex", "0");
         __el10.setAttribute("style", "position: relative");
         __el10.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); set_active(_chart_move(key, active.get(), count.get())); });
         __el10.addEventListener("focus", () => ((active.get() < 0) ? set_active(0) : undefined));
-        __el10.addEventListener("blur", () => set_active(-1));
-        __el10.addEventListener("mouseleave", () => set_active(-1));
+        __el10.addEventListener("pointerleave", () => set_active(-1));
+        __el10.addEventListener("focusout", () => set_active(-1));
         const __list11 = __rt.each(() => __rt.pyEnumerate(ordered.get()), ([i, row]) => __rt.str(i), (__item0) => {
           const __el12 = document.createElement("div");
           __rt.effect(() => __rt.attr(__el12, "class", ("transition-opacity " + __rt.str((((active.get() >= 0) && (!__rt.eq(active.get(), __item0.get().at(0)))) ? "opacity-45" : "")))));
@@ -3644,15 +3771,15 @@ export function BarChart(__props = {}) {
         const __c23 = _ChartAxis({ ticks: () => ticks.get(), height: () => height(), prefix: () => prefix(), suffix: () => suffix() });
         __el22.appendChild(__c23);
         const __el24 = document.createElement("div");
-        __el24.className = "rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+        __el24.className = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
         __el24.setAttribute("role", "group");
         __rt.effect(() => __rt.attr(__el24, "aria-label", named.get()));
         __el24.setAttribute("tabindex", "0");
         __rt.effect(() => __rt.attr(__el24, "style", ("position: absolute; left: " + __rt.str(_CHART_GUTTER) + "px; right: 0; top: 0; height: " + __rt.str(height()) + "px")));
         __el24.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); set_active(_chart_move(key, active.get(), count.get())); });
         __el24.addEventListener("focus", () => ((active.get() < 0) ? set_active(0) : undefined));
-        __el24.addEventListener("blur", () => set_active(-1));
-        __el24.addEventListener("mouseleave", () => set_active(-1));
+        __el24.addEventListener("pointerleave", () => set_active(-1));
+        __el24.addEventListener("focusout", () => set_active(-1));
         const __list25 = __rt.each(() => marks.get(), (mark) => __rt.pyKey(mark, "key"), (mark) => {
           const __el26 = document.createElement("div");
           __rt.effect(() => __rt.attr(__el26, "class", ("transition-opacity forced-colors:bg-[CanvasText] " + __rt.str(__rt.pyAt(fills.get(), __rt.pyKey(mark.get(), "series"))) + __rt.str((((active.get() >= 0) && (!__rt.eq(active.get(), __rt.pyKey(mark.get(), "row")))) ? " opacity-45" : "")))));
@@ -3766,15 +3893,15 @@ export function _LineView(__props = {}) {
       const __c10 = _ChartAxis({ ticks: () => ticks.get(), height: () => height(), prefix: () => prefix(), suffix: () => suffix() });
       __el9.appendChild(__c10);
       const __el11 = document.createElement("div");
-      __el11.className = "rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+      __el11.className = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
       __el11.setAttribute("role", "group");
       __rt.effect(() => __rt.attr(__el11, "aria-label", (label() ? (__rt.str(label()) + ": " + __rt.str(count.get()) + " points. The arrow keys read each one.") : (__rt.str(count.get()) + " points. The arrow keys read each one."))));
       __el11.setAttribute("tabindex", "0");
       __rt.effect(() => __rt.attr(__el11, "style", ("position: absolute; left: " + __rt.str(_CHART_GUTTER) + "px; right: 0; top: 0; height: " + __rt.str(height()) + "px")));
       __el11.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); set_active(_chart_move(key, active.get(), count.get())); });
       __el11.addEventListener("focus", () => ((active.get() < 0) ? set_active(0) : undefined));
-      __el11.addEventListener("blur", () => set_active(-1));
-      __el11.addEventListener("mouseleave", () => set_active(-1));
+      __el11.addEventListener("pointerleave", () => set_active(-1));
+      __el11.addEventListener("focusout", () => set_active(-1));
       const __show12 = __rt.when(() => (active.get() >= 0), () => {
         const __el13 = document.createElement("div");
         __el13.className = "bg-zinc-300 dark:bg-zinc-600 forced-colors:bg-[GrayText]";
@@ -3813,9 +3940,9 @@ export function _LineView(__props = {}) {
       __el11.appendChild(__el14);
       const __show19 = __rt.when(() => (area() && (active.get() < 0)), () => {
         const __el20 = document.createElement("div");
-        __el20.className = "bg-accent forced-colors:bg-[CanvasText]";
+        __el20.className = "bg-accent ring-2 ring-white dark:ring-zinc-900 forced-colors:bg-[CanvasText]";
         __el20.setAttribute("aria-hidden", "true");
-        __rt.effect(() => __rt.attr(__el20, "style", ("position: absolute; left: " + __rt.str(__rt.pyMul(__rt.pyAt(across.get(), __rt.pySub(count.get(), 1)), 100)) + "%; top: " + __rt.floatStr(__rt.pyRound(_chart_y(last.get(), low.get(), high.get(), height()), 1)) + "px; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 9999px; box-shadow: 0 0 0 2px white")));
+        __rt.effect(() => __rt.attr(__el20, "style", ("position: absolute; left: " + __rt.str(__rt.pyMul(__rt.pyAt(across.get(), __rt.pySub(count.get(), 1)), 100)) + "%; top: " + __rt.floatStr(__rt.pyRound(_chart_y(last.get(), low.get(), high.get(), height()), 1)) + "px; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 9999px")));
         return __el20;
       }, null);
       __el11.appendChild(__show19);
@@ -3832,9 +3959,9 @@ export function _LineView(__props = {}) {
       __el11.appendChild(__show21);
       const __list24 = __rt.each(() => __rt.pyEnumerate(keys()).filter(([s, key]) => (active.get() >= 0)).map(([s, key]) => [s, key]), ([s, key]) => ("dot-" + __rt.str(key)), (__item0) => {
         const __el25 = document.createElement("div");
-        __rt.effect(() => __rt.attr(__el25, "class", (__rt.str(__rt.pyAt(_CHART_FILLS, __item0.get().at(0))) + " forced-colors:bg-[CanvasText]")));
+        __rt.effect(() => __rt.attr(__el25, "class", (__rt.str(__rt.pyAt(_CHART_FILLS, __item0.get().at(0))) + " ring-2 ring-white dark:ring-zinc-900 forced-colors:bg-[CanvasText]")));
         __el25.setAttribute("aria-hidden", "true");
-        __rt.effect(() => __rt.attr(__el25, "style", ("position: absolute; left: " + __rt.str(__rt.pyMul(__rt.pyAt(across.get(), active.get()), 100)) + "%; top: " + __rt.floatStr(__rt.pyRound(_chart_y(__rt.pyAt(__rt.pyAt(rows(), active.get()), __item0.get().at(1)), low.get(), high.get(), height()), 1)) + "px; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 9999px; box-shadow: 0 0 0 2px white")));
+        __rt.effect(() => __rt.attr(__el25, "style", ("position: absolute; left: " + __rt.str(__rt.pyMul(__rt.pyAt(across.get(), active.get()), 100)) + "%; top: " + __rt.floatStr(__rt.pyRound(_chart_y(__rt.pyAt(__rt.pyAt(rows(), active.get()), __item0.get().at(1)), low.get(), high.get(), height()), 1)) + "px; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 9999px")));
         return __el25;
       });
       __el11.appendChild(__list24);
@@ -3959,9 +4086,9 @@ export function Sparkline(__props = {}) {
   __el1.appendChild(__el2);
   const __show4 = __rt.when(() => count.get(), () => {
     const __el5 = document.createElement("div");
-    __el5.className = "bg-accent forced-colors:bg-[CanvasText]";
+    __el5.className = "bg-accent ring-2 ring-white dark:ring-zinc-900 forced-colors:bg-[CanvasText]";
     __el5.setAttribute("aria-hidden", "true");
-    __rt.effect(() => __rt.attr(__el5, "style", ("position: absolute; left: " + __rt.floatStr(__rt.pyDiv(__rt.pyItem(__rt.pyAt(points.get(), __rt.pySub(count.get(), 1)), 0), 10)) + "%; top: " + __rt.str(__rt.pyItem(__rt.pyAt(points.get(), __rt.pySub(count.get(), 1)), 1)) + "px; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 9999px; box-shadow: 0 0 0 2px white")));
+    __rt.effect(() => __rt.attr(__el5, "style", ("position: absolute; left: " + __rt.floatStr(__rt.pyDiv(__rt.pyItem(__rt.pyAt(points.get(), __rt.pySub(count.get(), 1)), 0), 10)) + "%; top: " + __rt.str(__rt.pyItem(__rt.pyAt(points.get(), __rt.pySub(count.get(), 1)), 1)) + "px; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 9999px")));
     return __el5;
   }, null);
   __el1.appendChild(__show4);
@@ -4319,15 +4446,15 @@ export function Histogram(__props = {}) {
       const __c10 = _ChartAxis({ ticks: () => ticks.get(), height: () => height() });
       __el9.appendChild(__c10);
       const __el11 = document.createElement("div");
-      __el11.className = "rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+      __el11.className = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
       __el11.setAttribute("role", "group");
       __rt.effect(() => __rt.attr(__el11, "aria-label", (label() ? (__rt.str(label()) + ": " + __rt.str(count.get()) + " bars. The arrow keys read each one.") : (__rt.str(count.get()) + " bars. The arrow keys read each one."))));
       __el11.setAttribute("tabindex", "0");
       __rt.effect(() => __rt.attr(__el11, "style", ("position: absolute; left: " + __rt.str(_CHART_GUTTER) + "px; right: 0; top: 0; height: " + __rt.str(height()) + "px")));
       __el11.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); set_active(_chart_move(key, active.get(), count.get())); });
       __el11.addEventListener("focus", () => ((active.get() < 0) ? set_active(0) : undefined));
-      __el11.addEventListener("blur", () => set_active(-1));
-      __el11.addEventListener("mouseleave", () => set_active(-1));
+      __el11.addEventListener("pointerleave", () => set_active(-1));
+      __el11.addEventListener("focusout", () => set_active(-1));
       const __list12 = __rt.each(() => __rt.pyEnumerate(counts.get()).filter(([i, c]) => (c > 0)).map(([i, c]) => [i, c]), ([i, c]) => __rt.str(i), (__item0) => {
         const __el13 = document.createElement("div");
         __rt.effect(() => __rt.attr(__el13, "class", ("bg-accent transition-opacity forced-colors:bg-[CanvasText]" + __rt.str((((active.get() >= 0) && (!__rt.eq(active.get(), __item0.get().at(0)))) ? " opacity-45" : "")))));
@@ -4445,15 +4572,15 @@ export function Waterfall(__props = {}) {
       const __c10 = _ChartAxis({ ticks: () => ticks.get(), height: () => height(), prefix: () => prefix(), suffix: () => suffix() });
       __el9.appendChild(__c10);
       const __el11 = document.createElement("div");
-      __el11.className = "rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+      __el11.className = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
       __el11.setAttribute("role", "group");
       __rt.effect(() => __rt.attr(__el11, "aria-label", (label() ? (__rt.str(label()) + ": " + __rt.str(count.get()) + " bars. The arrow keys read each one.") : (__rt.str(count.get()) + " bars. The arrow keys read each one."))));
       __el11.setAttribute("tabindex", "0");
       __rt.effect(() => __rt.attr(__el11, "style", ("position: absolute; left: " + __rt.str(_CHART_GUTTER) + "px; right: 0; top: 0; height: " + __rt.str(height()) + "px")));
       __el11.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); set_active(_chart_move(key, active.get(), count.get())); });
       __el11.addEventListener("focus", () => ((active.get() < 0) ? set_active(0) : undefined));
-      __el11.addEventListener("blur", () => set_active(-1));
-      __el11.addEventListener("mouseleave", () => set_active(-1));
+      __el11.addEventListener("pointerleave", () => set_active(-1));
+      __el11.addEventListener("focusout", () => set_active(-1));
       const __list12 = __rt.each(() => __rt.pyEnumerate(steps.get()).filter(([i, s]) => (i < __rt.pySub(count.get(), 1))).map(([i, s]) => [i, s]), ([i, s]) => ("line-" + __rt.str(i)), (__item0) => {
         const __el13 = document.createElement("div");
         __el13.className = "bg-zinc-300 dark:bg-zinc-600 forced-colors:bg-[GrayText]";
@@ -4562,15 +4689,15 @@ export function FunnelChart(__props = {}) {
       return __c8;
     }, () => {
       const __el9 = document.createElement("div");
-      __el9.className = "rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+      __el9.className = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
       __el9.setAttribute("role", "group");
       __rt.effect(() => __rt.attr(__el9, "aria-label", (label() ? (__rt.str(label()) + ": " + __rt.str(count.get()) + " steps. The arrow keys read each one.") : (__rt.str(count.get()) + " steps. The arrow keys read each one."))));
       __el9.setAttribute("tabindex", "0");
       __el9.setAttribute("style", "position: relative");
       __el9.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); set_active(_chart_move(key, active.get(), count.get())); });
       __el9.addEventListener("focus", () => ((active.get() < 0) ? set_active(0) : undefined));
-      __el9.addEventListener("blur", () => set_active(-1));
-      __el9.addEventListener("mouseleave", () => set_active(-1));
+      __el9.addEventListener("pointerleave", () => set_active(-1));
+      __el9.addEventListener("focusout", () => set_active(-1));
       const __list10 = __rt.each(() => __rt.pyEnumerate(steps.get()), ([i, s]) => __rt.str(i), (__item0) => {
         const __el11 = document.createElement("div");
         __rt.effect(() => __rt.attr(__el11, "class", ("transition-opacity " + __rt.str((((active.get() >= 0) && (!__rt.eq(active.get(), __item0.get().at(0)))) ? "opacity-45" : "")))));
@@ -4663,15 +4790,15 @@ export function GoalBars(__props = {}) {
       return __c8;
     }, () => {
       const __el9 = document.createElement("div");
-      __el9.className = "rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+      __el9.className = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
       __el9.setAttribute("role", "group");
       __rt.effect(() => __rt.attr(__el9, "aria-label", (label() ? (__rt.str(label()) + ": " + __rt.str(count.get()) + " goals. The arrow keys read each one.") : (__rt.str(count.get()) + " goals. The arrow keys read each one."))));
       __el9.setAttribute("tabindex", "0");
       __el9.setAttribute("style", "position: relative");
       __el9.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); set_active(_chart_move(key, active.get(), count.get())); });
       __el9.addEventListener("focus", () => ((active.get() < 0) ? set_active(0) : undefined));
-      __el9.addEventListener("blur", () => set_active(-1));
-      __el9.addEventListener("mouseleave", () => set_active(-1));
+      __el9.addEventListener("pointerleave", () => set_active(-1));
+      __el9.addEventListener("focusout", () => set_active(-1));
       const __list10 = __rt.each(() => __rt.pyEnumerate(items.get()), ([i, it]) => __rt.str(i), (__item0) => {
         const __el11 = document.createElement("div");
         __rt.effect(() => __rt.attr(__el11, "class", ("transition-opacity " + __rt.str((((active.get() >= 0) && (!__rt.eq(active.get(), __item0.get().at(0)))) ? "opacity-45" : "")))));
@@ -4828,15 +4955,15 @@ export function ScatterChart(__props = {}) {
       __el11.appendChild(__el15);
       __el9.appendChild(__el11);
       const __el17 = document.createElement("div");
-      __el17.className = "rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+      __el17.className = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
       __el17.setAttribute("role", "group");
       __rt.effect(() => __rt.attr(__el17, "aria-label", (label() ? (__rt.str(label()) + ": " + __rt.str(count.get()) + " dots. The arrow keys read each one.") : (__rt.str(count.get()) + " dots. The arrow keys read each one."))));
       __el17.setAttribute("tabindex", "0");
       __rt.effect(() => __rt.attr(__el17, "style", ("position: absolute; left: " + __rt.str(_CHART_GUTTER) + "px; right: 0; top: 0; height: " + __rt.str(height()) + "px")));
       __el17.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); set_active(_chart_move(key, active.get(), count.get())); });
       __el17.addEventListener("focus", () => ((active.get() < 0) ? set_active(0) : undefined));
-      __el17.addEventListener("blur", () => set_active(-1));
-      __el17.addEventListener("mouseleave", () => set_active(-1));
+      __el17.addEventListener("pointerleave", () => set_active(-1));
+      __el17.addEventListener("focusout", () => set_active(-1));
       const __list18 = __rt.each(() => __rt.pyEnumerate(dots.get()), ([i, d]) => __rt.str(i), (__item0) => {
         const __el19 = document.createElement("div");
         __el19.setAttribute("aria-hidden", "true");
@@ -4844,8 +4971,8 @@ export function ScatterChart(__props = {}) {
         __el19.addEventListener("mouseenter", () => set_active(__item0.get().at(0)));
         __el19.addEventListener("click", () => set_active(__item0.get().at(0)));
         const __el20 = document.createElement("div");
-        __rt.effect(() => __rt.attr(__el20, "class", ("forced-colors:bg-[CanvasText] " + __rt.str(__rt.pyKey(__item0.get().at(1), "fill")) + __rt.str((((active.get() >= 0) && (!__rt.eq(active.get(), __item0.get().at(0)))) ? " opacity-35" : "")) + __rt.str((__rt.eq(active.get(), __item0.get().at(0)) ? " outline-2 outline-offset-2 outline-zinc-900" : "")))));
-        __el20.setAttribute("style", "width: 9px; height: 9px; border-radius: 9999px; box-shadow: 0 0 0 2px white");
+        __rt.effect(() => __rt.attr(__el20, "class", ("ring-2 ring-white dark:ring-zinc-900 forced-colors:bg-[CanvasText] " + __rt.str(__rt.pyKey(__item0.get().at(1), "fill")) + __rt.str((((active.get() >= 0) && (!__rt.eq(active.get(), __item0.get().at(0)))) ? " opacity-35" : "")) + __rt.str((__rt.eq(active.get(), __item0.get().at(0)) ? " outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100" : "")))));
+        __el20.setAttribute("style", "width: 9px; height: 9px; border-radius: 9999px");
         __el19.appendChild(__el20);
         return __el19;
       });
@@ -4940,15 +5067,15 @@ export function Heatmap(__props = {}) {
       const __el9 = document.createElement("div");
       __el9.className = "flex flex-col gap-3";
       const __el10 = document.createElement("div");
-      __el10.className = "rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+      __el10.className = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
       __el10.setAttribute("role", "group");
       __rt.effect(() => __rt.attr(__el10, "aria-label", (label() ? (__rt.str(label()) + ": " + __rt.str(count.get()) + " values. The arrow keys read each one.") : (__rt.str(count.get()) + " values. The arrow keys read each one."))));
       __el10.setAttribute("tabindex", "0");
       __rt.effect(() => __rt.attr(__el10, "style", ("display: grid; grid-template-columns: auto repeat(" + __rt.str(wide.get()) + ", minmax(0, 1fr)); gap: 3px; max-width: calc(" + __rt.str(wide.get()) + " * 37px + 3rem)")));
       __el10.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); set_active(_chart_move(key, active.get(), count.get())); });
       __el10.addEventListener("focus", () => ((active.get() < 0) ? set_active(0) : undefined));
-      __el10.addEventListener("blur", () => set_active(-1));
-      __el10.addEventListener("mouseleave", () => set_active(-1));
+      __el10.addEventListener("pointerleave", () => set_active(-1));
+      __el10.addEventListener("focusout", () => set_active(-1));
       const __list11 = __rt.each(() => __rt.pyRange(tall.get()).filter((r) => ((!calendar.get()) || (__rt.pyMod(r, 2) === 0))), (r) => ("row-" + __rt.str(r)), (r) => {
         const __el12 = document.createElement("span");
         __el12.className = "text-[11px] leading-none text-zinc-500 dark:text-zinc-400";
@@ -4991,7 +5118,7 @@ export function Heatmap(__props = {}) {
       __el10.appendChild(__list19);
       const __list22 = __rt.each(() => __rt.pyEnumerate(cells.get()), ([i, cell]) => ("cell-" + __rt.str(i)), (__item0) => {
         const __el23 = document.createElement("div");
-        __rt.effect(() => __rt.attr(__el23, "class", ("forced-colors:border " + __rt.str(__rt.pyKey(__item0.get().at(1), "fill")) + __rt.str((__rt.eq(active.get(), __item0.get().at(0)) ? " outline-2 outline-offset-1 outline-zinc-900" : "")))));
+        __rt.effect(() => __rt.attr(__el23, "class", ("forced-colors:border " + __rt.str(__rt.pyKey(__item0.get().at(1), "fill")) + __rt.str((__rt.eq(active.get(), __item0.get().at(0)) ? " outline-2 outline-offset-1 outline-zinc-900 dark:outline-zinc-100" : "")))));
         __el23.setAttribute("aria-hidden", "true");
         __rt.effect(() => __rt.attr(__el23, "style", (__rt.str(__rt.pyKey(__item0.get().at(1), "place")) + "; aspect-ratio: 1; border-radius: 4px; max-width: 34px")));
         __el23.addEventListener("mouseenter", () => set_active(__item0.get().at(0)));

@@ -1,5 +1,5 @@
 Built dist/ from pages_errors.py:
-  pages_errors.js (23.4 KB, 7.4 KB gzipped)
+  pages_errors.js (23.5 KB, 7.4 KB gzipped)
   styles.css (6.9 KB)
   index.html
   no 404.html, so Cloudflare Pages shows the app at every path

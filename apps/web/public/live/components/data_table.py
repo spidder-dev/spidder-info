@@ -16,6 +16,8 @@ def DataTableDemo():
             page_size=6,
             search=True,
             download=True,
+            # Named, since the page isn't only this table: ?orders.sort=total
+            link="orders",
             columns=[
                 {"key": "customer", "avatar": True},
                 {"key": "placed", "filter": True},

@@ -1,5 +1,5 @@
 Built dist/ from pages.py:
-  pages.js (33.8 KB, 9.8 KB gzipped)
+  pages.js (33.9 KB, 9.9 KB gzipped)
   styles.css (8.2 KB)
   index.html
   no 404.html, so Cloudflare Pages shows the app at every path
@@ -7,5 +7,5 @@ Built dist/ from pages.py:
   people/index.html (the HTML of /people, made in Chrome)
   people/new/index.html (the HTML of /people/new, made in Chrome)
   search/index.html (the HTML of /search, made in Chrome)
-  making the pages' HTML in Chrome took 1.6 s (up to 60 s for a slow page; --no-prerender skips it)
+  making the pages' HTML in Chrome took 1.5 s (up to 60 s for a slow page; --no-prerender skips it)
   styles.css written into 4 pages, which stay under 14 KB gzipped with it but not with pages.js

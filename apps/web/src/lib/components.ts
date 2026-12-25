@@ -42,10 +42,12 @@ export type ComponentDoc = {
   /** Its preview takes the frame's whole width: it has no width of its own until a video or an image loads. */
   wide?: boolean;
   /**
-   * Its preview changes the page it is on, as ThemeToggle turns it dark, so it is built as a page of its own and shown
-   * in a frame: `pnpm demos` builds it into public/live/components/<file>/.
+   * Its preview changes the page it is on, as ThemeToggle turns it dark and DataTable's view changes its address, so
+   * it is built as a page of its own and shown in a frame: `pnpm demos` builds it into public/live/components/<file>/.
    */
   framed?: boolean;
+  /** The frame's height in pixels, where the usual one is too low for the preview. */
+  frameHeight?: number;
 };
 
 /** The spidder version that has spidder-ui 0.11.0 built in, where the components that hold content take it by position. */
@@ -406,7 +408,8 @@ export const componentDocs: Record<string, ComponentDoc> = {
     file: "data_table",
     exportName: "DataTableDemo",
     since: "0.23.1",
-    wide: true,
+    framed: true,
+    frameHeight: 640,
     props: [
       { name: "url", type: "str", description: "The address of a route made with `table_route`, from `spidder.server`: see [Tables from your server](/docs/server-tables)." },
       { name: "columns", type: "list", default: "None", description: "Changes how some columns look, as a list of `Table`'s column dicts. Name only those you change, by their `key`: the server says which columns there are, with their labels and types. One it doesn't send comes last, for `cell` to fill. A `\"filter\"` puts the column in a panel of [filters](/docs/server-tables#filters): a list of choices, or `True` for a from and a to on numbers and dates, and Yes and No on true or false." },
