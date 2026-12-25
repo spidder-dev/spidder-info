@@ -33,7 +33,10 @@
 
   const realFetch = fetch.bind(window);
 
-  /** Answer requests under /api/ with `route(method, path, body, query)`, which returns [status, json]. */
+  /**
+   * Answer requests under /api/ with `route(method, path, body, query)`, which returns [status, json], or
+   * [status, text, headers] for a file.
+   */
   window.standIn = (route) => {
     window.fetch = async (input, init) => {
       const request = new Request(input, init);
@@ -59,14 +62,14 @@
         });
       });
 
-      const [status, json] = settings.down
+      const [status, json, headers] = settings.down
         ? [503, { detail: "The server is down" }]
         : route(request.method, url.pathname, body, url.searchParams);
       tell({ id, status: `${status} ${STATUS[status] || ""}`.trim() });
-      return new Response(status === 204 ? null : JSON.stringify(json), {
+      return new Response(status === 204 ? null : headers ? json : JSON.stringify(json), {
         status,
         statusText: STATUS[status] || "",
-        headers: { "Content-Type": "application/json" },
+        headers: headers || { "Content-Type": "application/json" },
       });
     };
   };

@@ -477,7 +477,104 @@ button("Amount", on_click=lambda: set_sort("amount"))`,
       { keys: ["←", "→"], action: "Move between the filters and show that one" },
       { keys: ["Enter"], action: "Sort by the focused column, or turn it round" },
     ],
-    related: ["load-more", "search-in-url", "api-list"],
+    related: ["dataframe-table", "load-more", "search-in-url"],
+  },
+  "dataframe-table": {
+    exportName: "Orders",
+    server: true,
+    intro:
+      "A pandas DataFrame of 1,240 orders, shown eight at a time. The rows stay on the server: `table_route` answers for one page, sorted and searched, and `DataTable` shows it. Download saves every order that matches the search as a file Excel opens, and View opens one order. Watch the requests under the preview as you sort, type and turn the page, and slow the network or take the server down to see what people see then.",
+    uses: [
+      { label: "Tables from your server", href: "/docs/server-tables" },
+      { label: "DataTable", href: "/components/data-table" },
+      { label: "Props that build elements", href: "/docs/builders" },
+      { label: "Dialog", href: "/components/dialog" },
+      { label: "Button", href: "/components/button" },
+      { label: "mock_fetch", href: "/docs/testing#server" },
+    ],
+    frameHeight: 760,
+    keyLines: [
+      {
+        title: "The table asks for the rows",
+        from: "DataTable(",
+        to: "page_size=8,",
+        text: "There is no `fetch` and no state for the page, the sort or the search: `DataTable` has them. It asks `/api/orders` for one page, and again when someone sorts, searches or turns the page. The rows on screen stay until the next ones arrive.",
+      },
+      {
+        title: "Only the columns that look different",
+        from: "COLUMNS = [",
+        to: '{"key": "view"',
+        text: "The server says which columns there are, with their labels and types, so Order and Placed aren't here. These three get an avatar, a coloured badge, and dollars. `format` takes a function by its name, and changes only what is shown: the server still sorts by the number.",
+      },
+      {
+        title: "A column of your own",
+        from: "cell=lambda order, key: Button(",
+        to: 'if key == "view" else None,',
+        text: "The server doesn't send a `view` column, so it comes last, and `cell` fills it. The lambda is given the row, so the button knows which order it opens. For every other column it gives `None`, which means the table's own cell.",
+      },
+      {
+        title: "The order is already here",
+        from: "Dialog(",
+        to: ") if chosen else None,",
+        text: "The dialog shows the row that was clicked, so it opens at once, with nothing to load. Only the listed columns are in it. For more than those, `fetch` that one order in the dialog.",
+      },
+    ],
+    variations: [
+      {
+        title: "Ask for a login",
+        text: "Anyone who can open the address gets the data, so give `table_route` your login check, as you would any other route. The table sends the token, and says \"You need to sign in to see this.\" without a good one.",
+        code: `# server.py
+table_route(
+    app, "/api/orders", df,
+    columns=["order", "placed", "customer", "status", "total"],
+    dependencies=[Depends(signed_in)],
+)
+
+# app.py
+DataTable("/api/orders", label="Orders", headers={"Authorization": f"Bearer {token}"})`,
+      },
+      {
+        title: "Read it from a database",
+        text: "Pass a function instead of the DataFrame, and it is called for each request, so new orders show. The query needs an `ORDER BY`: without one, an order can be on two pages, or on none.",
+        code: `def orders():
+    return pd.read_sql("SELECT * FROM orders ORDER BY id", database)
+
+table_route(app, "/api/orders", orders, columns=["order", "placed", "customer", "status", "total"])`,
+      },
+      {
+        title: "Without pandas",
+        text: "A list of dicts works the same, and pandas needn't be installed.",
+        code: `ORDERS = [{"order": 1001, "customer": "Ada Lovelace", "total": 9.5}, ...]
+
+table_route(app, "/api/orders", ORDERS, columns=["order", "customer", "total"])`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Making the route in the app's file",
+        text: "`table_route` runs on your server, where the DataFrame is. The app's file is compiled for the browser, which has neither, so keep them in two files.",
+        mistake: "import_server",
+        fix: `# server.py
+table_route(app, "/api/orders", df, columns=["order", "customer", "total"])
+
+# app.py
+DataTable("/api/orders", label="Orders")`,
+      },
+      {
+        title: 'Leaving columns="all" in',
+        text: "It is handy on the first day, and sends every column there is: `cost` here, and whatever is added to the DataFrame next month. List the columns before anyone else can open the app.",
+      },
+      {
+        title: "Hiding a column in the app",
+        text: "The app's `columns` change how a column looks, not whether it is sent. One people shouldn't see is left out of `table_route`'s list; then nobody can ask for it, or sort by it.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "To the search, Download, each column header, each View, then the pages" },
+      { keys: ["Enter"], action: "Sort by the focused column, turn it round, then stop; or open the order" },
+      { keys: ["Esc"], action: "Close the order, and go back to its View button" },
+    ],
+    related: ["server-table", "sales-dashboard", "list-detail"],
   },
   "list-detail": {
     exportName: "Shop",
