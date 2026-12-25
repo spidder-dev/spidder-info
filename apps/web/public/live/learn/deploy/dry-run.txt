@@ -4,6 +4,6 @@ Built dist/ from app.py:
   styles.css (6.3 KB)
   index.html
   index.html (the HTML of /, made in Chrome)
-  making the pages' HTML in Chrome took 0.5 s (up to 60 s for a slow page; --no-prerender skips it)
+  making the pages' HTML in Chrome took 0.6 s (up to 60 s for a slow page; --no-prerender skips it)
   styles.css and app.js written into 1 page, which stay under 14 KB gzipped, so a phone gets each in one round trip (--no-inline keeps them apart)
 Would commit dist/ to gh-pages and push it to origin (https://you.github.io/notes/)
