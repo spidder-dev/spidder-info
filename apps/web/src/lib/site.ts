@@ -8,17 +8,17 @@ export const site = {
   /** Where the site is served. Links shared elsewhere, the sitemap and robots.txt are made from it. */
   url: "https://spidder.in",
   /** The version on PyPI. */
-  version: "0.23.1",
+  version: "0.24.0",
   /** The next release: what is on the compiler's main line but not on PyPI yet. */
-  nextVersion: "0.23.1",
+  nextVersion: "0.24.0",
   /**
    * The chip above the landing page's headline: what the version above
    * shipped. Change it with the version, or it goes on naming an old one.
    */
   latest: {
-    short: "Tables from your server",
-    long: "Show a pandas DataFrame in the browser: a page at a time, sorted and searched on your server",
-    href: "/changelog/0.23.0",
+    short: "Filters and totals for tables",
+    long: "Filter a pandas DataFrame in the browser and see its totals, while its rows stay on your server",
+    href: "/changelog/0.24.0",
   },
   install: "pip install spidder",
   pypi: "https://pypi.org/project/spidder/",

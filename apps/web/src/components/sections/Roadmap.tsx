@@ -186,6 +186,12 @@ const milestones: { phase: string; title: string; body: string; status: Status }
     status: "done",
   },
   {
+    phase: "0.24",
+    title: "Filters and totals for tables",
+    body: "People can narrow a DataTable by column: by choices, or from and to for numbers and dates. table_route adds up number columns over every row that matches, to the cent, and DataTable shows the totals under the rows. The next page of a sorted or searched table comes at once. A misspelled event such as on_clik stops the build and says what was meant, and more mistakes get an error that says what to write. Released as 0.24.0, with spidder-ui 0.15.0 built in.",
+    status: "done",
+  },
+  {
     phase: "Later",
     title: "A WebAssembly backend",
     body: "WASM changes only the final compile stage. It ships when real apps need faster computation between updates.",
