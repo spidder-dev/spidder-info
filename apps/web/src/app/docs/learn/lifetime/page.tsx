@@ -63,7 +63,8 @@ export default async function Page() {
         <P>
           The lambdas take no parameters, and their bodies are like a handler&apos;s: a call, several calls in a tuple, or
           a call inside a conditional (<A href={chapterHref("forms")}>chapter {chapterIndex("forms") + 1}</A>). They
-          usually set state, or call a callback the parent passed in.
+          usually set state, or call a callback the parent passed in. A function that needs no value can go in by its
+          name instead: <C>every(1, tick)</C>.
         </P>
         <H3>The component body still runs once</H3>
         <P>
@@ -177,12 +178,13 @@ export default async function Page() {
         <List>
           <li>
             <Strong>Leaving out the seconds.</Strong> <C>every</C> and <C>after</C> take the number of seconds first, then
-            the lambda.
+            what to run.
           </li>
           <li>
             <Strong>Calling instead of passing.</Strong> <C>on_mount(set_ready(True))</C> is rejected: it would call the
             setter while the body runs. Wrap it in a lambda, <C>on_mount(lambda: set_ready(True))</C>, as the message
-            says.
+            says. For a function of your own, leave the brackets out: <C>every(1, tick)</C>, not{" "}
+            <C>every(1, tick())</C>.
           </li>
           <li>
             <Strong>Expecting exact timing.</Strong> <C>every(1, ...)</C> uses the browser&apos;s timers, and a background

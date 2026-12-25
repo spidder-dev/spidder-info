@@ -42,11 +42,15 @@
   <body>
     <div id="app" data-prerendered="/live/cookbook/shared-cart/app/cart"><div class="flex min-h-dvh w-full flex-col bg-white dark:bg-zinc-900"><header class="border-b border-zinc-200 dark:border-zinc-800"><div class="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6"><a class="text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-50" href="/live/cookbook/shared-cart/app/"><span>Fieldnote</span></a><nav class="flex items-center gap-3" aria-label="Main"><a class="text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50" href="/live/cookbook/shared-cart/app/">Shop</a><a class="relative flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-200 dark:ring-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50" href="/live/cookbook/shared-cart/app/cart" aria-label="Cart, 0 items"><span>Cart</span><span class="grid h-5 min-w-5 place-items-center rounded-full px-1 text-xs tabular-nums bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400" aria-hidden="true">0</span></a></nav></div></header><main class="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6"><div class="mx-auto max-w-2xl"><h1 class="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">Your cart</h1><div class="mt-6 flex flex-col items-center rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 px-6 py-14 text-center"><p class="text-sm font-medium text-zinc-900 dark:text-zinc-100">Your cart is empty</p><p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Add something from any page and it waits here.</p><a class="mt-5 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-3.5 py-2 text-sm font-medium text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200" href="/live/cookbook/shared-cart/app/">Browse stationery</a></div><!----></div><!----></main><div><!----></div></div></div>
     <script>
-      // Made for /live/cookbook/shared-cart/app/cart: shown for another path, it is not that page.
+      // Made for /live/cookbook/shared-cart/app/cart: shown for another path, it is not that page, nor
+      // named as it is. The project's title until a page_title() names it.
       (() => {
         const app = document.getElementById("app");
         const here = decodeURIComponent(location.pathname).replace(/\/+$/, "") || "/";
-        if (here !== app.dataset.prerendered) app.replaceChildren();
+        if (here === app.dataset.prerendered) return;
+        app.replaceChildren();
+        const own = document.querySelector('meta[name="spidder-title"]');
+        if (own) document.title = own.content;
       })();
     </script>
     <script type="module">

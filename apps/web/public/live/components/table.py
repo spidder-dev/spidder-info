@@ -5,7 +5,7 @@ PEOPLE = [
     {"id": 1, "name": "Ada Lovelace", "role": "Engineer", "status": "Active", "age": 36},
     {"id": 2, "name": "Grace Hopper", "role": "Admiral", "status": "Away", "age": 45},
     {"id": 3, "name": "Linus Torvalds", "role": "Engineer", "status": "Active", "age": 36},
-    {"id": 4, "name": "Margaret Hamilton", "role": "Director", "status": "Offline", "age": 33},
+    {"id": 4, "name": "Margaret Hamilton", "role": "Director", "status": "Offline", "age": None},
     {"id": 5, "name": "Alan Turing", "role": "Researcher", "status": "Away", "age": 41},
     {"id": 6, "name": "Katherine Johnson", "role": "Mathematician", "status": "Active", "age": 52},
     {"id": 7, "name": "Barbara Liskov", "role": "Professor", "status": "Offline", "age": 48},

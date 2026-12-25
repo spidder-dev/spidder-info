@@ -42,11 +42,15 @@
   <body>
     <div id="app" data-prerendered="/live/learn/pages_first"><div class="min-h-screen bg-zinc-950 p-5 text-zinc-100"><nav class="mb-6 flex gap-4 border-b border-white/10 pb-3 text-sm"><a class="text-red-400 underline" href="/live/learn/pages_first/">Home</a><a class="text-red-400 underline" href="/live/learn/pages_first/about">About</a></nav><div><h1 class="text-2xl font-semibold">Home</h1><p class="mt-2 text-zinc-400">This is the first page.</p></div><!----></div></div>
     <script>
-      // Made for /live/learn/pages_first: shown for another path, it is not that page.
+      // Made for /live/learn/pages_first: shown for another path, it is not that page, nor
+      // named as it is. The project's title until a page_title() names it.
       (() => {
         const app = document.getElementById("app");
         const here = decodeURIComponent(location.pathname).replace(/\/+$/, "") || "/";
-        if (here !== app.dataset.prerendered) app.replaceChildren();
+        if (here === app.dataset.prerendered) return;
+        app.replaceChildren();
+        const own = document.querySelector('meta[name="spidder-title"]');
+        if (own) document.title = own.content;
       })();
     </script>
     <script type="module">

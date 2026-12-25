@@ -15,5 +15,5 @@ def Session(on_time_out: Callable[[], None]):
         else:
             set_left(left - 1)
 
-    every(1, tick)
+    every(1, tick())
     return div(p(f"Signs out in {left} seconds"))

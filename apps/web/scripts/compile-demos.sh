@@ -95,6 +95,8 @@ for path in sorted(src.glob("*.py")):
         sys.exit(f"error: previews/{path.name} imports in a way the site cannot rewrite")
     (dest / path.name).write_text(text)
 PY
+# JavaScript a preview brings, beside it: DataTable's pretend server.
+find "$components/previews" -maxdepth 1 -name '*.js' -exec cp {} "$previews/" \;
 for src in "$previews"/*.py; do
   "$repo/target/debug/spidderc" "$src" --out-dir "$out/components"
   cp "$src" "$out/components/"                 # the code the page shows
