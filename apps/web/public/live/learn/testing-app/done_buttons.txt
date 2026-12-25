@@ -7,4 +7,4 @@ test_mistakes.py:10
     click(screen.find(role="button", name="Done"))
 LookupError: find(role='button', name='Done') found 3 elements: <button "Done">, <button "Done">, <button "Done">. Say which, or use find_all()
 
-1 failed, 0 passed in 1.20s
+1 failed, 0 passed in 1.25s

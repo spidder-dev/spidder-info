@@ -117,11 +117,14 @@ anchor.parentNode.insertBefore(node,anchor);
 });
 return fragment;
 }
-function pick(builder,args,fallback){
+function chooserOf(builder,args){
 if(typeof builder!=="function"){
 throw pyError("TypeError",`'${typeName(builder)}' object is not callable`);
 }
-const choose=builder(...args);
+return builder(...args);
+}
+function pick(builder,args,fallback){
+const choose=chooserOf(builder,args);
 const anchor=document.createComment("");
 const fragment=document.createDocumentFragment();
 fragment.appendChild(anchor);
