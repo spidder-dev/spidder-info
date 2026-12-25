@@ -235,6 +235,7 @@ return/^javascript:/i.test(String(url).replace(/[\t\n\r]/g,"").replace(/^[\u0000
 }
 let PATH=null;
 let QUERY=null;
+let PAGED=false;
 function urlSignals(){
 if(!PATH){
 PATH=signal(appPath());
@@ -327,17 +328,18 @@ if((link.target&&link.target!=="_self")||link.hasAttribute("download"))return;
 if(link.relList.contains("external"))return;
 const to=new URL(link.href);
 if(to.origin!==location.origin)return;
+if(!PAGED&&to.pathname!==location.pathname)return;
 if(to.pathname===location.pathname&&to.search===location.search&&to.hash)return;
 const folder=appBase();
 if(folder&&to.pathname!==folder&&!to.pathname.startsWith(folder+"/"))return;
 event.preventDefault();
 goTo(to,false);
 }
-function goTo(target,replace){
+function goTo(target,replace,scroll=true){
 urlSignals();
 const next=target.pathname+target.search+target.hash;
 if(next===location.pathname+location.search+location.hash){
-restoreScroll(target.hash,false);
+if(scroll)restoreScroll(target.hash,false);
 return;
 }
 if(replace){
@@ -349,9 +351,10 @@ leaveEntry();
 ENTRY=newEntry();
 history.pushState({spidder:ENTRY},"",next);
 readLocation();
-restoreScroll(target.hash,false);
+if(scroll)restoreScroll(target.hash,false);
 }
 function router(routes,notFound,failed=null){
+PAGED=true;
 const table=routes.map(([pattern,build])=>[
 pattern.split("/").filter(Boolean).map((part)=>(part.startsWith("<")?{param:part.slice(1,-1)}:part)),
 build,

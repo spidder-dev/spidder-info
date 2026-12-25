@@ -536,6 +536,9 @@ function isScriptUrl(url) {
  */
 let PATH = null;
 let QUERY = null;
+/** Whether the app shows pages by path: it has a `Router`, or a component
+ * that reads the path. */
+let PAGED = false;
 
 function urlSignals() {
   if (!PATH) {
@@ -553,8 +556,9 @@ function urlSignals() {
   return PATH;
 }
 
-/** `path, query = location()`: the first name. */
-export function urlPath() {
+/** `path, query = location()`: the first name, `used` unless it is `_`. */
+export function urlPath(used = true) {
+  if (used) PAGED = true;
   return urlSignals();
 }
 
@@ -673,7 +677,9 @@ function restoreScroll(hash, saved = true) {
  * without reloading it. Left alone, as a browser would treat them: links to
  * other sites or outside the app's folder, links opened in a new tab or
  * window (a modifier key, or `target`), downloads, links marked
- * `rel="external"`, and links to a `#section` of the page already shown.
+ * `rel="external"`, and links to a `#section` of the page already shown. In
+ * an app that doesn't show pages by path, so are links to another path: the
+ * server has the page.
  */
 function followLink(event) {
   if (event.defaultPrevented || event.button !== 0) return;
@@ -684,6 +690,7 @@ function followLink(event) {
   if (link.relList.contains("external")) return;
   const to = new URL(link.href);
   if (to.origin !== location.origin) return;
+  if (!PAGED && to.pathname !== location.pathname) return;
   if (to.pathname === location.pathname && to.search === location.search && to.hash) return;
   const folder = appBase();
   if (folder && to.pathname !== folder && !to.pathname.startsWith(folder + "/")) return;
@@ -695,13 +702,15 @@ function followLink(event) {
  * `navigate("/users/42")`: show another page of the app. The address bar
  * changes and the back button returns, as with a link; with `replace`, the
  * visit takes the place of the current one instead, as for a search box
- * that updates `?q=` while typing. A path starting with `/` is within the
- * app's folder. A full URL to another site is opened the ordinary way.
+ * that updates `?q=` while typing. Without `scroll`, the page stays where it
+ * is, as for a table that keeps its page number in the address. A path
+ * starting with `/` is within the app's folder. A full URL to another site
+ * is opened the ordinary way.
  *
  * A `javascript:` address is refused with an error: opening one would run
  * its code, and the address may have come from a user.
  */
-export function navigate(to, replace = false) {
+export function navigate(to, replace = false, scroll = true) {
   const address = str(to);
   if (isScriptUrl(address)) {
     throw new Error(`navigate() refused a javascript: address, which would run code: ${address.slice(0, 80)}`);
@@ -711,15 +720,15 @@ export function navigate(to, replace = false) {
     location.assign(target.href);
     return;
   }
-  goTo(target, replace);
+  goTo(target, replace, scroll);
 }
 
-function goTo(target, replace) {
+function goTo(target, replace, scroll = true) {
   urlSignals();
   const next = target.pathname + target.search + target.hash;
   // A link to the page already shown: to its `#section`, or the top.
   if (next === location.pathname + location.search + location.hash) {
-    restoreScroll(target.hash, false);
+    if (scroll) restoreScroll(target.hash, false);
     return;
   }
   if (replace) {
@@ -731,7 +740,7 @@ function goTo(target, replace) {
   ENTRY = newEntry();
   history.pushState({ spidder: ENTRY }, "", next);
   readLocation();
-  restoreScroll(target.hash, false);
+  if (scroll) restoreScroll(target.hash, false);
 }
 
 /**
@@ -818,6 +827,7 @@ export function lazy(url, build) {
 }
 
 export function router(routes, notFound, failed = null) {
+  PAGED = true;
   const table = routes.map(([pattern, build]) => [
     pattern.split("/").filter(Boolean).map((part) => (part.startsWith("<") ? { param: part.slice(1, -1) } : part)),
     build,

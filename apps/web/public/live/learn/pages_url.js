@@ -81,7 +81,7 @@ export function Tag(__props = {}) {
 }
 
 export function Search() {
-  const _ = __rt.urlPath();
+  const _ = __rt.urlPath(false);
   const query = __rt.urlQuery();
   const q = __rt.computed(() => __rt.pyGet(query.get(), "q", ""));
   const found = __rt.computed(() => TAGS.filter((tag) => __rt.contains(__rt.pyLower(tag), __rt.pyLower(q.get()))));

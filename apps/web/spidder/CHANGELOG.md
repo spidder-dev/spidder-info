@@ -4,6 +4,42 @@ What changed in each release of spidder on
 [PyPI](https://pypi.org/project/spidder/). Install or upgrade with
 `pip install -U spidder`.
 
+## 0.23.5
+
+A table can keep its view in the page's link: `DataTable(link=True)`. spidder
+now needs spidder-ui 0.15.2, so `pip install -U spidder` brings it, with fixes
+to the charts. No working code needs to change.
+
+### Changed
+
+- **The built-in `spidder.ui` is spidder-ui 0.15.2**, and spidder needs
+  `spidder-ui>=0.15.2`. `DataTable(link=True)` keeps what it is showing in the
+  page's link, so a refresh, the back button and a copied link return to it.
+  Charts are fixed on phones, with the keyboard and in dark mode: a tapped
+  value stays, focus shows a ring, and the active cell or dot stands out.
+
+## 0.23.4
+
+Two changes to addresses, for the view of a `DataTable` in the page's link,
+which comes next: an address can change without the page scrolling, and an app
+that reads its query keeps its links to other pages. No working code needs to
+change.
+
+### Added
+
+- **`navigate("?page=2", scroll=False)`** changes the address and leaves the
+  page where it is. Until now every new address started at the top, so a
+  list halfway down a page made the screen jump when it turned to its next
+  page. Going back still returns to where the page was.
+
+### Fixed
+
+- **Links to other pages work in an app with no `Router` that reads the
+  query.** With `_, query = location()`, a click on `a("Log out",
+  href="/logout")` changed the address and showed nothing new. Now the
+  browser loads the page. Links in an app with a `Router`, or with a
+  component that reads the path, change the page in place, as before.
+
 ## 0.23.3
 
 Small charts in a table's cells, beside the numbers they explain: a line, bars

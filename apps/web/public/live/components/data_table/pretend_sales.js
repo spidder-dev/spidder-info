@@ -1,0 +1,76 @@
+// A pretend server for DataTable's preview, which has none: it answers
+// /api/pretend-sales in the page, as spidder.server's table_route would.
+const FIRST = ["Ada", "Grace", "Linus", "Margaret", "Alan", "Katherine", "Barbara", "Zoë"];
+const LAST = ["Lovelace", "Hopper", "Torvalds", "Hamilton", "Turing", "Johnson", "Liskov"];
+const COLUMNS = [
+  { key: "order", label: "Order", type: "number" },
+  { key: "placed", label: "Placed", type: "date" },
+  { key: "customer", label: "Customer", type: "text" },
+  { key: "status", label: "Status", type: "text" },
+  { key: "total", label: "Total", type: "number" },
+];
+const ROWS = Array.from({ length: 1240 }, (_, i) => ({
+  order: 1001 + i,
+  placed: new Date(Date.UTC(2026, 0, 1 + ((i * 37) % 350))).toISOString().slice(0, 10),
+  customer: `${FIRST[(i * 5) % 8]} ${LAST[(i * 3) % 7]}`,
+  status: i % 11 === 6 ? null : ["Paid", "Paid", "Open", "Paid", "Refunded"][(i * 7) % 5],
+  total: Math.round(((i * 7919) % 48000) + 950) / 100,
+}));
+
+function answer(params) {
+  const sort = params.get("sort");
+  const search = (params.get("search") ?? "").trim().toLowerCase();
+  let rows = search
+    ? ROWS.filter((row) => `${row.customer}\n${row.status ?? ""}`.toLowerCase().includes(search))
+    : ROWS;
+  // ISO dates compare as text, as numbers do as numbers.
+  for (const [key, asked] of Object.entries(JSON.parse(params.get("filters") ?? "{}"))) {
+    rows = rows.filter(({ [key]: value }) =>
+      Array.isArray(asked)
+        ? asked.includes(value)
+        : value !== null && value >= (asked.min ?? value) && value <= (asked.max ?? value),
+    );
+  }
+  if (sort) {
+    const there = rows.filter((row) => row[sort] !== null);
+    const order = params.get("dir") === "desc" ? -1 : 1;
+    there.sort((a, b) => (a[sort] < b[sort] ? -order : a[sort] > b[sort] ? order : 0));
+    rows = there.concat(rows.filter((row) => row[sort] === null));
+  }
+  if (params.get("format") === "csv") {
+    const lines = rows.map((row) => COLUMNS.map((column) => row[column.key] ?? "").join(","));
+    return "\ufeff" + [COLUMNS.map((column) => column.label).join(","), ...lines].join("\n") + "\n";
+  }
+  const size = Number(params.get("size"));
+  const page = Math.min(Number(params.get("page")), Math.max(1, Math.ceil(rows.length / size)));
+  return {
+    rows: rows.slice((page - 1) * size, page * size),
+    total: rows.length,
+    page,
+    size,
+    columns: COLUMNS,
+    // In cents, so it adds up as it would by hand.
+    totals: { total: rows.reduce((sum, row) => sum + Math.round(row.total * 100), 0) / 100 },
+    download: 100000,
+  };
+}
+
+let started = false;
+
+/** Starts the pretend server, and gives its address. */
+export function pretendSales() {
+  if (!started) {
+    started = true;
+    const real = window.fetch;
+    window.fetch = async (url, options) => {
+      const asked = new URL(url, location.href);
+      if (asked.pathname !== "/api/pretend-sales") return real(url, options);
+      await new Promise((done) => setTimeout(done, 200));
+      if (options?.signal?.aborted) throw new DOMException("Aborted", "AbortError");
+      const given = answer(asked.searchParams);
+      if (typeof given !== "string") return Response.json(given);
+      return new Response(given, { headers: { "content-type": "text/csv", "content-disposition": 'attachment; filename="orders.csv"' } });
+    };
+  }
+  return "/api/pretend-sales";
+}

@@ -235,6 +235,7 @@ return/^javascript:/i.test(String(url).replace(/[\t\n\r]/g,"").replace(/^[\u0000
 }
 let PATH=null;
 let QUERY=null;
+let PAGED=false;
 function urlSignals(){
 if(!PATH){
 PATH=signal(appPath());
@@ -250,7 +251,8 @@ document.addEventListener("click",followLink);
 }
 return PATH;
 }
-function urlPath(){
+function urlPath(used=true){
+if(used)PAGED=true;
 return urlSignals();
 }
 function urlQuery(){
@@ -334,13 +336,14 @@ if((link.target&&link.target!=="_self")||link.hasAttribute("download"))return;
 if(link.relList.contains("external"))return;
 const to=new URL(link.href);
 if(to.origin!==location.origin)return;
+if(!PAGED&&to.pathname!==location.pathname)return;
 if(to.pathname===location.pathname&&to.search===location.search&&to.hash)return;
 const folder=appBase();
 if(folder&&to.pathname!==folder&&!to.pathname.startsWith(folder+"/"))return;
 event.preventDefault();
 goTo(to,false);
 }
-function navigate(to,replace=false){
+function navigate(to,replace=false,scroll=true){
 const address=str(to);
 if(isScriptUrl(address)){
 throw new Error(`navigate() refused a javascript: address, which would run code: ${address.slice(0, 80)}`);
@@ -350,13 +353,13 @@ if(target.origin!==location.origin){
 location.assign(target.href);
 return;
 }
-goTo(target,replace);
+goTo(target,replace,scroll);
 }
-function goTo(target,replace){
+function goTo(target,replace,scroll=true){
 urlSignals();
 const next=target.pathname+target.search+target.hash;
 if(next===location.pathname+location.search+location.hash){
-restoreScroll(target.hash,false);
+if(scroll)restoreScroll(target.hash,false);
 return;
 }
 if(replace){
@@ -368,9 +371,10 @@ leaveEntry();
 ENTRY=newEntry();
 history.pushState({spidder:ENTRY},"",next);
 readLocation();
-restoreScroll(target.hash,false);
+if(scroll)restoreScroll(target.hash,false);
 }
 function router(routes,notFound,failed=null){
+PAGED=true;
 const table=routes.map(([pattern,build])=>[
 pattern.split("/").filter(Boolean).map((part)=>(part.startsWith("<")?{param:part.slice(1,-1)}:part)),
 build,
@@ -1929,7 +1933,7 @@ return __c11;
 return __show1;
 }
 function Login(){
-const _=__rt.urlPath();
+const _=__rt.urlPath(false);
 const query=__rt.urlQuery();
 const email=__rt.signal("");
 const set_email=(v)=>email.set(v);

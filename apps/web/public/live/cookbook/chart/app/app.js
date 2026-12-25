@@ -2219,15 +2219,15 @@ __rt.effect(()=>__rt.attr(__el9,"style",("position: relative; height: "+__rt.str
 const __c10=_ChartAxis({ticks:()=>ticks.get(),height:()=>height(),prefix:()=>prefix(),suffix:()=>suffix()});
 __el9.appendChild(__c10);
 const __el11=document.createElement("div");
-__el11.className="rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+__el11.className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
 __el11.setAttribute("role","group");
 __rt.effect(()=>__rt.attr(__el11,"aria-label",(label()?(__rt.str(label())+": "+__rt.str(count.get())+" points. The arrow keys read each one."):(__rt.str(count.get())+" points. The arrow keys read each one."))));
 __el11.setAttribute("tabindex","0");
 __rt.effect(()=>__rt.attr(__el11,"style",("position: absolute; left: "+__rt.str(_CHART_GUTTER)+"px; right: 0; top: 0; height: "+__rt.str(height())+"px")));
 __el11.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const key=__rt.value(__e);set_active(_chart_move(key,active.get(),count.get()));});
 __el11.addEventListener("focus",()=>((active.get()<0)?set_active(0):undefined));
-__el11.addEventListener("blur",()=>set_active(-1));
-__el11.addEventListener("mouseleave",()=>set_active(-1));
+__el11.addEventListener("pointerleave",()=>set_active(-1));
+__el11.addEventListener("focusout",()=>set_active(-1));
 const __show12=__rt.when(()=>(active.get()>=0),()=>{
 const __el13=document.createElement("div");
 __el13.className="bg-zinc-300 dark:bg-zinc-600 forced-colors:bg-[GrayText]";
@@ -2266,9 +2266,9 @@ __el14.appendChild(__list17);
 __el11.appendChild(__el14);
 const __show19=__rt.when(()=>(area()&&(active.get()<0)),()=>{
 const __el20=document.createElement("div");
-__el20.className="bg-accent forced-colors:bg-[CanvasText]";
+__el20.className="bg-accent ring-2 ring-white dark:ring-zinc-900 forced-colors:bg-[CanvasText]";
 __el20.setAttribute("aria-hidden","true");
-__rt.effect(()=>__rt.attr(__el20,"style",("position: absolute; left: "+__rt.str(__rt.pyMul(__rt.pyAt(across.get(),__rt.pySub(count.get(),1)),100))+"%; top: "+__rt.floatStr(__rt.pyRound(_chart_y(last.get(),low.get(),high.get(),height()),1))+"px; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 9999px; box-shadow: 0 0 0 2px white")));
+__rt.effect(()=>__rt.attr(__el20,"style",("position: absolute; left: "+__rt.str(__rt.pyMul(__rt.pyAt(across.get(),__rt.pySub(count.get(),1)),100))+"%; top: "+__rt.floatStr(__rt.pyRound(_chart_y(last.get(),low.get(),high.get(),height()),1))+"px; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 9999px")));
 return __el20;
 },null);
 __el11.appendChild(__show19);
@@ -2285,9 +2285,9 @@ return __el22;
 __el11.appendChild(__show21);
 const __list24=__rt.each(()=>__rt.pyEnumerate(keys()).filter(([s,key])=>(active.get()>=0)).map(([s,key])=>[s,key]),([s,key])=>("dot-"+__rt.str(key)),(__item0)=>{
 const __el25=document.createElement("div");
-__rt.effect(()=>__rt.attr(__el25,"class",(__rt.str(__rt.pyAt(_CHART_FILLS,__item0.get().at(0)))+" forced-colors:bg-[CanvasText]")));
+__rt.effect(()=>__rt.attr(__el25,"class",(__rt.str(__rt.pyAt(_CHART_FILLS,__item0.get().at(0)))+" ring-2 ring-white dark:ring-zinc-900 forced-colors:bg-[CanvasText]")));
 __el25.setAttribute("aria-hidden","true");
-__rt.effect(()=>__rt.attr(__el25,"style",("position: absolute; left: "+__rt.str(__rt.pyMul(__rt.pyAt(across.get(),active.get()),100))+"%; top: "+__rt.floatStr(__rt.pyRound(_chart_y(__rt.pyAt(__rt.pyAt(rows(),active.get()),__item0.get().at(1)),low.get(),high.get(),height()),1))+"px; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 9999px; box-shadow: 0 0 0 2px white")));
+__rt.effect(()=>__rt.attr(__el25,"style",("position: absolute; left: "+__rt.str(__rt.pyMul(__rt.pyAt(across.get(),active.get()),100))+"%; top: "+__rt.floatStr(__rt.pyRound(_chart_y(__rt.pyAt(__rt.pyAt(rows(),active.get()),__item0.get().at(1)),low.get(),high.get(),height()),1))+"px; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 9999px")));
 return __el25;
 });
 __el11.appendChild(__list24);
@@ -2390,9 +2390,9 @@ __el2.appendChild(__el3);
 __el1.appendChild(__el2);
 const __show4=__rt.when(()=>count.get(),()=>{
 const __el5=document.createElement("div");
-__el5.className="bg-accent forced-colors:bg-[CanvasText]";
+__el5.className="bg-accent ring-2 ring-white dark:ring-zinc-900 forced-colors:bg-[CanvasText]";
 __el5.setAttribute("aria-hidden","true");
-__rt.effect(()=>__rt.attr(__el5,"style",("position: absolute; left: "+__rt.floatStr(__rt.pyDiv(__rt.pyItem(__rt.pyAt(points.get(),__rt.pySub(count.get(),1)),0),10))+"%; top: "+__rt.str(__rt.pyItem(__rt.pyAt(points.get(),__rt.pySub(count.get(),1)),1))+"px; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 9999px; box-shadow: 0 0 0 2px white")));
+__rt.effect(()=>__rt.attr(__el5,"style",("position: absolute; left: "+__rt.floatStr(__rt.pyDiv(__rt.pyItem(__rt.pyAt(points.get(),__rt.pySub(count.get(),1)),0),10))+"%; top: "+__rt.str(__rt.pyItem(__rt.pyAt(points.get(),__rt.pySub(count.get(),1)),1))+"px; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 9999px")));
 return __el5;
 },null);
 __el1.appendChild(__show4);

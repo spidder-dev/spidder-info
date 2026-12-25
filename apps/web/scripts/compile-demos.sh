@@ -112,17 +112,24 @@ for src in "$here"/spidder/components/*.py; do
   cp "$src" "$out/components/"                 # the code a component page shows
 done
 # A demo that changes the page it is on can't run in the site's page: ThemeToggle, or a dark mode switch, would turn
-# the site dark. These are built the way an app is shipped, with `spidder build`, from spidder/<path>.py into
-# public/live/<path>/, and the page shows each in a frame (FramedExample), set as the cookbook sets its recipes
-# (below). Each is a path and the title of its tab.
+# the site dark, and a DataTable that keeps its view in the page's link would change the site's address and take over
+# its back button. These are built the way an app is shipped, with `spidder build`, from spidder/<path>.py, or from
+# the components repository's preview, into public/live/<path>/, and the page shows each in a frame (FramedExample),
+# set as the cookbook sets its recipes (below). Each is a path and the title of its tab.
 framed=(
   "components/theme_toggle|ThemeToggle · spidder.ui"   # framed in lib/components.ts
+  "components/data_table|DataTable · spidder.ui"       # framed in lib/components.ts
   "learn/article|Field Notes · spidder tutorial"       # the Dark mode chapter
 )
 for entry in "${framed[@]}"; do
   path="${entry%%|*}"
   scratch="$(mktemp -d)"
-  cp "$here/spidder/$path.py" "$scratch/app.py"
+  if [ -f "$here/spidder/$path.py" ]; then
+    cp "$here/spidder/$path.py" "$scratch/app.py"
+  else
+    cp "$out/$path.py" "$scratch/app.py"       # a preview, with the JavaScript it brings
+    sed -nE 's/^@js\("\.\/([^"]+)".*/\1/p' "$scratch/app.py" | while read -r js; do cp "$out/${path%/*}/$js" "$scratch/"; done
+  fi
   rm -rf "${out:?}/$path"
   (cd "$scratch" && "$repo/target/debug/spidder" build app.py --out-dir "$out/$path") >/dev/null
   rm -rf "$scratch"
@@ -133,8 +140,8 @@ page = open(sys.argv[1]).read()
 font = ('@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;'
         'font-display:swap}:root{--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;'
         '--default-font-family:var(--font-sans)}')
-style = (f"<style>{font}body{{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;"
-         "box-sizing:border-box;background:#fafafa}html[data-theme=dark] body{background:#09090b}</style>")
+style = (f"<style>{font}body{{margin:0;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px;"
+         "box-sizing:border-box;background:#fafafa}body>*{max-width:100%}html[data-theme=dark] body{background:#09090b}</style>")
 start, end = page.index("<title>"), page.index("</title>") + len("</title>")
 page = page[:start] + f"<title>{sys.argv[2]}</title>\n    {style}" + page[end:]
 # The theme the site's previews are switched to, from the first paint, as in a recipe.

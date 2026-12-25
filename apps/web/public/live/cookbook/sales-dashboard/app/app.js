@@ -2277,15 +2277,15 @@ return __c8;
 },()=>{
 const __show9=__rt.when(()=>horizontal(),()=>{
 const __el10=document.createElement("div");
-__el10.className="rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+__el10.className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
 __el10.setAttribute("role","group");
 __rt.effect(()=>__rt.attr(__el10,"aria-label",named.get()));
 __el10.setAttribute("tabindex","0");
 __el10.setAttribute("style","position: relative");
 __el10.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const key=__rt.value(__e);set_active(_chart_move(key,active.get(),count.get()));});
 __el10.addEventListener("focus",()=>((active.get()<0)?set_active(0):undefined));
-__el10.addEventListener("blur",()=>set_active(-1));
-__el10.addEventListener("mouseleave",()=>set_active(-1));
+__el10.addEventListener("pointerleave",()=>set_active(-1));
+__el10.addEventListener("focusout",()=>set_active(-1));
 const __list11=__rt.each(()=>__rt.pyEnumerate(ordered.get()),([i,row])=>__rt.str(i),(__item0)=>{
 const __el12=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el12,"class",("transition-opacity "+__rt.str((((active.get()>=0)&&(!__rt.eq(active.get(),__item0.get().at(0))))?"opacity-45":"")))));
@@ -2330,15 +2330,15 @@ __rt.effect(()=>__rt.attr(__el22,"style",("position: relative; height: "+__rt.st
 const __c23=_ChartAxis({ticks:()=>ticks.get(),height:()=>height(),prefix:()=>prefix(),suffix:()=>suffix()});
 __el22.appendChild(__c23);
 const __el24=document.createElement("div");
-__el24.className="rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+__el24.className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
 __el24.setAttribute("role","group");
 __rt.effect(()=>__rt.attr(__el24,"aria-label",named.get()));
 __el24.setAttribute("tabindex","0");
 __rt.effect(()=>__rt.attr(__el24,"style",("position: absolute; left: "+__rt.str(_CHART_GUTTER)+"px; right: 0; top: 0; height: "+__rt.str(height())+"px")));
 __el24.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const key=__rt.value(__e);set_active(_chart_move(key,active.get(),count.get()));});
 __el24.addEventListener("focus",()=>((active.get()<0)?set_active(0):undefined));
-__el24.addEventListener("blur",()=>set_active(-1));
-__el24.addEventListener("mouseleave",()=>set_active(-1));
+__el24.addEventListener("pointerleave",()=>set_active(-1));
+__el24.addEventListener("focusout",()=>set_active(-1));
 const __list25=__rt.each(()=>marks.get(),(mark)=>__rt.pyKey(mark,"key"),(mark)=>{
 const __el26=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el26,"class",("transition-opacity forced-colors:bg-[CanvasText] "+__rt.str(__rt.pyAt(fills.get(),__rt.pyKey(mark.get(),"series")))+__rt.str((((active.get()>=0)&&(!__rt.eq(active.get(),__rt.pyKey(mark.get(),"row"))))?" opacity-45":"")))));
@@ -2436,9 +2436,9 @@ __el2.appendChild(__el3);
 __el1.appendChild(__el2);
 const __show4=__rt.when(()=>count.get(),()=>{
 const __el5=document.createElement("div");
-__el5.className="bg-accent forced-colors:bg-[CanvasText]";
+__el5.className="bg-accent ring-2 ring-white dark:ring-zinc-900 forced-colors:bg-[CanvasText]";
 __el5.setAttribute("aria-hidden","true");
-__rt.effect(()=>__rt.attr(__el5,"style",("position: absolute; left: "+__rt.floatStr(__rt.pyDiv(__rt.pyItem(__rt.pyAt(points.get(),__rt.pySub(count.get(),1)),0),10))+"%; top: "+__rt.str(__rt.pyItem(__rt.pyAt(points.get(),__rt.pySub(count.get(),1)),1))+"px; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 9999px; box-shadow: 0 0 0 2px white")));
+__rt.effect(()=>__rt.attr(__el5,"style",("position: absolute; left: "+__rt.floatStr(__rt.pyDiv(__rt.pyItem(__rt.pyAt(points.get(),__rt.pySub(count.get(),1)),0),10))+"%; top: "+__rt.str(__rt.pyItem(__rt.pyAt(points.get(),__rt.pySub(count.get(),1)),1))+"px; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 9999px")));
 return __el5;
 },null);
 __el1.appendChild(__show4);
@@ -2694,15 +2694,15 @@ const __c8=Table({columns:()=>[({"key":"item","label":__rt.pyCapitalize(__rt.pyR
 return __c8;
 },()=>{
 const __el9=document.createElement("div");
-__el9.className="rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+__el9.className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
 __el9.setAttribute("role","group");
 __rt.effect(()=>__rt.attr(__el9,"aria-label",(label()?(__rt.str(label())+": "+__rt.str(count.get())+" goals. The arrow keys read each one."):(__rt.str(count.get())+" goals. The arrow keys read each one."))));
 __el9.setAttribute("tabindex","0");
 __el9.setAttribute("style","position: relative");
 __el9.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const key=__rt.value(__e);set_active(_chart_move(key,active.get(),count.get()));});
 __el9.addEventListener("focus",()=>((active.get()<0)?set_active(0):undefined));
-__el9.addEventListener("blur",()=>set_active(-1));
-__el9.addEventListener("mouseleave",()=>set_active(-1));
+__el9.addEventListener("pointerleave",()=>set_active(-1));
+__el9.addEventListener("focusout",()=>set_active(-1));
 const __list10=__rt.each(()=>__rt.pyEnumerate(items.get()),([i,it])=>__rt.str(i),(__item0)=>{
 const __el11=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el11,"class",("transition-opacity "+__rt.str((((active.get()>=0)&&(!__rt.eq(active.get(),__item0.get().at(0))))?"opacity-45":"")))));

@@ -140,7 +140,7 @@ export function NewPerson() {
 }
 
 export function Search() {
-  const _ = __rt.urlPath();
+  const _ = __rt.urlPath(false);
   const query = __rt.urlQuery();
   const q = __rt.computed(() => __rt.pyGet(query.get(), "q", ""));
   const found = __rt.computed(() => PEOPLE.filter((person) => __rt.contains(__rt.pyKey(person, "name"), q.get())));
