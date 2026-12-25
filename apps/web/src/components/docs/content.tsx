@@ -3057,6 +3057,61 @@ def App():
 )`}
                 />
 
+                <H3 id="filters">Filters</H3>
+                <P>
+                  Give a column a <C>filter</C>, and a Filters button above the rows opens a panel to narrow them by it. New in
+                  0.23.2.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`DataTable(
+    "/api/sales",
+    label="Sales",
+    columns=[
+        {"key": "status", "filter": ["Open", "Paid", None]},
+        {"key": "total", "filter": True},
+        {"key": "date", "filter": True},
+    ],
+)`}
+                />
+                <List>
+                  <li>
+                    <Strong>A list</Strong> is the choices to turn on and off. <C>None</C> in it is a missing value.
+                  </li>
+                  <li>
+                    <Strong>
+                      <C>True</C>
+                    </Strong>{" "}
+                    gives a from and a to for numbers and dates, and Yes and No for a true-or-false column.
+                  </li>
+                </List>
+                <P>
+                  The server does the filtering, over every row and not only the page, and <C>table_route</C> needs nothing
+                  added for it. The Download button saves the rows that the filters leave.
+                </P>
+
+                <H3 id="totals">Totals</H3>
+                <P>
+                  Name the number columns to add up in <C>totals=</C>, on the server. <C>DataTable</C> then shows a row of
+                  them under the others, with nothing to turn on in the app. New in 0.23.2.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="server.py"
+                  code={`table_route(
+    app,
+    "/api/sales",
+    df,
+    columns=["order", "date", "customer", "total"],
+    totals=["total"],
+)`}
+                />
+                <P>
+                  A total is over every row that matches the search and the filters, not only the page, and it uses its
+                  column&apos;s <C>format</C>. Prices add up to the cent, and a missing value is skipped. A column has to be in{" "}
+                  <C>columns=</C> to be added up, so a total can&apos;t give away one you keep private.
+                </P>
+
                 <H3 id="values">Dates, times and missing values</H3>
                 <List>
                   <li>
@@ -4579,7 +4634,7 @@ Card(
                     [<C key="a">Menu</C>, "label, items, on_select, align, variant, icon", "A list of actions, driven by the arrow keys, Home, End, Enter and Escape"],
                     [<C key="a">ThemeToggle</C>, "className", <>Turns the page dark and light again, and keeps the visitor&apos;s choice: see <A key="b" href="/docs/dark-mode">Dark mode</A>. New in 0.22.1</>],
                     [<C key="a">Table</C>, "columns, rows, empty, striped, cell", <>Click a header to sort, reverse, then restore. Stable, as Python sorts. Avatar and badge columns. <C key="b">cell</C> puts your own elements in cells; see <A key="c" href="/docs/builders">Props that build elements</A></>],
-                    [<C key="a">DataTable</C>, "url, columns, label, search, download, page_size, headers", <>Rows that stay on your server, a page at a time: see <A key="b" href="/docs/server-tables">Tables from your server</A></>],
+                    [<C key="a">DataTable</C>, "url, columns, label, search, download, page_size, headers", <>Rows that stay on your server, a page at a time, with filters and totals: see <A key="b" href="/docs/server-tables">Tables from your server</A></>],
                     [<C key="a">Alert</C>, "title, children, tone", <><C key="b">tone</C>: info, success, warning, error</>],
                     [<C key="a">Spinner</C>, "label, size, variant", <>A ring, or bouncing dots with <C key="b">variant=&quot;dots&quot;</C>; screen readers announce the label</>],
                     [<C key="a">Progress</C>, "value, label, tone", "A bar from 0 to 100, with the percentage"],
