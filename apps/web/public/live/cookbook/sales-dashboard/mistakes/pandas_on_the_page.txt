@@ -1,4 +1,4 @@
-error: `.sum()` is not supported. Supported methods: upper, lower, strip, lstrip, rstrip, capitalize, title, split, join, replace, startswith, endswith, find, rfind, index, rindex, count, partition, rpartition, rsplit, splitlines, removeprefix, removesuffix, isalpha, isalnum, isdecimal, isnumeric, isspace, isupper, islower, istitle, swapcase, casefold, center, ljust, rjust, copy, zfill, isdigit, get, keys, values, items, union, intersection, difference, symmetric_difference, issubset, issuperset, isdisjoint
+error: `pandas` can't run here, since this file is compiled for the browser: use it on your server, and get the data here with `fetch()`
   --> pandas_on_the_page.py:10:16
    |
 10 |     channels = pd.DataFrame(ORDERS).groupby("channel")["total"].sum()

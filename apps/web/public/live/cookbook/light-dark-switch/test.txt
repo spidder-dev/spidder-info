@@ -2,4 +2,4 @@ spidder test: 4 tests in 1 file, in Chrome (headless)
 
 test_app.py ....
 
-4 passed in 0.70s
+4 passed in 0.48s

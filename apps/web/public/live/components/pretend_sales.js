@@ -23,6 +23,14 @@ function answer(params) {
   let rows = search
     ? ROWS.filter((row) => `${row.customer}\n${row.status ?? ""}`.toLowerCase().includes(search))
     : ROWS;
+  // ISO dates compare as text, as numbers do as numbers.
+  for (const [key, asked] of Object.entries(JSON.parse(params.get("filters") ?? "{}"))) {
+    rows = rows.filter(({ [key]: value }) =>
+      Array.isArray(asked)
+        ? asked.includes(value)
+        : value !== null && value >= (asked.min ?? value) && value <= (asked.max ?? value),
+    );
+  }
   if (sort) {
     const there = rows.filter((row) => row[sort] !== null);
     const order = params.get("dir") === "desc" ? -1 : 1;
@@ -35,7 +43,16 @@ function answer(params) {
   }
   const size = Number(params.get("size"));
   const page = Math.min(Number(params.get("page")), Math.max(1, Math.ceil(rows.length / size)));
-  return { rows: rows.slice((page - 1) * size, page * size), total: rows.length, page, size, columns: COLUMNS, download: 100000 };
+  return {
+    rows: rows.slice((page - 1) * size, page * size),
+    total: rows.length,
+    page,
+    size,
+    columns: COLUMNS,
+    // In cents, so it adds up as it would by hand.
+    totals: { total: rows.reduce((sum, row) => sum + Math.round(row.total * 100), 0) / 100 },
+    download: 100000,
+  };
 }
 
 let started = false;
