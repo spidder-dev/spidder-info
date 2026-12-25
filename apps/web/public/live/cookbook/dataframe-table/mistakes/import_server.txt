@@ -1,0 +1,5 @@
+error: `spidder.server` runs on your server, and this file is compiled for the browser: import it in the server's own file, and get the data here with `fetch()`
+  --> import_server.py:2:6
+  |
+2 | from spidder.server import table_route
+  |      ^
