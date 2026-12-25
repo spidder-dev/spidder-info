@@ -9,7 +9,7 @@ const COLUMNS = [
   { key: "status", label: "Status", type: "text" },
   { key: "total", label: "Total", type: "number" },
 ];
-const ROWS = Array.from({ length: 1240 }, (_, i) => ({
+let ROWS = Array.from({ length: 1240 }, (_, i) => ({
   order: 1001 + i,
   placed: new Date(Date.UTC(2026, 0, 1 + ((i * 37) % 350))).toISOString().slice(0, 10),
   customer: `${FIRST[(i * 5) % 8]} ${LAST[(i * 3) % 7]}`,
@@ -41,6 +41,7 @@ function answer(params) {
     const lines = rows.map((row) => COLUMNS.map((column) => row[column.key] ?? "").join(","));
     return "\ufeff" + [COLUMNS.map((column) => column.label).join(","), ...lines].join("\n") + "\n";
   }
+  if (params.get("format") === "keys") return { keys: rows.map((row) => row[params.get("pick")]).slice(0, 10000) };
   const size = Number(params.get("size"));
   const page = Math.min(Number(params.get("page")), Math.max(1, Math.ceil(rows.length / size)));
   return {
@@ -52,7 +53,15 @@ function answer(params) {
     // In cents, so it adds up as it would by hand.
     totals: { total: rows.reduce((sum, row) => sum + Math.round(row.total * 100), 0) / 100 },
     download: 100000,
+    pick_all: 10000,
   };
+}
+
+/** What the app's own routes would do with the picked rows. */
+function act(name, picked) {
+  if (name === "delete") ROWS = ROWS.filter((row) => !picked.includes(row.order));
+  else ROWS = ROWS.map((row) => (picked.includes(row.order) ? { ...row, status: "Paid" } : row));
+  return null;
 }
 
 let started = false;
@@ -64,10 +73,11 @@ export function pretendSales() {
     const real = window.fetch;
     window.fetch = async (url, options) => {
       const asked = new URL(url, location.href);
-      if (asked.pathname !== "/api/pretend-sales") return real(url, options);
+      const here = asked.pathname.match(/^\/api\/pretend-sales(?:\/(paid|delete))?$/);
+      if (!here) return real(url, options);
       await new Promise((done) => setTimeout(done, 200));
       if (options?.signal?.aborted) throw new DOMException("Aborted", "AbortError");
-      const given = answer(asked.searchParams);
+      const given = here[1] ? act(here[1], JSON.parse(options.body)) : answer(asked.searchParams);
       if (typeof given !== "string") return Response.json(given);
       return new Response(given, { headers: { "content-type": "text/csv", "content-disposition": 'attachment; filename="orders.csv"' } });
     };
