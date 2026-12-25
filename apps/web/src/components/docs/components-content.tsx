@@ -182,6 +182,13 @@ export const componentsIntro: Record<"overview" | "usage" | "customise", { title
                   <A href="/docs/dark-mode">Dark mode</A>). The previews start light; the Light/Dark switch above each one
                   shows the other look.
                 </P>
+                <Callout kind="note" title="New in 0.23.5">
+                  <P>
+                    A <A href="/components/data-table">DataTable</A> can keep{" "}
+                    <A href="/docs/server-tables#link">what it is showing in the page&apos;s link</A>. It is in spidder-ui
+                    0.15.2, which spidder 0.23.5 installs: <C>pip install -U spidder</C>.
+                  </P>
+                </Callout>
                 <Callout kind="note" title="New in 0.23.3">
                   <P>
                     A column of a <A href="/components/data-table">DataTable</A> can draw a{" "}

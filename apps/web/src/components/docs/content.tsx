@@ -3183,6 +3183,42 @@ table_route(
                   <C>Table</C>, whose rows are in the app, <A href="/components/chart-cell">ChartCell</A> draws the same.
                 </P>
 
+                <H3 id="link">The view in the link</H3>
+                <P>
+                  <C>link=True</C> keeps what the table is showing in the page&apos;s link: the sorting, the search, the
+                  filters and the page. New in 0.23.5.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`DataTable("/api/sales", label="Sales", search=True, link=True)
+# /sales?status=Open,Paid&total=500..&sort=total&dir=desc&page=2`}
+                />
+                <List>
+                  <li>
+                    <Strong>Refresh</Strong> shows the same rows again.
+                  </li>
+                  <li>
+                    <Strong>Back</Strong> undoes one change at a time. More typing in the same box is one change.
+                  </li>
+                  <li>
+                    <Strong>A copied link</Strong> opens the same view for a teammate. The server still decides who may see
+                    the rows.
+                  </li>
+                </List>
+                <P>
+                  You can write such a link yourself: <C>{'a("Open sales", href="/sales?status=Open")'}</C>. A range has two
+                  dots, <C>500..</C> or <C>..20</C> or <C>2026-01-01..2026-01-31</C>, and a missing value is <C>none</C>.
+                </P>
+                <P>
+                  Anything else in the link stays. For two tables on one page, give one a name:{" "}
+                  <C>link=&quot;orders&quot;</C> writes <C>orders.sort=total</C>. Anyone can change a link, so what makes no
+                  sense in one is left out. If the server refuses the rest, the table says why, with a button to start over.
+                </P>
+                <P>
+                  The words someone searches for are in the link too, and so in the browser&apos;s history. Leave{" "}
+                  <C>link</C> off where they should stay private.
+                </P>
+
                 <H3 id="values">Dates, times and missing values</H3>
                 <List>
                   <li>
@@ -3698,6 +3734,15 @@ def Search():
                   <C>replace=True</C> changes the URL without adding a visit to the history, so typing doesn&apos;t fill
                   the back button. A key that appears twice gives its first value. Going back or forward returns to where
                   the page was scrolled, once it is rebuilt; a new page starts at the top, or at its <C>#section</C>.
+                </P>
+                <P>
+                  <C>navigate(&quot;?page=2&quot;, scroll=False)</C> adds the visit and leaves the page where it is, for a
+                  list halfway down that keeps its page in the URL. New in 0.23.4.
+                </P>
+                <P>
+                  In an app with no <C>Router</C>, a link to another path loads that page from the server, as on any site,
+                  unless a component reads the path. Write <C>_</C> for one you don&apos;t use, as <C>Search</C> does. Until
+                  0.23.4, such a link changed the address and nothing else.
                 </P>
                 <H3 id="url">Text in a URL</H3>
                 <P>
@@ -4705,7 +4750,7 @@ Card(
                     [<C key="a">Menu</C>, "label, items, on_select, align, variant, icon", "A list of actions, driven by the arrow keys, Home, End, Enter and Escape"],
                     [<C key="a">ThemeToggle</C>, "className", <>Turns the page dark and light again, and keeps the visitor&apos;s choice: see <A key="b" href="/docs/dark-mode">Dark mode</A>. New in 0.22.1</>],
                     [<C key="a">Table</C>, "columns, rows, empty, striped, cell", <>Click a header to sort, reverse, then restore. Stable, as Python sorts. Avatar and badge columns. <C key="b">cell</C> puts your own elements in cells; see <A key="c" href="/docs/builders">Props that build elements</A></>],
-                    [<C key="a">DataTable</C>, "url, columns, label, search, download, page_size, headers", <>Rows that stay on your server, a page at a time, with filters, totals and small charts: see <A key="b" href="/docs/server-tables">Tables from your server</A></>],
+                    [<C key="a">DataTable</C>, "url, columns, label, search, download, link, page_size, headers", <>Rows that stay on your server, a page at a time, with filters, totals, small charts and its view kept in the link: see <A key="b" href="/docs/server-tables">Tables from your server</A></>],
                     [<C key="a">ChartCell</C>, "column, row", <>A line, bars or progress in a table&apos;s cell, by the column&apos;s <C key="b">chart</C>. New in 0.23.3</>],
                     [<C key="a">Alert</C>, "title, children, tone", <><C key="b">tone</C>: info, success, warning, error</>],
                     [<C key="a">Spinner</C>, "label, size, variant", <>A ring, or bouncing dots with <C key="b">variant=&quot;dots&quot;</C>; screen readers announce the label</>],
