@@ -7,4 +7,4 @@ test_mistakes.py:25
     screen.find(label="Add a task")
 LookupError: find(label='Add a task') found nothing. No field has a label. A placeholder, such as 'Add a task, press Enter', is not one: give the field aria_label=, or put it in a label().
 
-1 failed, 0 passed in 1.33s
+1 failed, 0 passed in 1.28s

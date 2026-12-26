@@ -2,10 +2,13 @@
 // /api/pretend-sales in the page, as spidder.server's table_route would.
 const FIRST = ["Ada", "Grace", "Linus", "Margaret", "Alan", "Katherine", "Barbara", "Zoë"];
 const LAST = ["Lovelace", "Hopper", "Torvalds", "Hamilton", "Turing", "Johnson", "Liskov"];
+const CITIES = ["Pune", "Jaipur", "Mumbai", "Mysuru", "Kochi"];
 const COLUMNS = [
   { key: "order", label: "Order", type: "number" },
   { key: "placed", label: "Placed", type: "date" },
   { key: "customer", label: "Customer", type: "text" },
+  { key: "city", label: "City", type: "text" },
+  { key: "email", label: "Email", type: "text" },
   { key: "status", label: "Status", type: "text" },
   { key: "total", label: "Total", type: "number" },
 ];
@@ -13,6 +16,8 @@ let ROWS = Array.from({ length: 1240 }, (_, i) => ({
   order: 1001 + i,
   placed: new Date(Date.UTC(2026, 0, 1 + ((i * 37) % 350))).toISOString().slice(0, 10),
   customer: `${FIRST[(i * 5) % 8]} ${LAST[(i * 3) % 7]}`,
+  city: CITIES[(i * 3) % 5],
+  email: `${FIRST[(i * 5) % 8].toLowerCase().replace("ë", "e")}@${LAST[(i * 3) % 7].toLowerCase()}.example`,
   status: i % 11 === 6 ? null : ["Paid", "Paid", "Open", "Paid", "Refunded"][(i * 7) % 5],
   total: Math.round(((i * 7919) % 48000) + 950) / 100,
 }));
@@ -20,8 +25,12 @@ let ROWS = Array.from({ length: 1240 }, (_, i) => ({
 function answer(params) {
   const sort = params.get("sort");
   const search = (params.get("search") ?? "").trim().toLowerCase();
+  // A search and a file go by the columns that show.
+  const hidden = (params.get("hide") ?? "").split(",");
+  const columns = COLUMNS.filter((column) => !hidden.includes(column.key));
+  const texts = columns.filter((column) => column.type === "text");
   let rows = search
-    ? ROWS.filter((row) => `${row.customer}\n${row.status ?? ""}`.toLowerCase().includes(search))
+    ? ROWS.filter((row) => texts.some((column) => (row[column.key] ?? "").toLowerCase().includes(search)))
     : ROWS;
   // ISO dates compare as text, as numbers do as numbers.
   for (const [key, asked] of Object.entries(JSON.parse(params.get("filters") ?? "{}"))) {
@@ -38,8 +47,8 @@ function answer(params) {
     rows = there.concat(rows.filter((row) => row[sort] === null));
   }
   if (params.get("format") === "csv") {
-    const lines = rows.map((row) => COLUMNS.map((column) => row[column.key] ?? "").join(","));
-    return "\ufeff" + [COLUMNS.map((column) => column.label).join(","), ...lines].join("\n") + "\n";
+    const lines = rows.map((row) => columns.map((column) => row[column.key] ?? "").join(","));
+    return "\ufeff" + [columns.map((column) => column.label).join(","), ...lines].join("\n") + "\n";
   }
   if (params.get("format") === "keys") return { keys: rows.map((row) => row[params.get("pick")]).slice(0, 10000) };
   const size = Number(params.get("size"));
