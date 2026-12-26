@@ -2848,12 +2848,15 @@ Checked 2 files: 1 warning.`}
                 <P>
                   Commit <C>api.py</C>, and <C>openapi.json</C> with it. Don&apos;t change <C>api.py</C> by hand:{" "}
                   <C>spidder api</C> makes the whole file again, and only ever replaces a file it made. With <C>--check</C>{" "}
-                  it writes nothing, and fails if the file isn&apos;t what the description gives, because it is old or
+                  it writes nothing, and fails if the file isn&apos;t what the backend gives now, because it is old or
                   because someone changed a line:
                 </P>
-                <CodeBlock lang="bash" title="Terminal" code={`spidder api openapi.json --out web/api.py --check`} />
+                <CodeBlock lang="bash" title="Terminal" code={`spidder api backend.main:app --out web/api.py --check`} />
                 <P>
-                  Use the saved <C>openapi.json</C> there, so CI needs none of the backend&apos;s packages or passwords.
+                  This imports the backend, so run it where the backend&apos;s own tests run. With a saved{" "}
+                  <C>openapi.json</C> in place of the app, it only says that <C>api.py</C> matches that file: a backend that
+                  changed after it was saved still passes. Use it only if another step checks that <C>openapi.json</C> is
+                  current.
                 </P>
 
                 <H3 id="types">What becomes what</H3>
@@ -2862,13 +2865,18 @@ Checked 2 files: 1 warning.`}
                   rows={[
                     [<>A date, a time, a UUID, a <C key="a">Decimal</C></>, <><C key="a">str</C>: that is how JSON carries them</>],
                     [<>A field that may be <C key="a">None</C></>, <C key="a">X | None</C>],
-                    ["A field with a default", <><C key="a">NotRequired[X]</C>, when the description says it may be missing. Read it with <C key="b">product.get(&quot;supplier&quot;)</C></>],
-                    [<>A model with other fields coming in than going out</>, <>Two types, such as <C key="a">ProductInput</C> and <C key="b">ProductOutput</C></>],
+                    ["A field with a default", <><C key="a">X</C> in what a page reads, because FastAPI always sends it, and <C key="b">NotRequired[X]</C> in what it sends</>],
+                    [<>A field whose default is <C key="a">None</C></>, <><C key="a">NotRequired[X | None]</C>: FastAPI doesn&apos;t describe that default. Read it with <C key="b">product.get(&quot;supplier&quot;)</C></>],
+                    ["A model that isn't the same coming in and going out", <>Two types: <C key="a">Product</C>, what a page reads, and <C key="b">ProductInput</C>, what it sends</>],
                     [<>A field named as a Python keyword, such as <C key="a">class</C></>, <>The same name: <C key="a">booking[&quot;class&quot;]</C></>],
                     ["A route that doesn't say what it gives", <><C key="a">Any</C>, and the command prints which routes those are</>],
                     ["Defaults, headers, keys, descriptions", "Nothing. The command prints which routes need a header"],
                   ]}
                 />
+                <P>
+                  A route with <C>response_model_exclude_unset=True</C> leaves fields out, and its description doesn&apos;t
+                  say so. Read them with <C>.get()</C> there.
+                </P>
                 <P>
                   A whole number above 9,007,199,254,740,991 loses its last digits in every browser. If your ids get that
                   large, send them as text.
