@@ -4,6 +4,29 @@ What changed in each release of spidder on
 [PyPI](https://pypi.org/project/spidder/). Install or upgrade with
 `pip install -U spidder`.
 
+## 0.23.8
+
+Charts and a `DataTable` that work together: people press a bar to see the
+rows behind it, and your server adds up the bars. spidder now needs spidder-ui
+0.15.5, so `pip install -U spidder` brings it. No working code needs to
+change.
+
+### Added
+
+- **`table_route` adds up the bars of a chart.** `?format=chart&x=status&y=total`
+  answers with the `total` of each `status`, over every row that matches the
+  search and the filters, and dates go together by day, week, month or year.
+  Only the columns you list can be asked for. `table_chart` does that for
+  another web framework.
+
+### Changed
+
+- **The built-in `spidder.ui` is spidder-ui 0.15.5**, and spidder needs
+  `spidder-ui>=0.15.5`. `DataChart` is a bar chart that goes with a
+  `DataTable`: pressing a bar shows its rows in the table, and the bars follow
+  the table's search and filters. `BarChart` takes `on_pick`, for bars people
+  can press in a chart of your own numbers.
+
 ## 0.23.7
 
 People can hide the columns of a `DataTable` that they don't need. A search
