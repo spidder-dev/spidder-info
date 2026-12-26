@@ -4,6 +4,29 @@ What changed in each release of spidder on
 [PyPI](https://pypi.org/project/spidder/). Install or upgrade with
 `pip install -U spidder`.
 
+## 0.23.7
+
+People can hide the columns of a `DataTable` that they don't need. A search
+and a downloaded file then leave them out. spidder now needs spidder-ui
+0.15.4, so `pip install -U spidder` brings it. No working code needs to
+change.
+
+### Added
+
+- **The server's part of hiding columns in a table.** `table_route`,
+  `table_page`, `table_csv` and `table_keys` take `hide=email,phone` in the
+  address: a search skips those columns, and a downloaded file leaves them
+  out. The rows still have them.
+
+### Changed
+
+- **The built-in `spidder.ui` is spidder-ui 0.15.4**, and spidder needs
+  `spidder-ui>=0.15.4`. `DataTable(hide_columns=True)` puts a Columns button
+  above the rows, for people to show only the columns they need, and
+  `"hidden": True` starts a column hidden. With `link=True` the page's link
+  keeps the choice. In that link, the filter of a column called `hide` is now
+  `filter.hide`, as `hide` is a word of the table's own.
+
 ## 0.23.6
 
 People can pick rows in a `DataTable` and act on all of them with one button.

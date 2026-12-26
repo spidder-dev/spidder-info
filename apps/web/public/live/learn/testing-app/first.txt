@@ -2,4 +2,4 @@ spidder test: 1 test in 1 file, in Chrome (headless)
 
 test_habits.py .
 
-1 passed in 0.31s
+1 passed in 0.25s

@@ -8,17 +8,17 @@ export const site = {
   /** Where the site is served. Links shared elsewhere, the sitemap and robots.txt are made from it. */
   url: "https://spidder.in",
   /** The version on PyPI. */
-  version: "0.23.6",
+  version: "0.23.7",
   /** The next release: what is on the compiler's main line but not on PyPI yet. */
-  nextVersion: "0.23.6",
+  nextVersion: "0.23.7",
   /**
    * The chip above the landing page's headline: what the version above
    * shipped. Change it with the version, or it goes on naming an old one.
    */
   latest: {
-    short: "Pick rows and act on them all",
-    long: "Tick rows in a table and act on all of them with one click: mark as paid, send, delete",
-    href: "/changelog/0.23.6",
+    short: "Hide a table's columns",
+    long: "Show only the columns you need: searches and downloads leave the hidden ones out",
+    href: "/changelog/0.23.7",
   },
   install: "pip install spidder",
   pypi: "https://pypi.org/project/spidder/",

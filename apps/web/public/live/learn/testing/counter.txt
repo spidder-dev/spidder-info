@@ -2,4 +2,4 @@ spidder test: 2 tests in 1 file, in Chrome (headless)
 
 test_counter.py ..
 
-2 passed in 0.38s
+2 passed in 0.29s
