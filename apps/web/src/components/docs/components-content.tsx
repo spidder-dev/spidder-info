@@ -182,6 +182,15 @@ export const componentsIntro: Record<"overview" | "usage" | "customise", { title
                   <A href="/docs/dark-mode">Dark mode</A>). The previews start light; the Light/Dark switch above each one
                   shows the other look.
                 </P>
+                <Callout kind="note" title="New in 0.23.8">
+                  <P>
+                    <A href="/components/data-chart">DataChart</A> is a bar chart that goes with a{" "}
+                    <A href="/components/data-table">DataTable</A>: pressing a bar{" "}
+                    <A href="/docs/server-tables#with-charts">shows its rows in the table</A>. The bars of a{" "}
+                    <A href="/components/bar-chart">BarChart</A> can be pressed too. They are in spidder-ui 0.15.5, which
+                    spidder 0.23.8 installs: <C>pip install -U spidder</C>.
+                  </P>
+                </Callout>
                 <Callout kind="note" title="New in 0.23.7">
                   <P>
                     People can <A href="/docs/server-tables#hide">hide the columns</A> of a{" "}

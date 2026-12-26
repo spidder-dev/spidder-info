@@ -3261,6 +3261,65 @@ table_route(
                   <C>link</C> off where they should stay private.
                 </P>
 
+                <H3 id="with-charts">Charts and a table together</H3>
+                <P>
+                  <A href="/components/data-chart">DataChart</A> draws bars for the address a table has. Pressing a bar shows
+                  its rows in the table, and the bars follow the table&apos;s search and filters. New in 0.23.8.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`DataChart("/api/sales", x="date", by="month", y="total", prefix="$")
+DataChart("/api/sales", x="customer", y="total", most=10, horizontal=True)
+
+DataTable("/api/sales", label="Sales", search=True, link=True, columns=[
+    {"key": "date", "filter": True},
+    {"key": "customer", "filter": "chart"},
+])`}
+                />
+                <P>
+                  <C>x</C> is the column whose values are the bars, and <C>y</C> the numbers to add up; without <C>y</C> it
+                  counts the rows. Your <C>table_route</C> stays as it is: it adds up the bars over every row that matches, so
+                  the browser gets only the sums. Only the columns you list there can be asked for.
+                </P>
+                <P>Two things make them work together:</P>
+                <List>
+                  <li>
+                    <Strong>
+                      The table has <C>link=True</C>
+                    </Strong>
+                    , since what is picked is a filter in the page&apos;s link. So the back button, a refresh and a copied
+                    link keep it. A table with a name there, <C>link=&quot;sales&quot;</C>, needs the same <C>link</C> on its
+                    charts.
+                  </li>
+                  <li>
+                    <Strong>
+                      The column has a <C>&quot;filter&quot;</C>
+                    </Strong>
+                    : its list of choices, or <C>True</C> for dates and numbers. For a text column with too many values to
+                    list, such as a customer, <C>&quot;filter&quot;: &quot;chart&quot;</C> lets a chart set it, and puts
+                    nothing in the Filters panel.
+                  </li>
+                </List>
+                <P>
+                  The bars load again when the chart&apos;s address changes. So when one of the table&apos;s{" "}
+                  <A href="#pick">actions</A> changes the rows, count that in the address. The server passes over the word:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`changes, set_changes = state(0)
+
+DataChart(f"/api/sales?changes={changes}", x="status")
+DataTable("/api/sales", link=True, pick="order", on_act=lambda rows: set_changes(changes + 1), actions={
+    "Mark as paid": "/api/sales/paid",
+}, columns=[{"key": "status", "filter": ["Open", "Paid"]}])`}
+                />
+                <P>
+                  For numbers your app already has, <A href="/components/bar-chart">BarChart</A> takes <C>on_pick</C>, and its
+                  bars can be pressed too.
+                </P>
+
                 <H3 id="pick">Picking rows</H3>
                 <P>
                   <C>pick</C> puts a box to tick in each row, and <C>actions</C> the buttons for the picked rows, each with
@@ -3379,6 +3438,7 @@ table_route(app, "/api/my-sales", my_sales, columns=["order", "date", "total"])`
                     [<C key="a">{'filters={"status": ["Open", null]}'}</C>, <>Rows with any of these values, where <C key="b">null</C> is a missing one. For numbers and dates, <C key="c">{'{"total": {"min": 10, "max": 50}}'}</C>.</>],
                     [<C key="a">hide=email,phone</C>, <>The columns people have <A key="b" href="#hide">hidden</A>. A search skips them, and a file leaves them out. The rows still have them.</>],
                     [<C key="a">format=csv</C>, <>Every matching row as a file, not a page: the first 100,000 at most, or <C key="b">download=5000</C> on the route, or none with <C key="c">download=0</C>.</>],
+                    [<C key="a">format=chart&amp;x=status&amp;y=total</C>, <>The bars of a <A key="b" href="#with-charts">chart</A>: the total of each status, or how many rows without <C key="c">y</C>. <C key="d">by=month</C> puts dates together, <C key="e">size=10</C> is how many bars, and <C key="f">view=</C> is what the table&apos;s link says.</>],
                     [<C key="a">pick=order</C>, <>The column that tells the rows apart, for <A key="b" href="#pick">picking rows</A>. The route checks that it does.</>],
                     [<C key="a">format=keys&amp;pick=order</C>, <>That column&apos;s value in every matching row, for &quot;Pick all&quot;: 10,000 at most, or <C key="b">pick_all=500</C> on the route.</>],
                   ]}
@@ -3391,8 +3451,9 @@ table_route(app, "/api/my-sales", my_sales, columns=["order", "date", "total"])`
                 <H3 id="frameworks">Without FastAPI</H3>
                 <P>
                   <C>table_page</C> gives the same answer as a dict, for a route of your own in any framework,{" "}
-                  <C>table_csv</C> gives the file, and <C>table_keys</C> gives the values for &quot;Pick all&quot;. A
-                  request they can&apos;t serve raises <C>TableError</C>, whose text says why:
+                  <C>table_csv</C> gives the file, <C>table_keys</C> the values for &quot;Pick all&quot;, and{" "}
+                  <C>table_chart</C> the bars of a <C>DataChart</C>. A request they can&apos;t serve raises{" "}
+                  <C>TableError</C>, whose text says why:
                 </P>
                 <CodeBlock
                   lang="python"
@@ -4866,6 +4927,7 @@ Card(
                     [<C key="a">ThemeToggle</C>, "className", <>Turns the page dark and light again, and keeps the visitor&apos;s choice: see <A key="b" href="/docs/dark-mode">Dark mode</A>. New in 0.22.1</>],
                     [<C key="a">Table</C>, "columns, rows, empty, striped, cell", <>Click a header to sort, reverse, then restore. Stable, as Python sorts. Avatar and badge columns. <C key="b">cell</C> puts your own elements in cells; see <A key="c" href="/docs/builders">Props that build elements</A></>],
                     [<C key="a">DataTable</C>, "url, columns, label, search, download, link, page_size, headers", <>Rows that stay on your server, a page at a time, with filters, totals, small charts and its view kept in the link: see <A key="b" href="/docs/server-tables">Tables from your server</A></>],
+                    [<C key="a">DataChart</C>, "url, x, y, by, label, horizontal, most, link", <>Bars that your server adds up; pressing one shows its rows in a <C key="b">DataTable</C>: see <A key="c" href="/docs/server-tables#with-charts">Charts and a table together</A>. New in 0.23.8</>],
                     [<C key="a">ChartCell</C>, "column, row", <>A line, bars or progress in a table&apos;s cell, by the column&apos;s <C key="b">chart</C>. New in 0.23.3</>],
                     [<C key="a">Alert</C>, "title, children, tone", <><C key="b">tone</C>: info, success, warning, error</>],
                     [<C key="a">Spinner</C>, "label, size, variant", <>A ring, or bouncing dots with <C key="b">variant=&quot;dots&quot;</C>; screen readers announce the label</>],
