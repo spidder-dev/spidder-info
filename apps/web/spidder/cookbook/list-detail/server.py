@@ -1,8 +1,8 @@
 """A small server for the recipe: run it, then run the app with spidder dev.
 
     pip install fastapi uvicorn
-    uvicorn server:app --port 8000
-    spidder dev app.py --api http://127.0.0.1:8000
+    uvicorn server:app --port 8001
+    spidder dev app.py --api http://127.0.0.1:8001
 
 The list sends what a card shows; a product's own address sends the rest,
 and the next product, for the link to it. An id it doesn't have is a 404.

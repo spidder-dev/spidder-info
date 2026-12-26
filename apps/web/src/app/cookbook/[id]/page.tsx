@@ -303,10 +303,10 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
                     ? [
                         <>
                           Save the Server tab as <C>server.py</C>. Install what it needs, <C>pip install fastapi uvicorn</C>, and start it
-                          in a terminal of its own: <C>uvicorn server:app --port 8000</C>.
+                          in a terminal of its own: <C>uvicorn server:app --port 8001</C>.
                         </>,
                         <>
-                          Run <C>spidder dev app.py --api http://127.0.0.1:8000</C> and open the address it prints. The app&apos;s requests
+                          Run <C>spidder dev app.py --api http://127.0.0.1:8001</C> and open the address it prints. The app&apos;s requests
                           to <C>/api/...</C> go to your server. Change something and save: the page reloads with it.
                         </>,
                       ]

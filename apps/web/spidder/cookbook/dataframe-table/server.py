@@ -1,8 +1,8 @@
 """A small server for the recipe: run it, then run the app with spidder dev.
 
     pip install spidder pandas fastapi uvicorn
-    uvicorn server:app --port 8000
-    spidder dev app.py --api http://127.0.0.1:8000
+    uvicorn server:app --port 8001
+    spidder dev app.py --api http://127.0.0.1:8001
 
 The DataFrame here is made up. Yours comes from read_csv, read_sql or
 read_parquet.

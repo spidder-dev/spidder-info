@@ -1,8 +1,8 @@
 """A small server for the recipe: run it, then run the app with spidder dev.
 
     pip install fastapi uvicorn
-    uvicorn server:app --port 8000
-    spidder dev app.py --api http://127.0.0.1:8000
+    uvicorn server:app --port 8001
+    spidder dev app.py --api http://127.0.0.1:8001
 
 It knows one account: ada@example.com, with the password analytical. After
 five wrong passwords in a minute it answers 429 until the minute is up.

@@ -1,8 +1,8 @@
 """A small server for the recipe: run it, then run the app with spidder dev.
 
     pip install fastapi uvicorn
-    uvicorn server:app --port 8000
-    spidder dev app.py --api http://127.0.0.1:8000
+    uvicorn server:app --port 8001
+    spidder dev app.py --api http://127.0.0.1:8001
 
 It sorts, filters and cuts out one page; a database would do the same with
 ORDER BY, WHERE, LIMIT and OFFSET.

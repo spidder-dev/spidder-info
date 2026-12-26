@@ -2727,7 +2727,7 @@ button("Liked" if liked else "Like", on_click=lambda: like(not liked))`}
                 <CodeBlock
                   lang="bash"
                   title="Terminal"
-                  code={`curl -o openapi.json http://127.0.0.1:8000/openapi.json
+                  code={`curl -o openapi.json http://127.0.0.1:8001/openapi.json
 spidder api openapi.json --out web/api.py`}
                 />
                 <P>
@@ -2921,7 +2921,7 @@ def ProductPage(id: str):
                   lang="bash"
                   title="pyproject.toml"
                   code={`[tool.spidder]
-api = "http://127.0.0.1:8000"
+api = "http://127.0.0.1:8001"
 api-path = "/shop"       # /shop/orders here is /orders on the backend`}
                 />
                 <P>
@@ -3264,8 +3264,8 @@ def App():
                   needs no <C>headers=</C>.
                 </P>
                 <P>To work on it, run the server, and the app beside it:</P>
-                <CodeBlock lang="bash" code={`uvicorn server:app --reload`} />
-                <CodeBlock lang="bash" code={`spidder dev app.py --api http://localhost:8000`} />
+                <CodeBlock lang="bash" code={`uvicorn server:app --reload --port 8001`} />
+                <CodeBlock lang="bash" code={`spidder dev app.py --api http://127.0.0.1:8001`} />
                 <P>
                   To put it online, <C>spidder build app.py</C> writes <C>dist/</C>, which the last line of{" "}
                   <C>server.py</C> serves from the same address as the data.
