@@ -182,6 +182,11 @@ export const docsToc = [
         description: "post, put, patch and delete give a function that sends, and live values for what comes back. Nothing is sent until you call it.",
       },
       {
+        id: "fastapi",
+        label: "A FastAPI backend",
+        description: "spidder api writes a type for each model and a function for each route's address, so a renamed field is marked in your code, not found by a visitor.",
+      },
+      {
         id: "uploads",
         label: "Files and uploads",
         description: "Pick or drop files, preview an image before it goes, and send files with progress and a way to cancel.",

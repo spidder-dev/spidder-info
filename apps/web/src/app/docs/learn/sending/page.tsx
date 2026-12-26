@@ -235,6 +235,10 @@ api = "http://127.0.0.1:5000"`}
           isn&apos;t running, the request fails with &quot;spidder dev could not reach the API at … Is the backend
           running?&quot;
         </P>
+        <P>
+          If it is a FastAPI backend, <C>spidder api</C> can write the addresses and the types for you:{" "}
+          <A href="/docs/fastapi">A FastAPI backend</A> shows how.
+        </P>
         <Callout kind="note" title="In production">
           The proxy is for development only. In production, serve the built <C>dist/</C> folder and your API from the same
           origin, or allow the site&apos;s origin in your backend.

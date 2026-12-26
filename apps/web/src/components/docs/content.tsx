@@ -121,6 +121,7 @@ export const docsAnchors: Record<string, string> = {
   "fetching": "/docs/fetching",
   "sending": "/docs/sending",
   "uploads": "/docs/uploads",
+  "fastapi": "/docs/fastapi",
   "server-tables": "/docs/server-tables",
   "imports": "/docs/imports",
   "pages": "/docs/pages",
@@ -711,6 +712,7 @@ p(msg, className="text-sm text-red-600" if failed else "text-sm text-zinc-500")`
                   code={`[tool.spidder]
 entry = "app.py"                  # the file spidder dev and spidder build start from
 # api = "http://127.0.0.1:5000"   # spidder dev forwards /api/ here
+# api-path = "/shop"              # forward this path instead of /api/
 # accent = "blue-600"             # spidder.ui's accent colour
 # title = "Team directory"        # the page's title: the tab, search results, link previews
 # description = "Find anyone."    # a sentence about it, for the same
@@ -724,6 +726,7 @@ entry = "app.py"                  # the file spidder dev and spidder build start
                   rows={[
                     [<C key="a">entry</C>, <C key="b">&quot;app.py&quot;</C>, "The file the commands start from, when you don't name one."],
                     [<C key="a">api</C>, "none", <>Where <C key="b">spidder dev</C> forwards <C key="c">/api/</C> requests. See <A key="d" href="/docs/sending">Sending data</A>.</>],
+                    [<C key="a">api-path</C>, <C key="b">&quot;/api/&quot;</C>, <>The path <C key="c">spidder dev</C> forwards, for a backend whose addresses don&apos;t start with <C key="d">/api/</C>. New in 0.23.9. See <A key="e" href="/docs/fastapi#path">A FastAPI backend</A>.</>],
                     [<C key="a">accent</C>, "near-black", <>The colour of <C key="b">spidder.ui</C>: a Tailwind colour such as <C key="c">&quot;blue-600&quot;</C>, or any CSS colour such as <C key="e">&quot;#2563eb&quot;</C>. New in 0.4.0. See <A key="d" href="/docs/library#customising">Customising the library</A>.</>],
                     [<C key="a">title</C>, <>the project&apos;s <C key="b">name</C></>, <>The page&apos;s title, written into the built page for the browser tab, search results and link previews. <C key="c">spidder new</C> writes one from the folder&apos;s name. New in 0.20.1. See <A key="d" href="/docs/pages#head">Pages</A>.</>],
                     [<C key="a">description</C>, "none", <>A sentence about the page, for search results and link previews. Without it, none is written. New in 0.20.1.</>],
@@ -2691,12 +2694,243 @@ button("Liked" if liked else "Like", on_click=lambda: like(not liked))`}
                   in the backend.
                 </P>
                 <P>
+                  For a FastAPI backend, <C>spidder api</C> writes the addresses and the types for you: see{" "}
+                  <A href="/docs/fastapi">A FastAPI backend</A>.
+                </P>
+                <P>
                   Files are sent the same way, as their bytes or in a form, with progress and <C>cancel()</C>: see{" "}
                   <A href="/docs/uploads">Files and uploads</A>.
                 </P>
                 <P>
                   The tutorial&apos;s <A href="/docs/learn/sending">Sending data</A> chapter builds a to-do list that saves,
                   running live against a stand-in server.
+                </P>
+      </>
+    ),
+  },
+  fastapi: {
+    title: "A FastAPI backend",
+    body: () => (
+      <>
+                <P>
+                  A FastAPI backend describes itself: its routes, what each takes and what each gives.{" "}
+                  <C>spidder api</C> turns that description into one Python file for your pages, so nobody types an address
+                  or a field&apos;s name from memory, and a field the backend renames is marked in your code before anyone
+                  opens the page. New in 0.23.9.
+                </P>
+                <H3 id="make">Make api.py</H3>
+                <P>Save the description from the running backend, then make the file:</P>
+                <CodeBlock
+                  lang="bash"
+                  title="Terminal"
+                  code={`curl -o openapi.json http://127.0.0.1:8000/openapi.json
+spidder api openapi.json --out web/api.py`}
+                />
+                <P>
+                  Or name the app itself, as you do for uvicorn, from the folder you start the backend in. Both give the
+                  same file:
+                </P>
+                <CodeBlock lang="bash" title="Terminal" code={`spidder api backend.main:app --out web/api.py`} />
+                <Callout kind="warning" title="Naming the app runs the backend's code">
+                  <P>
+                    To read <C>backend.main:app</C>, spidder starts your project&apos;s Python and imports it, so it needs
+                    whatever the backend needs to start. No other command does this: <C>spidder dev</C>,{" "}
+                    <C>spidder build</C> and <C>spidder check</C> never run your backend. A saved <C>openapi.json</C> is only
+                    read.
+                  </P>
+                </Callout>
+                <P>
+                  <C>api.py</C> holds a type for each model, and a function for the address of each route, named after the
+                  route&apos;s own function. For a stock room with two routes:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="web/api.py, in part"
+                  code={`class Movement(TypedDict):
+    by: int
+
+
+class Product(TypedDict):
+    id: int
+    name: str
+    in_stock: int
+    supplier: str | None
+
+
+def list_products_url(search: str | None = None, low: bool | None = None) -> str:
+    """GET. Gives \`list[Product]\`."""
+    return "/api/products" + _query([("search", search), ("low", low)])
+
+
+def move_stock_url(product_id: int) -> str:
+    """POST. Takes \`Movement\`, gives \`Product\`."""
+    return "/api/products/" + _part(product_id, "product_id") + "/stock"`}
+                />
+
+                <H3 id="use">Use it in a page</H3>
+                <P>
+                  Import what the page needs by name, and give the address to the <C>fetch</C> and <C>post</C> you already
+                  use:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="web/stock.py"
+                  code={`from typing import Callable
+
+from spidder import button, component, div, fetch, p, post
+
+from api import Movement, Product, list_products_url, move_stock_url
+
+
+@component
+def Row(product: Product, on_moved: Callable[[], None]):
+    send, sending, error = post(move_stock_url(product["id"]), then=lambda saved: on_moved())
+
+    def take_one():
+        movement: Movement = {"by": -1}
+        send(movement)
+
+    return div(
+        p(f"{product['name']}: {product['in_stock']}"),
+        button("Take one", on_click=take_one, disabled=sending),
+        p(error, role="alert") if error else None,
+    )
+
+
+@component
+def Stock():
+    data, loading, error, reload = fetch(list_products_url(low=True))
+    products: list[Product] | None = data
+    return div([Row(product, on_moved=reload, key=product["id"]) for product in products or []])`}
+                />
+                <P>
+                  <Strong>Keep the line with the type</Strong>, <C>products: list[Product] | None = data</C>. The backend
+                  answers with JSON, so on its own <C>data</C> could be anything. From that line, your editor knows the
+                  fields and completes them, and spidder can say when one isn&apos;t there.
+                </P>
+                <P>
+                  <C>search=None</C> leaves <C>search</C> out of the address. Sign-in stays in the page, with{" "}
+                  <C>headers=</C> or <C>credentials=</C> on <C>fetch</C>, as in <A href="/docs/sending">Sending data</A>.
+                </P>
+
+                <H3 id="changes">When the backend changes</H3>
+                <P>
+                  Say the backend renames <C>in_stock</C> to <C>units_in_stock</C>. Make the file again, and each place that
+                  still uses the old name is marked:
+                </P>
+                <CodeBlock
+                  lang="bash"
+                  title="Terminal"
+                  code={`$ spidder api backend.main:app --out web/api.py
+$ spidder check web/stock.py
+warning: web/stock.py:17: \`Product\` has no field \`in_stock\`, did you mean \`units_in_stock\`?
+
+Checked 2 files: 1 warning.`}
+                />
+                <P>
+                  <C>spidder dev</C>, <C>spidder build</C> and your editor give the same warning. It is a warning, not an
+                  error, so the app still builds. A field that may be missing is never marked for being read.
+                </P>
+                <P>Two things are not marked:</P>
+                <List>
+                  <li>
+                    <Strong>Data without the typed line.</Strong> A loop over <C>data</C>, a list built from it or a field
+                    read from it could hold anything, so spidder says nothing. Passing it to a component whose prop has the
+                    type, as <C>Row(product: Product)</C> does, works too.
+                  </li>
+                  <li>
+                    <Strong>A dict written straight into the call that sends it</Strong>, <C>send({"{"}&quot;yb&quot;: 1{"}"})</C>.
+                    Give it its type first, as <C>take_one</C> does.
+                  </li>
+                </List>
+
+                <H3 id="ci">In CI</H3>
+                <P>
+                  Commit <C>api.py</C>, and <C>openapi.json</C> with it. Don&apos;t change <C>api.py</C> by hand:{" "}
+                  <C>spidder api</C> makes the whole file again, and only ever replaces a file it made. With <C>--check</C>{" "}
+                  it writes nothing, and fails if the file isn&apos;t what the backend gives now, because it is old or
+                  because someone changed a line:
+                </P>
+                <CodeBlock lang="bash" title="Terminal" code={`spidder api backend.main:app --out web/api.py --check`} />
+                <P>
+                  This imports the backend, so run it where the backend&apos;s own tests run. With a saved{" "}
+                  <C>openapi.json</C> in place of the app, it only says that <C>api.py</C> matches that file: a backend that
+                  changed after it was saved still passes. Use it only if another step checks that <C>openapi.json</C> is
+                  current.
+                </P>
+
+                <H3 id="types">What becomes what</H3>
+                <Table
+                  head={["In the backend", "In api.py"]}
+                  rows={[
+                    [<>A date, a time, a UUID, a <C key="a">Decimal</C></>, <><C key="a">str</C>: that is how JSON carries them</>],
+                    [<>A field that may be <C key="a">None</C></>, <C key="a">X | None</C>],
+                    ["A field with a default", <><C key="a">X</C> in what a page reads, because FastAPI always sends it, and <C key="b">NotRequired[X]</C> in what it sends</>],
+                    [<>A field with a <C key="a">default_factory</C></>, <><C key="a">NotRequired[X]</C>: FastAPI doesn&apos;t describe it. Read it with <C key="b">product.get(&quot;tags&quot;)</C></>],
+                    ["A model that isn't the same coming in and going out", <>Two types: <C key="a">Product</C>, what a page reads, and <C key="b">ProductInput</C>, what it sends</>],
+                    [<>A field named as a Python keyword, such as <C key="a">class</C></>, <>The same name: <C key="a">booking[&quot;class&quot;]</C></>],
+                    ["A route that doesn't say what it gives", <><C key="a">Any</C>, and the command prints which routes those are</>],
+                    ["Defaults, headers, keys, descriptions", "Nothing. The command prints which routes need a header"],
+                  ]}
+                />
+                <P>
+                  A route with <C>response_model_exclude_none=True</C>, or <C>response_model_exclude_unset=True</C>, leaves
+                  fields out, and its description doesn&apos;t say so. Your editor can&apos;t warn you there: read them with{" "}
+                  <C>.get()</C>.
+                </P>
+                <P>
+                  A whole number above 9,007,199,254,740,991 loses its last digits in every browser. If your ids get that
+                  large, send them as text.
+                </P>
+
+                <H3 id="values">Values in an address</H3>
+                <P>
+                  A value from a user, or from the page&apos;s own address, can&apos;t change which route is called. It is
+                  escaped, and one that is empty, <C>.</C> or <C>..</C>, or has a <C>/</C> in it, is refused: nothing is
+                  requested, and the page&apos;s <C>error</C> says which it was, such as{" "}
+                  <C>id can&apos;t be &apos;&apos; in an address</C>. Escaping a <C>/</C> isn&apos;t enough, as most servers read{" "}
+                  <C>%2F</C> as a <C>/</C> before they choose the route. So a route that takes a whole path,{" "}
+                  <C>{"{"}path:path{"}"}</C>, needs its address written by hand.
+                </P>
+                <P>
+                  A page&apos;s own address part is text, and an id in the backend is often a number. Write <C>int(id)</C>:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`@component
+def ProductPage(id: str):
+    data, loading, error, reload = fetch(get_product_url(int(id)))
+    product: Product | None = data`}
+                />
+                <P>
+                  For <C>/products/abc</C>, nothing is requested and <C>error</C> says that <C>abc</C> isn&apos;t a number.
+                </P>
+
+                <H3 id="path">A backend at another path</H3>
+                <P>
+                  <C>spidder dev</C> forwards addresses under <C>/api/</C>. If yours start with something else, or visitors
+                  find the backend at a path such as <C>/shop</C>, set <C>api-path</C>. <C>spidder api</C> puts it in front of
+                  every address, and <C>spidder dev</C> forwards what is under it, without the <C>/shop</C>, as a web server
+                  in front of the backend does:
+                </P>
+                <CodeBlock
+                  lang="bash"
+                  title="pyproject.toml"
+                  code={`[tool.spidder]
+api = "http://127.0.0.1:8000"
+api-path = "/shop"       # /shop/orders here is /orders on the backend`}
+                />
+                <P>
+                  When a page asks for something that doesn&apos;t go to the backend, its <C>error</C> in{" "}
+                  <C>spidder dev</C> says which of the two settings is missing.
+                </P>
+
+                <H3 id="server">What stays your backend&apos;s job</H3>
+                <P>
+                  The types help you write the page. Nothing checks them while the app runs, and anyone can call a route
+                  without your page, so the backend must still check every request and who sent it. Routes your pages
+                  don&apos;t use are left out of the built app, but FastAPI lists every route at <C>/openapi.json</C> unless you
+                  turn that off.
                 </P>
       </>
     ),
@@ -5742,6 +5976,7 @@ Checked 2 files: 2 errors.`}
                     [<>A class name put together from pieces, <C key="a">f&quot;bg-{"{tone}"}-100&quot;</C></>, <>Tailwind never sees it whole, so a production build has no CSS for it. See <A key="b" href="/docs/styling">Styling</A></>],
                     [<>An <C key="a">img</C> without <C key="b">alt=</C></>, <>Someone who can&apos;t see it doesn&apos;t know what it shows. Say what it shows, or write <C key="c">alt=&quot;&quot;</C> for decoration. An <C key="d">area</C> with a link gets it too. From 0.20.0</>],
                     [<><C key="a">autoplay=True</C> on a video or an audio with sound</>, <>Browsers don&apos;t start one before someone has clicked on the page. Add <C key="b">muted=True</C>, or start it from a button. From 0.20.0</>],
+                    [<>A field a <C key="a">TypedDict</C> doesn&apos;t have, <C key="b">product[&quot;stock&quot;]</C></>, <>It is misspelled, or the backend renamed it. The warning names the closest field there is. See <A key="c" href="/docs/fastapi#changes">A FastAPI backend</A>. From 0.23.9</>],
                   ]}
                 />
                 <H3>In VS Code</H3>
@@ -5847,6 +6082,8 @@ spidder deploy [app.py] [--host HOST] [--dry-run] [--remote NAME]
                                                        # build, then put dist/ online
 spidder explain [app.py] [--json]                      # show what each value updates
 spidder check [FILE.py ...] [--json]                   # every error and warning, without building
+spidder api <openapi.json | module:app> [--out FILE] [--check]
+                                                       # types and addresses from a FastAPI backend
 spidder lsp                                            # errors as you type, for any editor
 spidder test [PATH ...] [-k EXPRESSION] [--open | --json] [--browser NAME]
                                                        # run the tests in a browser
@@ -5986,6 +6223,13 @@ spidder --version`}
                   another website can&apos;t read your app by pointing its own name at your computer. Opened through a
                   forwarded address, such as a Codespace or a tunnel, it says so and names the fix:{" "}
                   <C>spidder dev --allow-host abc-8000.app.github.dev</C>. From 0.9.1.
+                </P>
+                <H3>spidder api</H3>
+                <P>
+                  Writes <C>api.py</C>, or <C>--out</C>, from a FastAPI backend&apos;s description: a type for each model,
+                  and a function for the address of each route. It reads a saved <C>openapi.json</C>, or{" "}
+                  <C>module:app</C>, which runs the backend&apos;s code. <C>--check</C> writes nothing and exits with 1 if the
+                  file isn&apos;t what the description gives. See <A href="/docs/fastapi">A FastAPI backend</A>. From 0.23.9.
                 </P>
                 <H3>spidder check</H3>
                 <P>
