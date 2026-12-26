@@ -886,4 +886,112 @@ FilePicker(picked, on_change=set_picked, label="New picture", accept="image/png,
     ],
     related: ["crud", "like-button", "remember-settings"],
   },
+  "fastapi-types": {
+    exportName: "StockRoom",
+    server: true,
+    files: ["api.py"],
+    intro:
+      "A stock room on a FastAPI backend, where nobody typed an address or guessed a field's name. `spidder api` read the server's own description of itself and wrote `api.py`: a type for each model, and a function for the address of each route. Search, show only what is low, or move the stock, and watch the requests under the preview. When the server renames a field, make `api.py` again and each place that still uses the old name is marked. New in 0.23.9.",
+    uses: [
+      { label: "A FastAPI backend", href: "/docs/fastapi" },
+      { label: "fetch", href: "/docs/fetching" },
+      { label: "post", href: "/docs/sending" },
+      { label: "spidder check", href: "/docs/check" },
+      { label: "Lists and keys", href: "/docs/lists" },
+      { label: "TextField", href: "/components/text-field" },
+      { label: "Switch", href: "/components/switch" },
+      { label: "Badge", href: "/components/badge" },
+    ],
+    frameHeight: 640,
+    keyLines: [
+      {
+        title: "Import the addresses and the types by name",
+        from: "from api import Movement",
+        to: "from api import Movement",
+        text: "`api.py` has a function for each route, named after the route's own function in `server.py`, and a type for each model. Your editor completes both. The server's third route, `get_product`, isn't used here, so nothing of it is in the built app.",
+      },
+      {
+        title: "The address is a function call",
+        from: "data, loading, error, reload = fetch(list_products_url",
+        to: "products: list[Product] | None = data",
+        text: "`fetch` is the one you know, and only the address comes from `api.py`. An option that is `None` is left out of it, so an empty search asks for `/api/products` and a search for `/api/products?search=mug`. **Keep the second line.** The server answers with JSON, which could hold anything, and this line says what it is. Without it, no field is ever marked.",
+      },
+      {
+        title: "A row says what it takes",
+        from: "def ProductRow(product: Product",
+        to: "send, sending, error = post(",
+        text: "The prop has the type too, so every `product[...]` in the row is checked, and an editor completes the fields. Each row sends to its own address, made from its product's `id`.",
+      },
+      {
+        title: "What is sent has a type as well",
+        from: "def move(by: int):",
+        to: "send(movement)",
+        text: "`Movement` is what the route takes. Giving the dict its type first is what lets a misspelled `by` be marked: a dict written straight into `send({...})` isn't checked.",
+      },
+      {
+        title: "A field that may be None",
+        from: "f\"Shelf {product['shelf']}",
+        to: "f\"Shelf {product['shelf']}",
+        text: "`supplier` is `None` by default on the server, and FastAPI sends it either way, so its type is `str | None` and `product['supplier']` is always there to read. When it is `None`, the row says there is no supplier yet.",
+      },
+    ],
+    variations: [
+      {
+        title: "The server renames a field",
+        text: "Say `in_stock` becomes `units_in_stock` in `server.py`. Make `api.py` again and check: all five uses are named, with the name to change them to. `spidder dev` and your editor say the same. Naming `server:app` runs the server's code, as uvicorn does.",
+        lang: "bash",
+        code: `$ spidder api server:app --out api.py
+Wrote api.py: 3 addresses and 2 types.
+$ spidder check
+warning: app.py:43: \`Product\` has no field \`in_stock\`, did you mean \`units_in_stock\`?
+warning: app.py:44: \`Product\` has no field \`in_stock\`, did you mean \`units_in_stock\`?
+warning: app.py:55: \`Product\` has no field \`in_stock\`, did you mean \`units_in_stock\`?
+...`,
+      },
+      {
+        title: "Fail the build when api.py is old",
+        text: "Let CI ask the server itself. `--check` writes nothing, and fails if `api.py` isn't what the server gives now. It imports the server, so run it where the server's own tests run. With a saved `openapi.json` in place of `server:app`, it would only say that `api.py` matches that file.",
+        lang: "bash",
+        code: `spidder api server:app --out api.py --check`,
+      },
+      {
+        title: "A page for one product",
+        text: "With a [Router](/docs/pages), a page's own `<id>` is text and the server's is a number, so write `int(id)`. For `/products/abc`, nothing is requested and `error` says that `abc` isn't a number.",
+        code: `@component
+def ProductPage(id: str):
+    data, loading, error, reload = fetch(get_product_url(int(id)))
+    product: Product | None = data
+    return p(error or "Loading…") if product is None else p(f"{product['name']}, shelf {product['shelf']}")`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Importing the whole file",
+        text: "spidder imports names, not whole modules, so that only what a page uses is in the app.",
+        mistake: "import_api",
+        fix: `from api import list_products_url
+
+data, loading, error = fetch(list_products_url())`,
+      },
+      {
+        title: "Leaving out the line with the type",
+        text: "`for one in data` works, and `one[\"in_stok\"]` in it is never marked: spidder doesn't guess what a server sends. Write the type once, where the data arrives.",
+        fix: `data, loading, error = fetch(list_products_url())
+products: list[Product] | None = data`,
+      },
+      {
+        title: "Changing api.py by hand",
+        text: "The next `spidder api` writes the whole file again, and your change is gone. If a type is wrong or too loose, change the model or the response type in the server, and make the file again.",
+      },
+      {
+        title: "Taking the types for a check",
+        text: "They help you write the page, and check nothing while it runs. Anyone can send a request without your page, so the server still checks every one, as `move_stock` refuses to take more than there is.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "To the search, the switch, then each product's two buttons" },
+      { keys: ["Space"], action: "Turn the switch, or press the focused button" },
+    ],
+    related: ["api-list", "crud", "dataframe-table"],
+  },
 };

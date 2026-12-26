@@ -2932,6 +2932,10 @@ api-path = "/shop"       # /shop/orders here is /orders on the backend`}
                   don&apos;t use are left out of the built app, but FastAPI lists every route at <C>/openapi.json</C> unless you
                   turn that off.
                 </P>
+                <P>
+                  The Cookbook&apos;s <A href="/cookbook/fastapi-types">Types from your FastAPI backend</A> is a whole app made
+                  this way, with its server and tests.
+                </P>
       </>
     ),
   },
