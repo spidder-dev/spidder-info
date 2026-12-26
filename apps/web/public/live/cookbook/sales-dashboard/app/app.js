@@ -1022,19 +1022,6 @@ function strArea(text,start,end,sub){
 const[from,to]=strBounds(text.length,start,end);
 return to-from<sub.length?null:{from,part:text.slice(from,to)};
 }
-function pyIndex(value,item,start,end){
-if(Array.isArray(value)){
-const[from,to]=strBounds(value.length,start,end);
-for(let i=from;i<to;i++)if(eq(value[i],item))return i;
-const kind=isTuple(value)?"tuple":"list";
-throw pyError("ValueError",`${kind}.index(x): x not in ${kind}`);
-}
-receiver(value,"str","index");
-const area=strArea(value,start,end,strArg(item,"index"));
-const at=area?area.part.indexOf(item):-1;
-if(at<0)throw pyError("ValueError","substring not found");
-return area.from+at;
-}
 function pyGet(dict,key,fallback=null){
 receiver(dict,"dict","get");
 const name=keyName(key);
@@ -1335,7 +1322,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{pyAbs,eq,pyInt,pyFormat,pyAdd,str,pyRound,tuple,pyGe,pyDiv,pyLe,pyMin,pySub,pyMul,pyGt,pyFloordiv,pyNeg,pyRange,list,pyAt,len,pyPosition,pyJoin,pyZip,pyMax,truthy,pySum,pyItem,pySlice,and,floatStr,pyKey,pyEnumerate,effect,attr,mergeClasses,pyGet,when,each,computed,pyUpper,pySplit,pyMod,pyFind,uniqueId,widgetKeys,value,focus,signal,sorted,or,pick,pyCall,pyCapitalize,pyReplace,pyDictFrom,pyIsinstance,pyMinBy,pyMaxBy,pyIndex,contains,mount};
+return{pyAbs,eq,pyInt,pyFormat,pyAdd,str,pyRound,tuple,pyGe,pyDiv,pyLe,pyMin,pySub,pyMul,pyGt,pyFloordiv,pyNeg,pyRange,list,pyAt,len,pyPosition,pyJoin,pyZip,pyMax,truthy,pySum,pyItem,pySlice,and,floatStr,pyKey,pyEnumerate,effect,attr,mergeClasses,pyGet,when,each,computed,pyUpper,pySplit,pyMod,pyFind,uniqueId,widgetKeys,value,focus,signal,sorted,or,pick,pyCall,pyCapitalize,pyReplace,pyDictFrom,pyIsinstance,contains,pyMinBy,pyMaxBy,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -2099,28 +2086,49 @@ const names=__props.names;
 const showing_table=__props.showing_table;
 const on_toggle=__props.on_toggle;
 const fills=__props.fills??(()=>null);
+const toggle=__props.toggle??(()=>"");
+const clearable=__props.clearable??(()=>false);
+const on_clear=__props.on_clear??null;
+const title=__props.title??(()=>"");
 const __el1=document.createElement("div");
-__el1.className="flex min-h-7 items-center justify-between gap-3";
-const __el2=document.createElement("div");
-__el2.className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400";
-const __list3=__rt.each(()=>__rt.pyEnumerate(names()).filter(([i,name])=>(__rt.len(names())>1)).map(([i,name])=>[i,name]),([i,name])=>name,(__item0)=>{
-const __el4=document.createElement("span");
-__el4.className="inline-flex items-center gap-1.5";
-const __el5=document.createElement("span");
-__rt.effect(()=>__rt.attr(__el5,"class",("size-2.5 rounded-[3px] "+__rt.str((__rt.truthy(fills())?__rt.pyAt(fills(),__item0.get().at(0)):__rt.pyAt(_CHART_FILLS,__item0.get().at(0)))))));
-__el5.setAttribute("aria-hidden","true");
-__el4.appendChild(__el5);
-const __el6=document.createElement("span");
-const __txt7=document.createTextNode("");
-__rt.effect(()=>{__txt7.data=__rt.str(__item0.get().at(1));});
-__el6.appendChild(__txt7);
-__el4.appendChild(__el6);
-return __el4;
+__rt.effect(()=>__rt.attr(__el1,"class",("flex min-h-7 items-center justify-between gap-3"+__rt.str((title()?" mb-2":"")))));
+const __show2=__rt.when(()=>title(),()=>{
+const __el3=document.createElement("span");
+__el3.className="min-w-0 text-sm font-semibold text-zinc-900 dark:text-zinc-100";
+const __txt4=document.createTextNode("");
+__rt.effect(()=>{__txt4.data=__rt.str(title());});
+__el3.appendChild(__txt4);
+return __el3;
+},null);
+__el1.appendChild(__show2);
+const __el5=document.createElement("div");
+__el5.className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400";
+const __list6=__rt.each(()=>__rt.pyEnumerate(names()).filter(([i,name])=>(__rt.len(names())>1)).map(([i,name])=>[i,name]),([i,name])=>name,(__item0)=>{
+const __el7=document.createElement("span");
+__el7.className="inline-flex items-center gap-1.5";
+const __el8=document.createElement("span");
+__rt.effect(()=>__rt.attr(__el8,"class",("size-2.5 rounded-[3px] "+__rt.str((__rt.truthy(fills())?__rt.pyAt(fills(),__item0.get().at(0)):__rt.pyAt(_CHART_FILLS,__item0.get().at(0)))))));
+__el8.setAttribute("aria-hidden","true");
+__el7.appendChild(__el8);
+const __el9=document.createElement("span");
+const __txt10=document.createTextNode("");
+__rt.effect(()=>{__txt10.data=__rt.str(__item0.get().at(1));});
+__el9.appendChild(__txt10);
+__el7.appendChild(__el9);
+return __el7;
 });
-__el2.appendChild(__list3);
-__el1.appendChild(__el2);
-const __c8=Button({label:()=>(showing_table()?"Chart":"Table"),on_click:on_toggle,variant:()=>"ghost",size:()=>"sm"});
-__el1.appendChild(__c8);
+__el5.appendChild(__list6);
+__el1.appendChild(__el5);
+const __show11=__rt.when(()=>clearable(),()=>{
+const __el12=document.createElement("div");
+__el12.className="ml-auto";
+const __c13=Button({label:()=>"Clear",on_click:on_clear,variant:()=>"ghost",size:()=>"sm"});
+__el12.appendChild(__c13);
+return __el12;
+},null);
+__el1.appendChild(__show11);
+const __c14=Button({label:()=>(showing_table()?"Chart":"Table"),on_click:on_toggle,variant:()=>"ghost",size:()=>"sm",id:()=>toggle()});
+__el1.appendChild(__c14);
 return __el1;
 }
 function _ChartTable(__props={}){
@@ -2209,6 +2217,33 @@ return __el15;
 __el1.appendChild(__show14);
 return __el1;
 }
+function _ChartPicks(__props={}){
+const ids=__props.ids;
+const said=__props.said;
+const chosen=__props.chosen;
+const active=__props.active;
+const line=__props.line;
+const on_point=__props.on_point;
+const on_press=__props.on_press;
+const stop=__rt.computed(()=>((active()>=0)?active():(__rt.truthy(chosen())?__rt.pyPosition(chosen(),0):0)));
+const __el1=document.createElement("div");
+const __list2=__rt.each(()=>__rt.pyEnumerate(said()),([i,words])=>__rt.str(i),(__item0)=>{
+const __el3=document.createElement("button");
+__el3.className="cursor-pointer rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-accent/50";
+__rt.effect(()=>__rt.attr(__el3,"id",(__rt.str(ids())+"-"+__rt.str(__item0.get().at(0)))));
+__el3.setAttribute("type","button");
+__rt.effect(()=>__rt.attr(__el3,"aria-label",__item0.get().at(1)));
+__rt.effect(()=>__rt.attr(__el3,"aria-pressed",(__rt.contains(chosen(),__item0.get().at(0))?"true":"false")));
+__rt.effect(()=>__rt.attr(__el3,"tabindex",(__rt.eq(__item0.get().at(0),stop.get())?"0":"-1")));
+__rt.effect(()=>__rt.attr(__el3,"style",("position: absolute; "+__rt.str((line()?("left: 0; right: 0; top: "+__rt.str(__rt.pyMul(__item0.get().at(0),line()))+"px; height: "+__rt.str(line())+"px"):("left: "+__rt.floatStr(__rt.pyDiv(__rt.pyMul(__item0.get().at(0),100),__rt.len(said())))+"%; width: "+__rt.floatStr(__rt.pyDiv(100,__rt.len(said())))+"%; top: 0; bottom: 0"))))));
+__el3.addEventListener("mouseenter",()=>on_point(__item0.get().at(0)));
+__el3.addEventListener("focus",()=>on_point(__item0.get().at(0)));
+__el3.addEventListener("click",()=>on_press(__item0.get().at(0)));
+return __el3;
+});
+__el1.appendChild(__list2);
+return __el1;
+}
 function BarChart(__props={}){
 const rows=__props.rows;
 const x=__props.x;
@@ -2224,6 +2259,10 @@ const label=__props.label??(()=>"");
 const height=__props.height??(()=>240);
 const empty=__props.empty??(()=>"No data yet");
 const className=__props.className??(()=>"");
+const picked=__props.picked??(()=>null);
+const on_pick=__props.on_pick??null;
+const title=__props.title??(()=>"");
+const ids=__rt.uniqueId("bars");
 const active=__rt.signal(-1);
 const set_active=(v)=>active.set(v);
 const showing_table=__rt.signal(false);
@@ -2239,19 +2278,49 @@ const ticks=__rt.computed(()=>_chart_ticks(__rt.pyMin(0,__rt.pyMinBy([values.get
 const $values1=__rt.computed(()=>$block1());
 const low=__rt.computed(()=>$values1.get().at(0));
 const high=__rt.computed(()=>$values1.get().at(1));
-const highest=__rt.computed(()=>(count.get()?__rt.pyIndex(totals.get(),__rt.pyMax(totals.get())):0));
+const pressable=__rt.computed(()=>(__rt.truthy(on_pick)?true:false));
+const chosen=__rt.computed(()=>__rt.pyEnumerate(ordered.get()).filter(([i,row])=>__rt.contains(__rt.or(picked(),()=>[]),__rt.pyAt(row,x()))).map(([i,row])=>i));
+const highest=__rt.computed(()=>(count.get()?__rt.pyMaxBy([__rt.or(chosen.get(),()=>__rt.pyRange(count.get()))],((i)=>__rt.pyAt(totals.get(),i)),false,null):0));
 const every=__rt.computed(()=>((count.get()<=8)?1:__rt.pyFloordiv((count.get()+5),6)));
 const group=__rt.computed(()=>(stacked()?1:__rt.len(keys.get())));
 const marks=__rt.computed(()=>__rt.pyEnumerate(ordered.get()).flatMap(([i,row])=>__rt.pyRange(__rt.len(keys.get())).map((j)=>_chart_bar(i,j,row,keys.get(),stacked(),horizontal(),count.get(),low.get(),high.get(),height()))));
 const track=__rt.computed(()=>((group.get()===1)?_CHART_ACROSS:(__rt.pyMul(group.get(),_CHART_ACROSS_GROUPED)+__rt.pyMul(__rt.pySub(group.get(),1),2))));
 const line=__rt.computed(()=>(track.get()+14));
 const noun=__rt.computed(()=>((group.get()===1)?"bars":"groups of bars"));
-const named=__rt.computed(()=>(label()?(__rt.str(label())+": "+__rt.str(count.get())+" "+__rt.str(noun.get())+". The arrow keys read each one."):(__rt.str(count.get())+" "+__rt.str(noun.get())+". The arrow keys read each one.")));
-const shown_total=__rt.computed(()=>((stacked()&&(__rt.len(keys.get())>1)&&(active.get()>=0))?_chart_number(__rt.pyAt(totals.get(),active.get()),prefix(),suffix(),decimals()):""));
+const keys_do=__rt.computed(()=>(pressable.get()?"The arrow keys go from one to the next, and Enter picks it.":"The arrow keys read each one."));
+const name=__rt.computed(()=>(label()||title()));
+const named=__rt.computed(()=>(name.get()?(__rt.str(name.get())+": "+__rt.str(count.get())+" "+__rt.str(noun.get())+". "+__rt.str(keys_do.get())):(__rt.str(count.get())+" "+__rt.str(noun.get())+". "+__rt.str(keys_do.get()))));
+const summed=__rt.computed(()=>(stacked()&&(__rt.len(keys.get())>1)));
+const shown_total=__rt.computed(()=>((summed.get()&&(active.get()>=0))?_chart_number(__rt.pyAt(totals.get(),active.get()),prefix(),suffix(),decimals()):""));
+const said=__rt.computed(()=>__rt.pyEnumerate(ordered.get()).map(([i,row])=>__rt.pyAdd(_chart_said(row,x(),keys.get(),titles.get(),prefix(),suffix(),decimals()),(summed.get()?(", total "+__rt.str(_chart_number(__rt.pyAt(totals.get(),i),prefix(),suffix(),decimals()))):""))));
 function $block1(){
 let low,high;
 [low,high]=[__rt.pyItem(ticks.get(),0),__rt.pyItem(ticks.get(),-1)];
 return[low,high];
+}
+function faded(i){
+return((!__rt.eq(active.get(),i))&&(__rt.truthy(chosen.get())?(!__rt.contains(chosen.get(),i)):(active.get()>=0)));
+}
+function move(key){
+let to;
+to=_chart_move(key,active.get(),count.get());
+if((!__rt.eq(to,active.get()))){
+set_active(to);
+if(pressable.get()){
+__rt.focus((__rt.str(ids)+"-"+__rt.str(to)));
+}
+}
+return null;
+}
+function press(i){
+set_active(i);
+on_pick((__rt.eq(chosen.get(),[i])?[]:[__rt.pyAt(__rt.pyAt(ordered.get(),i),x())]));
+return null;
+}
+function clear(){
+on_pick([]);
+__rt.focus((__rt.str(ids)+"-table"));
+return null;
 }
 const __show1=__rt.when(()=>(!count.get()),()=>{
 const __el2=document.createElement("div");
@@ -2265,10 +2334,10 @@ return __el2;
 },()=>{
 const __el5=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el5,"class",__rt.mergeClasses("@container flex w-full flex-col gap-2",className())));
-const __c6=_ChartHeader({names:()=>titles.get(),showing_table:()=>showing_table.get(),on_toggle:()=>set_showing_table((!showing_table.get())),fills:()=>fills.get()});
+const __c6=_ChartHeader({names:()=>titles.get(),showing_table:()=>showing_table.get(),on_toggle:()=>set_showing_table((!showing_table.get())),fills:()=>fills.get(),toggle:()=>(pressable.get()?(__rt.str(ids)+"-table"):""),clearable:()=>(pressable.get()&&__rt.truthy(picked())),on_clear:clear,title:()=>title()});
 __el5.appendChild(__c6);
 const __show7=__rt.when(()=>showing_table.get(),()=>{
-const __c8=_ChartTable({rows:()=>ordered.get(),x:()=>x(),keys:()=>keys.get(),names:()=>titles.get(),label:()=>label(),prefix:()=>prefix(),suffix:()=>suffix(),decimals:()=>decimals()});
+const __c8=_ChartTable({rows:()=>ordered.get(),x:()=>x(),keys:()=>keys.get(),names:()=>titles.get(),label:()=>name.get(),prefix:()=>prefix(),suffix:()=>suffix(),decimals:()=>decimals()});
 return __c8;
 },()=>{
 const __show9=__rt.when(()=>horizontal(),()=>{
@@ -2276,28 +2345,29 @@ const __el10=document.createElement("div");
 __el10.className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
 __el10.setAttribute("role","group");
 __rt.effect(()=>__rt.attr(__el10,"aria-label",named.get()));
-__el10.setAttribute("tabindex","0");
+__rt.effect(()=>__rt.attr(__el10,"tabindex",(pressable.get()?"-1":"0")));
 __el10.setAttribute("style","position: relative");
-__el10.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const key=__rt.value(__e);set_active(_chart_move(key,active.get(),count.get()));});
+__el10.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);if(move)move(__rt.value(__e));});
 __el10.addEventListener("focus",()=>((active.get()<0)?set_active(0):undefined));
 __el10.addEventListener("pointerleave",()=>set_active(-1));
 __el10.addEventListener("focusout",()=>set_active(-1));
-const __list11=__rt.each(()=>__rt.pyEnumerate(ordered.get()),([i,row])=>__rt.str(i),(__item0)=>{
+const __list11=__rt.each(()=>__rt.pyEnumerate(ordered.get()),([i,row])=>__rt.str(i),(__item1)=>{
 const __el12=document.createElement("div");
-__rt.effect(()=>__rt.attr(__el12,"class",("transition-opacity "+__rt.str((((active.get()>=0)&&(!__rt.eq(active.get(),__item0.get().at(0))))?"opacity-45":"")))));
+__rt.effect(()=>__rt.attr(__el12,"class",("transition-opacity "+__rt.str((__rt.truthy(__rt.and((!__rt.truthy(chosen.get())),()=>faded(__item1.get().at(0))))?"opacity-45":"")))));
 __el12.setAttribute("aria-hidden","true");
 __rt.effect(()=>__rt.attr(__el12,"style",("display: grid; grid-template-columns: minmax(3rem, min(9rem, 30%)) minmax(0, 1fr) auto; align-items: center; column-gap: 12px; height: "+__rt.str(line.get())+"px")));
-__el12.addEventListener("mouseenter",()=>set_active(__item0.get().at(0)));
-__el12.addEventListener("click",()=>set_active(__item0.get().at(0)));
+__el12.addEventListener("mouseenter",()=>set_active(__item1.get().at(0)));
+__el12.addEventListener("click",()=>set_active(__item1.get().at(0)));
 const __el13=document.createElement("span");
-__el13.className="truncate text-sm text-zinc-700 dark:text-zinc-300";
+__rt.effect(()=>__rt.attr(__el13,"class",("truncate text-sm "+__rt.str((__rt.truthy(__rt.and(chosen.get(),()=>faded(__item1.get().at(0))))?"text-zinc-500 dark:text-zinc-400":"text-zinc-700 dark:text-zinc-300")))));
 const __txt14=document.createTextNode("");
-__rt.effect(()=>{__txt14.data=__rt.str(__rt.pyAt(__item0.get().at(1),x()));});
+__rt.effect(()=>{__txt14.data=__rt.str(__rt.pyAt(__item1.get().at(1),x()));});
 __el13.appendChild(__txt14);
 __el12.appendChild(__el13);
 const __el15=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el15,"class",("transition-opacity "+__rt.str((__rt.truthy(__rt.and(chosen.get(),()=>faded(__item1.get().at(0))))?"opacity-45":"")))));
 __rt.effect(()=>__rt.attr(__el15,"style",("position: relative; height: "+__rt.str(track.get())+"px")));
-const __list16=__rt.each(()=>marks.get().filter((mark)=>__rt.eq(__rt.pyKey(mark,"row"),__item0.get().at(0))),(mark)=>__rt.pyKey(mark,"key"),(mark)=>{
+const __list16=__rt.each(()=>marks.get().filter((mark)=>__rt.eq(__rt.pyKey(mark,"row"),__item1.get().at(0))),(mark)=>__rt.pyKey(mark,"key"),(mark)=>{
 const __el17=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el17,"class",("forced-colors:bg-[CanvasText] "+__rt.str(__rt.pyAt(fills.get(),__rt.pyKey(mark.get(),"series"))))));
 __rt.effect(()=>__rt.attr(__el17,"style",__rt.pyKey(mark.get(),"style")));
@@ -2306,83 +2376,93 @@ return __el17;
 __el15.appendChild(__list16);
 __el12.appendChild(__el15);
 const __el18=document.createElement("span");
-__el18.className="text-right text-sm font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
+__rt.effect(()=>__rt.attr(__el18,"class",("text-right text-sm font-semibold tabular-nums "+__rt.str((__rt.truthy(__rt.and(chosen.get(),()=>faded(__item1.get().at(0))))?"text-zinc-500 dark:text-zinc-400":"text-zinc-900 dark:text-zinc-100")))));
 const __txt19=document.createTextNode("");
-__rt.effect(()=>{__txt19.data=__rt.str(_chart_number(__rt.pyAt(totals.get(),__item0.get().at(0)),prefix(),suffix(),decimals()));});
+__rt.effect(()=>{__txt19.data=__rt.str(_chart_number(__rt.pyAt(totals.get(),__item1.get().at(0)),prefix(),suffix(),decimals()));});
 __el18.appendChild(__txt19);
 __el12.appendChild(__el18);
 return __el12;
 });
 __el10.appendChild(__list11);
-const __show20=__rt.when(()=>(active.get()>=0),()=>{
-const __c21=_ChartTooltip({row:()=>__rt.pyAt(ordered.get(),active.get()),x:()=>x(),keys:()=>keys.get(),names:()=>titles.get(),at:()=>99,top:()=>__rt.pySub((__rt.pyMul(active.get(),line.get())+line.get()),4),prefix:()=>prefix(),suffix:()=>suffix(),decimals:()=>decimals(),fills:()=>fills.get(),total:()=>shown_total.get()});
+const __show20=__rt.when(()=>pressable.get(),()=>{
+const __c21=_ChartPicks({ids:()=>ids,said:()=>said.get(),chosen:()=>chosen.get(),active:()=>active.get(),line:()=>line.get(),on_point:set_active,on_press:press});
 return __c21;
 },null);
 __el10.appendChild(__show20);
+const __show22=__rt.when(()=>(active.get()>=0),()=>{
+const __c23=_ChartTooltip({row:()=>__rt.pyAt(ordered.get(),active.get()),x:()=>x(),keys:()=>keys.get(),names:()=>titles.get(),at:()=>99,top:()=>__rt.pySub((__rt.pyMul(active.get(),line.get())+line.get()),4),prefix:()=>prefix(),suffix:()=>suffix(),decimals:()=>decimals(),fills:()=>fills.get(),total:()=>shown_total.get()});
+return __c23;
+},null);
+__el10.appendChild(__show22);
 return __el10;
 },()=>{
-const __el22=document.createElement("div");
-__rt.effect(()=>__rt.attr(__el22,"style",("position: relative; height: "+__rt.str((height()+28))+"px")));
-const __c23=_ChartAxis({ticks:()=>ticks.get(),height:()=>height(),prefix:()=>prefix(),suffix:()=>suffix()});
-__el22.appendChild(__c23);
 const __el24=document.createElement("div");
-__el24.className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
-__el24.setAttribute("role","group");
-__rt.effect(()=>__rt.attr(__el24,"aria-label",named.get()));
-__el24.setAttribute("tabindex","0");
-__rt.effect(()=>__rt.attr(__el24,"style",("position: absolute; left: "+__rt.str(_CHART_GUTTER)+"px; right: 0; top: 0; height: "+__rt.str(height())+"px")));
-__el24.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);const key=__rt.value(__e);set_active(_chart_move(key,active.get(),count.get()));});
-__el24.addEventListener("focus",()=>((active.get()<0)?set_active(0):undefined));
-__el24.addEventListener("pointerleave",()=>set_active(-1));
-__el24.addEventListener("focusout",()=>set_active(-1));
-const __list25=__rt.each(()=>marks.get(),(mark)=>__rt.pyKey(mark,"key"),(mark)=>{
+__rt.effect(()=>__rt.attr(__el24,"style",("position: relative; height: "+__rt.str((height()+28))+"px")));
+const __c25=_ChartAxis({ticks:()=>ticks.get(),height:()=>height(),prefix:()=>prefix(),suffix:()=>suffix()});
+__el24.appendChild(__c25);
 const __el26=document.createElement("div");
-__rt.effect(()=>__rt.attr(__el26,"class",("transition-opacity forced-colors:bg-[CanvasText] "+__rt.str(__rt.pyAt(fills.get(),__rt.pyKey(mark.get(),"series")))+__rt.str((((active.get()>=0)&&(!__rt.eq(active.get(),__rt.pyKey(mark.get(),"row"))))?" opacity-45":"")))));
-__el26.setAttribute("aria-hidden","true");
-__rt.effect(()=>__rt.attr(__el26,"style",__rt.pyKey(mark.get(),"style")));
-return __el26;
-});
-__el24.appendChild(__list25);
-const __show27=__rt.when(()=>((__rt.pyAt(totals.get(),highest.get())>0)&&(active.get()<0)),()=>{
-const __el28=document.createElement("span");
-__el28.className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
+__el26.className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+__el26.setAttribute("role","group");
+__rt.effect(()=>__rt.attr(__el26,"aria-label",named.get()));
+__rt.effect(()=>__rt.attr(__el26,"tabindex",(pressable.get()?"-1":"0")));
+__rt.effect(()=>__rt.attr(__el26,"style",("position: absolute; left: "+__rt.str(_CHART_GUTTER)+"px; right: 0; top: 0; height: "+__rt.str(height())+"px")));
+__el26.addEventListener("keydown",(__e)=>{__rt.widgetKeys(__e);if(move)move(__rt.value(__e));});
+__el26.addEventListener("focus",()=>((active.get()<0)?set_active(0):undefined));
+__el26.addEventListener("pointerleave",()=>set_active(-1));
+__el26.addEventListener("focusout",()=>set_active(-1));
+const __list27=__rt.each(()=>marks.get(),(mark)=>__rt.pyKey(mark,"key"),(mark)=>{
+const __el28=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el28,"class",("transition-opacity forced-colors:bg-[CanvasText] "+__rt.str(__rt.pyAt(fills.get(),__rt.pyKey(mark.get(),"series")))+__rt.str((__rt.truthy(faded(__rt.pyKey(mark.get(),"row")))?" opacity-45":"")))));
 __el28.setAttribute("aria-hidden","true");
-__rt.effect(()=>__rt.attr(__el28,"style",(("position: absolute; top: "+__rt.floatStr(__rt.pySub(__rt.pyRound(_chart_y(__rt.pyAt(totals.get(),highest.get()),low.get(),high.get(),height()),1),18))+"px; white-space: nowrap; ")+((group.get()===1)?("left: "+__rt.floatStr(__rt.pyDiv(__rt.pyMul((highest.get()+0.5),100),count.get()))+"%; transform: "+__rt.str(_chart_shift(__rt.pyDiv((highest.get()+0.5),count.get())))):("left: calc("+__rt.floatStr(__rt.pyDiv(__rt.pyMul((highest.get()+0.5),100),count.get()))+"% - "+__rt.floatStr(__rt.pyDiv(group.get(),2))+" * (min(24px, "+__rt.floatStr(__rt.pyRound(__rt.pyDiv(60,__rt.pyMul(count.get(),group.get())),3))+"%) + 2px) + min(12px, "+__rt.floatStr(__rt.pyRound(__rt.pyDiv(30,__rt.pyMul(count.get(),group.get())),3))+"%)); transform: "+__rt.str(_chart_shift(__rt.pyDiv((highest.get()+0.5),count.get()))))))));
-const __txt29=document.createTextNode("");
-__rt.effect(()=>{__txt29.data=__rt.str(_chart_compact(__rt.pyAt(totals.get(),highest.get()),prefix(),suffix()));});
-__el28.appendChild(__txt29);
+__rt.effect(()=>__rt.attr(__el28,"style",__rt.pyKey(mark.get(),"style")));
 return __el28;
-},null);
-__el24.appendChild(__show27);
-const __list30=__rt.each(()=>__rt.pyRange(count.get()),(i)=>("hit-"+__rt.str(i)),(i)=>{
-const __el31=document.createElement("div");
-__el31.setAttribute("aria-hidden","true");
-__rt.effect(()=>__rt.attr(__el31,"style",("position: absolute; left: "+__rt.floatStr(__rt.pyDiv(__rt.pyMul(i.get(),100),count.get()))+"%; width: "+__rt.floatStr(__rt.pyDiv(100,count.get()))+"%; top: 0; bottom: 0")));
-__el31.addEventListener("mouseenter",()=>set_active(i.get()));
-__el31.addEventListener("click",()=>set_active(i.get()));
-return __el31;
 });
-__el24.appendChild(__list30);
-const __show32=__rt.when(()=>(active.get()>=0),()=>{
-const __c33=_ChartTooltip({row:()=>__rt.pyAt(ordered.get(),active.get()),x:()=>x(),keys:()=>keys.get(),names:()=>titles.get(),at:()=>__rt.pyDiv(__rt.pyMul((active.get()+0.5),100),count.get()),top:()=>__rt.pySub(__rt.pyRound(_chart_y(__rt.pyMaxBy([[__rt.pyAt(totals.get(),active.get()),...__rt.list(keys.get()).map((key)=>__rt.pyAt(__rt.pyAt(ordered.get(),active.get()),key))]],null,true,0),low.get(),high.get(),height()),1),12),prefix:()=>prefix(),suffix:()=>suffix(),decimals:()=>decimals(),fills:()=>fills.get(),total:()=>shown_total.get()});
-return __c33;
+__el26.appendChild(__list27);
+const __show29=__rt.when(()=>((__rt.pyAt(totals.get(),highest.get())>0)&&(active.get()<0)),()=>{
+const __el30=document.createElement("span");
+__el30.className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
+__el30.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el30,"style",(("position: absolute; top: "+__rt.floatStr(__rt.pySub(__rt.pyRound(_chart_y(__rt.pyAt(totals.get(),highest.get()),low.get(),high.get(),height()),1),18))+"px; white-space: nowrap; ")+((group.get()===1)?("left: "+__rt.floatStr(__rt.pyDiv(__rt.pyMul(__rt.pyAdd(highest.get(),0.5),100),count.get()))+"%; transform: "+__rt.str(_chart_shift(__rt.pyDiv(__rt.pyAdd(highest.get(),0.5),count.get())))):("left: calc("+__rt.floatStr(__rt.pyDiv(__rt.pyMul(__rt.pyAdd(highest.get(),0.5),100),count.get()))+"% - "+__rt.floatStr(__rt.pyDiv(group.get(),2))+" * (min(24px, "+__rt.floatStr(__rt.pyRound(__rt.pyDiv(60,__rt.pyMul(count.get(),group.get())),3))+"%) + 2px) + min(12px, "+__rt.floatStr(__rt.pyRound(__rt.pyDiv(30,__rt.pyMul(count.get(),group.get())),3))+"%)); transform: "+__rt.str(_chart_shift(__rt.pyDiv(__rt.pyAdd(highest.get(),0.5),count.get()))))))));
+const __txt31=document.createTextNode("");
+__rt.effect(()=>{__txt31.data=__rt.str(_chart_compact(__rt.pyAt(totals.get(),highest.get()),prefix(),suffix()));});
+__el30.appendChild(__txt31);
+return __el30;
 },null);
-__el24.appendChild(__show32);
-__el22.appendChild(__el24);
-const __c34=_ChartXLabels({labels:()=>ordered.get().map((row)=>__rt.str(__rt.pyAt(row,x()))),height:()=>height(),every:()=>every.get()});
-__el22.appendChild(__c34);
-return __el22;
+__el26.appendChild(__show29);
+const __list32=__rt.each(()=>__rt.pyRange(count.get()).filter((i)=>(!pressable.get())),(i)=>("hit-"+__rt.str(i)),(i)=>{
+const __el33=document.createElement("div");
+__el33.setAttribute("aria-hidden","true");
+__rt.effect(()=>__rt.attr(__el33,"style",("position: absolute; left: "+__rt.floatStr(__rt.pyDiv(__rt.pyMul(i.get(),100),count.get()))+"%; width: "+__rt.floatStr(__rt.pyDiv(100,count.get()))+"%; top: 0; bottom: 0")));
+__el33.addEventListener("mouseenter",()=>set_active(i.get()));
+__el33.addEventListener("click",()=>set_active(i.get()));
+return __el33;
+});
+__el26.appendChild(__list32);
+const __show34=__rt.when(()=>pressable.get(),()=>{
+const __c35=_ChartPicks({ids:()=>ids,said:()=>said.get(),chosen:()=>chosen.get(),active:()=>active.get(),line:()=>0,on_point:set_active,on_press:press});
+return __c35;
+},null);
+__el26.appendChild(__show34);
+const __show36=__rt.when(()=>(active.get()>=0),()=>{
+const __c37=_ChartTooltip({row:()=>__rt.pyAt(ordered.get(),active.get()),x:()=>x(),keys:()=>keys.get(),names:()=>titles.get(),at:()=>__rt.pyDiv(__rt.pyMul((active.get()+0.5),100),count.get()),top:()=>__rt.pySub(__rt.pyRound(_chart_y(__rt.pyMaxBy([[__rt.pyAt(totals.get(),active.get()),...__rt.list(keys.get()).map((key)=>__rt.pyAt(__rt.pyAt(ordered.get(),active.get()),key))]],null,true,0),low.get(),high.get(),height()),1),12),prefix:()=>prefix(),suffix:()=>suffix(),decimals:()=>decimals(),fills:()=>fills.get(),total:()=>shown_total.get()});
+return __c37;
+},null);
+__el26.appendChild(__show36);
+__el24.appendChild(__el26);
+const __c38=_ChartXLabels({labels:()=>ordered.get().map((row)=>__rt.str(__rt.pyAt(row,x()))),height:()=>height(),every:()=>every.get()});
+__el24.appendChild(__c38);
+return __el24;
 });
 return __show9;
 });
 __el5.appendChild(__show7);
-const __el35=document.createElement("div");
-__el35.className="sr-only";
-__el35.setAttribute("aria-live","polite");
-const __txt36=document.createTextNode("");
-__rt.effect(()=>{__txt36.data=__rt.str((((active.get()>=0)&&(!showing_table.get()))?__rt.pyAdd(_chart_said(__rt.pyAt(ordered.get(),active.get()),x(),keys.get(),titles.get(),prefix(),suffix(),decimals()),(__rt.truthy(shown_total.get())?(", total "+__rt.str(shown_total.get())):"")):""));});
-__el35.appendChild(__txt36);
-__el5.appendChild(__el35);
+const __el39=document.createElement("div");
+__el39.className="sr-only";
+__el39.setAttribute("aria-live","polite");
+const __txt40=document.createTextNode("");
+__rt.effect(()=>{__txt40.data=__rt.str((((active.get()>=0)&&(!showing_table.get())&&(!pressable.get()))?__rt.pyAt(said.get(),active.get()):""));});
+__el39.appendChild(__txt40);
+__el5.appendChild(__el39);
 return __el5;
 });
 return __show1;
@@ -2762,7 +2842,7 @@ return __el5;
 });
 return __show1;
 }
-return{ACCENT_RING,SURFACE,ICONS,AVATAR_TONES,_STEP,TABLE,TABLE_HEAD,TABLE_BODY,TABLE_ROW,TABLE_STRIPE,_CHART_FILLS,_CHART_PARTS,_CHART_GUTTER,_CHART_ACROSS,_CHART_ACROSS_GROUPED,_CHART_RINGS,_chart_number,_chart_compact,_chart_ticks,_chart_shift,_chart_y,_chart_said,_chart_move,_chart_total,_chart_bar,_chart_percent,_chart_parts,_chart_share,_chart_percent_of,Icon,Spinner,Button,Badge,Avatar,Card,Tabs,Pagination,Table,_TableHeader,_TableData,_TableEmpty,_TableFooter,TableCell,_ChartAxis,_ChartXLabels,_ChartHeader,_ChartTable,_ChartTooltip,BarChart,Sparkline,Stat,_ChartLegend,Donut,GoalBars};
+return{ACCENT_RING,SURFACE,ICONS,AVATAR_TONES,_STEP,TABLE,TABLE_HEAD,TABLE_BODY,TABLE_ROW,TABLE_STRIPE,_CHART_FILLS,_CHART_PARTS,_CHART_GUTTER,_CHART_ACROSS,_CHART_ACROSS_GROUPED,_CHART_RINGS,_chart_number,_chart_compact,_chart_ticks,_chart_shift,_chart_y,_chart_said,_chart_move,_chart_total,_chart_bar,_chart_percent,_chart_parts,_chart_share,_chart_percent_of,Icon,Spinner,Button,Badge,Avatar,Card,Tabs,Pagination,Table,_TableHeader,_TableData,_TableEmpty,_TableFooter,TableCell,_ChartAxis,_ChartXLabels,_ChartHeader,_ChartTable,_ChartTooltip,_ChartPicks,BarChart,Sparkline,Stat,_ChartLegend,Donut,GoalBars};
 })();
 const __m_app=(()=>{
 const Badge=__m_spidder_ui.Badge;

@@ -1,5 +1,5 @@
-// A pretend server for DataTable's preview, which has none: it answers
-// /api/pretend-sales in the page, as spidder.server's table_route would.
+// A pretend server for the previews of DataTable and DataChart, which have none:
+// it answers /api/pretend-sales in the page, as spidder.server's table_route would.
 const FIRST = ["Ada", "Grace", "Linus", "Margaret", "Alan", "Katherine", "Barbara", "Zoë"];
 const LAST = ["Lovelace", "Hopper", "Torvalds", "Hamilton", "Turing", "Johnson", "Liskov"];
 const CITIES = ["Pune", "Jaipur", "Mumbai", "Mysuru", "Kochi"];
@@ -22,24 +22,68 @@ let ROWS = Array.from({ length: 1240 }, (_, i) => ({
   total: Math.round(((i * 7919) % 48000) + 950) / 100,
 }));
 
-function answer(params) {
-  const sort = params.get("sort");
-  const search = (params.get("search") ?? "").trim().toLowerCase();
-  // A search and a file go by the columns that show.
-  const hidden = (params.get("hide") ?? "").split(",");
-  const columns = COLUMNS.filter((column) => !hidden.includes(column.key));
+/** The columns that show, which a search and a file go by. */
+function showing(hide) {
+  const hidden = (hide ?? "").split(",");
+  return COLUMNS.filter((column) => !hidden.includes(column.key));
+}
+
+/** The rows that a search and some filters leave. */
+function matching(sought, columns, filters) {
+  const search = (sought ?? "").trim().toLowerCase();
   const texts = columns.filter((column) => column.type === "text");
   let rows = search
     ? ROWS.filter((row) => texts.some((column) => (row[column.key] ?? "").toLowerCase().includes(search)))
     : ROWS;
   // ISO dates compare as text, as numbers do as numbers.
-  for (const [key, asked] of Object.entries(JSON.parse(params.get("filters") ?? "{}"))) {
+  for (const [key, asked] of Object.entries(filters)) {
     rows = rows.filter(({ [key]: value }) =>
       Array.isArray(asked)
         ? asked.includes(value)
         : value !== null && value >= (asked.min ?? value) && value <= (asked.max ?? value),
     );
   }
+  return rows;
+}
+
+/** The sums of a DataChart's bars, for what the table's link says. */
+function bars(params) {
+  const [x, y] = [params.get("x"), params.get("y")];
+  const view = new URLSearchParams(params.get("view") ?? "");
+  const filters = {};
+  for (const { key, type } of COLUMNS) {
+    const said = view.get(key);
+    if (!said || key === x) continue;
+    const read = (word) => (word === "none" ? null : type === "number" ? Number(word) : word);
+    const [min, max] = said.split("..").map((end) => (end ? read(end) : undefined));
+    filters[key] = said.includes("..") ? { min, max } : said.split(",").map(read);
+  }
+  const [column, ...rest] = [x, y].map((name) => COLUMNS.find(({ key }) => key === name)).filter(Boolean);
+  const dates = column.type === "date";
+  const bar = (row) => (dates ? row[x].slice(0, 7) : row[x]);
+  const sums = (rows) => {
+    const found = new Map();
+    // In cents, so it adds up as it would by hand.
+    for (const row of rows) found.set(bar(row), (found.get(bar(row)) ?? 0) + (y ? Math.round(row[y] * 100) : 100));
+    return found;
+  };
+  // Every bar keeps its place, whatever matches: the largest first, or by date.
+  const all = [...sums(ROWS)].sort(([a, most], [b, least]) => (dates ? (a < b ? -1 : 1) : least - most));
+  const now = sums(matching(view.get("search"), showing(view.get("hide")), filters));
+  const rows = all.map(([name]) => {
+    const amount = (now.get(name) ?? 0) / 100;
+    if (!dates) return { x: name, y: amount };
+    const last = new Date(Date.UTC(Number(name.slice(0, 4)), Number(name.slice(5)), 0)).getUTCDate();
+    return { x: `${name}-01`, to: `${name}-${last}`, y: amount };
+  });
+  return { rows, total: rows.length, ...(dates ? { by: "month" } : {}), columns: [column, ...rest] };
+}
+
+function answer(params) {
+  if (params.get("format") === "chart") return bars(params);
+  const sort = params.get("sort");
+  const columns = showing(params.get("hide"));
+  let rows = matching(params.get("search"), columns, JSON.parse(params.get("filters") ?? "{}"));
   if (sort) {
     const there = rows.filter((row) => row[sort] !== null);
     const order = params.get("dir") === "desc" ? -1 : 1;

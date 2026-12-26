@@ -120,6 +120,7 @@ done
 framed=(
   "components/theme_toggle|ThemeToggle · spidder.ui"   # framed in lib/components.ts
   "components/data_table|DataTable · spidder.ui|24px 12px"  # framed in lib/components.ts
+  "components/data_chart|DataChart · spidder.ui|24px 12px"  # framed in lib/components.ts
   "learn/article|Field Notes · spidder tutorial"       # the Dark mode chapter
 )
 for entry in "${framed[@]}"; do
