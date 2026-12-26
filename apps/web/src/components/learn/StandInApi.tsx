@@ -7,13 +7,15 @@ import { LiveExample } from "@/components/docs/LiveExample";
 /**
  * A small API that runs in the page, so the demos that send data work on a static site.
  *
- * It answers requests under /learn-api/, and /api/photos for the examples page's uploads.py, by wrapping
- * window.fetch and window.XMLHttpRequest: the compiled demo makes a real request, exactly as it would to a
- * server, and this answers it. spidder sends with XMLHttpRequest only when the app reads an upload's progress,
- * since fetch cannot report it. Every request is logged, so a learner can see what spidder sent.
+ * It answers requests under /learn-api/, /api/books for the FastAPI chapter, whose page has its backend's own
+ * addresses, and /api/photos for the examples page's uploads.py, by wrapping window.fetch and
+ * window.XMLHttpRequest: the compiled demo makes a real request, exactly as it would to a server, and this
+ * answers it. spidder sends with XMLHttpRequest only when the app reads an upload's progress, since fetch cannot
+ * report it. Every request is logged, so a learner can see what spidder sent.
  */
 
 type Todo = { id: number; text: string; done: boolean };
+type Book = { id: number; title: string; author: string; copies: number };
 type Song = { id: number; title: string; artist: string; starred: boolean };
 type Entry = { id: number; method: string; path: string; body: string; status: string; pending: boolean };
 
@@ -32,7 +34,7 @@ const UPLOAD_MIN_MS = 1500;
 const UPLOAD_MAX_MS = 6000;
 
 function handled(path: string) {
-  return path.startsWith("/learn-api/") || path === "/api/photos";
+  return path.startsWith("/learn-api/") || path === "/api/photos" || path === "/api/books" || path.startsWith("/api/books/");
 }
 
 function startingSongs(): Song[] {
@@ -57,6 +59,12 @@ const store = {
   nextEntry: 1,
   failNext: false,
   songs: startingSongs(),
+  /** The books in spidder/learn/fastapi/backend/main.py. */
+  books: [
+    { id: 1, title: "The Hobbit", author: "J. R. R. Tolkien", copies: 2 },
+    { id: 2, title: "Kindred", author: "Octavia E. Butler", copies: 1 },
+    { id: 3, title: "Dune", author: "Frank Herbert", copies: 3 },
+  ] as Book[],
   /** How many answers are still to be 503 Service Unavailable, whatever the request. */
   busy: 0,
   /** Every request fails as a dropped connection does. */
@@ -148,7 +156,37 @@ function plain(status: number, statusText: string): Answer {
   return { status, statusText, type: "text/plain", text: status === 204 ? "" : statusText };
 }
 
-function answer(method: string, path: string, body: Body): Answer {
+/** The FastAPI chapter's backend, answering as spidder/learn/fastapi/backend/main.py does. */
+function answerBooks(method: string, path: string, search: string, body: Body): Answer {
+  const detail = (status: number, statusText: string, text: string) => json({ detail: text }, status, statusText);
+  if (path === "/api/books" && method === "GET") {
+    const wanted = (new URLSearchParams(search).get("search") ?? "").toLowerCase();
+    return json(store.books.filter((b) => b.title.toLowerCase().includes(wanted)));
+  }
+  if (path === "/api/books" && method === "POST") {
+    const sent = body.kind === "json" && typeof body.value === "object" && body.value ? (body.value as Partial<Book>) : {};
+    const empty = (["title", "author"] as const).filter((name) => !sent[name]);
+    if (empty.length > 0) {
+      const wrong = empty.map((name) => ({ type: "string_too_short", loc: ["body", name], msg: "String should have at least 1 character" }));
+      return json({ detail: wrong }, 422, "Unprocessable Content");
+    }
+    const book = { id: store.books.length + 1, title: sent.title!, author: sent.author!, copies: sent.copies ?? 1 };
+    store.books = [...store.books, book];
+    return json(book);
+  }
+  const borrowed = path.match(/^\/api\/books\/(\d+)\/borrow$/);
+  if (!borrowed) return detail(404, "Not Found", "Not Found");
+  if (method !== "POST") return detail(405, "Method Not Allowed", "Method Not Allowed");
+  const book = store.books.find((b) => b.id === Number(borrowed[1]));
+  if (!book) return detail(404, "Not Found", "No such book.");
+  if (book.copies === 0) return detail(409, "Conflict", "Every copy is out.");
+  const changed = { ...book, copies: book.copies - 1 };
+  store.books = store.books.map((b) => (b.id === book.id ? changed : b));
+  return json(changed);
+}
+
+function answer(method: string, path: string, search: string, body: Body): Answer {
+  if (path.startsWith("/api/books")) return answerBooks(method, path, search, body);
   // An avatar: one file, sent as its own bytes.
   if (path === "/learn-api/avatar") {
     if (method !== "PUT") return plain(405, "Method Not Allowed");
@@ -221,7 +259,7 @@ function logRequest(method: string, path: string, body: Body) {
 }
 
 /** The answer, unless the server is busy, or set to refuse or fail the next change and this is one. */
-function answerOrFail(method: string, path: string, body: Body): Answer {
+function answerOrFail(method: string, path: string, search: string, body: Body): Answer {
   if (store.busy > 0) {
     store.busy--;
     emit();
@@ -237,7 +275,7 @@ function answerOrFail(method: string, path: string, body: Body): Answer {
     emit();
     return plain(500, "Internal Server Error");
   }
-  return answer(method, path, body);
+  return answer(method, path, search, body);
 }
 
 function installFetch() {
@@ -248,7 +286,7 @@ function installFetch() {
     if (!handled(url.pathname)) return realFetch(input, init);
 
     const body = await readRequest(request);
-    const finish = logRequest(request.method, url.pathname, body);
+    const finish = logRequest(request.method, url.pathname + url.search, body);
 
     // Wait, as a network would. Aborting counts only while waiting: the runtime also aborts a request that has
     // already been answered when its component goes away, and that answer must stay logged as it was.
@@ -272,7 +310,7 @@ function installFetch() {
       throw new TypeError("Failed to fetch");
     }
 
-    const a = answerOrFail(request.method, url.pathname, body);
+    const a = answerOrFail(request.method, url.pathname, url.search, body);
     finish(`${a.status} ${a.statusText}`);
     return new Response(a.status === 204 ? null : a.text, {
       status: a.status,
@@ -349,7 +387,7 @@ function installXhr() {
         }
         // All of it has gone; the server answers a moment later.
         fake.timer = setTimeout(() => {
-          const a = answerOrFail(fake.method, fake.path, body);
+          const a = answerOrFail(fake.method, fake.path, "", body);
           Object.assign(fake, { status: a.status, statusText: a.statusText, responseText: a.text, type: a.type, done: true, timer: null });
           fake.finish?.(`${a.status} ${a.statusText}`);
           this.onload?.(new ProgressEvent("load"));

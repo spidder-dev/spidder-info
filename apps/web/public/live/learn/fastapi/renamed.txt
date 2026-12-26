@@ -1,0 +1,5 @@
+warning: app.py:22: `Book` has no field `copies`, did you mean `copies_left`?
+
+warning: app.py:23: `Book` has no field `copies`, did you mean `copies_left`?
+
+Checked 2 files: 2 warnings.

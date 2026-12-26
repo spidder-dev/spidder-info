@@ -163,6 +163,42 @@ spidderc "$tracker/app.py" --out-dir "$out/learn/tracker"
 (cd "$tracker" && spidderc explain app.py) >"$out/learn/explain/tracker_app.txt"
 (cd "$tracker" && spidderc explain ui.py) >"$out/learn/explain/tracker_ui.txt"
 
+# The FastAPI chapter: a page for the backend in learn/fastapi/backend. Its api.py must be what the backend's saved
+# description gives. The chapter also shows what spidder says once the backend has renamed a field, and what it says
+# of a few mistakes, each a file that would stand beside api.py.
+fastapi="$out/learn/fastapi"
+rm -rf "$fastapi"
+mkdir -p "$fastapi"
+scratch="$(mktemp -d)"
+cp -r "$here/spidder/learn/fastapi/." "$scratch/"
+cp "$scratch"/mistakes/*.py "$scratch/web/"
+(cd "$scratch" && "$repo/target/debug/spidder" api openapi.json --out web/api.py --check) >/dev/null
+spidderc "$here/spidder/learn/fastapi/web/app.py" --out-dir "$fastapi" >/dev/null
+check_page() {
+  local name="$1" file="$2" want="$3" got=0
+  (cd "$scratch/web" && "$repo/target/debug/spidder" check "$file") >"$fastapi/$name.txt" 2>&1 || got=$?
+  if [[ $got -ne $want ]]; then
+    echo "error: spidder check $file exited with $got, not $want:" >&2
+    cat "$fastapi/$name.txt" >&2
+    exit 1
+  fi
+}
+check_page current app.py 0
+for mistake in import_api wrong_name no_id; do check_page "$mistake" "$mistake.py" 1; done
+for mistake in untyped typed; do check_page "$mistake" "$mistake.py" 0; done
+python3 - "$scratch/openapi.json" <<'PY'
+import json, sys
+
+description = json.load(open(sys.argv[1]))
+book = description["components"]["schemas"]["Book"]
+book["properties"] = {("copies_left" if name == "copies" else name): field for name, field in book["properties"].items()}
+book["required"] = ["copies_left" if name == "copies" else name for name in book["required"]]
+json.dump(description, open(sys.argv[1], "w"))
+PY
+(cd "$scratch" && "$repo/target/debug/spidder" api openapi.json --out web/api.py) >/dev/null
+check_page renamed app.py 0
+rm -rf "$scratch"
+
 # Release bundles, and how much smaller they are. Sizes are gzipped, the way a server sends them.
 # "Development" is every module of the app plus the full runtime, as a development build ships it.
 release="$out/learn/release"

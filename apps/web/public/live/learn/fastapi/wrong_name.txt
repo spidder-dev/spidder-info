@@ -1,0 +1,8 @@
+error: `api` defines no `list_book_url` (it defines: Book, NewBook, _part, _query, add_book_url, borrow_book_url, list_books_url)
+  --> wrong_name.py:3:23
+  |
+3 | from api import Book, list_book_url
+  |                       ^
+  = help: did you mean `list_books_url`?
+
+Checked 2 files: 1 error.

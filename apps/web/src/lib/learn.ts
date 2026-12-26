@@ -232,6 +232,13 @@ export const chapters = [
     minutes: 16,
   },
   {
+    slug: "fastapi",
+    title: "Connect a FastAPI backend",
+    summary: "One project, two folders: a FastAPI backend, and a spidder page that knows its routes and fields, and tells you when they change.",
+    concepts: ["backend and frontend", "spidder api", "api.py", "types", "--check"],
+    minutes: 25,
+  },
+  {
     slug: "uploads",
     title: "Files and uploads",
     summary: "Pick files or take them dropped on the page, show them before they go, and upload them with progress and a Cancel button.",
