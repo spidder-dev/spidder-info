@@ -1,4 +1,4 @@
-from spidder import component, div, h3, p
+from spidder import component, div, h3, p, state
 
 from spidder.ui import AreaChart, BarChart, Donut, FunnelChart, GoalBars, Heatmap, Histogram, LineChart, ScatterChart, SegmentedBar, Stat, Waterfall
 
@@ -99,6 +99,8 @@ CHANGES = [
 
 @component
 def ChartsDemo():
+    products, set_products = state(["Rain jacket"])
+    sold = sum([product["revenue"] for product in PRODUCTS if product["product"] in products or not products])
     return div(
         className="grid w-full max-w-3xl gap-6",
         children=[
@@ -198,8 +200,18 @@ def ChartsDemo():
                         className="flex flex-col gap-1",
                         children=[
                             h3("Revenue by product", className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"),
-                            p("Last 7 days, largest first", className="text-sm text-zinc-500 dark:text-zinc-400"),
-                            BarChart(PRODUCTS, x="product", y="revenue", horizontal=True, sort=True, label="Revenue by product", prefix="$"),
+                            p(f"Last 7 days, {products[0] if products else 'all products'}: ${sold:,}", className="text-sm text-zinc-500 dark:text-zinc-400"),
+                            BarChart(
+                                PRODUCTS,
+                                x="product",
+                                y="revenue",
+                                horizontal=True,
+                                sort=True,
+                                label="Revenue by product",
+                                prefix="$",
+                                picked=products,
+                                on_pick=set_products,
+                            ),
                         ],
                     ),
                 ],

@@ -41,6 +41,10 @@ export const YEAR_BEFORE = __rt.pySum(MONTHS.map((month) => __rt.pyKey(month, "b
 export const CHANGES = [({"channel": "Online", "change": 198400}), ({"channel": "In store", "change": 71300}), ({"channel": "Wholesale", "change": -18500})];
 
 export function ChartsDemo() {
+  const products = __rt.devState("ChartsDemo.products", ["Rain jacket"]);
+  const set_products = (v) => products.set(v);
+  const sold = __rt.computed(() => __rt.pySum(PRODUCTS.filter((product) => (__rt.contains(products.get(), __rt.pyKey(product, "product")) || (!__rt.truthy(products.get())))).map((product) => __rt.pyKey(product, "revenue"))));
+
   const __el1 = document.createElement("div");
   __el1.className = "grid w-full max-w-3xl gap-6";
   const __el2 = document.createElement("div");
@@ -138,10 +142,11 @@ export function ChartsDemo() {
   __el37.appendChild(__el38);
   const __el40 = document.createElement("p");
   __el40.className = "text-sm text-zinc-500 dark:text-zinc-400";
-  const __txt41 = document.createTextNode("Last 7 days, largest first");
+  const __txt41 = document.createTextNode("");
+  __rt.effect(() => { __txt41.data = ("Last 7 days, " + __rt.str((__rt.truthy(products.get()) ? __rt.pyPosition(products.get(), 0) : "all products")) + ": $" + __rt.pyFormat(sold.get(), ",", false)); });
   __el40.appendChild(__txt41);
   __el37.appendChild(__el40);
-  const __c42 = BarChart({ rows: () => PRODUCTS, x: () => "product", y: () => "revenue", horizontal: () => true, sort: () => true, prefix: () => "$", label: () => "Revenue by product" });
+  const __c42 = BarChart({ rows: () => PRODUCTS, x: () => "product", y: () => "revenue", horizontal: () => true, sort: () => true, prefix: () => "$", label: () => "Revenue by product", picked: () => products.get(), on_pick: set_products });
   __el37.appendChild(__c42);
   __el30.appendChild(__el37);
   __el1.appendChild(__el30);

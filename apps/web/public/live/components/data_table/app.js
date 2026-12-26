@@ -1734,7 +1734,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{jsFunction,str,pyInt,pySlice,pyAt,pySub,truthy,pyGet,pyCall,pyKey,pyEnumerate,pyUnpack,eq,len,pyAdd,and,pyJoin,contains,pyReplace,pyItem,pyFloat,pyCatches,pyAbs,pySplit,pyDictFrom,list,pyStartswith,effect,attr,when,each,computed,pyUpper,pyMod,pyFind,uniqueId,value,pyRange,or,pick,pyIsinstance,pyAny,pyDictOf,pyRound,pyMul,pyMin,pyMax,pyDiv,signal,pyPosition,floatStr,urlPath,urlQuery,pyQuotePlus,navigate,pyIsdecimal,pyQuote,pyJsonDumps,pySetOf,fetchJson,pyAll,focus,pyFormat,given,pyGt,pyFloordiv,pyLt,after,pyIsdigit,send,widgetKeys,saveResponse,mount};
+return{jsFunction,str,pyInt,pySlice,pyAt,pySub,truthy,pyGet,pyCall,pyKey,pyEnumerate,pyUnpack,eq,len,pyAdd,and,pyJoin,contains,list,or,pyQuotePlus,pyReplace,pyItem,pyFloat,pyCatches,pyAbs,pySplit,pyDictFrom,pyStartswith,effect,attr,when,each,computed,pyUpper,pyMod,pyFind,uniqueId,value,pyRange,pick,pyIsinstance,pyAny,pyDictOf,pyRound,pyMul,pyMin,pyMax,pyDiv,signal,pyPosition,floatStr,urlPath,urlQuery,navigate,pyIsdecimal,pyQuote,pyJsonDumps,pySetOf,fetchJson,pyAll,focus,pyFormat,given,pyGt,pyFloordiv,pyLt,after,pyIsdigit,send,widgetKeys,saveResponse,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -1783,6 +1783,12 @@ return((at<0.2)?"-12px":((at>0.8)?"calc(-100% + 12px)":"-50%"));
 function _link_name(key){
 return(__rt.contains(["sort","dir","search","page","hide"],key)?("filter."+__rt.str(key)):key);
 }
+function _link_with(query,written){
+let after_it,words;
+after_it=({...query,...written});
+words=__rt.list(after_it).filter((name)=>__rt.truthy(__rt.or(__rt.pyAt(after_it,name),()=>(!__rt.contains(written,name))))).map((name)=>(__rt.str(__rt.pyQuotePlus(name,""))+"="+__rt.str(__rt.pyQuotePlus(__rt.pyAt(after_it,name),","))));
+return("?"+__rt.str(__rt.pyJoin("&",words)));
+}
 function _choice_text(choice){
 return((choice===null)?"none":((choice===true)?"yes":((choice===false)?"no":__rt.pyReplace(__rt.str(choice),",","%2C"))));
 }
@@ -1803,13 +1809,18 @@ throw __e1;
 return((__rt.pyAbs(value)<1e300)?value:null);
 }
 function _shown_filter(choices,text){
-let low,high,ends;
+let names,low,high,ends;
+if((choices==="chart")){
+names=__rt.pySplit(text,",").filter((name)=>__rt.truthy(name)).map((name)=>((name==="none")?null:__rt.pyReplace(name,"%2C",",")));
+return(__rt.contains(names,null)?[...names,"none"]:names);
+}
+[low,high]=__rt.pyUnpack((__rt.contains(text,"..")?__rt.pySlice(__rt.pySplit(text,".."),null,2,null):["",""]),2);
 if(((choices===true)&&__rt.contains(text,".."))){
-[low,high]=__rt.pyUnpack(__rt.pySlice(__rt.pySplit(text,".."),null,2,null),2);
 ends=({"min":_range_end(low),"max":_range_end(high)});
 return __rt.pyDictFrom(__rt.list(ends).filter((name)=>(__rt.pyAt(ends,name)!==null)).map((name)=>[name,__rt.pyAt(ends,name)]));
 }
-return __rt.list(((choices===true)?[true,false]:choices)).filter((choice)=>__rt.truthy(__rt.and(text,()=>__rt.contains(__rt.pySplit(text,","),_choice_text(choice)))));
+names=[...__rt.pySplit(text,","),...(__rt.eq(low,high)?[low]:[])];
+return __rt.list(((choices===true)?[true,false,null]:choices)).filter((choice)=>__rt.truthy(__rt.and(text,()=>__rt.contains(names,_choice_text(choice)))));
 }
 function _shown_filters(showing,columns){
 let found;
@@ -2514,14 +2525,15 @@ const hide_columns=__props.hide_columns??(()=>false);
 const pick=__props.pick??(()=>"");
 const actions=__props.actions??(()=>null);
 const on_pick=__props.on_pick??null;
+const on_act=__props.on_act??null;
 const className=__props.className??(()=>"");
 const kept=__rt.signal(({}));
 const set_kept=(v)=>kept.set(v);
 const __show1=__rt.when(()=>link(),()=>{
-const __c2=_TableInLink({prefix:()=>((link()===true)?"":(__rt.str(link())+".")),url:()=>url(),columns:()=>columns(),label:()=>label(),empty:()=>empty(),striped:()=>striped(),cell:cell,search:()=>search(),download:()=>download(),page_size:()=>page_size(),headers:()=>headers(),hide_columns:()=>hide_columns(),pick:()=>pick(),actions:()=>actions(),on_pick:on_pick,className:()=>className()});
+const __c2=_TableInLink({prefix:()=>((link()===true)?"":(__rt.str(link())+".")),url:()=>url(),columns:()=>columns(),label:()=>label(),empty:()=>empty(),striped:()=>striped(),cell:cell,search:()=>search(),download:()=>download(),page_size:()=>page_size(),headers:()=>headers(),hide_columns:()=>hide_columns(),pick:()=>pick(),actions:()=>actions(),on_pick:on_pick,on_act:on_act,className:()=>className()});
 return __c2;
 },()=>{
-const __c3=_TableShown({showing:()=>kept.get(),on_show:(changes,again)=>set_kept(({...kept.get(),...changes})),linked:()=>false,url:()=>url(),columns:()=>columns(),label:()=>label(),empty:()=>empty(),striped:()=>striped(),cell:cell,search:()=>search(),download:()=>download(),page_size:()=>page_size(),headers:()=>headers(),hide_columns:()=>hide_columns(),pick:()=>pick(),actions:()=>actions(),on_pick:on_pick,className:()=>className()});
+const __c3=_TableShown({showing:()=>kept.get(),on_show:(changes,again)=>set_kept(({...kept.get(),...changes})),linked:()=>false,url:()=>url(),columns:()=>columns(),label:()=>label(),empty:()=>empty(),striped:()=>striped(),cell:cell,search:()=>search(),download:()=>download(),page_size:()=>page_size(),headers:()=>headers(),hide_columns:()=>hide_columns(),pick:()=>pick(),actions:()=>actions(),on_pick:on_pick,on_act:on_act,className:()=>className()});
 return __c3;
 });
 return __show1;
@@ -2542,15 +2554,13 @@ const hide_columns=__props.hide_columns;
 const pick=__props.pick;
 const actions=__props.actions;
 const on_pick=__props.on_pick;
+const on_act=__props.on_act;
 const className=__props.className??(()=>"");
 const _=__rt.urlPath(false);
 const query=__rt.urlQuery();
 function show(changes,again){
-let written,after_it,words,to;
-written=__rt.pyDictFrom(__rt.list(changes).map((name)=>[__rt.pyAdd(prefix(),name),__rt.pyAt(changes,name)]));
-after_it=({...query.get(),...written});
-words=__rt.list(after_it).filter((name)=>__rt.truthy(__rt.or(__rt.pyAt(after_it,name),()=>(!__rt.contains(written,name))))).map((name)=>(__rt.str(__rt.pyQuotePlus(name,""))+"="+__rt.str(__rt.pyQuotePlus(__rt.pyAt(after_it,name),","))));
-to=("?"+__rt.str(__rt.pyJoin("&",words)));
+let to;
+to=_link_with(query.get(),__rt.pyDictFrom(__rt.list(changes).map((name)=>[__rt.pyAdd(prefix(),name),__rt.pyAt(changes,name)])));
 if(__rt.truthy(again)){
 __rt.navigate(to,true,false);
 }else{
@@ -2558,7 +2568,7 @@ __rt.navigate(to,false,false);
 }
 return null;
 }
-const __c1=_TableShown({showing:()=>__rt.pyDictFrom(__rt.list(query.get()).filter((name)=>__rt.pyStartswith(name,prefix())).map((name)=>[__rt.pySlice(name,__rt.len(prefix()),null,null),__rt.pyAt(query.get(),name)])),on_show:show,linked:()=>true,url:()=>url(),columns:()=>columns(),label:()=>label(),empty:()=>empty(),striped:()=>striped(),cell:cell,search:()=>search(),download:()=>download(),page_size:()=>page_size(),headers:()=>headers(),hide_columns:()=>hide_columns(),pick:()=>pick(),actions:()=>actions(),on_pick:on_pick,className:()=>className()});
+const __c1=_TableShown({showing:()=>__rt.pyDictFrom(__rt.list(query.get()).filter((name)=>__rt.pyStartswith(name,prefix())).map((name)=>[__rt.pySlice(name,__rt.len(prefix()),null,null),__rt.pyAt(query.get(),name)])),on_show:show,linked:()=>true,url:()=>url(),columns:()=>columns(),label:()=>label(),empty:()=>empty(),striped:()=>striped(),cell:cell,search:()=>search(),download:()=>download(),page_size:()=>page_size(),headers:()=>headers(),hide_columns:()=>hide_columns(),pick:()=>pick(),actions:()=>actions(),on_pick:on_pick,on_act:on_act,className:()=>className()});
 return __c1;
 }
 function _TableShown(__props={}){
@@ -2579,6 +2589,7 @@ const hide_columns=__props.hide_columns;
 const pick=__props.pick;
 const actions=__props.actions;
 const on_pick=__props.on_pick;
+const on_act=__props.on_act;
 const className=__props.className??(()=>"");
 const opener=__rt.uniqueId("table-filters");
 const chooser=__rt.uniqueId("table-columns");
@@ -2606,14 +2617,14 @@ const answer=__rt.signal(null);
 const loading=__rt.signal(true);
 const error=__rt.signal(null);
 const own=__rt.computed(()=>__rt.pyDictFrom(__rt.list(__rt.or(columns(),()=>[])).map((column)=>[__rt.pyKey(column,"key"),column])));
-const narrows=__rt.computed(()=>__rt.pyAny(__rt.list(__rt.or(columns(),()=>[])).map((column)=>__rt.pyGet(column,"filter"))));
+const narrows=__rt.computed(()=>__rt.pyAny(__rt.list(__rt.or(columns(),()=>[])).map((column)=>__rt.and(__rt.pyGet(column,"filter"),()=>(__rt.pyKey(column,"filter")!=="chart")))));
 const sent=__rt.computed(()=>(__rt.truthy(answer.get())?__rt.list(__rt.pyKey(answer.get(),"columns")).map((column)=>__rt.pyKey(column,"key")):[]));
 const every=__rt.computed(()=>(__rt.truthy(answer.get())?[...__rt.list(__rt.pyKey(answer.get(),"columns")).map((column)=>({...column,..._sent_as(__rt.pyKey(column,"type")),...(__rt.truthy(__rt.pyGet(__rt.pyGet(own.get(),__rt.pyKey(column,"key"),({})),"chart"))?({"align":"left"}):({})),...__rt.pyGet(own.get(),__rt.pyKey(column,"key"),({}))})),...__rt.list(__rt.or(columns(),()=>[])).filter((column)=>(!__rt.contains(sent.get(),__rt.pyKey(column,"key"))))]:[]));
 const by_key=__rt.computed(()=>__rt.pyDictFrom(every.get().map((column)=>[__rt.pyKey(column,"key"),column])));
 const shown=__rt.computed(()=>__rt.or(every.get().filter((column)=>(!__rt.contains(hidden.get(),_choice_text(__rt.pyKey(column,"key"))))),()=>every.get()));
 const named=__rt.computed(()=>__rt.len(every.get().filter((column)=>__rt.truthy(__rt.pyKey(column,"label")))));
 const seen=__rt.computed(()=>__rt.len(__rt.list(shown.get()).filter((column)=>__rt.truthy(__rt.pyKey(column,"label")))));
-const filterable=__rt.computed(()=>every.get().filter((column)=>__rt.truthy(__rt.and(__rt.pyGet(column,"filter"),()=>__rt.contains(sent.get(),__rt.pyKey(column,"key"))))));
+const filterable=__rt.computed(()=>every.get().filter((column)=>__rt.truthy(__rt.and(__rt.pyGet(column,"filter"),()=>__rt.and((__rt.pyKey(column,"filter")!=="chart"),()=>__rt.contains(sent.get(),__rt.pyKey(column,"key")))))));
 const first=__rt.computed(()=>(__rt.truthy(answer.get())?(__rt.pyMul(__rt.pySub(__rt.pyKey(answer.get(),"page"),1),__rt.pyKey(answer.get(),"size"))+1):1));
 const total=__rt.computed(()=>(__rt.truthy(answer.get())?__rt.pyKey(answer.get(),"total"):0));
 const nothing=__rt.computed(()=>(__rt.truthy(sought.get())?("No matches for “"+__rt.str(sought.get())+"”"):(__rt.truthy(filters.get())?"No matches":empty())));
@@ -2642,14 +2653,21 @@ stop=__rt.and(again,()=>descending.get());
 show(({"sort":(__rt.truthy(stop)?"":key),"dir":(__rt.truthy(__rt.and(again,()=>(!__rt.truthy(stop))))?"desc":"")}),false);
 return null;
 }
+function told(names,text){
+return((__rt.eq(__rt.pySetOf(names),__rt.pySetOf(starts.get()))&&(!__rt.truthy(__rt.and(text,()=>starts.get()))))?"":(__rt.pyJoin(",",names)||"none"));
+}
+function seek(text){
+show(({"search":text,...(__rt.truthy(starts.get())?({"hide":told(hidden.get(),text)}):({}))}),true);
+return null;
+}
 function hide(keys){
-let names,now;
+let names,again;
 names=__rt.list(keys).map((key)=>_choice_text(key));
-now=(__rt.eq(__rt.pySetOf(names),__rt.pySetOf(starts.get()))?"":(__rt.pyJoin(",",names)||"none"));
+again=((!__rt.eq(__rt.pySetOf(names),__rt.pySetOf(starts.get())))&&(!__rt.eq(__rt.pySetOf(hidden.get()),__rt.pySetOf(starts.get()))));
 if(__rt.truthy(sought.get())){
-show(({"hide":now}),true);
+show(({"hide":told(names,sought.get())}),again);
 }else{
-on_show(({"hide":now}),((now!=="")&&(said.get()!=="")));
+on_show(({"hide":told(names,"")}),again);
 }
 return null;
 }
@@ -2664,7 +2682,7 @@ __rt.focus(opener);
 return null;
 }
 function start_over(){
-show(({"sort":"","dir":"","search":"",...unfiltered.get()}),false);
+show(({"sort":"","dir":"","search":"",...(__rt.truthy(starts.get())?({"hide":told(hidden.get(),"")}):({})),...unfiltered.get()}),false);
 return null;
 }
 function choose(keys,every=null){
@@ -2693,6 +2711,9 @@ let gone;
 gone=__rt.pySetOf(sent);
 choose(__rt.list(picked.get()).filter((key)=>(!__rt.contains(gone,key))));
 reload();
+if(__rt.truthy(on_act)){
+on_act(sent);
+}
 return null;
 }
 const __el1=document.createElement("div");
@@ -2721,7 +2742,7 @@ const __show8=__rt.when(()=>__rt.truthy(__rt.and(__rt.or(search(),()=>__rt.or(na
 const __el9=document.createElement("div");
 __el9.className="flex flex-wrap items-center gap-3 border-b border-zinc-950/[0.06] dark:border-white/10 p-3";
 const __show10=__rt.when(()=>search(),()=>{
-const __c11=_TableSearch({name:()=>(label()?("Search "+__rt.str(label())):"Search"),sought:()=>sought.get(),on_search:(text)=>show(({"search":text}),true)});
+const __c11=_TableSearch({name:()=>(label()?("Search "+__rt.str(label())):"Search"),sought:()=>sought.get(),on_search:seek});
 return __c11;
 },null);
 __el9.appendChild(__show10);
@@ -3210,7 +3231,7 @@ set_typed(null);
 return null;
 }
 const __el1=document.createElement("div");
-__el1.className="w-full max-w-xs";
+__el1.className="min-w-48 max-w-xs flex-1 basis-48";
 const __c2=TextField({value:()=>now.get(),on_input:set_typed,placeholder:()=>name(),type:()=>"search",icon:()=>"search",autocomplete:()=>"off"});
 __el1.appendChild(__c2);
 const __el3=document.createElement("div");
@@ -3408,7 +3429,7 @@ const __c5=Button({label:()=>((total()>most())?("Download first "+__rt.pyFormat(
 __el1.appendChild(__c5);
 return __el1;
 }
-return{ACCENT_RING,SURFACE,BOX_ON,BOX_OFF,ICONS,AVATAR_TONES,_MONTHS,_STEP,TABLE,TABLE_HEAD,TABLE_BODY,TABLE_ROW,TABLE_STRIPE,_CELL_CHART_HEIGHT,_PICK_CELL,_CHOICE,_CHOICE_ON,_CHOICE_OFF,_calendar_short,_cell_said,_cell_path,_cell_shift,_link_name,_choice_text,_range_end,_shown_filter,_shown_filters,_table_refused,_sent_as,_sent_date,Icon,Spinner,Button,Badge,Avatar,TextField,Alert,Pagination,_TableHeader,_TableData,_TableEmpty,_TableFooter,TableCell,ChartCell,_CellProgress,_CellTrend,_CellDot,DataTable,_TableInLink,_TableShown,_PickBox,_PickBar,_PickSaid,_PickAll,_PickAnswer,_PickWrong,_PickAction,_TableTotals,_TableSearch,_TableSearchWait,_TableColumns,_TableFilter,_TableRange,_TableDownload};
+return{ACCENT_RING,SURFACE,BOX_ON,BOX_OFF,ICONS,AVATAR_TONES,_MONTHS,_STEP,TABLE,TABLE_HEAD,TABLE_BODY,TABLE_ROW,TABLE_STRIPE,_CELL_CHART_HEIGHT,_PICK_CELL,_CHOICE,_CHOICE_ON,_CHOICE_OFF,_calendar_short,_cell_said,_cell_path,_cell_shift,_link_name,_link_with,_choice_text,_range_end,_shown_filter,_shown_filters,_table_refused,_sent_as,_sent_date,Icon,Spinner,Button,Badge,Avatar,TextField,Alert,Pagination,_TableHeader,_TableData,_TableEmpty,_TableFooter,TableCell,ChartCell,_CellProgress,_CellTrend,_CellDot,DataTable,_TableInLink,_TableShown,_PickBox,_PickBar,_PickSaid,_PickAll,_PickAnswer,_PickWrong,_PickAction,_TableTotals,_TableSearch,_TableSearchWait,_TableColumns,_TableFilter,_TableRange,_TableDownload};
 })();
 const __m_app=(()=>{
 const DataTable=__m_spidder_ui.DataTable;

@@ -213,6 +213,13 @@ export function _link_name(key) {
   return (__rt.contains(["sort", "dir", "search", "page", "hide"], key) ? ("filter." + __rt.str(key)) : key);
 }
 
+export function _link_with(query, written) {
+  let after_it, words;
+  after_it = ({...query, ...written});
+  words = __rt.list(after_it).filter((name) => __rt.truthy(__rt.or(__rt.pyAt(after_it, name), () => (!__rt.contains(written, name))))).map((name) => (__rt.str(__rt.pyQuotePlus(name, "")) + "=" + __rt.str(__rt.pyQuotePlus(__rt.pyAt(after_it, name), ","))));
+  return ("?" + __rt.str(__rt.pyJoin("&", words)));
+}
+
 export function _choice_text(choice) {
   return ((choice === null) ? "none" : ((choice === true) ? "yes" : ((choice === false) ? "no" : __rt.pyReplace(__rt.str(choice), ",", "%2C"))));
 }
@@ -235,13 +242,18 @@ export function _range_end(text) {
 }
 
 export function _shown_filter(choices, text) {
-  let low, high, ends;
+  let names, low, high, ends;
+  if ((choices === "chart")) {
+    names = __rt.pySplit(text, ",").filter((name) => __rt.truthy(name)).map((name) => ((name === "none") ? null : __rt.pyReplace(name, "%2C", ",")));
+    return (__rt.contains(names, null) ? [...names, "none"] : names);
+  }
+  [low, high] = __rt.pyUnpack((__rt.contains(text, "..") ? __rt.pySlice(__rt.pySplit(text, ".."), null, 2, null) : ["", ""]), 2);
   if (((choices === true) && __rt.contains(text, ".."))) {
-    [low, high] = __rt.pyUnpack(__rt.pySlice(__rt.pySplit(text, ".."), null, 2, null), 2);
     ends = ({"min": _range_end(low), "max": _range_end(high)});
     return __rt.pyDictFrom(__rt.list(ends).filter((name) => (__rt.pyAt(ends, name) !== null)).map((name) => [name, __rt.pyAt(ends, name)]));
   }
-  return __rt.list(((choices === true) ? [true, false] : choices)).filter((choice) => __rt.truthy(__rt.and(text, () => __rt.contains(__rt.pySplit(text, ","), _choice_text(choice)))));
+  names = [...__rt.pySplit(text, ","), ...(__rt.eq(low, high) ? [low] : [])];
+  return __rt.list(((choices === true) ? [true, false, null] : choices)).filter((choice) => __rt.truthy(__rt.and(text, () => __rt.contains(names, _choice_text(choice)))));
 }
 
 export function _shown_filters(showing, columns) {
@@ -444,6 +456,22 @@ export function _chart_calendar(rows, day, value) {
 
 export function _chart_firsts(values) {
   return __rt.pyEnumerate(values).filter(([i, v]) => (!__rt.contains(__rt.pySlice(values, null, i, null), v))).map(([i, v]) => v);
+}
+
+export function _bar_name(value, step, years) {
+  let day, month, year, name;
+  if ((value === null)) {
+    return "No value";
+  }
+  if ((!__rt.truthy(step))) {
+    return ((value === true) ? "Yes" : ((value === false) ? "No" : __rt.str(value)));
+  }
+  if ((step === "year")) {
+    return __rt.pySlice(value, null, 4, null);
+  }
+  [day, month, year] = __rt.pyUnpack(__rt.pySplit(_calendar_short(value), " "), 3);
+  name = ((step === "month") ? month : (__rt.str(day) + " " + __rt.str(month)));
+  return (__rt.truthy(years) ? (__rt.str(name) + " " + __rt.str(year)) : name);
 }
 
 export function file_size_label(size) {
@@ -2921,16 +2949,17 @@ export function DataTable(__props = {}) {
   const pick = __props.pick ?? (() => "");
   const actions = __props.actions ?? (() => null);
   const on_pick = __props.on_pick ?? null;
+  const on_act = __props.on_act ?? null;
   const className = __props.className ?? (() => "");
 
   const kept = __rt.devState("DataTable.kept", ({}));
   const set_kept = (v) => kept.set(v);
 
   const __show1 = __rt.when(() => link(), () => {
-    const __c2 = _TableInLink({ prefix: () => ((link() === true) ? "" : (__rt.str(link()) + ".")), url: () => url(), columns: () => columns(), label: () => label(), empty: () => empty(), striped: () => striped(), cell: cell, search: () => search(), download: () => download(), page_size: () => page_size(), headers: () => headers(), hide_columns: () => hide_columns(), pick: () => pick(), actions: () => actions(), on_pick: on_pick, className: () => className() });
+    const __c2 = _TableInLink({ prefix: () => ((link() === true) ? "" : (__rt.str(link()) + ".")), url: () => url(), columns: () => columns(), label: () => label(), empty: () => empty(), striped: () => striped(), cell: cell, search: () => search(), download: () => download(), page_size: () => page_size(), headers: () => headers(), hide_columns: () => hide_columns(), pick: () => pick(), actions: () => actions(), on_pick: on_pick, on_act: on_act, className: () => className() });
     return __c2;
   }, () => {
-    const __c3 = _TableShown({ showing: () => kept.get(), on_show: (changes, again) => set_kept(({...kept.get(), ...changes})), linked: () => false, url: () => url(), columns: () => columns(), label: () => label(), empty: () => empty(), striped: () => striped(), cell: cell, search: () => search(), download: () => download(), page_size: () => page_size(), headers: () => headers(), hide_columns: () => hide_columns(), pick: () => pick(), actions: () => actions(), on_pick: on_pick, className: () => className() });
+    const __c3 = _TableShown({ showing: () => kept.get(), on_show: (changes, again) => set_kept(({...kept.get(), ...changes})), linked: () => false, url: () => url(), columns: () => columns(), label: () => label(), empty: () => empty(), striped: () => striped(), cell: cell, search: () => search(), download: () => download(), page_size: () => page_size(), headers: () => headers(), hide_columns: () => hide_columns(), pick: () => pick(), actions: () => actions(), on_pick: on_pick, on_act: on_act, className: () => className() });
     return __c3;
   });
   return __show1;
@@ -2952,16 +2981,14 @@ export function _TableInLink(__props = {}) {
   const pick = __props.pick;
   const actions = __props.actions;
   const on_pick = __props.on_pick;
+  const on_act = __props.on_act;
   const className = __props.className ?? (() => "");
 
   const _ = __rt.urlPath(false);
   const query = __rt.urlQuery();
   function show(changes, again) {
-    let written, after_it, words, to;
-    written = __rt.pyDictFrom(__rt.list(changes).map((name) => [__rt.pyAdd(prefix(), name), __rt.pyAt(changes, name)]));
-    after_it = ({...query.get(), ...written});
-    words = __rt.list(after_it).filter((name) => __rt.truthy(__rt.or(__rt.pyAt(after_it, name), () => (!__rt.contains(written, name))))).map((name) => (__rt.str(__rt.pyQuotePlus(name, "")) + "=" + __rt.str(__rt.pyQuotePlus(__rt.pyAt(after_it, name), ","))));
-    to = ("?" + __rt.str(__rt.pyJoin("&", words)));
+    let to;
+    to = _link_with(query.get(), __rt.pyDictFrom(__rt.list(changes).map((name) => [__rt.pyAdd(prefix(), name), __rt.pyAt(changes, name)])));
     if (__rt.truthy(again)) {
       __rt.navigate(to, true, false);
     } else {
@@ -2970,7 +2997,7 @@ export function _TableInLink(__props = {}) {
     return null;
   }
 
-  const __c1 = _TableShown({ showing: () => __rt.pyDictFrom(__rt.list(query.get()).filter((name) => __rt.pyStartswith(name, prefix())).map((name) => [__rt.pySlice(name, __rt.len(prefix()), null, null), __rt.pyAt(query.get(), name)])), on_show: show, linked: () => true, url: () => url(), columns: () => columns(), label: () => label(), empty: () => empty(), striped: () => striped(), cell: cell, search: () => search(), download: () => download(), page_size: () => page_size(), headers: () => headers(), hide_columns: () => hide_columns(), pick: () => pick(), actions: () => actions(), on_pick: on_pick, className: () => className() });
+  const __c1 = _TableShown({ showing: () => __rt.pyDictFrom(__rt.list(query.get()).filter((name) => __rt.pyStartswith(name, prefix())).map((name) => [__rt.pySlice(name, __rt.len(prefix()), null, null), __rt.pyAt(query.get(), name)])), on_show: show, linked: () => true, url: () => url(), columns: () => columns(), label: () => label(), empty: () => empty(), striped: () => striped(), cell: cell, search: () => search(), download: () => download(), page_size: () => page_size(), headers: () => headers(), hide_columns: () => hide_columns(), pick: () => pick(), actions: () => actions(), on_pick: on_pick, on_act: on_act, className: () => className() });
   return __c1;
 }
 
@@ -2992,6 +3019,7 @@ export function _TableShown(__props = {}) {
   const pick = __props.pick;
   const actions = __props.actions;
   const on_pick = __props.on_pick;
+  const on_act = __props.on_act;
   const className = __props.className ?? (() => "");
 
   const opener = __rt.uniqueId("table-filters");
@@ -3020,14 +3048,14 @@ export function _TableShown(__props = {}) {
   const loading = __rt.signal(true);
   const error = __rt.signal(null);
   const own = __rt.computed(() => __rt.pyDictFrom(__rt.list(__rt.or(columns(), () => [])).map((column) => [__rt.pyKey(column, "key"), column])));
-  const narrows = __rt.computed(() => __rt.pyAny(__rt.list(__rt.or(columns(), () => [])).map((column) => __rt.pyGet(column, "filter"))));
+  const narrows = __rt.computed(() => __rt.pyAny(__rt.list(__rt.or(columns(), () => [])).map((column) => __rt.and(__rt.pyGet(column, "filter"), () => (__rt.pyKey(column, "filter") !== "chart")))));
   const sent = __rt.computed(() => (__rt.truthy(answer.get()) ? __rt.list(__rt.pyKey(answer.get(), "columns")).map((column) => __rt.pyKey(column, "key")) : []));
   const every = __rt.computed(() => (__rt.truthy(answer.get()) ? [...__rt.list(__rt.pyKey(answer.get(), "columns")).map((column) => ({...column, ..._sent_as(__rt.pyKey(column, "type")), ...(__rt.truthy(__rt.pyGet(__rt.pyGet(own.get(), __rt.pyKey(column, "key"), ({})), "chart")) ? ({"align": "left"}) : ({})), ...__rt.pyGet(own.get(), __rt.pyKey(column, "key"), ({}))})), ...__rt.list(__rt.or(columns(), () => [])).filter((column) => (!__rt.contains(sent.get(), __rt.pyKey(column, "key"))))] : []));
   const by_key = __rt.computed(() => __rt.pyDictFrom(every.get().map((column) => [__rt.pyKey(column, "key"), column])));
   const shown = __rt.computed(() => __rt.or(every.get().filter((column) => (!__rt.contains(hidden.get(), _choice_text(__rt.pyKey(column, "key"))))), () => every.get()));
   const named = __rt.computed(() => __rt.len(every.get().filter((column) => __rt.truthy(__rt.pyKey(column, "label")))));
   const seen = __rt.computed(() => __rt.len(__rt.list(shown.get()).filter((column) => __rt.truthy(__rt.pyKey(column, "label")))));
-  const filterable = __rt.computed(() => every.get().filter((column) => __rt.truthy(__rt.and(__rt.pyGet(column, "filter"), () => __rt.contains(sent.get(), __rt.pyKey(column, "key"))))));
+  const filterable = __rt.computed(() => every.get().filter((column) => __rt.truthy(__rt.and(__rt.pyGet(column, "filter"), () => __rt.and((__rt.pyKey(column, "filter") !== "chart"), () => __rt.contains(sent.get(), __rt.pyKey(column, "key")))))));
   const first = __rt.computed(() => (__rt.truthy(answer.get()) ? (__rt.pyMul(__rt.pySub(__rt.pyKey(answer.get(), "page"), 1), __rt.pyKey(answer.get(), "size")) + 1) : 1));
   const total = __rt.computed(() => (__rt.truthy(answer.get()) ? __rt.pyKey(answer.get(), "total") : 0));
   const nothing = __rt.computed(() => (__rt.truthy(sought.get()) ? ("No matches for “" + __rt.str(sought.get()) + "”") : (__rt.truthy(filters.get()) ? "No matches" : empty())));
@@ -3056,14 +3084,21 @@ export function _TableShown(__props = {}) {
     show(({"sort": (__rt.truthy(stop) ? "" : key), "dir": (__rt.truthy(__rt.and(again, () => (!__rt.truthy(stop)))) ? "desc" : "")}), false);
     return null;
   }
+  function told(names, text) {
+    return ((__rt.eq(__rt.pySetOf(names), __rt.pySetOf(starts.get())) && (!__rt.truthy(__rt.and(text, () => starts.get())))) ? "" : (__rt.pyJoin(",", names) || "none"));
+  }
+  function seek(text) {
+    show(({"search": text, ...(__rt.truthy(starts.get()) ? ({"hide": told(hidden.get(), text)}) : ({}))}), true);
+    return null;
+  }
   function hide(keys) {
-    let names, now;
+    let names, again;
     names = __rt.list(keys).map((key) => _choice_text(key));
-    now = (__rt.eq(__rt.pySetOf(names), __rt.pySetOf(starts.get())) ? "" : (__rt.pyJoin(",", names) || "none"));
+    again = ((!__rt.eq(__rt.pySetOf(names), __rt.pySetOf(starts.get()))) && (!__rt.eq(__rt.pySetOf(hidden.get()), __rt.pySetOf(starts.get()))));
     if (__rt.truthy(sought.get())) {
-      show(({"hide": now}), true);
+      show(({"hide": told(names, sought.get())}), again);
     } else {
-      on_show(({"hide": now}), ((now !== "") && (said.get() !== "")));
+      on_show(({"hide": told(names, "")}), again);
     }
     return null;
   }
@@ -3078,7 +3113,7 @@ export function _TableShown(__props = {}) {
     return null;
   }
   function start_over() {
-    show(({"sort": "", "dir": "", "search": "", ...unfiltered.get()}), false);
+    show(({"sort": "", "dir": "", "search": "", ...(__rt.truthy(starts.get()) ? ({"hide": told(hidden.get(), "")}) : ({})), ...unfiltered.get()}), false);
     return null;
   }
   function choose(keys, every = null) {
@@ -3107,6 +3142,9 @@ export function _TableShown(__props = {}) {
     gone = __rt.pySetOf(sent);
     choose(__rt.list(picked.get()).filter((key) => (!__rt.contains(gone, key))));
     reload();
+    if (__rt.truthy(on_act)) {
+      on_act(sent);
+    }
     return null;
   }
 
@@ -3136,7 +3174,7 @@ export function _TableShown(__props = {}) {
     const __el9 = document.createElement("div");
     __el9.className = "flex flex-wrap items-center gap-3 border-b border-zinc-950/[0.06] dark:border-white/10 p-3";
     const __show10 = __rt.when(() => search(), () => {
-      const __c11 = _TableSearch({ name: () => (label() ? ("Search " + __rt.str(label())) : "Search"), sought: () => sought.get(), on_search: (text) => show(({"search": text}), true) });
+      const __c11 = _TableSearch({ name: () => (label() ? ("Search " + __rt.str(label())) : "Search"), sought: () => sought.get(), on_search: seek });
       return __c11;
     }, null);
     __el9.appendChild(__show10);
@@ -3651,7 +3689,7 @@ export function _TableSearch(__props = {}) {
   }
 
   const __el1 = document.createElement("div");
-  __el1.className = "w-full max-w-xs";
+  __el1.className = "min-w-48 max-w-xs flex-1 basis-48";
   const __c2 = TextField({ value: () => now.get(), on_input: set_typed, placeholder: () => name(), type: () => "search", icon: () => "search", autocomplete: () => "off" });
   __el1.appendChild(__c2);
   const __el3 = document.createElement("div");
@@ -4004,29 +4042,50 @@ export function _ChartHeader(__props = {}) {
   const showing_table = __props.showing_table;
   const on_toggle = __props.on_toggle;
   const fills = __props.fills ?? (() => null);
+  const toggle = __props.toggle ?? (() => "");
+  const clearable = __props.clearable ?? (() => false);
+  const on_clear = __props.on_clear ?? null;
+  const title = __props.title ?? (() => "");
 
   const __el1 = document.createElement("div");
-  __el1.className = "flex min-h-7 items-center justify-between gap-3";
-  const __el2 = document.createElement("div");
-  __el2.className = "flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400";
-  const __list3 = __rt.each(() => __rt.pyEnumerate(names()).filter(([i, name]) => (__rt.len(names()) > 1)).map(([i, name]) => [i, name]), ([i, name]) => name, (__item0) => {
-    const __el4 = document.createElement("span");
-    __el4.className = "inline-flex items-center gap-1.5";
-    const __el5 = document.createElement("span");
-    __rt.effect(() => __rt.attr(__el5, "class", ("size-2.5 rounded-[3px] " + __rt.str((__rt.truthy(fills()) ? __rt.pyAt(fills(), __item0.get().at(0)) : __rt.pyAt(_CHART_FILLS, __item0.get().at(0)))))));
-    __el5.setAttribute("aria-hidden", "true");
-    __el4.appendChild(__el5);
-    const __el6 = document.createElement("span");
-    const __txt7 = document.createTextNode("");
-    __rt.effect(() => { __txt7.data = __rt.str(__item0.get().at(1)); });
-    __el6.appendChild(__txt7);
-    __el4.appendChild(__el6);
-    return __el4;
+  __rt.effect(() => __rt.attr(__el1, "class", ("flex min-h-7 items-center justify-between gap-3" + __rt.str((title() ? " mb-2" : "")))));
+  const __show2 = __rt.when(() => title(), () => {
+    const __el3 = document.createElement("span");
+    __el3.className = "min-w-0 text-sm font-semibold text-zinc-900 dark:text-zinc-100";
+    const __txt4 = document.createTextNode("");
+    __rt.effect(() => { __txt4.data = __rt.str(title()); });
+    __el3.appendChild(__txt4);
+    return __el3;
+  }, null);
+  __el1.appendChild(__show2);
+  const __el5 = document.createElement("div");
+  __el5.className = "flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400";
+  const __list6 = __rt.each(() => __rt.pyEnumerate(names()).filter(([i, name]) => (__rt.len(names()) > 1)).map(([i, name]) => [i, name]), ([i, name]) => name, (__item0) => {
+    const __el7 = document.createElement("span");
+    __el7.className = "inline-flex items-center gap-1.5";
+    const __el8 = document.createElement("span");
+    __rt.effect(() => __rt.attr(__el8, "class", ("size-2.5 rounded-[3px] " + __rt.str((__rt.truthy(fills()) ? __rt.pyAt(fills(), __item0.get().at(0)) : __rt.pyAt(_CHART_FILLS, __item0.get().at(0)))))));
+    __el8.setAttribute("aria-hidden", "true");
+    __el7.appendChild(__el8);
+    const __el9 = document.createElement("span");
+    const __txt10 = document.createTextNode("");
+    __rt.effect(() => { __txt10.data = __rt.str(__item0.get().at(1)); });
+    __el9.appendChild(__txt10);
+    __el7.appendChild(__el9);
+    return __el7;
   });
-  __el2.appendChild(__list3);
-  __el1.appendChild(__el2);
-  const __c8 = Button({ label: () => (showing_table() ? "Chart" : "Table"), on_click: on_toggle, variant: () => "ghost", size: () => "sm" });
-  __el1.appendChild(__c8);
+  __el5.appendChild(__list6);
+  __el1.appendChild(__el5);
+  const __show11 = __rt.when(() => clearable(), () => {
+    const __el12 = document.createElement("div");
+    __el12.className = "ml-auto";
+    const __c13 = Button({ label: () => "Clear", on_click: on_clear, variant: () => "ghost", size: () => "sm" });
+    __el12.appendChild(__c13);
+    return __el12;
+  }, null);
+  __el1.appendChild(__show11);
+  const __c14 = Button({ label: () => (showing_table() ? "Chart" : "Table"), on_click: on_toggle, variant: () => "ghost", size: () => "sm", id: () => toggle() });
+  __el1.appendChild(__c14);
   return __el1;
 }
 
@@ -4121,6 +4180,36 @@ export function _ChartTooltip(__props = {}) {
   return __el1;
 }
 
+export function _ChartPicks(__props = {}) {
+  const ids = __props.ids;
+  const said = __props.said;
+  const chosen = __props.chosen;
+  const active = __props.active;
+  const line = __props.line;
+  const on_point = __props.on_point;
+  const on_press = __props.on_press;
+
+  const stop = __rt.computed(() => ((active() >= 0) ? active() : (__rt.truthy(chosen()) ? __rt.pyPosition(chosen(), 0) : 0)));
+
+  const __el1 = document.createElement("div");
+  const __list2 = __rt.each(() => __rt.pyEnumerate(said()), ([i, words]) => __rt.str(i), (__item0) => {
+    const __el3 = document.createElement("button");
+    __el3.className = "cursor-pointer rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-accent/50";
+    __rt.effect(() => __rt.attr(__el3, "id", (__rt.str(ids()) + "-" + __rt.str(__item0.get().at(0)))));
+    __el3.setAttribute("type", "button");
+    __rt.effect(() => __rt.attr(__el3, "aria-label", __item0.get().at(1)));
+    __rt.effect(() => __rt.attr(__el3, "aria-pressed", (__rt.contains(chosen(), __item0.get().at(0)) ? "true" : "false")));
+    __rt.effect(() => __rt.attr(__el3, "tabindex", (__rt.eq(__item0.get().at(0), stop.get()) ? "0" : "-1")));
+    __rt.effect(() => __rt.attr(__el3, "style", ("position: absolute; " + __rt.str((line() ? ("left: 0; right: 0; top: " + __rt.str(__rt.pyMul(__item0.get().at(0), line())) + "px; height: " + __rt.str(line()) + "px") : ("left: " + __rt.floatStr(__rt.pyDiv(__rt.pyMul(__item0.get().at(0), 100), __rt.len(said()))) + "%; width: " + __rt.floatStr(__rt.pyDiv(100, __rt.len(said()))) + "%; top: 0; bottom: 0"))))));
+    __el3.addEventListener("mouseenter", () => on_point(__item0.get().at(0)));
+    __el3.addEventListener("focus", () => on_point(__item0.get().at(0)));
+    __el3.addEventListener("click", () => on_press(__item0.get().at(0)));
+    return __el3;
+  });
+  __el1.appendChild(__list2);
+  return __el1;
+}
+
 export function BarChart(__props = {}) {
   const rows = __props.rows;
   const x = __props.x;
@@ -4136,7 +4225,11 @@ export function BarChart(__props = {}) {
   const height = __props.height ?? (() => 240);
   const empty = __props.empty ?? (() => "No data yet");
   const className = __props.className ?? (() => "");
+  const picked = __props.picked ?? (() => null);
+  const on_pick = __props.on_pick ?? null;
+  const title = __props.title ?? (() => "");
 
+  const ids = __rt.uniqueId("bars");
   const active = __rt.devState("BarChart.active", -1);
   const set_active = (v) => active.set(v);
   const showing_table = __rt.devState("BarChart.showing_table", false);
@@ -4152,19 +4245,49 @@ export function BarChart(__props = {}) {
   const $values1 = __rt.computed(() => $block1());
   const low = __rt.computed(() => $values1.get().at(0));
   const high = __rt.computed(() => $values1.get().at(1));
-  const highest = __rt.computed(() => (count.get() ? __rt.pyIndex(totals.get(), __rt.pyMax(totals.get())) : 0));
+  const pressable = __rt.computed(() => (__rt.truthy(on_pick) ? true : false));
+  const chosen = __rt.computed(() => __rt.pyEnumerate(ordered.get()).filter(([i, row]) => __rt.contains(__rt.or(picked(), () => []), __rt.pyAt(row, x()))).map(([i, row]) => i));
+  const highest = __rt.computed(() => (count.get() ? __rt.pyMaxBy([__rt.or(chosen.get(), () => __rt.pyRange(count.get()))], ((i) => __rt.pyAt(totals.get(), i)), false, null) : 0));
   const every = __rt.computed(() => ((count.get() <= 8) ? 1 : __rt.pyFloordiv((count.get() + 5), 6)));
   const group = __rt.computed(() => (stacked() ? 1 : __rt.len(keys.get())));
   const marks = __rt.computed(() => __rt.pyEnumerate(ordered.get()).flatMap(([i, row]) => __rt.pyRange(__rt.len(keys.get())).map((j) => _chart_bar(i, j, row, keys.get(), stacked(), horizontal(), count.get(), low.get(), high.get(), height()))));
   const track = __rt.computed(() => ((group.get() === 1) ? _CHART_ACROSS : (__rt.pyMul(group.get(), _CHART_ACROSS_GROUPED) + __rt.pyMul(__rt.pySub(group.get(), 1), 2))));
   const line = __rt.computed(() => (track.get() + 14));
   const noun = __rt.computed(() => ((group.get() === 1) ? "bars" : "groups of bars"));
-  const named = __rt.computed(() => (label() ? (__rt.str(label()) + ": " + __rt.str(count.get()) + " " + __rt.str(noun.get()) + ". The arrow keys read each one.") : (__rt.str(count.get()) + " " + __rt.str(noun.get()) + ". The arrow keys read each one.")));
-  const shown_total = __rt.computed(() => ((stacked() && (__rt.len(keys.get()) > 1) && (active.get() >= 0)) ? _chart_number(__rt.pyAt(totals.get(), active.get()), prefix(), suffix(), decimals()) : ""));
+  const keys_do = __rt.computed(() => (pressable.get() ? "The arrow keys go from one to the next, and Enter picks it." : "The arrow keys read each one."));
+  const name = __rt.computed(() => (label() || title()));
+  const named = __rt.computed(() => (name.get() ? (__rt.str(name.get()) + ": " + __rt.str(count.get()) + " " + __rt.str(noun.get()) + ". " + __rt.str(keys_do.get())) : (__rt.str(count.get()) + " " + __rt.str(noun.get()) + ". " + __rt.str(keys_do.get()))));
+  const summed = __rt.computed(() => (stacked() && (__rt.len(keys.get()) > 1)));
+  const shown_total = __rt.computed(() => ((summed.get() && (active.get() >= 0)) ? _chart_number(__rt.pyAt(totals.get(), active.get()), prefix(), suffix(), decimals()) : ""));
+  const said = __rt.computed(() => __rt.pyEnumerate(ordered.get()).map(([i, row]) => __rt.pyAdd(_chart_said(row, x(), keys.get(), titles.get(), prefix(), suffix(), decimals()), (summed.get() ? (", total " + __rt.str(_chart_number(__rt.pyAt(totals.get(), i), prefix(), suffix(), decimals()))) : ""))));
   function $block1() {
     let low, high;
     [low, high] = [__rt.pyItem(ticks.get(), 0), __rt.pyItem(ticks.get(), -1)];
     return [low, high];
+  }
+  function faded(i) {
+    return ((!__rt.eq(active.get(), i)) && (__rt.truthy(chosen.get()) ? (!__rt.contains(chosen.get(), i)) : (active.get() >= 0)));
+  }
+  function move(key) {
+    let to;
+    to = _chart_move(key, active.get(), count.get());
+    if ((!__rt.eq(to, active.get()))) {
+      set_active(to);
+      if (pressable.get()) {
+        __rt.focus((__rt.str(ids) + "-" + __rt.str(to)));
+      }
+    }
+    return null;
+  }
+  function press(i) {
+    set_active(i);
+    on_pick((__rt.eq(chosen.get(), [i]) ? [] : [__rt.pyAt(__rt.pyAt(ordered.get(), i), x())]));
+    return null;
+  }
+  function clear() {
+    on_pick([]);
+    __rt.focus((__rt.str(ids) + "-table"));
+    return null;
   }
 
   const __show1 = __rt.when(() => (!count.get()), () => {
@@ -4179,10 +4302,10 @@ export function BarChart(__props = {}) {
   }, () => {
     const __el5 = document.createElement("div");
     __rt.effect(() => __rt.attr(__el5, "class", __rt.mergeClasses("@container flex w-full flex-col gap-2", className())));
-    const __c6 = _ChartHeader({ names: () => titles.get(), showing_table: () => showing_table.get(), on_toggle: () => set_showing_table((!showing_table.get())), fills: () => fills.get() });
+    const __c6 = _ChartHeader({ names: () => titles.get(), showing_table: () => showing_table.get(), on_toggle: () => set_showing_table((!showing_table.get())), fills: () => fills.get(), toggle: () => (pressable.get() ? (__rt.str(ids) + "-table") : ""), clearable: () => (pressable.get() && __rt.truthy(picked())), on_clear: clear, title: () => title() });
     __el5.appendChild(__c6);
     const __show7 = __rt.when(() => showing_table.get(), () => {
-      const __c8 = _ChartTable({ rows: () => ordered.get(), x: () => x(), keys: () => keys.get(), names: () => titles.get(), label: () => label(), prefix: () => prefix(), suffix: () => suffix(), decimals: () => decimals() });
+      const __c8 = _ChartTable({ rows: () => ordered.get(), x: () => x(), keys: () => keys.get(), names: () => titles.get(), label: () => name.get(), prefix: () => prefix(), suffix: () => suffix(), decimals: () => decimals() });
       return __c8;
     }, () => {
       const __show9 = __rt.when(() => horizontal(), () => {
@@ -4190,28 +4313,29 @@ export function BarChart(__props = {}) {
         __el10.className = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
         __el10.setAttribute("role", "group");
         __rt.effect(() => __rt.attr(__el10, "aria-label", named.get()));
-        __el10.setAttribute("tabindex", "0");
+        __rt.effect(() => __rt.attr(__el10, "tabindex", (pressable.get() ? "-1" : "0")));
         __el10.setAttribute("style", "position: relative");
-        __el10.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); set_active(_chart_move(key, active.get(), count.get())); });
+        __el10.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); if (move) move(__rt.value(__e)); });
         __el10.addEventListener("focus", () => ((active.get() < 0) ? set_active(0) : undefined));
         __el10.addEventListener("pointerleave", () => set_active(-1));
         __el10.addEventListener("focusout", () => set_active(-1));
-        const __list11 = __rt.each(() => __rt.pyEnumerate(ordered.get()), ([i, row]) => __rt.str(i), (__item0) => {
+        const __list11 = __rt.each(() => __rt.pyEnumerate(ordered.get()), ([i, row]) => __rt.str(i), (__item1) => {
           const __el12 = document.createElement("div");
-          __rt.effect(() => __rt.attr(__el12, "class", ("transition-opacity " + __rt.str((((active.get() >= 0) && (!__rt.eq(active.get(), __item0.get().at(0)))) ? "opacity-45" : "")))));
+          __rt.effect(() => __rt.attr(__el12, "class", ("transition-opacity " + __rt.str((__rt.truthy(__rt.and((!__rt.truthy(chosen.get())), () => faded(__item1.get().at(0)))) ? "opacity-45" : "")))));
           __el12.setAttribute("aria-hidden", "true");
           __rt.effect(() => __rt.attr(__el12, "style", ("display: grid; grid-template-columns: minmax(3rem, min(9rem, 30%)) minmax(0, 1fr) auto; align-items: center; column-gap: 12px; height: " + __rt.str(line.get()) + "px")));
-          __el12.addEventListener("mouseenter", () => set_active(__item0.get().at(0)));
-          __el12.addEventListener("click", () => set_active(__item0.get().at(0)));
+          __el12.addEventListener("mouseenter", () => set_active(__item1.get().at(0)));
+          __el12.addEventListener("click", () => set_active(__item1.get().at(0)));
           const __el13 = document.createElement("span");
-          __el13.className = "truncate text-sm text-zinc-700 dark:text-zinc-300";
+          __rt.effect(() => __rt.attr(__el13, "class", ("truncate text-sm " + __rt.str((__rt.truthy(__rt.and(chosen.get(), () => faded(__item1.get().at(0)))) ? "text-zinc-500 dark:text-zinc-400" : "text-zinc-700 dark:text-zinc-300")))));
           const __txt14 = document.createTextNode("");
-          __rt.effect(() => { __txt14.data = __rt.str(__rt.pyAt(__item0.get().at(1), x())); });
+          __rt.effect(() => { __txt14.data = __rt.str(__rt.pyAt(__item1.get().at(1), x())); });
           __el13.appendChild(__txt14);
           __el12.appendChild(__el13);
           const __el15 = document.createElement("div");
+          __rt.effect(() => __rt.attr(__el15, "class", ("transition-opacity " + __rt.str((__rt.truthy(__rt.and(chosen.get(), () => faded(__item1.get().at(0)))) ? "opacity-45" : "")))));
           __rt.effect(() => __rt.attr(__el15, "style", ("position: relative; height: " + __rt.str(track.get()) + "px")));
-          const __list16 = __rt.each(() => marks.get().filter((mark) => __rt.eq(__rt.pyKey(mark, "row"), __item0.get().at(0))), (mark) => __rt.pyKey(mark, "key"), (mark) => {
+          const __list16 = __rt.each(() => marks.get().filter((mark) => __rt.eq(__rt.pyKey(mark, "row"), __item1.get().at(0))), (mark) => __rt.pyKey(mark, "key"), (mark) => {
             const __el17 = document.createElement("div");
             __rt.effect(() => __rt.attr(__el17, "class", ("forced-colors:bg-[CanvasText] " + __rt.str(__rt.pyAt(fills.get(), __rt.pyKey(mark.get(), "series"))))));
             __rt.effect(() => __rt.attr(__el17, "style", __rt.pyKey(mark.get(), "style")));
@@ -4220,83 +4344,93 @@ export function BarChart(__props = {}) {
           __el15.appendChild(__list16);
           __el12.appendChild(__el15);
           const __el18 = document.createElement("span");
-          __el18.className = "text-right text-sm font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
+          __rt.effect(() => __rt.attr(__el18, "class", ("text-right text-sm font-semibold tabular-nums " + __rt.str((__rt.truthy(__rt.and(chosen.get(), () => faded(__item1.get().at(0)))) ? "text-zinc-500 dark:text-zinc-400" : "text-zinc-900 dark:text-zinc-100")))));
           const __txt19 = document.createTextNode("");
-          __rt.effect(() => { __txt19.data = __rt.str(_chart_number(__rt.pyAt(totals.get(), __item0.get().at(0)), prefix(), suffix(), decimals())); });
+          __rt.effect(() => { __txt19.data = __rt.str(_chart_number(__rt.pyAt(totals.get(), __item1.get().at(0)), prefix(), suffix(), decimals())); });
           __el18.appendChild(__txt19);
           __el12.appendChild(__el18);
           return __el12;
         });
         __el10.appendChild(__list11);
-        const __show20 = __rt.when(() => (active.get() >= 0), () => {
-          const __c21 = _ChartTooltip({ row: () => __rt.pyAt(ordered.get(), active.get()), x: () => x(), keys: () => keys.get(), names: () => titles.get(), at: () => 99, top: () => __rt.pySub((__rt.pyMul(active.get(), line.get()) + line.get()), 4), prefix: () => prefix(), suffix: () => suffix(), decimals: () => decimals(), fills: () => fills.get(), total: () => shown_total.get() });
+        const __show20 = __rt.when(() => pressable.get(), () => {
+          const __c21 = _ChartPicks({ ids: () => ids, said: () => said.get(), chosen: () => chosen.get(), active: () => active.get(), line: () => line.get(), on_point: set_active, on_press: press });
           return __c21;
         }, null);
         __el10.appendChild(__show20);
+        const __show22 = __rt.when(() => (active.get() >= 0), () => {
+          const __c23 = _ChartTooltip({ row: () => __rt.pyAt(ordered.get(), active.get()), x: () => x(), keys: () => keys.get(), names: () => titles.get(), at: () => 99, top: () => __rt.pySub((__rt.pyMul(active.get(), line.get()) + line.get()), 4), prefix: () => prefix(), suffix: () => suffix(), decimals: () => decimals(), fills: () => fills.get(), total: () => shown_total.get() });
+          return __c23;
+        }, null);
+        __el10.appendChild(__show22);
         return __el10;
       }, () => {
-        const __el22 = document.createElement("div");
-        __rt.effect(() => __rt.attr(__el22, "style", ("position: relative; height: " + __rt.str((height() + 28)) + "px")));
-        const __c23 = _ChartAxis({ ticks: () => ticks.get(), height: () => height(), prefix: () => prefix(), suffix: () => suffix() });
-        __el22.appendChild(__c23);
         const __el24 = document.createElement("div");
-        __el24.className = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
-        __el24.setAttribute("role", "group");
-        __rt.effect(() => __rt.attr(__el24, "aria-label", named.get()));
-        __el24.setAttribute("tabindex", "0");
-        __rt.effect(() => __rt.attr(__el24, "style", ("position: absolute; left: " + __rt.str(_CHART_GUTTER) + "px; right: 0; top: 0; height: " + __rt.str(height()) + "px")));
-        __el24.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); const key = __rt.value(__e); set_active(_chart_move(key, active.get(), count.get())); });
-        __el24.addEventListener("focus", () => ((active.get() < 0) ? set_active(0) : undefined));
-        __el24.addEventListener("pointerleave", () => set_active(-1));
-        __el24.addEventListener("focusout", () => set_active(-1));
-        const __list25 = __rt.each(() => marks.get(), (mark) => __rt.pyKey(mark, "key"), (mark) => {
-          const __el26 = document.createElement("div");
-          __rt.effect(() => __rt.attr(__el26, "class", ("transition-opacity forced-colors:bg-[CanvasText] " + __rt.str(__rt.pyAt(fills.get(), __rt.pyKey(mark.get(), "series"))) + __rt.str((((active.get() >= 0) && (!__rt.eq(active.get(), __rt.pyKey(mark.get(), "row")))) ? " opacity-45" : "")))));
-          __el26.setAttribute("aria-hidden", "true");
-          __rt.effect(() => __rt.attr(__el26, "style", __rt.pyKey(mark.get(), "style")));
-          return __el26;
-        });
-        __el24.appendChild(__list25);
-        const __show27 = __rt.when(() => ((__rt.pyAt(totals.get(), highest.get()) > 0) && (active.get() < 0)), () => {
-          const __el28 = document.createElement("span");
-          __el28.className = "text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
+        __rt.effect(() => __rt.attr(__el24, "style", ("position: relative; height: " + __rt.str((height() + 28)) + "px")));
+        const __c25 = _ChartAxis({ ticks: () => ticks.get(), height: () => height(), prefix: () => prefix(), suffix: () => suffix() });
+        __el24.appendChild(__c25);
+        const __el26 = document.createElement("div");
+        __el26.className = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50";
+        __el26.setAttribute("role", "group");
+        __rt.effect(() => __rt.attr(__el26, "aria-label", named.get()));
+        __rt.effect(() => __rt.attr(__el26, "tabindex", (pressable.get() ? "-1" : "0")));
+        __rt.effect(() => __rt.attr(__el26, "style", ("position: absolute; left: " + __rt.str(_CHART_GUTTER) + "px; right: 0; top: 0; height: " + __rt.str(height()) + "px")));
+        __el26.addEventListener("keydown", (__e) => { __rt.widgetKeys(__e); if (move) move(__rt.value(__e)); });
+        __el26.addEventListener("focus", () => ((active.get() < 0) ? set_active(0) : undefined));
+        __el26.addEventListener("pointerleave", () => set_active(-1));
+        __el26.addEventListener("focusout", () => set_active(-1));
+        const __list27 = __rt.each(() => marks.get(), (mark) => __rt.pyKey(mark, "key"), (mark) => {
+          const __el28 = document.createElement("div");
+          __rt.effect(() => __rt.attr(__el28, "class", ("transition-opacity forced-colors:bg-[CanvasText] " + __rt.str(__rt.pyAt(fills.get(), __rt.pyKey(mark.get(), "series"))) + __rt.str((__rt.truthy(faded(__rt.pyKey(mark.get(), "row"))) ? " opacity-45" : "")))));
           __el28.setAttribute("aria-hidden", "true");
-          __rt.effect(() => __rt.attr(__el28, "style", (("position: absolute; top: " + __rt.floatStr(__rt.pySub(__rt.pyRound(_chart_y(__rt.pyAt(totals.get(), highest.get()), low.get(), high.get(), height()), 1), 18)) + "px; white-space: nowrap; ") + ((group.get() === 1) ? ("left: " + __rt.floatStr(__rt.pyDiv(__rt.pyMul((highest.get() + 0.5), 100), count.get())) + "%; transform: " + __rt.str(_chart_shift(__rt.pyDiv((highest.get() + 0.5), count.get())))) : ("left: calc(" + __rt.floatStr(__rt.pyDiv(__rt.pyMul((highest.get() + 0.5), 100), count.get())) + "% - " + __rt.floatStr(__rt.pyDiv(group.get(), 2)) + " * (min(24px, " + __rt.floatStr(__rt.pyRound(__rt.pyDiv(60, __rt.pyMul(count.get(), group.get())), 3)) + "%) + 2px) + min(12px, " + __rt.floatStr(__rt.pyRound(__rt.pyDiv(30, __rt.pyMul(count.get(), group.get())), 3)) + "%)); transform: " + __rt.str(_chart_shift(__rt.pyDiv((highest.get() + 0.5), count.get()))))))));
-          const __txt29 = document.createTextNode("");
-          __rt.effect(() => { __txt29.data = __rt.str(_chart_compact(__rt.pyAt(totals.get(), highest.get()), prefix(), suffix())); });
-          __el28.appendChild(__txt29);
+          __rt.effect(() => __rt.attr(__el28, "style", __rt.pyKey(mark.get(), "style")));
           return __el28;
-        }, null);
-        __el24.appendChild(__show27);
-        const __list30 = __rt.each(() => __rt.pyRange(count.get()), (i) => ("hit-" + __rt.str(i)), (i) => {
-          const __el31 = document.createElement("div");
-          __el31.setAttribute("aria-hidden", "true");
-          __rt.effect(() => __rt.attr(__el31, "style", ("position: absolute; left: " + __rt.floatStr(__rt.pyDiv(__rt.pyMul(i.get(), 100), count.get())) + "%; width: " + __rt.floatStr(__rt.pyDiv(100, count.get())) + "%; top: 0; bottom: 0")));
-          __el31.addEventListener("mouseenter", () => set_active(i.get()));
-          __el31.addEventListener("click", () => set_active(i.get()));
-          return __el31;
         });
-        __el24.appendChild(__list30);
-        const __show32 = __rt.when(() => (active.get() >= 0), () => {
-          const __c33 = _ChartTooltip({ row: () => __rt.pyAt(ordered.get(), active.get()), x: () => x(), keys: () => keys.get(), names: () => titles.get(), at: () => __rt.pyDiv(__rt.pyMul((active.get() + 0.5), 100), count.get()), top: () => __rt.pySub(__rt.pyRound(_chart_y(__rt.pyMaxBy([[__rt.pyAt(totals.get(), active.get()), ...__rt.list(keys.get()).map((key) => __rt.pyAt(__rt.pyAt(ordered.get(), active.get()), key))]], null, true, 0), low.get(), high.get(), height()), 1), 12), prefix: () => prefix(), suffix: () => suffix(), decimals: () => decimals(), fills: () => fills.get(), total: () => shown_total.get() });
-          return __c33;
+        __el26.appendChild(__list27);
+        const __show29 = __rt.when(() => ((__rt.pyAt(totals.get(), highest.get()) > 0) && (active.get() < 0)), () => {
+          const __el30 = document.createElement("span");
+          __el30.className = "text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums";
+          __el30.setAttribute("aria-hidden", "true");
+          __rt.effect(() => __rt.attr(__el30, "style", (("position: absolute; top: " + __rt.floatStr(__rt.pySub(__rt.pyRound(_chart_y(__rt.pyAt(totals.get(), highest.get()), low.get(), high.get(), height()), 1), 18)) + "px; white-space: nowrap; ") + ((group.get() === 1) ? ("left: " + __rt.floatStr(__rt.pyDiv(__rt.pyMul(__rt.pyAdd(highest.get(), 0.5), 100), count.get())) + "%; transform: " + __rt.str(_chart_shift(__rt.pyDiv(__rt.pyAdd(highest.get(), 0.5), count.get())))) : ("left: calc(" + __rt.floatStr(__rt.pyDiv(__rt.pyMul(__rt.pyAdd(highest.get(), 0.5), 100), count.get())) + "% - " + __rt.floatStr(__rt.pyDiv(group.get(), 2)) + " * (min(24px, " + __rt.floatStr(__rt.pyRound(__rt.pyDiv(60, __rt.pyMul(count.get(), group.get())), 3)) + "%) + 2px) + min(12px, " + __rt.floatStr(__rt.pyRound(__rt.pyDiv(30, __rt.pyMul(count.get(), group.get())), 3)) + "%)); transform: " + __rt.str(_chart_shift(__rt.pyDiv(__rt.pyAdd(highest.get(), 0.5), count.get()))))))));
+          const __txt31 = document.createTextNode("");
+          __rt.effect(() => { __txt31.data = __rt.str(_chart_compact(__rt.pyAt(totals.get(), highest.get()), prefix(), suffix())); });
+          __el30.appendChild(__txt31);
+          return __el30;
         }, null);
-        __el24.appendChild(__show32);
-        __el22.appendChild(__el24);
-        const __c34 = _ChartXLabels({ labels: () => ordered.get().map((row) => __rt.str(__rt.pyAt(row, x()))), height: () => height(), every: () => every.get() });
-        __el22.appendChild(__c34);
-        return __el22;
+        __el26.appendChild(__show29);
+        const __list32 = __rt.each(() => __rt.pyRange(count.get()).filter((i) => (!pressable.get())), (i) => ("hit-" + __rt.str(i)), (i) => {
+          const __el33 = document.createElement("div");
+          __el33.setAttribute("aria-hidden", "true");
+          __rt.effect(() => __rt.attr(__el33, "style", ("position: absolute; left: " + __rt.floatStr(__rt.pyDiv(__rt.pyMul(i.get(), 100), count.get())) + "%; width: " + __rt.floatStr(__rt.pyDiv(100, count.get())) + "%; top: 0; bottom: 0")));
+          __el33.addEventListener("mouseenter", () => set_active(i.get()));
+          __el33.addEventListener("click", () => set_active(i.get()));
+          return __el33;
+        });
+        __el26.appendChild(__list32);
+        const __show34 = __rt.when(() => pressable.get(), () => {
+          const __c35 = _ChartPicks({ ids: () => ids, said: () => said.get(), chosen: () => chosen.get(), active: () => active.get(), line: () => 0, on_point: set_active, on_press: press });
+          return __c35;
+        }, null);
+        __el26.appendChild(__show34);
+        const __show36 = __rt.when(() => (active.get() >= 0), () => {
+          const __c37 = _ChartTooltip({ row: () => __rt.pyAt(ordered.get(), active.get()), x: () => x(), keys: () => keys.get(), names: () => titles.get(), at: () => __rt.pyDiv(__rt.pyMul((active.get() + 0.5), 100), count.get()), top: () => __rt.pySub(__rt.pyRound(_chart_y(__rt.pyMaxBy([[__rt.pyAt(totals.get(), active.get()), ...__rt.list(keys.get()).map((key) => __rt.pyAt(__rt.pyAt(ordered.get(), active.get()), key))]], null, true, 0), low.get(), high.get(), height()), 1), 12), prefix: () => prefix(), suffix: () => suffix(), decimals: () => decimals(), fills: () => fills.get(), total: () => shown_total.get() });
+          return __c37;
+        }, null);
+        __el26.appendChild(__show36);
+        __el24.appendChild(__el26);
+        const __c38 = _ChartXLabels({ labels: () => ordered.get().map((row) => __rt.str(__rt.pyAt(row, x()))), height: () => height(), every: () => every.get() });
+        __el24.appendChild(__c38);
+        return __el24;
       });
       return __show9;
     });
     __el5.appendChild(__show7);
-    const __el35 = document.createElement("div");
-    __el35.className = "sr-only";
-    __el35.setAttribute("aria-live", "polite");
-    const __txt36 = document.createTextNode("");
-    __rt.effect(() => { __txt36.data = __rt.str((((active.get() >= 0) && (!showing_table.get())) ? __rt.pyAdd(_chart_said(__rt.pyAt(ordered.get(), active.get()), x(), keys.get(), titles.get(), prefix(), suffix(), decimals()), (__rt.truthy(shown_total.get()) ? (", total " + __rt.str(shown_total.get())) : "")) : "")); });
-    __el35.appendChild(__txt36);
-    __el5.appendChild(__el35);
+    const __el39 = document.createElement("div");
+    __el39.className = "sr-only";
+    __el39.setAttribute("aria-live", "polite");
+    const __txt40 = document.createTextNode("");
+    __rt.effect(() => { __txt40.data = __rt.str((((active.get() >= 0) && (!showing_table.get()) && (!pressable.get())) ? __rt.pyAt(said.get(), active.get()) : "")); });
+    __el39.appendChild(__txt40);
+    __el5.appendChild(__el39);
     return __el5;
   });
   return __show1;
@@ -5651,6 +5785,117 @@ export function Heatmap(__props = {}) {
     return __el5;
   });
   return __show1;
+}
+
+export function DataChart(__props = {}) {
+  const url = __props.url;
+  const x = __props.x;
+  const y = __props.y ?? (() => "");
+  const by = __props.by ?? (() => "");
+  const label = __props.label ?? (() => "");
+  const horizontal = __props.horizontal ?? (() => false);
+  const most = __props.most ?? (() => 0);
+  const prefix = __props.prefix ?? (() => "");
+  const suffix = __props.suffix ?? (() => "");
+  const decimals = __props.decimals ?? (() => null);
+  const link = __props.link ?? (() => "");
+  const height = __props.height ?? (() => 240);
+  const empty = __props.empty ?? (() => "No data yet");
+  const headers = __props.headers ?? (() => null);
+  const className = __props.className ?? (() => "");
+
+  const _ = __rt.urlPath(false);
+  const query = __rt.urlQuery();
+  const before = __rt.computed(() => (link() ? (__rt.str(link()) + ".") : ""));
+  const words = __rt.computed(() => __rt.pyDictFrom(__rt.list(query.get()).filter((name) => __rt.pyStartswith(name, before.get())).map((name) => [__rt.pySlice(name, __rt.len(before.get()), null, null), __rt.pyAt(query.get(), name)])));
+  const own = __rt.computed(() => _link_name(x()));
+  const said = __rt.computed(() => __rt.pyGet(words.get(), own.get(), ""));
+  const view = __rt.computed(() => __rt.pyJoin("&", __rt.sorted(words.get()).filter((name) => __rt.truthy(__rt.and(__rt.pyAt(words.get(), name), () => __rt.and((!__rt.contains([own.get(), "sort", "dir", "page"], name)), () => __rt.or((name !== "hide"), () => __rt.pyGet(words.get(), "search")))))).map((name) => (__rt.str(__rt.pyQuotePlus(name, "")) + "=" + __rt.str(__rt.pyQuotePlus(__rt.pyAt(words.get(), name), ","))))));
+  const asked = __rt.computed(() => ((__rt.str(url()) + __rt.str((__rt.contains(url(), "?") ? "&" : "?")) + "format=chart&x=" + __rt.str(__rt.pyQuote(x(), ""))) + (y() ? ("&y=" + __rt.str(__rt.pyQuote(y(), ""))) : "") + (by() ? ("&by=" + __rt.str(by())) : "") + (most() ? ("&size=" + __rt.str(most())) : "") + (view.get() ? ("&view=" + __rt.str(__rt.pyQuote(view.get(), ""))) : "")));
+  const answer = __rt.signal(null);
+  const loading = __rt.signal(true);
+  const error = __rt.signal(null);
+  const refused = __rt.computed(() => _table_refused(error.get()));
+  const rows = __rt.computed(() => (__rt.truthy(answer.get()) ? __rt.pyKey(answer.get(), "rows") : []));
+  const step = __rt.computed(() => (__rt.truthy(answer.get()) ? __rt.pyGet(answer.get(), "by", "") : ""));
+  const number = __rt.computed(() => (__rt.truthy(answer.get()) ? (__rt.pyKey(__rt.pyItem(__rt.pyKey(answer.get(), "columns"), 0), "type") === "number") : false));
+  const years = __rt.computed(() => (__rt.truthy(step.get()) ? (__rt.len(__rt.pySetOf(__rt.list(rows.get()).map((row) => __rt.pySlice(__rt.pyKey(row, "x"), null, 4, null)))) > 1) : false));
+  const bars = __rt.computed(() => __rt.list(rows.get()).map((row) => __rt.pyDictOf([x(), _bar_name(__rt.pyKey(row, "x"), step.get(), years.get())], ["_y", __rt.or(__rt.pyKey(row, "y"), () => 0)], ["_word", (__rt.truthy(__rt.or(step.get(), () => (number.get() && (__rt.pyKey(row, "x") !== null)))) ? (__rt.str(__rt.pyKey(row, "x")) + ".." + __rt.str((__rt.truthy(step.get()) ? __rt.pyKey(row, "to") : __rt.pyKey(row, "x")))) : _choice_text(__rt.pyKey(row, "x")))])));
+  const $values1 = __rt.computed(() => $block1());
+  const low = __rt.computed(() => $values1.get().at(0));
+  const high = __rt.computed(() => $values1.get().at(1));
+  const chosen = __rt.computed(() => __rt.pySplit(said.get(), ","));
+  const picked = __rt.computed(() => __rt.pyZip(bars.get(), rows.get()).filter(([bar, row]) => __rt.truthy(__rt.and(said.get(), () => (__rt.truthy(step.get()) ? (((!__rt.truthy(low.get())) || __rt.pyGe(__rt.pyKey(row, "x"), low.get())) && ((!__rt.truthy(high.get())) || __rt.pyLe(__rt.pyKey(row, "to"), high.get()))) : __rt.contains(chosen.get(), __rt.pyKey(bar, "_word")))))).map(([bar, row]) => __rt.pyAt(bar, x())));
+  const heads = __rt.computed(() => (__rt.truthy(answer.get()) ? __rt.list(__rt.pyKey(answer.get(), "columns")).map((column) => __rt.pyKey(column, "label")) : ["", ""]));
+  const amount = __rt.computed(() => (y() ? __rt.pyPosition(heads.get(), 1) : "Count"));
+  const total = __rt.computed(() => (__rt.truthy(answer.get()) ? __rt.pyKey(answer.get(), "total") : 0));
+  const reload = __rt.fetchJson(() => asked.get(), answer, loading, error, { headers: () => headers() });
+  function $block1() {
+    let low, high;
+    [low, high] = __rt.pyUnpack((__rt.contains(said.get(), "..") ? __rt.pySlice(__rt.pySplit(said.get(), ".."), null, 2, null) : [said.get(), said.get()]), 2);
+    return [low, high];
+  }
+  function pick(names) {
+    let now;
+    now = __rt.pyJoin(",", bars.get().filter((bar) => __rt.contains(names, __rt.pyAt(bar, x()))).map((bar) => __rt.pyKey(bar, "_word")));
+    __rt.navigate(_link_with(query.get(), __rt.pyDictOf([__rt.pyAdd(before.get(), own.get()), now], [(__rt.str(before.get()) + "page"), ""])), false, false);
+    return null;
+  }
+
+  const __el1 = document.createElement("div");
+  __rt.effect(() => __rt.attr(__el1, "class", className()));
+  __rt.effect(() => __rt.attr(__el1, "aria-busy", (loading.get() ? "true" : "false")));
+  const __show2 = __rt.when(() => __rt.truthy(refused.get()), () => {
+    const __c3 = Alert({ title: () => refused.get(), tone: () => "warning" });
+    return __c3;
+  }, () => {
+    const __show4 = __rt.when(() => __rt.truthy(error.get()), () => {
+      const __c5 = Alert({ title: () => "The chart didn't load", children: () => {
+        const __el6 = document.createElement("div");
+        __el6.className = "flex flex-col items-start gap-3";
+        const __el7 = document.createElement("p");
+        const __txt8 = document.createTextNode("");
+        __rt.effect(() => { __txt8.data = __rt.str(error.get()); });
+        __el7.appendChild(__txt8);
+        __el6.appendChild(__el7);
+        const __c9 = Button({ label: () => "Try again", on_click: reload, variant: () => "secondary", size: () => "sm" });
+        __el6.appendChild(__c9);
+        return __el6;
+      }, tone: () => "error" });
+      return __c5;
+    }, null);
+    return __show4;
+  });
+  __el1.appendChild(__show2);
+  const __show10 = __rt.when(() => __rt.truthy(__rt.and(answer.get(), () => (!__rt.truthy(refused.get())))), () => {
+    const __el11 = document.createElement("div");
+    __rt.effect(() => __rt.attr(__el11, "class", ("transition-opacity motion-reduce:transition-none " + __rt.str((loading.get() ? "opacity-50 delay-200" : "")))));
+    const __c12 = BarChart({ rows: () => bars.get(), x: () => x(), y: () => "_y", names: () => [amount.get()], horizontal: () => horizontal(), prefix: () => prefix(), suffix: () => suffix(), decimals: () => decimals(), height: () => height(), empty: () => empty(), picked: () => __rt.or(picked.get(), () => (__rt.truthy(said.get()) ? [said.get()] : [])), on_pick: pick, title: () => (label() || (__rt.str(amount.get()) + " by " + __rt.str(__rt.or(step.get(), () => __rt.pyLower(__rt.pyPosition(heads.get(), 0)))))) });
+    __el11.appendChild(__c12);
+    const __show13 = __rt.when(() => (total.get() > __rt.len(rows.get())), () => {
+      const __el14 = document.createElement("p");
+      __el14.className = "mt-1 text-xs text-zinc-500 dark:text-zinc-400";
+      const __txt15 = document.createTextNode("");
+      __rt.effect(() => { __txt15.data = __rt.str((__rt.truthy(step.get()) ? ("The latest " + __rt.pyFormat(__rt.len(rows.get()), ",", false) + " of " + __rt.pyFormat(total.get(), ",", false)) : ("The " + __rt.pyFormat(__rt.len(rows.get()), ",", false) + " largest of " + __rt.pyFormat(total.get(), ",", false)))); });
+      __el14.appendChild(__txt15);
+      return __el14;
+    }, null);
+    __el11.appendChild(__show13);
+    return __el11;
+  }, () => {
+    const __show16 = __rt.when(() => loading.get(), () => {
+      const __el17 = document.createElement("div");
+      __el17.className = "flex items-center justify-center";
+      __rt.effect(() => __rt.attr(__el17, "style", ("height: " + __rt.str((horizontal() ? 140 : (height() + 64))) + "px")));
+      __el17.setAttribute("aria-hidden", "true");
+      const __c18 = Spinner({ label: () => "Loading" });
+      __el17.appendChild(__c18);
+      return __el17;
+    }, null);
+    return __show16;
+  });
+  __el1.appendChild(__show10);
+  return __el1;
 }
 
 export function FileThumbnail(__props = {}) {
