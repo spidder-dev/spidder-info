@@ -2,4 +2,4 @@ spidder test: 6 tests in 1 file, in Chromium (headless)
 
 test_app.py ......
 
-6 passed in 0.96s
+6 passed in 0.87s

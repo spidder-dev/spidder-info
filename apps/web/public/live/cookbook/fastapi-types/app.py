@@ -39,15 +39,15 @@ def ProductRow(product: Product, on_moved: Callable[[], None]):
         div(
             div(
                 div(
-                    p(product["name"], className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100"),
+                    p(product["name"], className="text-sm font-medium text-zinc-900 dark:text-zinc-100"),
                     Badge("Sold out", tone="red") if product["in_stock"] == 0
                     else Badge("Low", tone="amber") if product["in_stock"] <= product["reorder_at"]
                     else None,
-                    className="flex items-center gap-2",
+                    className="flex flex-wrap items-center gap-x-2 gap-y-1",
                 ),
                 p(
                     f"Shelf {product['shelf']} · {product.get('supplier') or 'No supplier yet'}",
-                    className="mt-0.5 truncate text-xs text-zinc-500 dark:text-zinc-400",
+                    className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400",
                 ),
                 className="min-w-0 flex-1",
             ),
