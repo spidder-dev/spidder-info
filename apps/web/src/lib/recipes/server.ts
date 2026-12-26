@@ -932,7 +932,7 @@ FilePicker(picked, on_change=set_picked, label="New picture", accept="image/png,
         title: "A field that may be missing",
         from: "f\"Shelf {product['shelf']}",
         to: "f\"Shelf {product['shelf']}",
-        text: "`supplier` has a default on the server, so its type is `NotRequired[str | None]`: it can be missing, or `None`. `.get()` reads either as `None`, and the row says there is no supplier yet.",
+        text: "`supplier` is `None` by default on the server. FastAPI doesn't describe that default, so its type is `NotRequired[str | None]`: it can be missing, or `None`. `.get()` reads either as `None`, and the row says there is no supplier yet.",
       },
     ],
     variations: [
@@ -950,10 +950,9 @@ warning: app.py:55: \`Product\` has no field \`in_stock\`, did you mean \`units_
       },
       {
         title: "Fail the build when api.py is old",
-        text: "Save the server's description, commit it beside `api.py`, and let CI compare them. It reads only the saved file, so CI needs none of the server's packages or passwords.",
+        text: "Let CI ask the server itself. `--check` writes nothing, and fails if `api.py` isn't what the server gives now. It imports the server, so run it where the server's own tests run. With a saved `openapi.json` in place of `server:app`, it would only say that `api.py` matches that file.",
         lang: "bash",
-        code: `curl -o openapi.json http://127.0.0.1:8000/openapi.json
-spidder api openapi.json --out api.py --check`,
+        code: `spidder api server:app --out api.py --check`,
       },
       {
         title: "A page for one product",
