@@ -51,21 +51,29 @@
         body = sent;
       }
       const id = next++;
-      tell({ id, method: request.method, path: url.pathname + url.search, body: sent, status: "…" });
+      // Each message names the whole request: the preview can start before the page around it listens, and miss the first.
+      const log = (status) => tell({ id, method: request.method, path: url.pathname + url.search, body: sent, status });
+      log("…");
 
+      // Cancelling counts only while the answer is on its way. The runtime also aborts a request that was answered,
+      // when the next one starts, and that answer stays in the log as it was.
       await new Promise((resolve, reject) => {
-        const timer = setTimeout(resolve, settings.slow ? 2500 : 600);
-        request.signal.addEventListener("abort", () => {
+        const onAbort = () => {
           clearTimeout(timer);
-          tell({ id, status: "cancelled" });
+          log("cancelled");
           reject(new DOMException("The request was cancelled.", "AbortError"));
-        });
+        };
+        const timer = setTimeout(() => {
+          request.signal.removeEventListener("abort", onAbort);
+          resolve();
+        }, settings.slow ? 2500 : 600);
+        request.signal.addEventListener("abort", onAbort, { once: true });
       });
 
       const [status, json, headers] = settings.down
         ? [503, { detail: "The server is down" }]
         : route(request.method, url.pathname, body, url.searchParams);
-      tell({ id, status: `${status} ${STATUS[status] || ""}`.trim() });
+      log(`${status} ${STATUS[status] || ""}`.trim());
       return new Response(status === 204 ? null : headers ? json : JSON.stringify(json), {
         status,
         statusText: STATUS[status] || "",
