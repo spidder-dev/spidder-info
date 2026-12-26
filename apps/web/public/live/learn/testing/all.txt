@@ -3,4 +3,4 @@ spidder test: 6 tests in 2 files, in Chrome (headless)
 test_counter.py ..
 test_todos.py ....
 
-6 passed in 0.51s
+6 passed in 0.41s

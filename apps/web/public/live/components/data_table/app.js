@@ -1752,6 +1752,9 @@ const TABLE_ROW="transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40
 const TABLE_STRIPE="even:bg-zinc-50/60 dark:even:bg-zinc-800/30";
 const _CELL_CHART_HEIGHT=28;
 const _PICK_CELL="w-px py-0 pr-0 pl-2";
+const _CHOICE=("h-8 cursor-pointer rounded-full px-3 text-sm ring-1 ring-inset transition motion-reduce:transition-none "+__rt.str(ACCENT_RING));
+const _CHOICE_ON=" bg-accent text-accent-contrast ring-accent-strong forced-colors:border-4";
+const _CHOICE_OFF=" bg-white text-zinc-700 ring-zinc-950/12 hover:ring-zinc-950/25 forced-colors:border dark:bg-zinc-900 dark:text-zinc-300 dark:ring-white/[0.17] dark:hover:ring-white/[0.28]";
 function _calendar_short(day){
 return(__rt.str(__rt.pyInt(__rt.pySlice(day,8,null,null)))+" "+__rt.str(__rt.pySlice(__rt.pyAt(_MONTHS,__rt.pySub(__rt.pyInt(__rt.pySlice(day,5,7,null)),1)),null,3,null))+" "+__rt.str(__rt.pySlice(day,null,4,null)));
 }
@@ -1778,7 +1781,7 @@ function _cell_shift(at){
 return((at<0.2)?"-12px":((at>0.8)?"calc(-100% + 12px)":"-50%"));
 }
 function _link_name(key){
-return(__rt.contains(["sort","dir","search","page"],key)?("filter."+__rt.str(key)):key);
+return(__rt.contains(["sort","dir","search","page","hide"],key)?("filter."+__rt.str(key)):key);
 }
 function _choice_text(choice){
 return((choice===null)?"none":((choice===true)?"yes":((choice===false)?"no":__rt.pyReplace(__rt.str(choice),",","%2C"))));
@@ -2507,6 +2510,7 @@ const download=__props.download??(()=>false);
 const page_size=__props.page_size??(()=>50);
 const headers=__props.headers??(()=>null);
 const link=__props.link??(()=>false);
+const hide_columns=__props.hide_columns??(()=>false);
 const pick=__props.pick??(()=>"");
 const actions=__props.actions??(()=>null);
 const on_pick=__props.on_pick??null;
@@ -2514,10 +2518,10 @@ const className=__props.className??(()=>"");
 const kept=__rt.signal(({}));
 const set_kept=(v)=>kept.set(v);
 const __show1=__rt.when(()=>link(),()=>{
-const __c2=_TableInLink({prefix:()=>((link()===true)?"":(__rt.str(link())+".")),url:()=>url(),columns:()=>columns(),label:()=>label(),empty:()=>empty(),striped:()=>striped(),cell:cell,search:()=>search(),download:()=>download(),page_size:()=>page_size(),headers:()=>headers(),pick:()=>pick(),actions:()=>actions(),on_pick:on_pick,className:()=>className()});
+const __c2=_TableInLink({prefix:()=>((link()===true)?"":(__rt.str(link())+".")),url:()=>url(),columns:()=>columns(),label:()=>label(),empty:()=>empty(),striped:()=>striped(),cell:cell,search:()=>search(),download:()=>download(),page_size:()=>page_size(),headers:()=>headers(),hide_columns:()=>hide_columns(),pick:()=>pick(),actions:()=>actions(),on_pick:on_pick,className:()=>className()});
 return __c2;
 },()=>{
-const __c3=_TableShown({showing:()=>kept.get(),on_show:(changes,again)=>set_kept(({...kept.get(),...changes})),linked:()=>false,url:()=>url(),columns:()=>columns(),label:()=>label(),empty:()=>empty(),striped:()=>striped(),cell:cell,search:()=>search(),download:()=>download(),page_size:()=>page_size(),headers:()=>headers(),pick:()=>pick(),actions:()=>actions(),on_pick:on_pick,className:()=>className()});
+const __c3=_TableShown({showing:()=>kept.get(),on_show:(changes,again)=>set_kept(({...kept.get(),...changes})),linked:()=>false,url:()=>url(),columns:()=>columns(),label:()=>label(),empty:()=>empty(),striped:()=>striped(),cell:cell,search:()=>search(),download:()=>download(),page_size:()=>page_size(),headers:()=>headers(),hide_columns:()=>hide_columns(),pick:()=>pick(),actions:()=>actions(),on_pick:on_pick,className:()=>className()});
 return __c3;
 });
 return __show1;
@@ -2534,6 +2538,7 @@ const search=__props.search;
 const download=__props.download;
 const page_size=__props.page_size;
 const headers=__props.headers;
+const hide_columns=__props.hide_columns;
 const pick=__props.pick;
 const actions=__props.actions;
 const on_pick=__props.on_pick;
@@ -2553,7 +2558,7 @@ __rt.navigate(to,false,false);
 }
 return null;
 }
-const __c1=_TableShown({showing:()=>__rt.pyDictFrom(__rt.list(query.get()).filter((name)=>__rt.pyStartswith(name,prefix())).map((name)=>[__rt.pySlice(name,__rt.len(prefix()),null,null),__rt.pyAt(query.get(),name)])),on_show:show,linked:()=>true,url:()=>url(),columns:()=>columns(),label:()=>label(),empty:()=>empty(),striped:()=>striped(),cell:cell,search:()=>search(),download:()=>download(),page_size:()=>page_size(),headers:()=>headers(),pick:()=>pick(),actions:()=>actions(),on_pick:on_pick,className:()=>className()});
+const __c1=_TableShown({showing:()=>__rt.pyDictFrom(__rt.list(query.get()).filter((name)=>__rt.pyStartswith(name,prefix())).map((name)=>[__rt.pySlice(name,__rt.len(prefix()),null,null),__rt.pyAt(query.get(),name)])),on_show:show,linked:()=>true,url:()=>url(),columns:()=>columns(),label:()=>label(),empty:()=>empty(),striped:()=>striped(),cell:cell,search:()=>search(),download:()=>download(),page_size:()=>page_size(),headers:()=>headers(),hide_columns:()=>hide_columns(),pick:()=>pick(),actions:()=>actions(),on_pick:on_pick,className:()=>className()});
 return __c1;
 }
 function _TableShown(__props={}){
@@ -2570,11 +2575,13 @@ const search=__props.search;
 const download=__props.download;
 const page_size=__props.page_size;
 const headers=__props.headers;
+const hide_columns=__props.hide_columns;
 const pick=__props.pick;
 const actions=__props.actions;
 const on_pick=__props.on_pick;
 const className=__props.className??(()=>"");
 const opener=__rt.uniqueId("table-filters");
+const chooser=__rt.uniqueId("table-columns");
 const sort_by=__rt.computed(()=>__rt.pyGet(showing(),"sort",""));
 const descending=__rt.computed(()=>(__rt.pyGet(showing(),"dir","")==="desc"));
 const sought=__rt.computed(()=>__rt.pyGet(showing(),"search",""));
@@ -2587,7 +2594,13 @@ const set_turned_in=(v)=>turned_in.set(v);
 const turned=__rt.computed(()=>__rt.pyGet(showing(),"page",""));
 const page=__rt.computed(()=>((__rt.pyIsdecimal(turned.get())&&(linked()||(turned_in.get()===source.get())))?__rt.pyMax(1,__rt.pyInt(turned.get())):1));
 const route=__rt.computed(()=>(url()+(__rt.contains(url(),"?")?"&":"?")));
-const view=__rt.computed(()=>((__rt.truthy(sort_by.get())?("&sort="+__rt.str(__rt.pyQuote(sort_by.get(),""))+"&dir="+__rt.str((descending.get()?"desc":"asc"))):"")+(__rt.truthy(sought.get())?("&search="+__rt.str(__rt.pyQuote(sought.get(),""))):"")+(__rt.truthy(filters.get())?("&filters="+__rt.str(__rt.pyQuote(__rt.pyJsonDumps(filters.get(),false,false,true,null,null,false),""))):"")));
+const starts=__rt.computed(()=>__rt.list(__rt.or(columns(),()=>[])).filter((column)=>__rt.truthy(__rt.pyGet(column,"hidden"))).map((column)=>_choice_text(__rt.pyKey(column,"key"))));
+const said=__rt.computed(()=>(hide_columns()?__rt.pyGet(showing(),"hide",""):""));
+const hidden=__rt.computed(()=>((said.get()==="none")?[]:(__rt.truthy(said.get())?__rt.pySplit(said.get(),","):starts.get())));
+const without=__rt.computed(()=>(__rt.truthy(hidden.get())?("&hide="+__rt.str(__rt.pyQuote(__rt.pyJoin(",",hidden.get()),""))):""));
+const choosing=__rt.signal(false);
+const set_choosing=(v)=>choosing.set(v);
+const view=__rt.computed(()=>((__rt.truthy(sort_by.get())?("&sort="+__rt.str(__rt.pyQuote(sort_by.get(),""))+"&dir="+__rt.str((descending.get()?"desc":"asc"))):"")+(__rt.truthy(sought.get())?("&search="+__rt.str(__rt.pyQuote(sought.get(),""))+__rt.str(without.get())):"")+(__rt.truthy(filters.get())?("&filters="+__rt.str(__rt.pyQuote(__rt.pyJsonDumps(filters.get(),false,false,true,null,null,false),""))):"")));
 const by=__rt.computed(()=>(pick()?("&pick="+__rt.str(__rt.pyQuote(pick(),""))):""));
 const answer=__rt.signal(null);
 const loading=__rt.signal(true);
@@ -2595,9 +2608,12 @@ const error=__rt.signal(null);
 const own=__rt.computed(()=>__rt.pyDictFrom(__rt.list(__rt.or(columns(),()=>[])).map((column)=>[__rt.pyKey(column,"key"),column])));
 const narrows=__rt.computed(()=>__rt.pyAny(__rt.list(__rt.or(columns(),()=>[])).map((column)=>__rt.pyGet(column,"filter"))));
 const sent=__rt.computed(()=>(__rt.truthy(answer.get())?__rt.list(__rt.pyKey(answer.get(),"columns")).map((column)=>__rt.pyKey(column,"key")):[]));
-const shown=__rt.computed(()=>(__rt.truthy(answer.get())?[...__rt.list(__rt.pyKey(answer.get(),"columns")).map((column)=>({...column,..._sent_as(__rt.pyKey(column,"type")),...(__rt.truthy(__rt.pyGet(__rt.pyGet(own.get(),__rt.pyKey(column,"key"),({})),"chart"))?({"align":"left"}):({})),...__rt.pyGet(own.get(),__rt.pyKey(column,"key"),({}))})),...__rt.list(__rt.or(columns(),()=>[])).filter((column)=>(!__rt.contains(sent.get(),__rt.pyKey(column,"key"))))]:[]));
-const by_key=__rt.computed(()=>__rt.pyDictFrom(shown.get().map((column)=>[__rt.pyKey(column,"key"),column])));
-const filterable=__rt.computed(()=>shown.get().filter((column)=>__rt.truthy(__rt.and(__rt.pyGet(column,"filter"),()=>__rt.contains(sent.get(),__rt.pyKey(column,"key"))))));
+const every=__rt.computed(()=>(__rt.truthy(answer.get())?[...__rt.list(__rt.pyKey(answer.get(),"columns")).map((column)=>({...column,..._sent_as(__rt.pyKey(column,"type")),...(__rt.truthy(__rt.pyGet(__rt.pyGet(own.get(),__rt.pyKey(column,"key"),({})),"chart"))?({"align":"left"}):({})),...__rt.pyGet(own.get(),__rt.pyKey(column,"key"),({}))})),...__rt.list(__rt.or(columns(),()=>[])).filter((column)=>(!__rt.contains(sent.get(),__rt.pyKey(column,"key"))))]:[]));
+const by_key=__rt.computed(()=>__rt.pyDictFrom(every.get().map((column)=>[__rt.pyKey(column,"key"),column])));
+const shown=__rt.computed(()=>__rt.or(every.get().filter((column)=>(!__rt.contains(hidden.get(),_choice_text(__rt.pyKey(column,"key"))))),()=>every.get()));
+const named=__rt.computed(()=>__rt.len(every.get().filter((column)=>__rt.truthy(__rt.pyKey(column,"label")))));
+const seen=__rt.computed(()=>__rt.len(__rt.list(shown.get()).filter((column)=>__rt.truthy(__rt.pyKey(column,"label")))));
+const filterable=__rt.computed(()=>every.get().filter((column)=>__rt.truthy(__rt.and(__rt.pyGet(column,"filter"),()=>__rt.contains(sent.get(),__rt.pyKey(column,"key"))))));
 const first=__rt.computed(()=>(__rt.truthy(answer.get())?(__rt.pyMul(__rt.pySub(__rt.pyKey(answer.get(),"page"),1),__rt.pyKey(answer.get(),"size"))+1):1));
 const total=__rt.computed(()=>(__rt.truthy(answer.get())?__rt.pyKey(answer.get(),"total"):0));
 const nothing=__rt.computed(()=>(__rt.truthy(sought.get())?("No matches for “"+__rt.str(sought.get())+"”"):(__rt.truthy(filters.get())?"No matches":empty())));
@@ -2610,7 +2626,7 @@ const is_picked=__rt.computed(()=>__rt.pySetOf(picked.get()));
 const here=__rt.computed(()=>(__rt.truthy(__rt.and(answer.get(),()=>pick()))?__rt.list(__rt.pyKey(answer.get(),"rows")).map((row)=>__rt.pyAt(row,pick())):[]));
 const picked_here=__rt.computed(()=>__rt.len(here.get().filter((key)=>__rt.contains(is_picked.get(),key))));
 const whole=__rt.computed(()=>((picked_here.get()>0)&&(picked_here.get()===__rt.len(here.get()))));
-const narrowed=__rt.computed(()=>(__rt.truthy(__rt.or(sought.get(),()=>filters.get()))?(__rt.str(sought.get())+" "+__rt.str(__rt.pyJsonDumps(filters.get(),false,true,true,null,null,false))):""));
+const narrowed=__rt.computed(()=>(__rt.truthy(__rt.or(sought.get(),()=>filters.get()))?(__rt.str(sought.get())+__rt.str((__rt.truthy(sought.get())?without.get():""))+" "+__rt.str(__rt.pyJsonDumps(filters.get(),false,true,true,null,null,false))):""));
 const at_once=__rt.computed(()=>(__rt.truthy(answer.get())?__rt.pyMin(total.get(),__rt.pyGet(answer.get(),"pick_all",0)):0));
 const unfiltered=__rt.computed(()=>__rt.pyDictFrom(__rt.list(__rt.or(columns(),()=>[])).filter((column)=>__rt.truthy(__rt.pyGet(column,"filter"))).map((column)=>[_link_name(__rt.pyKey(column,"key")),""])));
 const reload=__rt.fetchJson(()=>(__rt.str(route.get())+"size="+__rt.str(page_size())+__rt.str(view.get())+"&page="+__rt.str(page.get())+__rt.str(by.get())),answer,loading,error,{headers:()=>headers()});
@@ -2624,6 +2640,22 @@ let again,stop;
 again=__rt.eq(sort_by.get(),key);
 stop=__rt.and(again,()=>descending.get());
 show(({"sort":(__rt.truthy(stop)?"":key),"dir":(__rt.truthy(__rt.and(again,()=>(!__rt.truthy(stop))))?"desc":"")}),false);
+return null;
+}
+function hide(keys){
+let names,now;
+names=__rt.list(keys).map((key)=>_choice_text(key));
+now=(__rt.eq(__rt.pySetOf(names),__rt.pySetOf(starts.get()))?"":(__rt.pyJoin(",",names)||"none"));
+if(__rt.truthy(sought.get())){
+show(({"hide":now}),true);
+}else{
+on_show(({"hide":now}),((now!=="")&&(said.get()!=="")));
+}
+return null;
+}
+function show_all(){
+hide([]);
+__rt.focus(chooser);
 return null;
 }
 function clear(){
@@ -2685,7 +2717,7 @@ return __show5;
 });
 __el2.appendChild(__show3);
 __el1.appendChild(__el2);
-const __show8=__rt.when(()=>__rt.truthy(__rt.and(__rt.or(search(),()=>__rt.or(narrows.get(),()=>most.get())),()=>(!__rt.truthy(refused.get())))),()=>{
+const __show8=__rt.when(()=>__rt.truthy(__rt.and(__rt.or(search(),()=>__rt.or(narrows.get(),()=>__rt.or(hide_columns(),()=>most.get()))),()=>(!__rt.truthy(refused.get())))),()=>{
 const __el9=document.createElement("div");
 __el9.className="flex flex-wrap items-center gap-3 border-b border-zinc-950/[0.06] dark:border-white/10 p-3";
 const __show10=__rt.when(()=>search(),()=>{
@@ -2698,162 +2730,172 @@ const __c13=Button({label:()=>(__rt.truthy(filters.get())?("Filters ("+__rt.str(
 return __c13;
 },null);
 __el9.appendChild(__show12);
-const __show14=__rt.when(()=>__rt.truthy(most.get()),()=>{
-const __c15=_TableDownload({url:()=>(__rt.str(route.get())+"format=csv"+__rt.str(view.get())),headers:()=>headers(),most:()=>most.get(),total:()=>total.get(),loading:()=>loading.get()});
+const __show14=__rt.when(()=>hide_columns(),()=>{
+const __c15=Button({label:()=>((seen.get()<named.get())?("Columns ("+__rt.str(seen.get())+" of "+__rt.str(named.get())+")"):"Columns"),on_click:()=>set_choosing((!choosing.get())),variant:()=>"secondary",disabled:()=>(!__rt.truthy(answer.get())),end_icon:()=>(choosing.get()?"chevron-up":"chevron-down"),expanded:()=>choosing.get(),id:()=>chooser});
 return __c15;
 },null);
 __el9.appendChild(__show14);
+const __show16=__rt.when(()=>__rt.truthy(most.get()),()=>{
+const __c17=_TableDownload({url:()=>(__rt.str(route.get())+"format=csv"+__rt.str(view.get())+__rt.str((__rt.truthy(sought.get())?"":without.get()))),headers:()=>headers(),most:()=>most.get(),total:()=>total.get(),loading:()=>loading.get()});
+return __c17;
+},null);
+__el9.appendChild(__show16);
 return __el9;
 },null);
 __el1.appendChild(__show8);
-const __show16=__rt.when(()=>__rt.truthy(__rt.and(filterable.get(),()=>(!__rt.truthy(refused.get())))),()=>{
-const __el17=document.createElement("div");
-__el17.className="border-b border-zinc-950/[0.06] dark:border-white/10 bg-zinc-50/70 dark:bg-white/[0.02] p-4";
-__rt.effect(()=>__rt.attr(__el17,"hidden",(!filtering.get())));
-const __el18=document.createElement("div");
-__el18.className="flex flex-wrap items-end gap-x-8 gap-y-5";
-const __list19=__rt.each(()=>filterable.get(),(column)=>__rt.pyKey(column,"key"),(column)=>{
-const __c20=_TableFilter({column:()=>column.get(),value:()=>__rt.pyGet(filters.get(),__rt.pyKey(column.get(),"key")),text:()=>__rt.pyGet(showing(),_link_name(__rt.pyKey(column.get(),"key")),""),on_change:(text,typing)=>show(__rt.pyDictOf([_link_name(__rt.pyKey(column.get(),"key")),text]),typing)});
-return __c20;
+const __show18=__rt.when(()=>__rt.truthy(__rt.and(filterable.get(),()=>(!__rt.truthy(refused.get())))),()=>{
+const __el19=document.createElement("div");
+__el19.className="border-b border-zinc-950/[0.06] dark:border-white/10 bg-zinc-50/70 dark:bg-white/[0.02] p-4";
+__rt.effect(()=>__rt.attr(__el19,"hidden",(!filtering.get())));
+const __el20=document.createElement("div");
+__el20.className="flex flex-wrap items-end gap-x-8 gap-y-5";
+const __list21=__rt.each(()=>filterable.get(),(column)=>__rt.pyKey(column,"key"),(column)=>{
+const __c22=_TableFilter({column:()=>column.get(),value:()=>__rt.pyGet(filters.get(),__rt.pyKey(column.get(),"key")),text:()=>__rt.pyGet(showing(),_link_name(__rt.pyKey(column.get(),"key")),""),on_change:(text,typing)=>show(__rt.pyDictOf([_link_name(__rt.pyKey(column.get(),"key")),text]),typing)});
+return __c22;
 });
-__el18.appendChild(__list19);
-__el17.appendChild(__el18);
-const __show21=__rt.when(()=>__rt.truthy(filters.get()),()=>{
-const __el22=document.createElement("div");
-__el22.className="-ml-3 mt-4";
-const __c23=Button({label:()=>"Clear filters",on_click:clear,variant:()=>"ghost",size:()=>"sm"});
-__el22.appendChild(__c23);
-return __el22;
+__el20.appendChild(__list21);
+__el19.appendChild(__el20);
+const __show23=__rt.when(()=>__rt.truthy(filters.get()),()=>{
+const __el24=document.createElement("div");
+__el24.className="-ml-3 mt-4";
+const __c25=Button({label:()=>"Clear filters",on_click:clear,variant:()=>"ghost",size:()=>"sm"});
+__el24.appendChild(__c25);
+return __el24;
 },null);
-__el17.appendChild(__show21);
-return __el17;
+__el19.appendChild(__show23);
+return __el19;
 },null);
-__el1.appendChild(__show16);
-const __show24=__rt.when(()=>__rt.truthy(error.get()),()=>{
-const __el25=document.createElement("div");
-__el25.className="p-4";
-const __show26=__rt.when(()=>__rt.truthy(refused.get()),()=>{
-const __c27=Alert({title:()=>refused.get(),tone:()=>"warning"});
+__el1.appendChild(__show18);
+const __show26=__rt.when(()=>__rt.truthy(__rt.and(choosing.get(),()=>__rt.and(answer.get(),()=>(!__rt.truthy(refused.get()))))),()=>{
+const __c27=_TableColumns({columns:()=>every.get(),showing:()=>__rt.list(shown.get()).map((column)=>__rt.pyKey(column,"key")),on_hide:hide,on_all:show_all});
 return __c27;
-},()=>{
-const __c28=Alert({title:()=>"The rows didn't load",children:()=>{
+},null);
+__el1.appendChild(__show26);
+const __show28=__rt.when(()=>__rt.truthy(error.get()),()=>{
 const __el29=document.createElement("div");
-__el29.className="flex flex-col items-start gap-3";
-const __el30=document.createElement("p");
-const __txt31=document.createTextNode("");
-__rt.effect(()=>{__txt31.data=__rt.str(error.get());});
-__el30.appendChild(__txt31);
-__el29.appendChild(__el30);
-const __el32=document.createElement("div");
-__el32.className="flex flex-wrap gap-2";
-const __c33=Button({label:()=>"Try again",on_click:reload,variant:()=>"secondary",size:()=>"sm"});
-__el32.appendChild(__c33);
-const __show34=__rt.when(()=>(linked()&&(view.get()||(page.get()>1))),()=>{
-const __c35=Button({label:()=>"Start over",on_click:start_over,variant:()=>"ghost",size:()=>"sm"});
-return __c35;
-},null);
-__el32.appendChild(__show34);
-__el29.appendChild(__el32);
-return __el29;
-},tone:()=>"error"});
-return __c28;
-});
-__el25.appendChild(__show26);
-return __el25;
-},null);
-__el1.appendChild(__show24);
-const __show36=__rt.when(()=>__rt.truthy(__rt.and(answer.get(),()=>(!__rt.truthy(refused.get())))),()=>{
-const __el37=document.createElement("div");
-__rt.effect(()=>__rt.attr(__el37,"class",("relative overflow-x-auto transition-opacity motion-reduce:transition-none "+__rt.str((loading.get()?"opacity-50 delay-200":"")))));
-const __el38=document.createElement("table");
-__rt.attr(__el38,"class",TABLE);
-__rt.effect(()=>__rt.attr(__el38,"aria-label",(label()||null)));
-const __el39=document.createElement("thead");
-__rt.attr(__el39,"class",TABLE_HEAD);
-const __el40=document.createElement("tr");
-const __show41=__rt.when(()=>pick(),()=>{
-const __el42=document.createElement("th");
-__rt.attr(__el42,"class",_PICK_CELL);
-__el42.setAttribute("scope","col");
-const __c43=_PickBox({name:()=>"Pick every row on this page",on:()=>whole.get(),some:()=>((picked_here.get()>0)&&(!whole.get())),on_click:choose_page,disabled:()=>(!__rt.truthy(here.get()))});
-__el42.appendChild(__c43);
-return __el42;
-},null);
-__el40.appendChild(__show41);
-const __list44=__rt.each(()=>shown.get(),(column)=>__rt.pyKey(column,"key"),(column)=>{
-const __c45=_TableHeader({column:()=>column.get(),order:()=>(__rt.eq(__rt.pyKey(column.get(),"key"),sort_by.get())?(descending.get()?"descending":"ascending"):""),on_sort:sort});
-return __c45;
-});
-__el40.appendChild(__list44);
-__el39.appendChild(__el40);
-__el38.appendChild(__el39);
-const __el46=document.createElement("tbody");
-__rt.attr(__el46,"class",TABLE_BODY);
-const __list47=__rt.each(()=>__rt.pyKey(answer.get(),"rows"),null,(row)=>{
-const __el48=document.createElement("tr");
-__rt.effect(()=>__rt.attr(__el48,"class",((pick()&&__rt.contains(is_picked.get(),__rt.pyAt(row.get(),pick())))?"bg-accent/[0.07] transition-colors hover:bg-accent/[0.11] dark:bg-accent/[0.16] dark:hover:bg-accent/[0.22] ":(TABLE_ROW+(striped()?TABLE_STRIPE:"")))));
-const __show49=__rt.when(()=>pick(),()=>{
-const __el50=document.createElement("td");
-__rt.attr(__el50,"class",_PICK_CELL);
-const __c51=_PickBox({name:()=>("Pick "+__rt.str(__rt.pyAt(row.get(),pick()))),on:()=>__rt.contains(is_picked.get(),__rt.pyAt(row.get(),pick())),some:()=>false,on_click:()=>choose((__rt.contains(is_picked.get(),__rt.pyAt(row.get(),pick()))?__rt.list(picked.get()).filter((key)=>(!__rt.eq(key,__rt.pyAt(row.get(),pick())))):[...picked.get(),__rt.pyAt(row.get(),pick())]))});
-__el50.appendChild(__c51);
-return __el50;
-},null);
-__el48.appendChild(__show49);
-const __list52=__rt.each(()=>shown.get(),(column)=>__rt.pyKey(column,"key"),(column)=>{
-const __c53=_TableData({column:()=>column.get(),row:()=>row.get(),first:()=>__rt.eq(__rt.pyKey(column.get(),"key"),__rt.pyKey(__rt.pyPosition(shown.get(),0),"key")),cell:(row,key)=>{
-const __given54=__rt.given(cell,[{get:()=>row.get()},{get:()=>key.get()}]);
-const __build56=()=>{
-const __c55=ChartCell({column:()=>__rt.pyAt(by_key.get(),key.get()),row:()=>row.get()});
-return __c55;
-};
-const __build58=()=>{
-const __c57=ChartCell({column:()=>__rt.pyAt(by_key.get(),key.get()),row:()=>row.get()});
-return __c57;
-};
-return()=>(__rt.truthy(cell)?(__given54()??__build56):__build58);
-}});
-return __c53;
-});
-__el48.appendChild(__list52);
-return __el48;
-});
-__el46.appendChild(__list47);
-__el38.appendChild(__el46);
-const __show59=__rt.when(()=>__rt.truthy(__rt.and(total.get(),()=>__rt.pyGet(answer.get(),"totals"))),()=>{
-const __c60=_TableTotals({columns:()=>shown.get(),totals:()=>__rt.pyKey(answer.get(),"totals"),across:()=>(pick()?2:1)});
-return __c60;
-},null);
-__el38.appendChild(__show59);
-__el37.appendChild(__el38);
-const __show61=__rt.when(()=>(!__rt.truthy(total.get())),()=>{
-const __c62=_TableEmpty({text:()=>nothing.get()});
-return __c62;
-},null);
-__el37.appendChild(__show61);
-return __el37;
+__el29.className="p-4";
+const __show30=__rt.when(()=>__rt.truthy(refused.get()),()=>{
+const __c31=Alert({title:()=>refused.get(),tone:()=>"warning"});
+return __c31;
 },()=>{
-const __show63=__rt.when(()=>loading.get(),()=>{
-const __el64=document.createElement("div");
-__el64.className="flex justify-center py-14";
-__el64.setAttribute("aria-hidden","true");
-const __c65=Spinner({label:()=>"Loading"});
-__el64.appendChild(__c65);
-return __el64;
+const __c32=Alert({title:()=>"The rows didn't load",children:()=>{
+const __el33=document.createElement("div");
+__el33.className="flex flex-col items-start gap-3";
+const __el34=document.createElement("p");
+const __txt35=document.createTextNode("");
+__rt.effect(()=>{__txt35.data=__rt.str(error.get());});
+__el34.appendChild(__txt35);
+__el33.appendChild(__el34);
+const __el36=document.createElement("div");
+__el36.className="flex flex-wrap gap-2";
+const __c37=Button({label:()=>"Try again",on_click:reload,variant:()=>"secondary",size:()=>"sm"});
+__el36.appendChild(__c37);
+const __show38=__rt.when(()=>(linked()&&(view.get()||(page.get()>1))),()=>{
+const __c39=Button({label:()=>"Start over",on_click:start_over,variant:()=>"ghost",size:()=>"sm"});
+return __c39;
 },null);
-return __show63;
+__el36.appendChild(__show38);
+__el33.appendChild(__el36);
+return __el33;
+},tone:()=>"error"});
+return __c32;
 });
-__el1.appendChild(__show36);
-const __show66=__rt.when(()=>__rt.truthy(__rt.and(answer.get(),()=>__rt.and((!__rt.truthy(refused.get())),()=>__rt.pyGt(total.get(),__rt.pyKey(answer.get(),"size"))))),()=>{
-const __c67=_TableFooter({first:()=>first.get(),last:()=>__rt.pySub((first.get()+__rt.len(__rt.pyKey(answer.get(),"rows"))),1),total:()=>(__rt.pyFormat(total.get(),",",false)),page:()=>(loading.get()?page.get():__rt.pyKey(answer.get(),"page")),pages:()=>__rt.pyFloordiv(__rt.pySub(__rt.pyAdd(total.get(),__rt.pyKey(answer.get(),"size")),1),__rt.pyKey(answer.get(),"size")),on_page:(number)=>show(({"page":((number>1)?__rt.str(number):"")}),false),label:()=>label()});
-return __c67;
+__el29.appendChild(__show30);
+return __el29;
 },null);
-__el1.appendChild(__show66);
-const __show68=__rt.when(()=>(pick()&&(!__rt.truthy(refused.get()))),()=>{
-const __c69=_PickBar({picked:()=>picked.get(),away:()=>__rt.pySub(__rt.len(picked.get()),picked_here.get()),more:()=>((whole.get()&&(!loading.get())&&(at_once.get()>__rt.len(here.get()))&&(!__rt.eq(__rt.pyKey(picks.get(),"all"),narrowed.get())))?at_once.get():0),more_text:()=>((__rt.pyLt(at_once.get(),total.get())?("Pick the first "+__rt.pyFormat(at_once.get(),",",false)):("Pick all "+__rt.pyFormat(total.get(),",",false)))+(narrowed.get()?" that match":"")),url:()=>(__rt.str(route.get())+"format=keys"+__rt.str(view.get())+__rt.str(by.get())),headers:()=>headers(),actions:()=>__rt.or(actions(),()=>({})),on_all:choose_all,on_clear:()=>choose([]),on_done:acted});
-return __c69;
+__el1.appendChild(__show28);
+const __show40=__rt.when(()=>__rt.truthy(__rt.and(answer.get(),()=>(!__rt.truthy(refused.get())))),()=>{
+const __el41=document.createElement("div");
+__rt.effect(()=>__rt.attr(__el41,"class",("relative overflow-x-auto transition-opacity motion-reduce:transition-none "+__rt.str((loading.get()?"opacity-50 delay-200":"")))));
+const __el42=document.createElement("table");
+__rt.attr(__el42,"class",TABLE);
+__rt.effect(()=>__rt.attr(__el42,"aria-label",(label()||null)));
+const __el43=document.createElement("thead");
+__rt.attr(__el43,"class",TABLE_HEAD);
+const __el44=document.createElement("tr");
+const __show45=__rt.when(()=>pick(),()=>{
+const __el46=document.createElement("th");
+__rt.attr(__el46,"class",_PICK_CELL);
+__el46.setAttribute("scope","col");
+const __c47=_PickBox({name:()=>"Pick every row on this page",on:()=>whole.get(),some:()=>((picked_here.get()>0)&&(!whole.get())),on_click:choose_page,disabled:()=>(!__rt.truthy(here.get()))});
+__el46.appendChild(__c47);
+return __el46;
 },null);
-__el1.appendChild(__show68);
+__el44.appendChild(__show45);
+const __list48=__rt.each(()=>shown.get(),(column)=>__rt.pyKey(column,"key"),(column)=>{
+const __c49=_TableHeader({column:()=>column.get(),order:()=>(__rt.eq(__rt.pyKey(column.get(),"key"),sort_by.get())?(descending.get()?"descending":"ascending"):""),on_sort:sort});
+return __c49;
+});
+__el44.appendChild(__list48);
+__el43.appendChild(__el44);
+__el42.appendChild(__el43);
+const __el50=document.createElement("tbody");
+__rt.attr(__el50,"class",TABLE_BODY);
+const __list51=__rt.each(()=>__rt.pyKey(answer.get(),"rows"),null,(row)=>{
+const __el52=document.createElement("tr");
+__rt.effect(()=>__rt.attr(__el52,"class",((pick()&&__rt.contains(is_picked.get(),__rt.pyAt(row.get(),pick())))?"bg-accent/[0.07] transition-colors hover:bg-accent/[0.11] dark:bg-accent/[0.16] dark:hover:bg-accent/[0.22] ":(TABLE_ROW+(striped()?TABLE_STRIPE:"")))));
+const __show53=__rt.when(()=>pick(),()=>{
+const __el54=document.createElement("td");
+__rt.attr(__el54,"class",_PICK_CELL);
+const __c55=_PickBox({name:()=>("Pick "+__rt.str(__rt.pyAt(row.get(),pick()))),on:()=>__rt.contains(is_picked.get(),__rt.pyAt(row.get(),pick())),some:()=>false,on_click:()=>choose((__rt.contains(is_picked.get(),__rt.pyAt(row.get(),pick()))?__rt.list(picked.get()).filter((key)=>(!__rt.eq(key,__rt.pyAt(row.get(),pick())))):[...picked.get(),__rt.pyAt(row.get(),pick())]))});
+__el54.appendChild(__c55);
+return __el54;
+},null);
+__el52.appendChild(__show53);
+const __list56=__rt.each(()=>shown.get(),(column)=>__rt.pyKey(column,"key"),(column)=>{
+const __c57=_TableData({column:()=>column.get(),row:()=>row.get(),first:()=>__rt.eq(__rt.pyKey(column.get(),"key"),__rt.pyKey(__rt.pyItem(shown.get(),0),"key")),cell:(row,key)=>{
+const __given58=__rt.given(cell,[{get:()=>row.get()},{get:()=>key.get()}]);
+const __build60=()=>{
+const __c59=ChartCell({column:()=>__rt.pyAt(by_key.get(),key.get()),row:()=>row.get()});
+return __c59;
+};
+const __build62=()=>{
+const __c61=ChartCell({column:()=>__rt.pyAt(by_key.get(),key.get()),row:()=>row.get()});
+return __c61;
+};
+return()=>(__rt.truthy(cell)?(__given58()??__build60):__build62);
+}});
+return __c57;
+});
+__el52.appendChild(__list56);
+return __el52;
+});
+__el50.appendChild(__list51);
+__el42.appendChild(__el50);
+const __show63=__rt.when(()=>__rt.truthy(__rt.and(total.get(),()=>__rt.pyAny(__rt.list(shown.get()).map((column)=>__rt.contains(__rt.pyGet(answer.get(),"totals",({})),__rt.pyKey(column,"key")))))),()=>{
+const __c64=_TableTotals({columns:()=>shown.get(),totals:()=>__rt.pyKey(answer.get(),"totals"),across:()=>(pick()?2:1)});
+return __c64;
+},null);
+__el42.appendChild(__show63);
+__el41.appendChild(__el42);
+const __show65=__rt.when(()=>(!__rt.truthy(total.get())),()=>{
+const __c66=_TableEmpty({text:()=>nothing.get()});
+return __c66;
+},null);
+__el41.appendChild(__show65);
+return __el41;
+},()=>{
+const __show67=__rt.when(()=>loading.get(),()=>{
+const __el68=document.createElement("div");
+__el68.className="flex justify-center py-14";
+__el68.setAttribute("aria-hidden","true");
+const __c69=Spinner({label:()=>"Loading"});
+__el68.appendChild(__c69);
+return __el68;
+},null);
+return __show67;
+});
+__el1.appendChild(__show40);
+const __show70=__rt.when(()=>__rt.truthy(__rt.and(answer.get(),()=>__rt.and((!__rt.truthy(refused.get())),()=>__rt.pyGt(total.get(),__rt.pyKey(answer.get(),"size"))))),()=>{
+const __c71=_TableFooter({first:()=>first.get(),last:()=>__rt.pySub((first.get()+__rt.len(__rt.pyKey(answer.get(),"rows"))),1),total:()=>(__rt.pyFormat(total.get(),",",false)),page:()=>(loading.get()?page.get():__rt.pyKey(answer.get(),"page")),pages:()=>__rt.pyFloordiv(__rt.pySub(__rt.pyAdd(total.get(),__rt.pyKey(answer.get(),"size")),1),__rt.pyKey(answer.get(),"size")),on_page:(number)=>show(({"page":((number>1)?__rt.str(number):"")}),false),label:()=>label()});
+return __c71;
+},null);
+__el1.appendChild(__show70);
+const __show72=__rt.when(()=>(pick()&&(!__rt.truthy(refused.get()))),()=>{
+const __c73=_PickBar({picked:()=>picked.get(),away:()=>__rt.pySub(__rt.len(picked.get()),picked_here.get()),more:()=>((whole.get()&&(!loading.get())&&(at_once.get()>__rt.len(here.get()))&&(!__rt.eq(__rt.pyKey(picks.get(),"all"),narrowed.get())))?at_once.get():0),more_text:()=>((__rt.pyLt(at_once.get(),total.get())?("Pick the first "+__rt.pyFormat(at_once.get(),",",false)):("Pick all "+__rt.pyFormat(total.get(),",",false)))+(narrowed.get()?" that match":"")),url:()=>(__rt.str(route.get())+"format=keys"+__rt.str(view.get())+__rt.str(by.get())),headers:()=>headers(),actions:()=>__rt.or(actions(),()=>({})),on_all:choose_all,on_clear:()=>choose([]),on_done:acted});
+return __c73;
+},null);
+__el1.appendChild(__show72);
 return __el1;
 }
 function _PickBox(__props={}){
@@ -3187,6 +3229,42 @@ __rt.after(()=>0.25,()=>on_pause());
 const __el1=document.createElement("span");
 return __el1;
 }
+function _TableColumns(__props={}){
+const columns=__props.columns;
+const showing=__props.showing;
+const on_hide=__props.on_hide;
+const on_all=__props.on_all;
+const named=__rt.computed(()=>columns().filter((column)=>__rt.truthy(__rt.pyKey(column,"label"))));
+const last=__rt.computed(()=>(__rt.len(named.get().filter((column)=>__rt.contains(showing(),__rt.pyKey(column,"key"))))===1));
+const __el1=document.createElement("div");
+__el1.className="flex flex-wrap items-center gap-2 border-b border-zinc-950/[0.06] dark:border-white/10 bg-zinc-50/70 dark:bg-white/[0.02] p-4";
+__el1.setAttribute("role","group");
+__el1.setAttribute("aria-label","Columns that show");
+const __list2=__rt.each(()=>named.get(),(column)=>__rt.pyKey(column,"key"),(column)=>{
+const __el3=document.createElement("button");
+__rt.effect(()=>__rt.attr(__el3,"class",("inline-flex items-center gap-1.5 disabled:cursor-default disabled:opacity-60 "+__rt.str(_CHOICE)+__rt.str((__rt.contains(showing(),__rt.pyKey(column.get(),"key"))?_CHOICE_ON:_CHOICE_OFF)))));
+__el3.setAttribute("type","button");
+__rt.effect(()=>__rt.attr(__el3,"aria-pressed",(__rt.contains(showing(),__rt.pyKey(column.get(),"key"))?"true":"false")));
+__rt.effect(()=>__rt.attr(__el3,"disabled",(last.get()&&__rt.contains(showing(),__rt.pyKey(column.get(),"key")))));
+__el3.addEventListener("click",()=>on_hide(columns().filter((one)=>(__rt.contains(showing(),__rt.pyKey(one,"key"))===__rt.eq(__rt.pyKey(one,"key"),__rt.pyKey(column.get(),"key")))).map((one)=>__rt.pyKey(one,"key"))));
+const __show4=__rt.when(()=>__rt.contains(showing(),__rt.pyKey(column.get(),"key")),()=>{
+const __c5=Icon({name:()=>"check",size:()=>"sm"});
+return __c5;
+},null);
+__el3.appendChild(__show4);
+const __txt6=document.createTextNode("");
+__rt.effect(()=>{__txt6.data=__rt.str(__rt.pyKey(column.get(),"label"));});
+__el3.appendChild(__txt6);
+return __el3;
+});
+__el1.appendChild(__list2);
+const __show7=__rt.when(()=>(__rt.len(showing())<__rt.len(columns())),()=>{
+const __c8=Button({label:()=>"Show all",on_click:on_all,variant:()=>"ghost",size:()=>"sm"});
+return __c8;
+},null);
+__el1.appendChild(__show7);
+return __el1;
+}
 function _TableFilter(__props={}){
 const column=__props.column;
 const value=__props.value;
@@ -3219,7 +3297,7 @@ const __el7=document.createElement("div");
 __el7.className="flex min-h-10 flex-wrap items-center gap-2";
 const __list8=__rt.each(()=>choices.get(),null,(choice)=>{
 const __el9=document.createElement("button");
-__rt.effect(()=>__rt.attr(__el9,"class",("h-8 cursor-pointer rounded-full px-3 text-sm ring-1 ring-inset transition motion-reduce:transition-none "+__rt.str(ACCENT_RING)+__rt.str((__rt.contains(chosen.get(),choice.get())?" bg-accent text-accent-contrast ring-accent-strong forced-colors:border-4":" bg-white text-zinc-700 ring-zinc-950/12 hover:ring-zinc-950/25 forced-colors:border dark:bg-zinc-900 dark:text-zinc-300 dark:ring-white/[0.17] dark:hover:ring-white/[0.28]")))));
+__rt.effect(()=>__rt.attr(__el9,"class",(_CHOICE+(__rt.contains(chosen.get(),choice.get())?_CHOICE_ON:_CHOICE_OFF))));
 __el9.setAttribute("type","button");
 __rt.effect(()=>__rt.attr(__el9,"aria-pressed",(__rt.contains(chosen.get(),choice.get())?"true":"false")));
 __el9.addEventListener("click",()=>on_change(__rt.pyJoin(",",__rt.list(choices.get()).filter((one)=>(__rt.contains(chosen.get(),one)!==__rt.eq(one,choice.get()))).map((one)=>_choice_text(one))),false));
@@ -3330,7 +3408,7 @@ const __c5=Button({label:()=>((total()>most())?("Download first "+__rt.pyFormat(
 __el1.appendChild(__c5);
 return __el1;
 }
-return{ACCENT_RING,SURFACE,BOX_ON,BOX_OFF,ICONS,AVATAR_TONES,_MONTHS,_STEP,TABLE,TABLE_HEAD,TABLE_BODY,TABLE_ROW,TABLE_STRIPE,_CELL_CHART_HEIGHT,_PICK_CELL,_calendar_short,_cell_said,_cell_path,_cell_shift,_link_name,_choice_text,_range_end,_shown_filter,_shown_filters,_table_refused,_sent_as,_sent_date,Icon,Spinner,Button,Badge,Avatar,TextField,Alert,Pagination,_TableHeader,_TableData,_TableEmpty,_TableFooter,TableCell,ChartCell,_CellProgress,_CellTrend,_CellDot,DataTable,_TableInLink,_TableShown,_PickBox,_PickBar,_PickSaid,_PickAll,_PickAnswer,_PickWrong,_PickAction,_TableTotals,_TableSearch,_TableSearchWait,_TableFilter,_TableRange,_TableDownload};
+return{ACCENT_RING,SURFACE,BOX_ON,BOX_OFF,ICONS,AVATAR_TONES,_MONTHS,_STEP,TABLE,TABLE_HEAD,TABLE_BODY,TABLE_ROW,TABLE_STRIPE,_CELL_CHART_HEIGHT,_PICK_CELL,_CHOICE,_CHOICE_ON,_CHOICE_OFF,_calendar_short,_cell_said,_cell_path,_cell_shift,_link_name,_choice_text,_range_end,_shown_filter,_shown_filters,_table_refused,_sent_as,_sent_date,Icon,Spinner,Button,Badge,Avatar,TextField,Alert,Pagination,_TableHeader,_TableData,_TableEmpty,_TableFooter,TableCell,ChartCell,_CellProgress,_CellTrend,_CellDot,DataTable,_TableInLink,_TableShown,_PickBox,_PickBar,_PickSaid,_PickAll,_PickAnswer,_PickWrong,_PickAction,_TableTotals,_TableSearch,_TableSearchWait,_TableColumns,_TableFilter,_TableRange,_TableDownload};
 })();
 const __m_app=(()=>{
 const DataTable=__m_spidder_ui.DataTable;
@@ -3338,7 +3416,7 @@ const pretend_sales=__rt.jsFunction(__js1);
 function DataTableDemo(){
 const __el1=document.createElement("div");
 __el1.className="w-[46rem] max-w-full";
-const __c2=DataTable({url:()=>pretend_sales(),columns:()=>[({"key":"customer","avatar":true}),({"key":"placed","filter":true}),({"key":"status","badge":({"Paid":"green","Open":"amber"}),"filter":["Open","Paid","Refunded",null]}),({"key":"total","format":((value)=>("$"+__rt.pyFormat(value,",.2f",false))),"filter":true})],label:()=>"Orders",search:()=>true,download:()=>true,page_size:()=>6,link:()=>"orders",pick:()=>"order",actions:()=>({"Mark as paid":(__rt.str(pretend_sales())+"/paid"),"Delete":({"url":(__rt.str(pretend_sales())+"/delete"),"confirm":"Delete these orders?"})})});
+const __c2=DataTable({url:()=>pretend_sales(),columns:()=>[({"key":"customer","avatar":true}),({"key":"city","hidden":true}),({"key":"email","hidden":true}),({"key":"placed","filter":true}),({"key":"status","badge":({"Paid":"green","Open":"amber"}),"filter":["Open","Paid","Refunded",null]}),({"key":"total","format":((value)=>("$"+__rt.pyFormat(value,",.2f",false))),"filter":true})],label:()=>"Orders",search:()=>true,download:()=>true,page_size:()=>6,link:()=>"orders",hide_columns:()=>true,pick:()=>"order",actions:()=>({"Mark as paid":(__rt.str(pretend_sales())+"/paid"),"Delete":({"url":(__rt.str(pretend_sales())+"/delete"),"confirm":"Delete these orders?"})})});
 __el1.appendChild(__c2);
 return __el1;
 }
