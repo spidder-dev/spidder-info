@@ -1498,7 +1498,7 @@ __el3.appendChild(__el4);
 const __el11=document.createElement("p");
 __el11.className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400";
 const __txt12=document.createTextNode("");
-__rt.effect(()=>{__txt12.data=("Shelf "+__rt.str(__rt.pyKey(product(),"shelf"))+" · "+__rt.str(__rt.or(__rt.pyGet(product(),"supplier"),()=>"No supplier yet")));});
+__rt.effect(()=>{__txt12.data=("Shelf "+__rt.str(__rt.pyKey(product(),"shelf"))+" · "+__rt.str(__rt.or(__rt.pyKey(product(),"supplier"),()=>"No supplier yet")));});
 __el11.appendChild(__txt12);
 __el3.appendChild(__el11);
 __el2.appendChild(__el3);

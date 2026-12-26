@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from typing import Any, NotRequired, TypedDict
+from typing import Any, TypedDict
 from urllib.parse import quote, urlencode
 
 
@@ -18,7 +18,7 @@ class Product(TypedDict):
     shelf: str
     in_stock: int
     reorder_at: int
-    supplier: NotRequired[str | None]
+    supplier: str | None
 
 
 def _part(value: Any, name: str) -> str:

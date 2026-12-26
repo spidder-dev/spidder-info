@@ -46,7 +46,7 @@ def ProductRow(product: Product, on_moved: Callable[[], None]):
                     className="flex flex-wrap items-center gap-x-2 gap-y-1",
                 ),
                 p(
-                    f"Shelf {product['shelf']} · {product.get('supplier') or 'No supplier yet'}",
+                    f"Shelf {product['shelf']} · {product['supplier'] or 'No supplier yet'}",
                     className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400",
                 ),
                 className="min-w-0 flex-1",

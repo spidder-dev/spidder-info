@@ -929,10 +929,10 @@ FilePicker(picked, on_change=set_picked, label="New picture", accept="image/png,
         text: "`Movement` is what the route takes. Giving the dict its type first is what lets a misspelled `by` be marked: a dict written straight into `send({...})` isn't checked.",
       },
       {
-        title: "A field that may be missing",
+        title: "A field that may be None",
         from: "f\"Shelf {product['shelf']}",
         to: "f\"Shelf {product['shelf']}",
-        text: "`supplier` is `None` by default on the server. FastAPI doesn't describe that default, so its type is `NotRequired[str | None]`: it can be missing, or `None`. `.get()` reads either as `None`, and the row says there is no supplier yet.",
+        text: "`supplier` is `None` by default on the server, and FastAPI sends it either way, so its type is `str | None` and `product['supplier']` is always there to read. When it is `None`, the row says there is no supplier yet.",
       },
     ],
     variations: [

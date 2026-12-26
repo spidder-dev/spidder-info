@@ -4,8 +4,8 @@ from api import Product, list_products_url, move_stock_url
 from app import StockRoom
 
 PEN: Product = {"id": 2, "name": "Brass rollerball", "shelf": "A3", "in_stock": 6, "reorder_at": 8, "supplier": "Halden Works"}
-MUG: Product = {"id": 5, "name": "Ceramic mug", "shelf": "C1", "in_stock": 0, "reorder_at": 6}
-TOTE: Product = {"id": 6, "name": "Linen tote", "shelf": "C2", "in_stock": 21, "reorder_at": 10, "supplier": None}
+MUG: Product = {"id": 5, "name": "Ceramic mug", "shelf": "C1", "in_stock": 0, "reorder_at": 6, "supplier": None}
+TOTE: Product = {"id": 6, "name": "Linen tote", "shelf": "C2", "in_stock": 21, "reorder_at": 10, "supplier": "Northfold Paper"}
 
 
 def test_shows_each_product_and_what_is_low():
@@ -23,7 +23,6 @@ def test_a_product_without_a_supplier_says_so():
     screen = render(StockRoom())
     assert screen.has(text="Shelf A3 · Halden Works")
     assert screen.has(text="Shelf C1 · No supplier yet")
-    assert screen.has(text="Shelf C2 · No supplier yet")
 
 
 def test_the_search_and_the_switch_go_to_the_server():
