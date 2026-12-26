@@ -79,6 +79,7 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
     ready.server ? readDemo(`${folder}/server.py`) : Promise.resolve(""),
     ...ready.pitfalls.map((p) => (p.mistake ? readDemo(`${live}/mistakes/${p.mistake}.txt`) : Promise.resolve(""))),
   ]);
+  const files = await Promise.all((ready.files ?? []).map(async (name) => ({ name, source: await readDemo(`${folder}/${name}`) })));
   const size: { js: number; css: number } = JSON.parse(sizeJson);
   const lines = source.trimEnd().split("\n").length;
   const tests = [...testSource.matchAll(/^def (test_\w+)/gm)].map((m) => m[1]);
@@ -139,6 +140,10 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
               source={source}
               file={`/live/cookbook/${recipe.id}/app.py`}
               code={<CodeBlock code={source} lang="python" title="app.py" className="my-0 rounded-none border-0" />}
+              files={files.map((f) => ({
+                name: f.name,
+                code: <CodeBlock code={f.source} lang="python" title={f.name} className="my-0 rounded-none border-0" />,
+              }))}
               tests={
                 <>
                   <CodeBlock code={testSource} lang="python" title="test_app.py" className="my-0 rounded-none border-0" />
@@ -199,7 +204,7 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
                   <p className="mt-2 text-[15px] leading-[1.7] text-pretty text-silk-2">
                     <Inline text={v.text} />
                   </p>
-                  <CodeBlock code={v.code} lang="python" className="mt-4 mb-0" />
+                  <CodeBlock code={v.code} lang={v.lang ?? "python"} className="mt-4 mb-0" />
                 </section>
               ))}
 
@@ -289,6 +294,11 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
                   <>
                     Save the code as <C>app.py</C>, with the Download button above, and the tests beside it as <C>test_app.py</C>.
                   </>,
+                  ...files.map((f) => (
+                    <>
+                      Save the {f.name} tab as <C>{f.name}</C>, beside them.
+                    </>
+                  )),
                   ...(ready.server
                     ? [
                         <>

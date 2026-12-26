@@ -6,13 +6,6 @@ import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, ty
 import { PreviewThemeSwitch } from "@/components/live/PreviewThemeSwitch";
 import { usePreviewTheme, useThemedFrame } from "@/lib/preview-theme";
 
-const allTabs = [
-  { id: "preview", label: "Preview" },
-  { id: "code", label: "Code" },
-  { id: "tests", label: "Tests" },
-  { id: "server", label: "Server" },
-] as const;
-type TabId = (typeof allTabs)[number]["id"];
 
 /** A change of address in a Router recipe's frame, as its frame.html reports it. */
 type RouterChange = { kind: "load" | "push" | "replace" | "pop"; key: string | null; at: string };
@@ -41,6 +34,7 @@ export function RecipeDemo({
   code,
   tests,
   server,
+  files = [],
   router,
 }: {
   title: string;
@@ -58,11 +52,19 @@ export function RecipeDemo({
   tests: ReactNode;
   /** server.py, highlighted, for a recipe that talks to a server. Its preview answers from a stand-in. */
   server?: ReactNode;
+  /** The files app.py imports, highlighted, each with a tab named after it. */
+  files?: { name: string; code: ReactNode }[];
   /** The recipe has a Router: the preview gets an address bar, with Back and Forward, that follows the frame's address. */
   router?: boolean;
 }) {
-  const tabs = allTabs.filter((t) => t.id !== "server" || server);
-  const [tab, setTab] = useState<TabId>("preview");
+  const tabs = [
+    { id: "preview", label: "Preview" },
+    { id: "code", label: "Code" },
+    ...files.map((f) => ({ id: f.name, label: f.name })),
+    { id: "tests", label: "Tests" },
+    ...(server ? [{ id: "server", label: "Server" }] : []),
+  ];
+  const [tab, setTab] = useState("preview");
   const [device, setDevice] = useState<DeviceId>("desktop");
   const [run, setRun] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -348,6 +350,11 @@ export function RecipeDemo({
       <div role="tabpanel" id={`${id}-code`} aria-labelledby={`${id}-code-tab`} hidden={tab !== "code"} className="keep-dark">
         {code}
       </div>
+      {files.map((f) => (
+        <div key={f.name} role="tabpanel" id={`${id}-${f.name}`} aria-labelledby={`${id}-${f.name}-tab`} hidden={tab !== f.name} className="keep-dark">
+          {f.code}
+        </div>
+      ))}
       <div role="tabpanel" id={`${id}-tests`} aria-labelledby={`${id}-tests-tab`} hidden={tab !== "tests"} className="keep-dark">
         {tests}
       </div>

@@ -64,8 +64,10 @@ export type Recipe = {
      * change of address, so the preview has an address bar with Back and Forward.
      */
     router?: boolean;
+    /** Files app.py imports, such as api.py, each shown in a tab of its own. */
+    files?: string[];
     keyLines: KeyLines[];
-    variations: { title: string; text: string; code: string }[];
+    variations: { title: string; text: string; code: string; lang?: "python" | "bash" }[];
     /** Mistakes worth knowing. `mistake` names a file in mistakes/ whose real error the page shows. */
     pitfalls: { title: string; text: string; mistake?: string; fix?: string }[];
     keyboard: { keys: string[]; action: string }[];
@@ -112,6 +114,7 @@ const list: Omit<Recipe, "ready">[] = [
   { id: "image-gallery", number: 35, title: "Image gallery with a lightbox", summary: "Thumbnails sized by srcset and loaded lazily, opening large with arrow keys.", category: "media", level: "Beginner" },
   { id: "light-dark-switch", number: 36, title: "A light/dark switch", summary: "Pick Light or Dark from a picture of each, or the sun-and-moon button, and the choice is kept for the next visit.", category: "ui", level: "Beginner" },
   { id: "dataframe-table", number: 37, title: "A pandas DataFrame as a table", summary: "1,240 rows stay on your server. Sort, search, turn the page, open one, or download them for Excel.", category: "server", level: "Beginner" },
+  { id: "fastapi-types", number: 38, title: "Types from your FastAPI backend", summary: "spidder api writes the addresses and the types, so a field the server renames is marked in your code.", category: "server", level: "Intermediate" },
 ];
 
 /** What a ready recipe adds to its line in the list. */

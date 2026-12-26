@@ -476,6 +476,10 @@ for dir in "$here"/spidder/cookbook/*/; do
   mkdir -p "$dest"
   scratch="$(mktemp -d)"
   cp "$dir"/*.py "$scratch/"
+  # A recipe with types from its server: api.py must be what the server's saved description gives.
+  if [[ -f "$dir/openapi.json" ]]; then
+    (cd "$dir" && "$repo/target/debug/spidder" api openapi.json --out api.py --check) >/dev/null
+  fi
   # A recipe with a Router is built as a site in a folder of its own, as the pages chapter's apps are, since a
   # Router reads the address of the page it is in. The cookbook frames its frame.html, made below.
   base=""
@@ -566,7 +570,10 @@ PY
     for src in "$dir"/mistakes/*.py; do
       name="$(basename "$src" .py)"
       scratch="$(mktemp -d)"
-      if (cd "$dir/mistakes" && "$repo/target/debug/spidderc" "$name.py" --out-dir "$scratch") \
+      # Beside the recipe's own files, so a mistake can import them as app.py does.
+      mkdir "$scratch/src"
+      cp "$dir"/*.py "$src" "$scratch/src/"
+      if (cd "$scratch/src" && "$repo/target/debug/spidderc" "$name.py" --out-dir "$scratch/out") \
           >/dev/null 2>"$dest/mistakes/$name.txt"; then
         echo "error: spidder/cookbook/$id/mistakes/$name.py compiled, but it is meant to fail" >&2
         exit 1
