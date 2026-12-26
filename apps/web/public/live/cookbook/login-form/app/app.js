@@ -381,8 +381,21 @@ controller=new AbortController();
 pending.set(true);
 error.set(null);
 if(progress)progress.set(0);
+const failed=(failure)=>{
+controller=null;
+if(undo)undo();
+error.set(String(failure.message||failure));
+pending.set(false);
+};
 const init=requestInit({method,body},options,controller.signal);
-const address=untrack(url);
+let address;
+try{
+address=untrack(url);
+}catch(failure){
+failed(failure);
+if(failure.name!=="ValueError")throw failure;
+return;
+}
 const attempt=()=>(transport?transport(address,init,progress):fetch(address,init));
 (options&&options.retrying?options.retrying(attempt,options,init.signal):attempt())
 .then((options&&options.reading)||readResponse)
@@ -396,11 +409,7 @@ pending.set(false);
 if(then)untrack(()=>then(value));
 })
 .catch((failure)=>{
-if(!alive()||request!==latest||failure.name==="AbortError")return;
-controller=null;
-if(undo)undo();
-error.set(String(failure.message||failure));
-pending.set(false);
+if(alive()&&request===latest&&failure.name!=="AbortError")failed(failure);
 });
 };
 fn.cancel=()=>{
@@ -467,7 +476,7 @@ if(typeof body==="string")said=body;
 else if(body&&typeof body==="object"&&!Array.isArray(body)){
 const detail=body.detail;
 if(typeof detail==="string")said=detail;
-else if(Array.isArray(detail)&&detail[0]&&typeof detail[0].msg==="string")said=detail[0].msg;
+else if(Array.isArray(detail)&&detail[0]&&typeof detail[0].msg==="string")said=invalid(detail[0]);
 else if(typeof body.message==="string")said=body.message;
 else if(typeof body.error==="string")said=body.error;
 }
@@ -476,6 +485,11 @@ said=text;
 }
 said=said.trim();
 return said.length<=SERVER_MESSAGE_LIMIT?said:"";
+}
+function invalid({loc,msg}){
+const[part,...rest]=Array.isArray(loc)?loc:[];
+const name=["path","query","header","cookie","body"].includes(part)?rest:[];
+return name.some((one)=>typeof one==="string")?`${name.join(".")}: ${msg}`:msg;
 }
 function value(event){
 if(event.type==="keydown"||event.type==="keyup")return event.key;
