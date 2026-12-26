@@ -1,0 +1,3 @@
+warning: typed.py:10: `Book` has no field `titel`, did you mean `title`?
+
+Checked 2 files: 1 warning.

@@ -45,7 +45,7 @@ export default async function Page() {
     >
       <Part id="files" kind="concept" title="A picked file is a dict">
         <P>
-          The <A href={chapterHref("sending")}>last chapter</A> sent JSON and text. Plenty of apps also need to send a
+          The chapter on <A href={chapterHref("sending")}>sending data</A> sent JSON and text. Plenty of apps also need to send a
           file: a profile photo, a signed PDF, a spreadsheet to import. The file starts on the person&apos;s computer, and
           only they can choose it, through the browser&apos;s file input:
         </P>

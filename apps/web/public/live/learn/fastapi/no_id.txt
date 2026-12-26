@@ -1,0 +1,7 @@
+error: `borrow_book_url()` is missing its argument `book_id`
+  --> no_id.py:8:37
+  |
+8 |     borrow, borrowing, error = post(borrow_book_url())
+  |                                     ^
+
+Checked 2 files: 1 error.
