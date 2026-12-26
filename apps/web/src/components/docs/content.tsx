@@ -2754,7 +2754,7 @@ class Product(TypedDict):
     id: int
     name: str
     in_stock: int
-    supplier: NotRequired[str | None]
+    supplier: str | None
 
 
 def list_products_url(search: str | None = None, low: bool | None = None) -> str:
@@ -2866,7 +2866,7 @@ Checked 2 files: 1 warning.`}
                     [<>A date, a time, a UUID, a <C key="a">Decimal</C></>, <><C key="a">str</C>: that is how JSON carries them</>],
                     [<>A field that may be <C key="a">None</C></>, <C key="a">X | None</C>],
                     ["A field with a default", <><C key="a">X</C> in what a page reads, because FastAPI always sends it, and <C key="b">NotRequired[X]</C> in what it sends</>],
-                    [<>A field whose default is <C key="a">None</C></>, <><C key="a">NotRequired[X | None]</C>: FastAPI doesn&apos;t describe that default. Read it with <C key="b">product.get(&quot;supplier&quot;)</C></>],
+                    [<>A field with a <C key="a">default_factory</C></>, <><C key="a">NotRequired[X]</C>: FastAPI doesn&apos;t describe it. Read it with <C key="b">product.get(&quot;tags&quot;)</C></>],
                     ["A model that isn't the same coming in and going out", <>Two types: <C key="a">Product</C>, what a page reads, and <C key="b">ProductInput</C>, what it sends</>],
                     [<>A field named as a Python keyword, such as <C key="a">class</C></>, <>The same name: <C key="a">booking[&quot;class&quot;]</C></>],
                     ["A route that doesn't say what it gives", <><C key="a">Any</C>, and the command prints which routes those are</>],
@@ -2874,8 +2874,9 @@ Checked 2 files: 1 warning.`}
                   ]}
                 />
                 <P>
-                  A route with <C>response_model_exclude_unset=True</C> leaves fields out, and its description doesn&apos;t
-                  say so. Read them with <C>.get()</C> there.
+                  A route with <C>response_model_exclude_none=True</C>, or <C>response_model_exclude_unset=True</C>, leaves
+                  fields out, and its description doesn&apos;t say so. Your editor can&apos;t warn you there: read them with{" "}
+                  <C>.get()</C>.
                 </P>
                 <P>
                   A whole number above 9,007,199,254,740,991 loses its last digits in every browser. If your ids get that
