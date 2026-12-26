@@ -3183,10 +3183,51 @@ table_route(
                   <C>Table</C>, whose rows are in the app, <A href="/components/chart-cell">ChartCell</A> draws the same.
                 </P>
 
+                <H3 id="hide">Hiding columns</H3>
+                <P>
+                  <C>hide_columns=True</C> puts a Columns button above the rows, for each person to show only the columns
+                  they need. A column with <C>&quot;hidden&quot;: True</C> starts hidden. New in 0.23.7.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`DataTable("/api/sales", label="Sales", search=True, hide_columns=True, columns=[
+    {"key": "customer", "hidden": True},
+])`}
+                />
+                <List>
+                  <li>
+                    <Strong>It is instant.</Strong> Showing or hiding a column asks the server for nothing, unless a search is
+                    on.
+                  </li>
+                  <li>
+                    <Strong>A search skips the hidden columns</Strong>, so it finds no row for a reason nobody sees.
+                  </li>
+                  <li>
+                    <Strong>The downloaded file</Strong> leaves them out.
+                  </li>
+                  <li>
+                    <Strong>A filter on a hidden column</Strong> goes on, and the Filters button counts it.
+                  </li>
+                  <li>
+                    <Strong>The last column</Strong> can&apos;t be hidden.
+                  </li>
+                </List>
+                <P>
+                  Without <C>hide_columns</C>, a column with <C>&quot;hidden&quot;: True</C> never shows, but your own{" "}
+                  <C>cell</C> can use its value, such as a customer&apos;s id for a link.
+                </P>
+                <Callout kind="warning" title="Hidden is not private">
+                  <P>
+                    The browser still gets the values of a hidden column. For what someone must not see, leave the column out
+                    of <C>table_route</C>&apos;s <C>columns</C>.
+                  </P>
+                </Callout>
+
                 <H3 id="link">The view in the link</H3>
                 <P>
                   <C>link=True</C> keeps what the table is showing in the page&apos;s link: the sorting, the search, the
-                  filters and the page. New in 0.23.5.
+                  filters, the hidden columns and the page. New in 0.23.5.
                 </P>
                 <CodeBlock
                   lang="python"
@@ -3198,7 +3239,8 @@ table_route(
                     <Strong>Refresh</Strong> shows the same rows again.
                   </li>
                   <li>
-                    <Strong>Back</Strong> undoes one change at a time. More typing in the same box is one change.
+                    <Strong>Back</Strong> undoes one change at a time. More typing in the same box is one change, and so are
+                    more columns shown or hidden.
                   </li>
                   <li>
                     <Strong>A copied link</Strong> opens the same view for a teammate. The server still decides who may see
@@ -3335,6 +3377,7 @@ table_route(app, "/api/my-sales", my_sales, columns=["order", "date", "total"])`
                     [<C key="a">sort=total&amp;dir=desc</C>, <>Largest first; <C key="b">dir=asc</C>, or none, is smallest first.</>],
                     [<C key="a">search=ada</C>, "Rows with these letters in any text column, in any case. It doesn't look in numbers or dates."],
                     [<C key="a">{'filters={"status": ["Open", null]}'}</C>, <>Rows with any of these values, where <C key="b">null</C> is a missing one. For numbers and dates, <C key="c">{'{"total": {"min": 10, "max": 50}}'}</C>.</>],
+                    [<C key="a">hide=email,phone</C>, <>The columns people have <A key="b" href="#hide">hidden</A>. A search skips them, and a file leaves them out. The rows still have them.</>],
                     [<C key="a">format=csv</C>, <>Every matching row as a file, not a page: the first 100,000 at most, or <C key="b">download=5000</C> on the route, or none with <C key="c">download=0</C>.</>],
                     [<C key="a">pick=order</C>, <>The column that tells the rows apart, for <A key="b" href="#pick">picking rows</A>. The route checks that it does.</>],
                     [<C key="a">format=keys&amp;pick=order</C>, <>That column&apos;s value in every matching row, for &quot;Pick all&quot;: 10,000 at most, or <C key="b">pick_all=500</C> on the route.</>],
