@@ -158,8 +158,9 @@ export function RecipeDemo({
 
   return (
     <div className="overflow-hidden rounded-2xl border border-white/[0.09] bg-ink-900 shadow-[0_40px_120px_-60px_rgba(0,0,0,0.9)] light:shadow-[0_30px_80px_-50px_rgba(0,0,0,0.25)]">
-      <div className="flex h-12 items-center justify-between gap-2 border-b border-white/[0.07] pr-2 pl-1.5">
-        <div role="tablist" aria-label={`${title}: views`} className="flex items-center gap-0.5">
+      {/* On a phone the tabs and the buttons don't fit side by side, so the buttons go on a line of their own. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-2 border-b border-white/[0.07] pr-2 pl-1.5">
+        <div role="tablist" aria-label={`${title}: views`} className="flex h-12 max-w-full items-center gap-0.5 overflow-x-auto [scrollbar-width:none]">
           {tabs.map((t, i) => (
             <button
               key={t.id}
@@ -184,7 +185,7 @@ export function RecipeDemo({
           ))}
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex h-12 items-center gap-1 ml-auto max-sm:-mt-1.5">
           {tab === "preview" && (
             <>
               <PreviewThemeSwitch className="mr-1" />
