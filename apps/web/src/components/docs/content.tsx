@@ -2718,6 +2718,10 @@ button("Liked" if liked else "Like", on_click=lambda: like(not liked))`}
                   or a field&apos;s name from memory, and a field the backend renames is marked in your code before anyone
                   opens the page. New in 0.23.9.
                 </P>
+                <P>
+                  New to this? The tutorial&apos;s <A href="/docs/learn/fastapi">Connect a FastAPI backend</A> chapter
+                  builds a backend and its page from two empty folders, step by step.
+                </P>
                 <H3 id="make">Make api.py</H3>
                 <P>Save the description from the running backend, then make the file:</P>
                 <CodeBlock

@@ -231,6 +231,10 @@ entry = "app.py"
 api = "http://127.0.0.1:5000"`}
         />
         <P>
+          For a FastAPI backend, spidder can also write its addresses and types into a Python file for your page:{" "}
+          <A href={chapterHref("fastapi")}>Connect a FastAPI backend</A> builds one from the start.
+        </P>
+        <P>
           The method, headers and body are forwarded, and the backend&apos;s answer comes back unchanged. If the backend
           isn&apos;t running, the request fails with &quot;spidder dev could not reach the API at … Is the backend
           running?&quot;
@@ -282,7 +286,7 @@ api = "http://127.0.0.1:5000"`}
         </List>
         <Callout kind="note" title="What isn't covered">
           No offline queue: a request that fails after its <C>retries=</C> stays failed, and the user tries again.
-          Files are the <A href={chapterHref("uploads")}>next chapter</A>.
+          Files have <A href={chapterHref("uploads")}>a chapter of their own</A>.
         </Callout>
       </Part>
 

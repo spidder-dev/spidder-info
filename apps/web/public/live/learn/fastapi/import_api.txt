@@ -1,0 +1,7 @@
+error: `import api` imports the whole module, and spidder imports names, not whole modules: import what this file uses by name, `from api import ...`
+  --> import_api.py:3:8
+  |
+3 | import api
+  |        ^
+
+Checked 1 file: 1 error.
