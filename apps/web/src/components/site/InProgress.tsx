@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SpiderMark } from "@/components/brand/SpiderMark";
+import { SpiderLogo } from "@/components/brand/SpiderLogo";
 import { Footer } from "./Footer";
 
 /** A page that exists so the nav has no dead links, and says plainly that it's not written yet. */
@@ -11,7 +11,7 @@ export function InProgress({ eyebrow, title, children }: { eyebrow: string; titl
       <main id="main" tabIndex={-1} className="relative isolate flex min-h-[80vh] items-center overflow-hidden pt-32 pb-24 scroll-mt-20">
         <div aria-hidden className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(60%_60%_at_50%_30%,black,transparent)]" />
         <div className="mx-auto max-w-2xl px-5 text-center">
-          <SpiderMark className="mx-auto h-14 w-auto drop-shadow-[0_0_24px_rgba(228,12,28,0.5)]" />
+          <SpiderLogo className="text-silk mx-auto h-14 w-auto drop-shadow-[0_0_24px_rgba(228,12,28,0.5)]" />
           <p className="eyebrow mt-8">{eyebrow}</p>
           <h1 className="mt-4 text-[clamp(2.2rem,5vw,3.5rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance">
             {title}
