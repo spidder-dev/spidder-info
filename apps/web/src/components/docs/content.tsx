@@ -291,10 +291,10 @@ def Counter():
       <>
                 <P>
                   spidder is <Strong>pre-alpha</Strong>. It compiles a deliberately small part of Python and is not ready
-                  for production. What it accepts is tested hard: 556 compiler tests, 1,735 checks in real headless Chrome,
-                  Firefox and WebKit, Safari&apos;s engine (every page run against both the development build and the
-                  release bundle), 874 answers, 335 helper calls and 1,068 standard-library calls checked against
-                  CPython itself, and a seeded stress test of 5,200 random list operations.
+                  for production. What it accepts is tested hard. As of 0.24.3: 802 compiler tests, 2,381 checks in each of
+                  headless Chrome, Firefox and WebKit, Safari&apos;s engine (every page run against both the development
+                  build and the release bundle), 437 answers, 350 helper calls and 1,068 standard-library calls checked
+                  against CPython itself, and a seeded stress test of 5,200 random list operations.
                 </P>
                 <Table
                   head={["You need", "For"]}
@@ -2221,7 +2221,7 @@ def counter():
                   ]}
                 />
                 <P>
-                  Every helper statement here is checked against CPython: 335 helper calls, run in CPython and compiled by
+                  Every helper statement here is checked against CPython: 350 helper calls, run in CPython and compiled by
                   spidder, give the same answers or raise the same errors.
                 </P>
                 <Callout kind="note" title="A helper or a computed value?">
