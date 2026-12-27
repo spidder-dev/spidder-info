@@ -8,17 +8,17 @@ export const site = {
   /** Where the site is served. Links shared elsewhere, the sitemap and robots.txt are made from it. */
   url: "https://spidder.in",
   /** The version on PyPI. */
-  version: "0.23.9",
+  version: "0.24.0",
   /** The next release: what is on the compiler's main line but not on PyPI yet. */
-  nextVersion: "0.23.9",
+  nextVersion: "0.24.0",
   /**
    * The chip above the landing page's headline: what the version above
    * shipped. Change it with the version, or it goes on naming an old one.
    */
   latest: {
-    short: "Types from FastAPI",
-    long: "Your FastAPI backend's types in your pages: a renamed field gets a warning where it's used",
-    href: "/changelog/0.23.9",
+    short: "Click the page, see the Python",
+    long: "Click any part of your page and see the line of Python that makes it",
+    href: "/changelog/0.24.0",
   },
   install: "pip install spidder",
   pypi: "https://pypi.org/project/spidder/",
