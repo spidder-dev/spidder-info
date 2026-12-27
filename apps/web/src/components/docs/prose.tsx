@@ -1,12 +1,40 @@
 import clsx from "clsx";
 import { AlertTriangle, Info, Lightbulb } from "lucide-react";
-import type { ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
 import Link from "next/link";
 
-export function H3({ children, id }: { children: ReactNode; id?: string }) {
+/** The words in what a component was given: "className= on any component", out of its code and text. */
+function textOf(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  return isValidElement<{ children?: ReactNode }>(node) ? textOf(node.props.children) : "";
+}
+
+/** "The compiler pipeline" to "the-compiler-pipeline". */
+function anchorOf(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/**
+ * A heading people can link to: its id comes from its words. Give an `id` to keep a link working when the
+ * words change, or when two headings on a page say the same.
+ */
+export function H3({ children, id = anchorOf(textOf(children)) }: { children: ReactNode; id?: string }) {
   return (
-    <h3 id={id} className="mt-10 mb-3 scroll-mt-28 text-[18px] font-semibold tracking-tight text-silk">
-      {children}
+    <h3 id={id} className="group mt-10 mb-3 scroll-mt-28 text-[18px] font-semibold tracking-tight text-silk">
+      <a href={`#${id}`}>
+        {children}
+        <span
+          aria-hidden
+          className="ml-2 text-silk-3 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+        >
+          #
+        </span>
+      </a>
     </h3>
   );
 }
