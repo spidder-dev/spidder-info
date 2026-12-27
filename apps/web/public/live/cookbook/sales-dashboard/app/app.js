@@ -2880,7 +2880,7 @@ let gap,month,channel;
 gap=__rt.pySub(__rt.pyKey(data,"sales"),__rt.pyKey(data,"sales_goal"));
 month=__rt.pyMaxBy([__rt.pyKey(data,"months")],((row)=>__rt.pyKey(row,"this")),false,null);
 channel=__rt.pyMaxBy([__rt.pyKey(data,"channels")],((row)=>__rt.pyKey(row,"sales")),false,null);
-return(__rt.str(number(__rt.pyAbs(gap),"$"))+" "+__rt.str(((gap>=0)?"over":"short of"))+" the year's sales goal. "+__rt.str(__rt.pyKey(month,"month"))+" was the best month, with "+__rt.str(number(__rt.pyKey(month,"this"),"$"))+", "+"and "+__rt.str(__rt.pyKey(channel,"channel"))+" the biggest channel, with "+__rt.str(__rt.pyRound(__rt.pyMul(__rt.pyDiv(__rt.pyKey(channel,"sales"),__rt.pyKey(data,"sales")),100)))+"% of sales.");
+return(__rt.str(number(__rt.pyAbs(gap),"$"))+" "+__rt.str(((gap>=0)?"over":"short of"))+" the year's sales goal. "+__rt.str(__rt.pyKey(month,"month"))+" was the best month, with "+__rt.str(number(__rt.pyKey(month,"this"),"$"))+", and "+__rt.str(__rt.pyKey(channel,"channel"))+" the biggest channel, with "+__rt.str(__rt.pyRound(__rt.pyMul(__rt.pyDiv(__rt.pyKey(channel,"sales"),__rt.pyKey(data,"sales")),100)))+"% of sales.");
 }
 function SalesCard(__props={}){
 const label=__props.label;
