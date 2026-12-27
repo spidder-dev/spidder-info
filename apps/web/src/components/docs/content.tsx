@@ -4677,7 +4677,7 @@ def test_says_when_the_server_fails():
                     [<><C key="a">json=</C>, <C key="b">text=</C></>, "The answer's body: JSON, or text"],
                     [<C key="a">status=</C>, <><C key="b">200</C> unless given. <C key="c">status=500</C> tests what the app does when the server fails</>],
                     [<C key="a">method=</C>, <><C key="b">&quot;GET&quot;</C> unless given. A mock answers only its method</>],
-                    [<C key="a">delay=</C>, <>Seconds before it answers, such as <C key="b">0.2</C>, so a test can see the page while it loads, then <C key="c">find</C> what the answer brings, or <C key="d">wait(0.2)</C> for it</>],
+                    [<C key="a">delay=</C>, <>Seconds before it answers, such as <C key="b">0.2</C>, so a test can see the page while it loads, then <C key="c">find</C> what the answer brings, or <C key="d">wait(0.2)</C> for it. The answer comes only in one of these two, so a slow machine doesn&apos;t change what the test sees (from 0.24.2)</>],
                   ]}
                 />
                 <List>
@@ -4752,7 +4752,7 @@ def Toast():
                     in <C>wait(2)</C>.
                   </li>
                   <li>
-                    A test that doesn&apos;t call <C>wait</C> sees time pass as it really does.
+                    A test that doesn&apos;t call <C>wait</C> sees its timers run as time really passes.
                   </li>
                   <li>
                     <C>wait</C> takes 0 or more seconds. One that would run more than 10,000 timers, such as a long wait
@@ -6143,6 +6143,7 @@ Checked 2 files: 2 errors.`}
                     [<><C key="a">autoplay=True</C> on a video or an audio with sound</>, <>Browsers don&apos;t start one before someone has clicked on the page. Add <C key="b">muted=True</C>, or start it from a button. From 0.20.0</>],
                     [<>A field a <C key="a">TypedDict</C> doesn&apos;t have, <C key="b">product[&quot;stock&quot;]</C></>, <>It is misspelled, or the backend renamed it. The warning names the closest field there is. See <A key="c" href="/docs/fastapi#changes">A FastAPI backend</A>. From 0.23.9</>],
                     [<>A number or a date where a component takes text, <C key="a">Badge(count)</C></>, <>Most components show it anyway, but one that works on the text stops the page. Write <C key="b">str(count)</C>, or <C key="c">day.isoformat()</C> for a date. A component of your own can take both: <C key="d">label: str | int</C>. From 0.24.1</>],
+                    [<>Something a later version will remove: a name you import, an argument, a setting or an option</>, <>The warning says what to write instead, at each line to change. Your app works as before until then, for <A key="a" href={`${site.github}/blob/main/STABILITY.md#warn-first`}>at least 30 days</A>. Nothing is on its way out today. From 0.24.2</>],
                   ]}
                 />
                 <H3>In VS Code</H3>
@@ -6219,9 +6220,9 @@ vim.lsp.enable("spidder")`}
                     [<C key="a">file</C>, <>The file, from the folder spidder ran in. <C key="b">null</C> for a problem with no one file, such as two files importing each other</>],
                     [<><C key="a">line</C>, <C key="b">column</C></>, <>Where it starts. <C key="c">null</C> for a problem with no place in the code</>],
                     [<><C key="a">end_line</C>, <C key="b">end_column</C></>, "Where it ends: after the name or string it points at"],
-                    [<C key="a">code</C>, <>The kind of problem, such as <C key="b">unknown-name</C> or <C key="c">unknown-prop</C>. It stays the same when a message is reworded</>],
+                    [<C key="a">code</C>, <>The kind of problem, such as <C key="b">unknown-name</C>, <C key="c">unknown-prop</C> or <C key="d">deprecated</C>, something a later version will remove. It stays the same when a message is reworded</>],
                     [<C key="a">message</C>, "What spidder build would say"],
-                    [<C key="a">suggestion</C>, <>For a name that looks misspelled, the one in scope it is closest to, to write in place of the span; <C key="b">null</C> otherwise. From 0.13.0</>],
+                    [<C key="a">suggestion</C>, <>For a name that looks misspelled, the one in scope it is closest to, to write in place of the span; <C key="b">null</C> otherwise. From 0.13.0. For one that will be removed, its new name, from 0.24.2</>],
                   ]}
                 />
       </>
