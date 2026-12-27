@@ -967,6 +967,7 @@ def App():
                   head={["", "What it does"]}
                   rows={[
                     [<C key="a">theme()</C>, <>Whether the page shows <C key="b">&quot;light&quot;</C> or <C key="c">&quot;dark&quot;</C>. Whatever reads it updates when it changes, as with a state</>],
+                    [<C key="a">theme_choice()</C>, <>What the visitor chose: <C key="b">&quot;light&quot;</C>, <C key="c">&quot;dark&quot;</C> or <C key="d">&quot;auto&quot;</C>. Until they choose, it is the app&apos;s <C key="e">theme</C> setting. From 0.24.1</>],
                     [<C key="a">set_theme(choice)</C>, <>Called in a handler. It shows <C key="b">&quot;light&quot;</C> or <C key="c">&quot;dark&quot;</C>, or <C key="d">&quot;auto&quot;</C>, which follows the device&apos;s setting, even if it changes while the page is open</>],
                     [<><C key="a">dark:</C> classes</>, <>Such as <C key="b">dark:bg-zinc-900</C> and <C key="c">dark:text-zinc-100</C>: they apply while the page shows dark</>],
                     [<C key="a">theme</C>, <>Under <C key="b">[tool.spidder]</C> in <C key="c">pyproject.toml</C>: the theme a page starts in until a visitor chooses. Light by default</>],
@@ -979,6 +980,39 @@ def App():
                   the same address don&apos;t take each other&apos;s. Every <C>spidder dev</C> runs at localhost:8000,
                   for example.
                 </P>
+                <P>
+                  <Strong>Offering Device too?</Strong> Ask <C>theme_choice()</C> which option is picked. On{" "}
+                  <C>&quot;auto&quot;</C>, <C>theme()</C> is still <C>&quot;light&quot;</C> or <C>&quot;dark&quot;</C>,
+                  whichever the device has, so it can&apos;t tell Device from the other two:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="components/theme_picker.py"
+                  code={`from spidder import component, fieldset, input, label, legend, set_theme, theme_choice
+
+CHOICES = [("light", "Light"), ("dark", "Dark"), ("auto", "Device")]
+
+
+@component
+def ThemePicker():
+    return fieldset(
+        legend("Theme"),
+        [
+            label(
+                input(
+                    type="radio",
+                    name="theme",
+                    checked=theme_choice() == value,
+                    on_change=lambda: set_theme(value),
+                ),
+                text,
+                key=value,
+                className="flex items-center gap-2",
+            )
+            for value, text in CHOICES
+        ],
+    )`}
+                />
                 <P>Until a visitor chooses, a page shows the <C>theme</C> setting:</P>
                 <CodeBlock
                   lang="toml"
@@ -6108,6 +6142,7 @@ Checked 2 files: 2 errors.`}
                     [<>An <C key="a">img</C> without <C key="b">alt=</C></>, <>Someone who can&apos;t see it doesn&apos;t know what it shows. Say what it shows, or write <C key="c">alt=&quot;&quot;</C> for decoration. An <C key="d">area</C> with a link gets it too. From 0.20.0</>],
                     [<><C key="a">autoplay=True</C> on a video or an audio with sound</>, <>Browsers don&apos;t start one before someone has clicked on the page. Add <C key="b">muted=True</C>, or start it from a button. From 0.20.0</>],
                     [<>A field a <C key="a">TypedDict</C> doesn&apos;t have, <C key="b">product[&quot;stock&quot;]</C></>, <>It is misspelled, or the backend renamed it. The warning names the closest field there is. See <A key="c" href="/docs/fastapi#changes">A FastAPI backend</A>. From 0.23.9</>],
+                    [<>A number or a date where a component takes text, <C key="a">Badge(count)</C></>, <>Most components show it anyway, but one that works on the text stops the page. Write <C key="b">str(count)</C>, or <C key="c">day.isoformat()</C> for a date. A component of your own can take both: <C key="d">label: str | int</C>. From 0.24.1</>],
                   ]}
                 />
                 <H3>In VS Code</H3>

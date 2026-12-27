@@ -244,15 +244,25 @@ LAST_ID+=1;
 return prefix?`${prefix}-sp${LAST_ID}`:`sp${LAST_ID}`;
 }
 let THEME=null;
+let THEME_CHOICE=null;
+let CHOSEN=null;
 function themeSignal(){
 if(!THEME){
 THEME=new Signal(shownTheme());
-addEventListener("spidder-theme",()=>THEME.set(shownTheme()));
+THEME_CHOICE=new Signal(chosenTheme());
+addEventListener("spidder-theme",()=>{
+THEME.set(shownTheme());
+THEME_CHOICE.set(chosenTheme());
+});
 }
 return THEME;
 }
 function shownTheme(){
 return document.documentElement.dataset.theme==="dark"?"dark":"light";
+}
+function chosenTheme(){
+const choice=document.documentElement.dataset.themeChoice;
+return["light","dark","auto"].includes(choice)?choice:(CHOSEN??shownTheme());
 }
 function theme(){
 return themeSignal().get();
@@ -266,15 +276,20 @@ window.__spidderTheme(choice);
 }else{
 const dark=choice==="dark"||(choice==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
 showTheme(dark?"dark":"light");
+CHOSEN=choice;
 }
 themeSignal().set(shownTheme());
+THEME_CHOICE.set(chosenTheme());
 return null;
 }
 function showTheme(shown){
 const root=document.documentElement;
 root.dataset.theme=shown;
 root.style.colorScheme=shown;
+delete root.dataset.themeChoice;
+CHOSEN=shown;
 if(THEME)THEME.set(shown);
+if(THEME_CHOICE)THEME_CHOICE.set(shown);
 }
 function value(event){
 if(event.type==="keydown"||event.type==="keyup")return event.key;
