@@ -2,7 +2,7 @@
 
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect } from "react";
-import { SpiderLogo } from "@/components/brand/SpiderLogo";
+import { SpiderMark } from "@/components/brand/SpiderMark";
 
 const REST = 210;
 
@@ -54,7 +54,7 @@ export function HangingSpider() {
         type="button"
         tabIndex={-1}
         onClick={climb}
-        className="pointer-events-auto mx-auto -mt-2.5 block w-16 cursor-pointer"
+        className="pointer-events-auto mx-auto -mt-1 block w-16 cursor-pointer"
       >
         <motion.span
           className="block"
@@ -62,7 +62,7 @@ export function HangingSpider() {
           transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
         >
           {/* Hung by the spinnerets: abdomen up. */}
-          <SpiderLogo className="text-silk w-16 rotate-180 drop-shadow-[0_0_22px_rgba(228,12,28,0.45)]" />
+          <SpiderMark className="w-16 rotate-180 drop-shadow-[0_0_22px_rgba(228,12,28,0.45)]" />
         </motion.span>
       </button>
     </motion.div>
