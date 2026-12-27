@@ -56,7 +56,8 @@ export async function Hero() {
 
           <Reveal delay={0.16}>
             <p className="mt-7 max-w-2xl text-[17px] leading-relaxed text-pretty text-silk-2 sm:text-lg">
-              Write web interfaces in the Python you already know. spidder compiles them ahead of time to JavaScript
+              spidder is a Python frontend framework: build web UIs in the Python you already know. It compiles them
+              ahead of time to JavaScript
               that updates <span className="text-silk">exactly the node that changed</span>. No virtual DOM. No Python
               interpreter shipped to the browser.
             </p>

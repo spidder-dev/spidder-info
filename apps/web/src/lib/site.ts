@@ -1,9 +1,11 @@
 /** Facts about spidder that the site states. Keep them true. */
 export const site = {
   name: "spidder",
+  /** What spidder is, in the words people search for: the page title starts with it. */
+  category: "Python frontend framework",
   tagline: "Web UIs in Python. Updated surgically.",
   description:
-    "Write web interfaces in plain Python. spidder compiles them ahead of time to JavaScript that updates exactly the DOM node that changed. No virtual DOM, no Python interpreter in the browser.",
+    "A Python frontend framework: build web UIs in pure Python. spidder compiles them ahead of time to JavaScript that updates exactly the DOM node that changed. No virtual DOM, no Python interpreter in the browser.",
   status: "Pre-alpha",
   /** Where the site is served. Links shared elsewhere, the sitemap and robots.txt are made from it. */
   url: "https://spidder.in",
