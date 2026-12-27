@@ -359,31 +359,6 @@ body *::-webkit-scrollbar-corner {
   font-variant-numeric: tabular-nums;
 }
 
-.sp-live-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.sp-live-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-radius: 9px;
-  border: 1px solid var(--line);
-  background: rgb(var(--fg-rgb) / 0.025);
-  padding: 8px 12px;
-  font-size: 13px;
-  color: var(--color-silk);
-}
-
-.sp-live-key {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--color-silk-3);
-}
-
 /* The node the last update touched. */
 .sp-hit {
   animation: node-hit 1000ms var(--ease-silk);

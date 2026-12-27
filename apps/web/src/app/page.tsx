@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { CompilerErrors } from "@/components/sections/CompilerErrors";
 import { Hero } from "@/components/sections/hero/Hero";
 import { Learn } from "@/components/sections/Learn";
-import { Lists } from "@/components/sections/Lists";
 import { Pipeline } from "@/components/sections/Pipeline";
 import { Principles } from "@/components/sections/Principles";
 import { PythonIdioms } from "@/components/sections/PythonIdioms";
@@ -33,7 +32,6 @@ export default function Home() {
         <Pipeline />
         <PythonIdioms />
         <CompilerErrors />
-        <Lists />
         <Tradeoffs />
         <Roadmap />
         <Learn />
