@@ -689,6 +689,8 @@ p(msg, className="text-sm text-red-600" if failed else "text-sm text-zinc-500")`
 ├── public/             images and other files, copied into the build as they are
 │   └── spidder-logo.svg
 ├── pyproject.toml      the project's settings, under [tool.spidder]
+├── AGENTS.md           a short guide to spidder, for an AI tool
+├── CLAUDE.md           one line that reads it in for Claude Code
 └── .gitignore          keeps dist/, __pycache__/ and .venv/ out of git`}
                 />
                 <P>
@@ -710,6 +712,20 @@ p(msg, className="text-sm text-red-600" if failed else "text-sm text-zinc-500")`
                   Inside a project, these commands read the entry file from <C>pyproject.toml</C>. Outside one, name the
                   file: <C>spidder dev counter.py</C> and <C>spidder build counter.py</C> work on a single file with no
                   project at all.
+                </P>
+                <H3 id="ai">With an AI tool</H3>
+                <P>
+                  Most AI coding tools have seen little spidder. So a new project has a guide for them,{" "}
+                  <C>AGENTS.md</C>. It says what is different in spidder, sends the tool to{" "}
+                  <A href="/docs/cli#docs">spidder docs</A> for the rest, and asks it to run <C>spidder check</C>,{" "}
+                  <C>spidder test</C> and <C>spidder build</C> before it says the app is done. New in 0.24.0.
+                </P>
+                <P>For a project you already have, run this in its folder:</P>
+                <CodeBlock lang="bash" title="Terminal" code={`spidder agents`} />
+                <P>
+                  It writes <C>AGENTS.md</C> and <C>CLAUDE.md</C>, or adds to the ones you have. What you wrote stays:
+                  spidder&apos;s part of <C>AGENTS.md</C> is between two comments, and only that part is ever replaced.
+                  Run it again after you upgrade spidder, to bring the guide up to date.
                 </P>
                 <H3>Settings in pyproject.toml</H3>
                 <CodeBlock
@@ -6199,6 +6215,8 @@ spidder explain [app.py] [--json]                      # show what each value up
 spidder check [FILE.py ...] [--json]                   # every error and warning, without building
 spidder api <openapi.json | module:app> [--out FILE] [--check]
                                                        # types and addresses from a FastAPI backend
+spidder docs [NAME ...]                                # the docs of this version, offline
+spidder agents                                         # write or update AGENTS.md, for AI tools
 spidder lsp                                            # errors as you type, for any editor
 spidder test [PATH ...] [-k EXPRESSION] [--open | --json] [--browser NAME]
                                                        # run the tests in a browser
@@ -6345,6 +6363,25 @@ spidder --version`}
                   and a function for the address of each route. It reads a saved <C>openapi.json</C>, or{" "}
                   <C>module:app</C>, which runs the backend&apos;s code. <C>--check</C> writes nothing and exits with 1 if the
                   file isn&apos;t what the description gives. See <A href="/docs/fastapi">A FastAPI backend</A>. From 0.23.9.
+                </P>
+                <H3 id="docs">spidder docs</H3>
+                <P>
+                  Prints the docs of the version you have, with no network. Alone, it lists every page and component by
+                  name. From 0.24.0.
+                </P>
+                <CodeBlock
+                  lang="bash"
+                  title="Terminal"
+                  code={`spidder docs forms       # a page
+spidder docs Select      # a component's parameters
+spidder docs upload      # any other word: the pages that mention it`}
+                />
+                <H3 id="agents">spidder agents</H3>
+                <P>
+                  Writes <C>AGENTS.md</C>, a short guide to spidder for an AI tool, and <C>CLAUDE.md</C>, which reads it
+                  in for Claude Code. In a project that has them it updates spidder&apos;s part and leaves yours alone.{" "}
+                  <C>spidder new</C> writes both. See{" "}
+                  <A href="/docs/projects#ai">With an AI tool</A>. From 0.24.0.
                 </P>
                 <H3>spidder check</H3>
                 <P>
