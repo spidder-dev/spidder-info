@@ -1574,6 +1574,14 @@ export const componentsToc = [
   },
 ] as const;
 
+/** The intro pages' lines in search results, link previews and /llms.txt; each component's comes from its summary. */
+export const introDescriptions: Record<string, string> = {
+  usage:
+    "Import components from spidder.ui and call them like any other component: props, callbacks that take a setter, and how their styles work.",
+  customise:
+    "Make the component library yours with no stylesheet: one accent colour for every component, and className on any single call.",
+};
+
 /** Where a page of the components section is: the overview is /components, the rest /components/<id>. */
 export function componentsHref(id: string): string {
   return id === "overview" ? "/components" : `/components/${id}`;
