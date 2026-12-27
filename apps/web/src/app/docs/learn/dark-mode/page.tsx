@@ -191,8 +191,9 @@ def test_starts_dark():
           </li>
           <li>
             <Strong>Reading <C>theme()</C> at the top of a file.</Strong> <C>DARK = theme() == &quot;dark&quot;</C>{" "}
-            outside a component reads it once, when the app starts, and never again. It compiles, so watch for it.
-            Read <C>theme()</C> in a component.
+            outside a component would be worked out once, as the page loads, and never follow the theme again, so
+            it is an error when you build. Read <C>theme()</C> in a component: <C>dark = theme() == &quot;dark&quot;</C>{" "}
+            in its body updates.
           </li>
         </List>
       </Part>
