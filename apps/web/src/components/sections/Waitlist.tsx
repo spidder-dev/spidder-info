@@ -1,4 +1,4 @@
-import { SpiderMark } from "@/components/brand/SpiderMark";
+import { SpiderLogo } from "@/components/brand/SpiderLogo";
 import { Reveal } from "@/components/site/Reveal";
 import { WaitlistForm } from "./WaitlistForm";
 
@@ -13,7 +13,7 @@ export function Waitlist() {
             className="absolute bottom-[-40%] left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-venom/25 blur-[120px]"
           />
           <div className="relative mx-auto max-w-xl">
-            <SpiderMark className="mx-auto h-20 w-auto drop-shadow-[0_0_28px_rgba(228,12,28,0.55)]" />
+            <SpiderLogo className="text-silk mx-auto h-20 w-auto drop-shadow-[0_0_28px_rgba(228,12,28,0.55)]" />
             <h2 className="mt-8 text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance">
               Hear when the next strand lands.
             </h2>
