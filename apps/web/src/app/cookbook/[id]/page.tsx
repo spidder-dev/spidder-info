@@ -27,7 +27,7 @@ function find(id: string): ReadyRecipe | undefined {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const recipe = find((await params).id);
-  if (!recipe) return {};
+  if (!recipe) notFound();
   return pageMetadata({
     title: `${recipe.title} · Cookbook`,
     description: shorten(plainText(`${recipe.summary} ${recipe.ready.intro}`)),

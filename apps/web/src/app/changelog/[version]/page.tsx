@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { version } = await params;
   const release = (await readChangelog()).releases.find((r) => r.id === version);
-  if (!release) return {};
+  if (!release) notFound();
   const first = release.summary.find((b) => b.kind === "p");
   const description = first ? shorten(plainText(first.text)) : `What changed in spidder ${release.version}.`;
   return pageMetadata({ title: `${release.version} · Changelog`, description, path: releaseHref(release) });
