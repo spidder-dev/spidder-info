@@ -57,6 +57,11 @@ export const docsToc = [
         description: "The folder spidder new makes, what each file is for, and what spidder dev and spidder build do with it.",
       },
       {
+        id: "inspect",
+        label: "From the page to your Python",
+        description: "Press Alt+X on the page spidder dev serves and click any part of it: a box shows the line of Python that makes it, what changes it, and opens the line in your editor.",
+      },
+      {
         id: "styling",
         label: "Styling with Tailwind",
         description: "spidder needs no CSS of its own: className takes any class names, and spidder dev and spidder build set Tailwind up for you.",
