@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { SocialIcon } from "@/components/brand/SocialIcon";
+import { WatchVideoButton } from "@/components/site/VideoPopup";
 import { site, socials } from "@/lib/site";
 
 const columns = [
@@ -74,6 +75,13 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              {col.title === "Product" && (
+                <li>
+                  <WatchVideoButton className="cursor-pointer text-[14px] text-silk-2 transition-colors hover:text-silk">
+                    Watch the video
+                  </WatchVideoButton>
+                </li>
+              )}
             </ul>
           </div>
         ))}
