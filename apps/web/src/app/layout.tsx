@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Nav } from "@/components/site/Nav";
 import { SkipLink } from "@/components/site/SkipLink";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { VideoPopup } from "@/components/site/VideoPopup";
 import { THEME_KEY } from "@/lib/theme";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <Nav />
         {children}
+        <VideoPopup />
       </body>
     </html>
   );
