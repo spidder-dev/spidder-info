@@ -186,6 +186,12 @@ const milestones: { phase: string; title: string; body: string; status: Status }
     status: "done",
   },
   {
+    phase: "0.24",
+    title: "From the page to your Python",
+    body: "On the page spidder dev serves, press Alt+X and click any part of the app: a box names the line of Python that makes it, says what changes it, and opens the line in your editor. spidder docs prints the docs of the version you have, offline, and spidder agents writes AGENTS.md, a short guide for the AI tool that helps you.",
+    status: "done",
+  },
+  {
     phase: "Later",
     title: "A WebAssembly backend",
     body: "WASM changes only the final compile stage. It ships when real apps need faster computation between updates.",
