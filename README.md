@@ -9,7 +9,7 @@
 
 <p align="center">
   The landing page, the docs, the Learn tutorial, the components and the examples of
-  <a href="https://pypi.org/project/spidder/">spidder</a>, the framework that compiles Python into web UIs.
+  <a href="https://pypi.org/project/spidder/">spidder</a>, the Python frontend framework that compiles Python into web UIs.
   Every demo on it is real Python, compiled by the real compiler.
 </p>
 

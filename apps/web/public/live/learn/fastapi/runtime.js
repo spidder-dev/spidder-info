@@ -1374,13 +1374,21 @@ function pageOwnTitle() {
  * `theme` setting. Made the first time it is read.
  */
 let THEME = null;
+/** What the visitor chose, for `theme_choice()`: `<html data-theme-choice>`, beside it. */
+let THEME_CHOICE = null;
+/** On a page without the head script, the last `set_theme()`, or `render(theme=)`'s. */
+let CHOSEN = null;
 
 function themeSignal() {
   if (!THEME) {
     THEME = new Signal(shownTheme());
+    THEME_CHOICE = new Signal(chosenTheme());
     // The head script says when it shows the other one: the device changed
     // under "auto", or the app in another tab chose.
-    addEventListener("spidder-theme", () => THEME.set(shownTheme()));
+    addEventListener("spidder-theme", () => {
+      THEME.set(shownTheme());
+      THEME_CHOICE.set(chosenTheme());
+    });
   }
   return THEME;
 }
@@ -1389,9 +1397,24 @@ function shownTheme() {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
+/** "light", "dark" or "auto": the visitor's choice, else the `theme` setting. */
+function chosenTheme() {
+  const choice = document.documentElement.dataset.themeChoice;
+  return ["light", "dark", "auto"].includes(choice) ? choice : (CHOSEN ?? shownTheme());
+}
+
 /** `theme()`: "light" or "dark", whichever the page shows. What reads it follows it. */
 export function theme() {
   return themeSignal().get();
+}
+
+/**
+ * `theme_choice()`: "light", "dark" or "auto", what `set_theme()` last kept
+ * for this app, else the `theme` setting. What reads it follows it.
+ */
+export function themeChoice() {
+  themeSignal();
+  return THEME_CHOICE.get();
 }
 
 /**
@@ -1409,8 +1432,10 @@ export function setTheme(choice) {
     // A page without the head script: shown, not kept.
     const dark = choice === "dark" || (choice === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
     showTheme(dark ? "dark" : "light");
+    CHOSEN = choice;
   }
   themeSignal().set(shownTheme());
+  THEME_CHOICE.set(chosenTheme());
   return null;
 }
 
@@ -1419,7 +1444,10 @@ export function showTheme(shown) {
   const root = document.documentElement;
   root.dataset.theme = shown;
   root.style.colorScheme = shown;
+  delete root.dataset.themeChoice;
+  CHOSEN = shown;
   if (THEME) THEME.set(shown);
+  if (THEME_CHOICE) THEME_CHOICE.set(shown);
 }
 
 /**
@@ -8335,6 +8363,20 @@ export function pyCatches(error, names) {
 /** `except ValueError as e`: `e` is the message, what Python's `str(e)` gives. */
 export function pyMessage(error) {
   return error instanceof Error ? error.message : String(error);
+}
+
+/**
+ * `repr(e)` in `except KeyError as e`, `e` being `value`: the error's class
+ * and its message, `KeyError('price')`, as Python writes it. A KeyError's
+ * message is its key's `repr()` already. `repr()` of `value` alone if `e`
+ * was set to something else since.
+ */
+export function pyErrorRepr(value, error) {
+  if (!(error instanceof Error) || value !== error.message) return repr(value);
+  let key = false;
+  for (let name = error.name; name; name = PARENT_ERRORS[name]) key ||= name === "KeyError";
+  const shown = error.message === "" ? "" : key ? error.message : repr(error.message);
+  return `${error.name}(${shown})`;
 }
 
 function sequence(value, what) {

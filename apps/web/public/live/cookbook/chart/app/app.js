@@ -2519,7 +2519,7 @@ function describe(data){
 let moved,way;
 moved=change(__rt.pyKey(data,"current"),__rt.pyKey(data,"previous"));
 way=((moved>=0)?"up":"down");
-return("Revenue, "+__rt.str(__rt.pyKey(data,"dates"))+": "+__rt.str(money(__rt.pySum(__rt.pyKey(data,"current"))))+", "+__rt.str(way)+" "+__rt.floatStr(__rt.pyAbs(moved))+"% on "+__rt.str(__rt.pyKey(data,"before"))+". "+"Highest "+__rt.str(when(data,peak(__rt.pyKey(data,"current"))))+", "+__rt.str(money(__rt.pyMax(__rt.pyKey(data,"current"))))+".");
+return("Revenue, "+__rt.str(__rt.pyKey(data,"dates"))+": "+__rt.str(money(__rt.pySum(__rt.pyKey(data,"current"))))+", "+__rt.str(way)+" "+__rt.floatStr(__rt.pyAbs(moved))+"% on "+__rt.str(__rt.pyKey(data,"before"))+". Highest "+__rt.str(when(data,peak(__rt.pyKey(data,"current"))))+", "+__rt.str(money(__rt.pyMax(__rt.pyKey(data,"current"))))+".");
 }
 function Revenue(){
 const picked=__rt.signal("30 days");

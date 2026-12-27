@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   // Makes the preview image and other links in <head> absolute, as link previews need.
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.tagline}`,
+    default: `${site.name} — ${site.category}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,

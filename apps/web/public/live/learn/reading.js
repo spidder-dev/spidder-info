@@ -28,7 +28,7 @@ export function nice_top(value) {
 export function bar_path(x, y_top, y_base) {
   let r;
   r = __rt.pyMin(RADIUS, __rt.pyDiv(__rt.pySub(y_base, y_top), 2));
-  return ("M" + __rt.pyFormat(x, ".1f", false) + "," + __rt.pyFormat(y_base, ".1f", false) + " V" + __rt.pyFormat(__rt.pyAdd(y_top, r), ".1f", false) + " Q" + __rt.pyFormat(x, ".1f", false) + "," + __rt.pyFormat(y_top, ".1f", false) + " " + __rt.pyFormat(__rt.pyAdd(x, r), ".1f", false) + "," + __rt.pyFormat(y_top, ".1f", false) + " " + "H" + __rt.pyFormat(__rt.pySub(__rt.pyAdd(x, BAR), r), ".1f", false) + " Q" + __rt.pyFormat(__rt.pyAdd(x, BAR), ".1f", false) + "," + __rt.pyFormat(y_top, ".1f", false) + " " + __rt.pyFormat(__rt.pyAdd(x, BAR), ".1f", false) + "," + __rt.pyFormat(__rt.pyAdd(y_top, r), ".1f", false) + " V" + __rt.pyFormat(y_base, ".1f", false) + " Z");
+  return ("M" + __rt.pyFormat(x, ".1f", false) + "," + __rt.pyFormat(y_base, ".1f", false) + " V" + __rt.pyFormat(__rt.pyAdd(y_top, r), ".1f", false) + " Q" + __rt.pyFormat(x, ".1f", false) + "," + __rt.pyFormat(y_top, ".1f", false) + " " + __rt.pyFormat(__rt.pyAdd(x, r), ".1f", false) + "," + __rt.pyFormat(y_top, ".1f", false) + " H" + __rt.pyFormat(__rt.pySub(__rt.pyAdd(x, BAR), r), ".1f", false) + " Q" + __rt.pyFormat(__rt.pyAdd(x, BAR), ".1f", false) + "," + __rt.pyFormat(y_top, ".1f", false) + " " + __rt.pyFormat(__rt.pyAdd(x, BAR), ".1f", false) + "," + __rt.pyFormat(__rt.pyAdd(y_top, r), ".1f", false) + " V" + __rt.pyFormat(y_base, ".1f", false) + " Z");
 }
 
 export function ReadingChart() {
