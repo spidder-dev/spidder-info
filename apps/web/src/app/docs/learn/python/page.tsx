@@ -332,7 +332,7 @@ def tally(words):
         <Recap
           points={[
             <>Arithmetic, common builtins, string and dict methods, slices, unpacking and format specs all compile.</>,
-            <>Every answer matches CPython: 874 of 874 in the oracle, and 335 helper calls, errors included.</>,
+            <>Every answer matches CPython: 437 of 437 in the oracle, and 350 helper calls, errors included.</>,
             <>Constants and helpers live at the top of a file, and import from other files. A helper is plain Python. Calls to them are checked.</>,
             <>Tuples, sets, <C>@dataclass</C> records and classes work as Python&apos;s do.</>,
             <>A missing key or position raises, as in Python: use <C>.get()</C> when it may not be there.</>,
