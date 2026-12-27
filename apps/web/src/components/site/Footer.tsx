@@ -10,7 +10,6 @@ const columns = [
     links: [
       { href: "/docs/how-it-works", label: "How it works" },
       { href: "/#python", label: "Python" },
-      { href: "/#lists", label: "Performance" },
     ],
   },
   {
