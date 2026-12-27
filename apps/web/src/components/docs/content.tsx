@@ -1,6 +1,7 @@
 // The docs' sections, one per page. Split out of the old single docs page; the bodies are as they were.
 import type { ReactNode } from "react";
 import type { DocsContentId } from "@/lib/docs";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CodeBlock } from "@/components/docs/CodeBlock";
@@ -72,11 +73,13 @@ function Inline({ text }: { text: string }) {
 /** What the sections show that is read from files: the demos, their sizes, the captured errors. */
 export async function loadDocsData() {
   // The tutorial shows the exact files its live example runs.
-  const [tutorialPy, tutorialJs, tasksPy, tasksJs] = await Promise.all([
+  const [tutorialPy, tutorialJs, tasksPy, tasksJs, inspectPy] = await Promise.all([
     readDemo("spidder/docs_counter.py"),
     readDemo("public/live/docs_counter.js"),
     readDemo("spidder/docs_tasks.py"),
     readDemo("public/live/docs_tasks.js"),
+    // The app in public/media/inspect.webp, whose box names its lines.
+    readDemo("spidder/docs_inspect.py"),
   ]);
   const badgeJs = exportedFunction(tasksJs, "Badge");
   const sizes = JSON.parse(await readDemo("public/live/learn/release/sizes.json")) as Record<
@@ -88,7 +91,7 @@ export async function loadDocsData() {
     errorCases.map(async (c) => ({ ...c, output: (await readDemo(`public/live/errors/${c.id}.txt`)).trimEnd() })),
   );
 
-  return { tutorialPy, tutorialJs, tasksPy, tasksJs, badgeJs, sizes, kb, errors };
+  return { tutorialPy, tutorialJs, tasksPy, tasksJs, inspectPy, badgeJs, sizes, kb, errors };
 }
 
 export type DocsData = Awaited<ReturnType<typeof loadDocsData>>;
@@ -102,6 +105,7 @@ export const docsAnchors: Record<string, string> = {
   "status": "/docs/status",
   "quick-start": "/docs/quick-start",
   "projects": "/docs/projects",
+  "inspect": "/docs/inspect",
   "styling": "/docs/styling",
   "tutorials": "/docs/tutorials",
   "components": "/docs/components",
@@ -330,7 +334,9 @@ spidder dev                    # http://127.0.0.1:8000/, reloads on save`}
                 </P>
                 <P>
                   Open <C>app.py</C>, change some text, save, and the browser reloads with it. A compile error replaces
-                  the page with the compiler&apos;s report, pointing at your Python line, until you fix it.
+                  the page with the compiler&apos;s report, pointing at your Python line, until you fix it. To find the
+                  line that makes a part of the page, press <C>Alt+X</C> and click it: see{" "}
+                  <A href="/docs/inspect">From the page to your Python</A>.
                 </P>
                 <P>When it&apos;s ready to ship:</P>
                 <CodeBlock
@@ -735,7 +741,9 @@ entry = "app.py"                  # the file spidder dev and spidder build start
 # base = "/myapp/"                # the folder the site is served from
 # host = "netlify"                # where spidder deploy puts the app
 # project = "notes"               # the Cloudflare Pages project
-# domain = "notes.surge.sh"       # the Surge domain`}
+# domain = "notes.surge.sh"       # the Surge domain
+# inspect = "alt+i"               # the shortcut that shows the Python of a part of the page
+# editor = "cursor"               # the editor its links open`}
                 />
                 <Table
                   head={["Setting", "Default", "What it does"]}
@@ -750,6 +758,8 @@ entry = "app.py"                  # the file spidder dev and spidder build start
                     [<C key="a">host</C>, <C key="b">&quot;github&quot;</C>, <>Where the app goes online: <C key="c">github</C>, <C key="e">netlify</C>, <C key="f">vercel</C>, <C key="g">cloudflare</C> or <C key="h">surge</C>. <C key="i">spidder build</C> writes what that host needs for an app with pages, and <C key="j">spidder deploy</C> puts the app there. New in 0.6.0.</>],
                     [<C key="a">project</C>, "the folder's name", <>The Cloudflare Pages project <C key="b">spidder deploy</C> uploads to. From 0.19.0.</>],
                     [<C key="a">domain</C>, "Surge picks one", <>The Surge domain <C key="b">spidder deploy</C> uploads to, such as <C key="c">&quot;notes.surge.sh&quot;</C>. From 0.19.0.</>],
+                    [<C key="a">inspect</C>, <C key="b">&quot;alt+x&quot;</C>, <>The shortcut that shows which Python makes a part of the page, or <C key="c">false</C> for none. New in 0.24.0. See <A key="d" href="/docs/inspect">From the page to your Python</A>.</>],
+                    [<C key="a">editor</C>, <C key="b">&quot;vscode&quot;</C>, <>The editor its links open. New in 0.24.0. See <A key="c" href="/docs/inspect#settings">the names it takes</A>.</>],
                   ]}
                 />
                 <H3>What spidder build writes</H3>
@@ -779,6 +789,103 @@ entry = "app.py"                  # the file spidder dev and spidder build start
                   <C>public/</C> is still in <C>dist/</C>. Delete <C>dist/</C> before a build you&apos;re going to
                   ship.
                 </Callout>
+      </>
+    ),
+  },
+  inspect: {
+    title: "From the page to your Python",
+    body: ({ inspectPy }) => (
+      <>
+                <P>
+                  Something on the page looks wrong. Which line makes it, and what changed it? On the page{" "}
+                  <C>spidder dev</C> serves, press <C>Alt+X</C> (<C>Option+X</C> on a Mac) and click it. A box answers
+                  both. New in 0.24.0.
+                </P>
+                <P>Here is a small cart, in <C>app.py</C>:</P>
+                <CodeBlock lang="python" title="app.py" code={inspectPy} mark={[17]} />
+                <P>
+                  Its Clear button is greyed out. Press <C>Alt+X</C>, click the button, then <Strong>More</Strong>:
+                </P>
+                <figure className="my-6 overflow-hidden rounded-xl border border-white/10 bg-[#fff]">
+                  <Image
+                    src="/media/inspect.webp"
+                    width={1280}
+                    height={1000}
+                    alt="The cart in the browser with its Clear button outlined, and a box beside it: Button from app.py line 17. Greyed out because count is 0. Clicking it sets count. Changes when count changes."
+                    className="mx-auto h-auto w-full max-w-[640px]"
+                  />
+                </figure>
+                <P>
+                  The button is greyed out because <C>count</C> is <C>0</C>, as line 9 starts it. Add a lamp, on line
+                  16, changes that.
+                </P>
+                <H3 id="box">What the box shows</H3>
+                <List>
+                  <li>
+                    <Strong>The line</Strong> that makes the part, in your own code. A <C>Button</C> from{" "}
+                    <C>spidder.ui</C> leads to the line where you call it, not into the library.
+                  </li>
+                  <li>
+                    <Strong>In a sentence</Strong>, what changes the part, and what a click on it does. A greyed-out
+                    button says why.
+                  </li>
+                  <li>
+                    <Strong>Open in editor</Strong> opens the line in VS Code, as does each line number in the box.
+                  </li>
+                  <li>
+                    <Strong>More</Strong> shows each value the part uses: what it is now, what it is worked out from, and
+                    what on the page changes it. For a button, it shows what a click updates.
+                  </li>
+                  <li>
+                    <Strong>Parent</Strong> goes to the element the part is in.
+                  </li>
+                </List>
+                <P>
+                  Esc, or the cross, closes it. The app works as usual beside the box, and the values in it follow the
+                  app: add a lamp, and <C>count is 0</C> becomes <C>count is 1</C>.
+                </P>
+                <H3 id="settings">Another shortcut, another editor</H3>
+                <P>
+                  Both are settings in <C>pyproject.toml</C>. Start <C>spidder dev</C> again after you change them.
+                </P>
+                <CodeBlock
+                  lang="bash"
+                  title="pyproject.toml"
+                  code={`[tool.spidder]
+inspect = "alt+i"     # another shortcut, or false to turn it off
+editor = "cursor"     # which editor the links open`}
+                />
+                <List>
+                  <li>
+                    <C>inspect</C> is one letter or digit with <C>ctrl</C>, <C>alt</C> (Option) or <C>cmd</C>, and{" "}
+                    <C>shift</C> if you like. A browser keeps some shortcuts for itself, such as <C>Ctrl+T</C>, and a page
+                    never gets those.
+                  </li>
+                  <li>
+                    <C>editor</C> is <C>vscode</C>, <C>vscode-insiders</C>, <C>vscodium</C>, <C>cursor</C>,{" "}
+                    <C>windsurf</C>, <C>antigravity</C>, <C>kiro</C>, <C>trae</C>, <C>zed</C>, <C>pycharm</C> or{" "}
+                    <C>idea</C>.
+                  </li>
+                  <li>
+                    For another editor, write the link it opens files with, and say where the file and the line go:{" "}
+                    <C>{"emacs://open?url=file://{file}&line={line}"}</C>.
+                  </li>
+                </List>
+                <Callout kind="tip" title="Each with their own editor">
+                  The project&apos;s file is shared by your team. For your own editor, set <C>SPIDDER_EDITOR</C> in your
+                  environment, such as <C>SPIDDER_EDITOR=zed</C>. It comes before the project&apos;s setting.
+                </Callout>
+                <H3 id="safe">Only for you</H3>
+                <P>
+                  All of this is only in <C>spidder dev</C>, and the page looks as usual until you press the shortcut. What{" "}
+                  <C>spidder build</C> writes holds none of it. &quot;Open in editor&quot; is a link that your browser hands
+                  to the editor. The server opens nothing, so no other website can make it open a file.
+                </P>
+                <P>
+                  To stop the app on a line and look around, use a breakpoint: see{" "}
+                  <A href="/docs/vscode#debugging">Debugging</A>. To see what each value updates without running the app,
+                  use <C>spidder explain</C>: see <A href="/docs/cli">the CLI</A>.
+                </P>
       </>
     ),
   },
