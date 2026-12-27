@@ -21,7 +21,7 @@ function find(id: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = find((await params).id);
-  if (!found) return {};
+  if (!found) notFound();
   const { id, title, summary } = found.example;
   return pageMetadata({ title: `${title} · Practice`, description: shorten(plainText(summary)), path: practiceHref(id) });
 }
