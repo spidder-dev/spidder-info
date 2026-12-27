@@ -975,7 +975,9 @@ button(
       },
       {
         title: "Reading theme() outside a component",
-        text: "`DARK = theme() == \"dark\"` at the top of the file reads it once, when the app starts, and never again: it compiles, so watch for it. Read `theme()` in the component, where it updates.",
+        text: "`DARK = theme() == \"dark\"` at the top of the file would be worked out once, as the page loads, and never follow the theme again, so it is an error when you build. Read `theme()` in the component, where it updates.",
+        mistake: "theme_at_top",
+        fix: `dark = theme() == "dark"`,
       },
       {
         title: "dark: on a picture of a theme",
