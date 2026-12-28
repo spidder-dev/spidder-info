@@ -5,7 +5,7 @@ export const browser: Record<string, RecipeReady> = {
   "remember-settings": {
     exportName: "Preferences",
     intro:
-      "Preferences for a mail and calendar app that are still there when you come back. Every change is kept in the browser at once by `saved_state()`, so there is no Save button: the line under the title says what was saved, such as \"Theme saved: Dark.\", and the section you changed says **Saved**. Change something, reload the page, and it stays; open the page in a second tab, and it follows. A panel shows exactly what is kept. What comes back is checked before it is used, since it may be from an older version of the app or not there at all, and **Reset to defaults** forgets it. `saved_state()` needs spidder 0.24.6 or later.",
+      "Preferences for a mail and calendar app that are still there when you come back. Every change is kept in the browser at once by `saved_state()`, so there is no Save button: the line under the title says what was saved, such as \"Theme saved: Dark.\", and the section you changed says **Saved**. Change something, reload the page, and it stays; open the page in a second tab, and it follows. A panel shows exactly what is kept. What comes back is checked before it is used, since it may be from an older version of the app or not there at all, and **Reset to defaults** forgets it. `saved_state()` needs spidder 0.24.7 or later.",
     uses: [
       { label: "saved_state", href: "/docs/saved-state" },
       { label: "state", href: "/docs/state" },

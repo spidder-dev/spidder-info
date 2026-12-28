@@ -4111,7 +4111,7 @@ def AddButton(item: str):                    # on a product page
                 <P>
                   <C>state()</C> starts again each time the page is opened. <C>saved_state()</C> works the same way, and
                   the browser keeps its value: it is still there after a reload, or next week. Use it for a name typed
-                  once, a chosen view, a half-written message or a cart. From 0.24.6.
+                  once, a chosen view, a half-written message or a cart. From 0.24.7.
                 </P>
                 <CodeBlock
                   lang="python"
