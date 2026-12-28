@@ -161,7 +161,7 @@ Without `SPIDDER_REPO`, `pnpm demos` looks for the compiler in a folder named `s
 
 The test counts in the docs ("Status and requirements", "Helpers" and the course's Python chapter) are from the compiler's `check` run for 0.24.3. The browser total counts both builds; answers, helper calls and standard-library calls each count once, though the run checks them in two runtimes and prints some totals doubled.
 
-The 218 apps and 126,193 class names in "Styling with Tailwind" are from the compiler's `tailwind` run for 0.24.4 (`tests/tailwind.mjs`), and so are the times for a very large app.
+The 218 apps and 126,193 class names in "Styling with Tailwind" are from the compiler's `tailwind` run for 0.24.4 (`tests/tailwind.mjs`), and so are the times for a very large app. The 5 to 6 MB of a wheel, in "Status and requirements", are from the same run for 0.24.5.
 
 The docs' 5,200 random list operations come from the compiler's own stress test (`docs/PHASE-1.md` at its `v0.6.0` tag).
 
