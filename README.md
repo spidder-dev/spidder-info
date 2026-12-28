@@ -128,7 +128,7 @@ SPIDDER_REPO=/path/to/spidder pnpm demos
 
 Without `SPIDDER_REPO`, `pnpm demos` looks for the compiler in a folder named `spidder` beside this one, where `git clone` puts it. Build the demos with a committed compiler: point `SPIDDER_REPO` at a clean checkout if the compiler has work in progress.
 
-`pnpm demos` also captures what `spidder build` prints (`public/live/learn/build/`). Its first run downloads Tailwind once, about 100 MB, into `~/.cache/spidder`.
+`pnpm demos` also captures what `spidder build` prints (`public/live/learn/build/`).
 
 <details>
 <summary><b>Where each page's content comes from</b></summary>
@@ -160,6 +160,8 @@ Without `SPIDDER_REPO`, `pnpm demos` looks for the compiler in a folder named `s
 <br>
 
 The test counts in the docs ("Status and requirements", "Helpers" and the course's Python chapter) are from the compiler's `check` run for 0.24.3. The browser total counts both builds; answers, helper calls and standard-library calls each count once, though the run checks them in two runtimes and prints some totals doubled.
+
+The 218 apps and 126,193 class names in "Styling with Tailwind" are from the compiler's `tailwind` run for 0.24.4 (`tests/tailwind.mjs`), and so are the times for a very large app.
 
 The docs' 5,200 random list operations come from the compiler's own stress test (`docs/PHASE-1.md` at its `v0.6.0` tag).
 
