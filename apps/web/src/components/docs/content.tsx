@@ -1337,7 +1337,8 @@ set_todos(list(reversed(todos)))                                      # reorder`
                   <li>A save that doesn&apos;t compile keeps them until the save that fixes it.</li>
                   <li>
                     Reloading the page yourself starts afresh, as does <C>spidder build</C>: none of this is in a release
-                    bundle.
+                    bundle. For a value your visitors find again, use{" "}
+                    <A href="/docs/saved-state">saved_state()</A>.
                   </li>
                 </List>
       </>
@@ -4094,11 +4095,130 @@ def AddButton(item: str):                    # on a product page
                   rows={[
                     ["One value for the app", "It is made once, when the app starts, and every component that imports it sees the same value, in any file and on any page."],
                     ["Only what shows it is written", "Setting it updates the places that show it, and nothing else, as a component's own state does."],
-                    ["It outlives pages", <>It keeps its value while a <A key="a" href="/docs/pages">Router</A> changes page and components come and go. A reload starts it again.</>],
+                    ["It outlives pages", <>It keeps its value while a <A key="a" href="/docs/pages">Router</A> changes page and components come and go. A reload starts it again, unless it is a <A key="b" href="/docs/saved-state">saved_state()</A>.</>],
                     ["A local name hides it", <>A component&apos;s own <C key="a">state()</C> or prop with the same name is its own, as a local name is in Python.</>],
                     ["Only components read or set it", <>A helper can&apos;t, since a helper call has no wires of its own: pass the value in, <C key="a">total(cart)</C>, and set it in the component&apos;s handler. It is a compile error that says so.</>],
                     [<C key="x">spidder explain</C>, <>Lists it as <C key="a">cart  shared state</C> under each component that reads it, with what it writes.</>],
                   ]}
+                />
+      </>
+    ),
+  },
+  "saved-state": {
+    title: "Saved state",
+    body: () => (
+      <>
+                <P>
+                  <C>state()</C> starts again each time the page is opened. <C>saved_state()</C> works the same way, and
+                  the browser keeps its value: it is still there after a reload, or next week. Use it for a name typed
+                  once, a chosen view, a half-written message or a cart. From 0.24.6.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`from spidder import component, div, input, p, saved_state
+
+
+@component
+def Greeting():
+    name, set_name = saved_state("name", "")
+    return div(
+        input(value=name, on_input=set_name, aria_label="Your name"),
+        p(f"Welcome back, {name}") if name else p("What is your name?"),
+    )`}
+                />
+                <P>
+                  <C>&quot;name&quot;</C> is what the browser keeps it under, and <C>&quot;&quot;</C> is the value on a
+                  first visit. The setter shows the new value and keeps it, in one step. At the top of a file it is{" "}
+                  <A href="/docs/shared-state">shared state</A> that is kept:{" "}
+                  <C>cart, set_cart = saved_state(&quot;cart&quot;, [])</C>.
+                </P>
+                <Table
+                  head={["Rule", "Detail"]}
+                  rows={[
+                    ["One name is one value", "Every component that asks for a name shares its value, and the app's other open tabs follow a change at once."],
+                    ["The name is written out", <>In quotes, not made from data: <C key="a">{'saved_state(f"note-{id}", "")'}</C> is a compile error. For a value per item, keep one dict (below).</>],
+                    ["It keeps plain data", <>Text, numbers, booleans, <C key="a">None</C>, and lists and dicts of them, with text as the dicts&apos; keys. A set, a tuple, a date or a record is an error that says so.</>],
+                    ["It belongs to the app", <>Values are kept under the <C key="a">name</C> in <C key="b">[project]</C> in pyproject.toml, or the page&apos;s title without one, so two apps on <C key="c">localhost:8000</C> don&apos;t mix. Change that name and visitors start afresh.</>],
+                    ["The app works without it", "Where the browser keeps nothing, or has no room, the value lasts until the page closes, and the console says so once."],
+                  ]}
+                />
+                <H3 id="saved-items">A value for each item</H3>
+                <P>
+                  Rows that each asked for <C>&quot;done&quot;</C> would share one value. Keep one dict for all of them,
+                  with each item&apos;s id, as text, for its key:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`TASKS = [{"id": "milk", "text": "Buy milk"}, {"id": "bins", "text": "Put the bins out"}]
+
+
+@component
+def Tasks():
+    done, set_done = saved_state("done", {})
+    return ul([
+        li(
+            label(
+                input(
+                    type="checkbox",
+                    checked=done.get(task["id"], False),
+                    on_change=lambda on: set_done({**done, task["id"]: on}),
+                ),
+                task["text"],
+            ),
+            key=task["id"],
+        )
+        for task in TASKS
+    ])`}
+                />
+                <H3 id="saved-changes">When your app changes</H3>
+                <P>
+                  Visitors come back with what an older version kept, so what was kept wins over the starting value, even
+                  after you edit the starting value in your code.
+                </P>
+                <List>
+                  <li>
+                    A kept value of <Strong>another kind</Strong>, such as text where the app now starts with a list, is
+                    ignored, and the app starts with its own.
+                  </li>
+                  <li>
+                    What is <Strong>inside</Strong> a list or dict is not checked. When you change its shape, change the
+                    name too, to <C>&quot;cart-2&quot;</C>, or check what comes back, as{" "}
+                    <A href="/cookbook/remember-settings">Remember settings across visits</A> does.
+                  </li>
+                </List>
+                <H3 id="saved-limits">What it is not for</H3>
+                <List>
+                  <li>
+                    <Strong>Secrets.</Strong> Anyone who uses the browser can read it, and so can every script on the page.
+                    Don&apos;t keep a password or a sign-in token in it.
+                  </li>
+                  <li>
+                    <Strong>The only copy of anything.</Strong> It is one browser on one device. The visitor can clear it,
+                    and a private window forgets it when it closes. What must last belongs on a server:{" "}
+                    <A href="/docs/sending">Sending data</A>.
+                  </li>
+                  <li>
+                    <Strong>The first moment of a page made ahead.</Strong> A page whose HTML <C>spidder build</C> wrote
+                    shows the starting value until the app runs, since the build can&apos;t know the visitor&apos;s.
+                  </li>
+                </List>
+                <H3 id="saved-tests">In tests</H3>
+                <P>
+                  Each test starts with nothing kept. To test that something is remembered, render the component twice in
+                  one test:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="test_app.py"
+                  code={`from spidder.testing import fill, render
+
+from app import Greeting
+
+
+def test_the_name_is_remembered():
+    fill(render(Greeting()).find(label="Your name"), "Ada")
+    assert render(Greeting()).has(text="Welcome back, Ada")`}
                 />
       </>
     ),

@@ -1,33 +1,16 @@
 """Remember settings across visits.
 
 Preferences that are still there when you come back: every change is saved
-in the browser's local storage at once, through a little JavaScript, and
-read back when the page opens. What comes back is checked before it is used,
+in the browser at once, by saved_state(), and is there on the next visit and
+in the app's other open tabs. What comes back is checked before it is used,
 since it may be from an older version of the app, or not there at all.
 """
 
 import json
 from typing import Optional
 
-from spidder import component, js, state, div, h1, h2, li, p, span, ul
+from spidder import component, saved_state, state, div, h1, h2, li, p, span, ul
 from spidder.ui import Button, Icon, RadioGroup, Select, Slider, Switch
-
-# storage.js is the few lines of JavaScript that reach localStorage. In your own app, save it beside
-# app.py and write @js("./storage.js", ...). This recipe loads the same file from the cookbook's repository,
-# so app.py runs on its own.
-
-
-@js("https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@eafa55e54820e2bc18e3065742016f71bdf5a37d/apps/web/spidder/cookbook/remember-settings/storage.js", name="loadJson")
-def load_json(key: str) -> Optional[dict]: ...
-
-
-@js("https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@eafa55e54820e2bc18e3065742016f71bdf5a37d/apps/web/spidder/cookbook/remember-settings/storage.js", name="saveJson")
-def save_json(key: str, value: dict) -> bool: ...
-
-
-@js("https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@eafa55e54820e2bc18e3065742016f71bdf5a37d/apps/web/spidder/cookbook/remember-settings/storage.js", name="forget")
-def forget(key: str): ...
-
 
 DEFAULTS = {
     "theme": "light",
@@ -72,8 +55,8 @@ MESSAGES = [
 def clean(stored: Optional[dict]) -> dict:
     """The settings to use: what was stored, where it is still valid, and the defaults for the rest.
 
-    Storage can hold anything: nothing on a first visit, a setting this version no longer has, a value
-    from an older one, or text another script wrote. Each setting is taken only if it makes sense now.
+    The browser can hold anything: nothing on a first visit, a setting this version no longer has, or a
+    value from an older one. Each setting is taken only if it makes sense now.
     """
     if not isinstance(stored, dict):
         return dict(DEFAULTS)
@@ -158,57 +141,41 @@ def Preview(prefs: dict):
 
 
 @component
-def Preferences(store: str = "orbit.preferences.v1"):
-    # `store` is the name the settings are kept under. The ".v1" lets a later version start afresh rather than
-    # misread old data; tests pass names of their own, so they don't share one.
-    stored = load_json(store)
-    prefs, set_prefs = state(clean(stored))
-    # What is in storage now, to show it, and what the last save did, for the line under the title.
-    kept, set_kept = state(stored if isinstance(stored, dict) else None)
-    status, set_status = state("restored" if isinstance(stored, dict) else "defaults")
-    # The setting changed last, so the page can say which one was saved.
+def Preferences():
+    # What the browser holds under "preferences": None until a setting is changed.
+    kept, set_kept = saved_state("preferences", None)
+    prefs = clean(kept)
+    # The setting changed last on this visit, so the page can say which one was saved.
     last, set_last = state("")
 
     def change(name: str, value):
-        new = {**prefs, name: value}
-        set_prefs(new)
+        set_kept({**prefs, name: value})
         set_last(name)
-        if save_json(store, new):
-            set_kept(new)
-            set_status("saved")
-        else:
-            set_status("failed")
 
     def reset():
-        set_prefs(dict(DEFAULTS))
-        forget(store)
         set_kept(None)
-        set_status("reset")
+        set_last("reset")
 
     changed = len([name for name in DEFAULTS if prefs[name] != DEFAULTS[name]])
     # Says which setting was saved and what to, so the line changes with every save.
-    if status == "saved":
+    if kept is None:
+        note = "Back to the defaults." if last == "reset" else "Using the defaults."
+    elif last in LABELS:
         note = f"{LABELS[last]} saved: {shown(last, prefs[last])}."
-    elif status == "failed":
-        note = "This browser won't let the page save. Your changes last until you leave."
-    elif status == "reset":
-        note = "Back to the defaults."
-    elif status == "restored":
-        note = "Restored from your last visit."
     else:
-        note = "Using the defaults."
-    saved_here = status == "saved" and last in APPEARANCE
+        note = "Using your saved settings."
+    saved = kept is not None and last in LABELS
+    saved_here = saved and last in APPEARANCE
 
     return div(
         div(
             div(
                 h1("Preferences", className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"),
                 p(
-                    Icon("warning" if status == "failed" else "check", size="sm"),
+                    Icon("check", size="sm"),
                     span(note),
                     role="status",
-                    className="mt-1 flex items-center gap-1.5 text-sm "
-                    + ("text-amber-700 dark:text-amber-300" if status == "failed" else "text-zinc-500 dark:text-zinc-400"),
+                    className="mt-1 flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400",
                 ),
                 className="min-w-0 flex-1",
             ),
@@ -243,7 +210,7 @@ def Preferences(store: str = "orbit.preferences.v1"):
                 ),
                 Section(
                     "Calendar and mail",
-                    saved=status == "saved" and not saved_here,
+                    saved=saved and not saved_here,
                     children=[
                         div(
                             Select(prefs["start_page"], START_PAGES,
@@ -264,10 +231,10 @@ def Preferences(store: str = "orbit.preferences.v1"):
                 h2("Preview", className="text-sm font-semibold text-zinc-950 dark:text-zinc-50"),
                 p("How your inbox looks with these settings.", className="mt-1 text-sm text-zinc-500 dark:text-zinc-400"),
                 div(Preview(prefs), className="mt-4"),
-                h2("In local storage", className="mt-6 text-sm font-semibold text-zinc-950 dark:text-zinc-50"),
+                h2("Kept in this browser", className="mt-6 text-sm font-semibold text-zinc-950 dark:text-zinc-50"),
                 p(
                     span("Under "),
-                    span(store, className="font-mono text-[13px] text-zinc-700 dark:text-zinc-300"),
+                    span("preferences", className="font-mono text-[13px] text-zinc-700 dark:text-zinc-300"),
                     className="mt-1 text-sm text-zinc-500 dark:text-zinc-400",
                 ),
                 div(

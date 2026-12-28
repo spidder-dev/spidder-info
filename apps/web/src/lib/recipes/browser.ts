@@ -5,9 +5,9 @@ export const browser: Record<string, RecipeReady> = {
   "remember-settings": {
     exportName: "Preferences",
     intro:
-      "Preferences for a mail and calendar app that are still there when you come back. Every change is saved in the browser's **local storage** at once, so there is no Save button: the line under the title says what was saved, such as \"Theme saved: Dark.\", and the section you changed says **Saved**. Settings are read back when the page opens: change something, reload the page, and it stays. A panel shows exactly what is stored. What comes back is checked before it is used, since it may be from an older version of the app or not there at all, and **Reset to defaults** forgets it. Local storage is a browser feature spidder doesn't wrap, so three small JavaScript functions in `storage.js` reach it through `@js`. This recipe loads that file from the cookbook's repository, so app.py runs on its own; in your own app, save it beside app.py and write `@js(\"./storage.js\", name=\"loadJson\")`.",
+      "Preferences for a mail and calendar app that are still there when you come back. Every change is kept in the browser at once by `saved_state()`, so there is no Save button: the line under the title says what was saved, such as \"Theme saved: Dark.\", and the section you changed says **Saved**. Change something, reload the page, and it stays; open the page in a second tab, and it follows. A panel shows exactly what is kept. What comes back is checked before it is used, since it may be from an older version of the app or not there at all, and **Reset to defaults** forgets it. `saved_state()` needs spidder 0.24.6 or later.",
     uses: [
-      { label: "@js", href: "/docs/javascript" },
+      { label: "saved_state", href: "/docs/saved-state" },
       { label: "state", href: "/docs/state" },
       { label: "Computed values", href: "/docs/computed" },
       { label: "json and isinstance", href: "/docs/learn/standard-library" },
@@ -19,66 +19,58 @@ export const browser: Record<string, RecipeReady> = {
     frameHeight: 800,
     keyLines: [
       {
-        title: "Three functions from JavaScript",
-        from: "# storage.js is the few lines",
-        to: "def forget(key: str): ...",
-        text: "Each `@js` declaration names a function in storage.js and says what it takes and gives, so every call is checked like Python's. `load_json` gives a dict or `None`, `save_json` says whether the browser kept it, and `forget` removes it. The JavaScript does the parsing and catches every error, so Python only ever sees settings or nothing.",
-      },
-      {
-        title: "Read once, when the page opens",
-        from: "stored = load_json(store)",
-        to: "status, set_status = state(",
-        text: "What storage holds becomes the starting value of `prefs`. From then on the page works from state, as any other page does, and storage is only written to: there is no need to read it again while the page is open.",
+        title: "State the browser keeps",
+        from: "kept, set_kept = saved_state(",
+        to: "prefs = clean(kept)",
+        text: "`saved_state` works as `state` does, and the browser keeps the value under `\"preferences\"`. It starts as `None`, which says that nothing was changed yet, so the page can tell a first visit from a later one. `prefs` is worked out from it: the settings the page uses, always complete and valid.",
       },
       {
         title: "Check what comes back",
         from: "def clean(stored: Optional[dict]) -> dict:",
         to: "return {name: stored[name] if valid[name] else DEFAULTS[name] for name in DEFAULTS}",
-        text: "Storage outlives your code. It can hold nothing, a setting this version dropped, an option you renamed, or a number out of range. `clean` keeps each setting only if it makes sense now and takes the default for the rest, so one stale value never breaks the page or wipes the others.",
+        text: "What a browser keeps outlives your code. It can hold nothing, a setting this version dropped, an option you renamed, or a number out of range. `clean` keeps each setting only if it makes sense now and takes the default for the rest, so one stale value never breaks the page or wipes the others.",
       },
       {
         title: "Save on every change",
         from: "def change(name: str, value):",
-        to: "set_status(\"failed\")",
-        text: "Every control calls one handler with its setting's name. It makes a new dict with `{**prefs, name: value}`, shows it, notes which setting it was, and saves it. With no Save button, people need to see that each change was kept: the status line names the setting and its new value, so it changes with every save and screen readers read it out. If the browser refuses, the page says so and carries on: the change lasts until the page is closed.",
+        to: "set_last(name)",
+        text: "Every control calls one handler with its setting's name. `set_kept` shows the new settings and keeps them, in one step. With no Save button, people need to see that each change was kept, so the handler also notes which setting it was: the status line names it and its new value, and screen readers read it out.",
       },
       {
         title: "Reset forgets",
         from: "def reset():",
-        to: "set_status(\"reset\")",
-        text: "Going back to the defaults removes the stored copy rather than saving the defaults over it. The next visit then really is a first visit, and later versions are free to change what the defaults are.",
+        to: "set_last(\"reset\")",
+        text: "Going back to the defaults keeps `None`, not a copy of the defaults. The next visit is then like a first one, and later versions are free to change what the defaults are.",
       },
     ],
     variations: [
       {
-        title: "Keep other tabs in step",
-        text: "When a page changes local storage, the browser fires a `storage` event in the site's other open tabs (never in the tab that made the change). Add a `watch(key, report)` function to storage.js that listens for it, calls `report` with what was saved under `key`, and returns a function that stops listening. Then `use=` ties it to Preferences' lifetime. `set_prefs` is passed as it is, since what another tab of this app saved is already clean; if tabs could be running different versions, keep the stored dict in state and work out `prefs = clean(...)` from it.",
-        code: `@js("./storage.js", name="watch")
-def watch(key: str, report: Callable[[Optional[dict]], None]): ...
+        title: "Use the settings on every page",
+        text: "At the top of a file, `saved_state` is shared by the whole app: any component imports `kept` and shows it, on any page.",
+        code: `# settings.py
+from spidder import saved_state
 
-# In Preferences: the outer div listens for as long as it is on the page.
-return div(
-    ...,
-    use=lambda element: watch(store, set_prefs),
-    className="w-full max-w-4xl ...",
-)`,
+kept, set_kept = saved_state("preferences", None)
+
+# inbox.py
+from settings import kept
+
+@component
+def Inbox():
+    prefs = clean(kept)
+    return div(..., style=f"font-size: {prefs['text_size']}px")`,
       },
       {
         title: "Remember one small thing",
-        text: "The same two functions remember a single choice, such as a welcome message someone has closed. What is stored is only a marker: `load_json` gives `None` until it is there.",
+        text: "A single choice needs no checking, such as a welcome message someone has closed. If what was kept is not a boolean, spidder starts with `False`.",
         code: `@component
 def Welcome():
-    dismissed, set_dismissed = state(load_json("orbit.welcome") is not None)
-
-    def dismiss():
-        set_dismissed(True)
-        save_json("orbit.welcome", {"dismissed": True})
-
+    dismissed, set_dismissed = saved_state("welcome-dismissed", False)
     return div(
         Alert(
             "Welcome to Orbit",
             p("Your inbox, calendar and projects, in one place."),
-            Button("Got it", on_click=dismiss, size="sm", className="mt-3"),
+            Button("Got it", on_click=lambda: set_dismissed(True), size="sm", className="mt-3"),
         )
         if not dismissed
         else None,
@@ -87,26 +79,23 @@ def Welcome():
     ],
     pitfalls: [
       {
-        title: "Saving in the component's body",
-        text: "A component's body runs every time the component is drawn, so it only works out values. Save where the change happens, in the handler.",
-        mistake: "save_in_body",
-        fix: `def change(name: str, value):
-    new = {**prefs, name: value}
-    set_prefs(new)
-    if save_json(store, new):
-        set_status("saved")`,
+        title: "Making the name from data",
+        text: "The name is written out in quotes, so that what an app keeps can be read in its code. To keep a value for each of several things, keep one dict of them.",
+        mistake: "name_from_data",
+        fix: `muted, set_muted = saved_state("muted", {})
+return Switch(
+    muted.get(channel, False),
+    on_change=lambda on: set_muted({**muted, channel: on}),
+    label=f"Mute {channel}",
+)`,
       },
       {
-        title: "Naming localStorage in @js",
-        text: "`@js` takes a file of your own or a URL. `@js(\"localStorage\", name=\"getItem\")` is read as the name of an npm package, and the error suggests a CDN address for it. Reach browser objects from a small file, as storage.js does.",
-      },
-      {
-        title: "Assuming storage always works",
-        text: "Storage can be full, switched off, or blocked for a page inside a frame, and then every call throws. storage.js catches each error: `save_json` returns `False`, and the app says it can't save and keeps working from state.",
+        title: "Promising that it was saved",
+        text: "A browser can refuse to keep anything: its storage is full or switched off, or the page is in a frame that isn't allowed to. The app then works until the page closes, and only the console says so: `saved_state` doesn't tell your code. What must not be lost belongs on a server.",
       },
       {
         title: "Keeping secrets there",
-        text: "Every script on the page can read local storage, including any library it loads. Keep preferences there, not sign-in tokens or personal details.",
+        text: "Every script on the page can read what the browser keeps, including any library it loads, and so can anyone who uses the browser. Keep preferences there, not sign-in tokens or personal details.",
       },
     ],
     keyboard: [

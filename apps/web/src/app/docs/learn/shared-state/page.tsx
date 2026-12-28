@@ -92,7 +92,7 @@ export default async function Page() {
           head={["Rule", "Why"]}
           rows={[
             ["It is made once, when the app starts", "It belongs to the file, not to a component, so it lives as long as the app."],
-            ["It outlives components and pages", <>A component that leaves and comes back, or a <A key="a" href={chapterHref("pages")}>Router</A> changing page, finds it as it was. A reload starts it again.</>],
+            ["It outlives components and pages", <>A component that leaves and comes back, or a <A key="a" href={chapterHref("pages")}>Router</A> changing page, finds it as it was. A reload starts it again; <A key="b" href="/docs/saved-state">saved_state()</A>, in place of <C key="c">state()</C>, keeps it.</>],
             ["A local name hides it", <>A component&apos;s own <C key="a">state()</C> or prop named <C key="b">cart</C> is its own, as a local name is in Python.</>],
             ["Only components read or set it", <>A helper call has no wires of its own, so a helper that read <C key="a">cart</C> would never update what shows it. Pass the value in, <C key="b">total(cart)</C>, as <C key="c">CartPanel</C> does.</>],
           ]}

@@ -1,6 +1,3 @@
-import{loadJson as __js1}from"https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@eafa55e54820e2bc18e3065742016f71bdf5a37d/apps/web/spidder/cookbook/remember-settings/storage.js";
-import{saveJson as __js2}from"https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@eafa55e54820e2bc18e3065742016f71bdf5a37d/apps/web/spidder/cookbook/remember-settings/storage.js";
-import{forget as __js3}from"https://cdn.jsdelivr.net/gh/spidder-dev/spidder-info@eafa55e54820e2bc18e3065742016f71bdf5a37d/apps/web/spidder/cookbook/remember-settings/storage.js";
 const __rt=(()=>{
 let CURRENT=null;
 let OWNER=null;
@@ -29,6 +26,83 @@ for(const sub of this.subscribers)schedule(sub);
 }
 function signal(initial){
 return new Signal(initial);
+}
+const SAVED=new Map();
+let STORED=true;
+let UNSAVED=false;
+class SavedSignal extends Signal{
+constructor(name,initial){
+super(initial);
+this.name=name;
+this.initial=initial;
+const app=document.querySelector('meta[name="spidder-app"]')?.content??"";
+this.key=`spidder-saved:${app}:${name}`;
+this.value=this.kept();
+}
+kept(){
+if(!STORED)return this.initial;
+try{
+const value=JSON.parse(localStorage.getItem(this.key)??"");
+return sameKind(value,this.initial)?value:this.initial;
+}catch{
+return this.initial;
+}
+}
+set(next){
+if(Object.is(this.value,next))return;
+checkSaved(this.name,next);
+super.set(next);
+if(!STORED)return;
+try{
+localStorage.setItem(this.key,JSON.stringify(next));
+}catch(error){
+if(!UNSAVED)console.warn(`saved_state(${repr(this.name)}) works, but this browser did not keep it: ${error.message}`);
+UNSAVED=true;
+}
+}
+follow(){
+super.set(this.kept());
+}
+}
+function savedState(name,initial){
+checkSaved(name,initial);
+let sig=SAVED.get(name);
+if(!sig){
+if(SAVED.size===0){
+addEventListener("storage",(event)=>{
+for(const sig of SAVED.values())if(event.key===null||event.key===sig.key)sig.follow();
+});
+}
+SAVED.set(name,(sig=new SavedSignal(name,initial)));
+}else if(!sameKind(sig.initial,initial)){
+const[one,other]=[typeName(sig.initial),typeName(initial)];
+throw pyError("ValueError",`saved_state(${repr(name)}) starts as ${one} in one place and ${other} in another: give each a name of its own`);
+}
+return sig;
+}
+function sameKind(a,b){
+return a===null||b===null||(typeof a===typeof b&&Array.isArray(a)===Array.isArray(b));
+}
+function checkSaved(name,value){
+const wrong=unkept(value);
+if(wrong){
+throw pyError(
+"TypeError",
+`saved_state(${repr(name)}) can't keep ${wrong}: a browser keeps text, numbers, True and False, None, and lists and dicts of them`,
+);
+}
+}
+function unkept(value){
+if(value===null||typeof value==="string"||typeof value==="boolean")return null;
+if(typeof value==="number")return Number.isFinite(value)?null:`the number ${repr(value)}`;
+const list=Array.isArray(value)&&!isTuple(value);
+if(!list&&Object.getPrototypeOf(Object(value))!==Object.prototype)return`a value of type ${typeName(value)}`;
+if(value[KEYS])return"a dict with a key that is not text";
+for(const item of Object.values(value)){
+const wrong=unkept(item);
+if(wrong)return wrong;
+}
+return null;
 }
 class Computed extends Signal{
 constructor(){
@@ -252,12 +326,6 @@ const el=event.target;
 if(el.type==="checkbox"||el.type==="radio")return el.checked;
 if(el.type==="number"||el.type==="range")return el.value===""?null:Number(el.value);
 return el.value;
-}
-function jsFunction(f){
-if(typeof f==="function"&&/^class\b/.test(Function.prototype.toString.call(f))){
-return(...args)=>new f(...args);
-}
-return f;
 }
 const FILE=Symbol("file");
 function longestIncreasing(values){
@@ -912,7 +980,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{jsFunction,effect,attr,str,pyGet,when,each,uniqueId,computed,pyIsinstance,pyEnumerate,eq,pyKey,or,truthy,value,pyMul,pyDiv,pySub,pyMin,pyMax,floatStr,pyDict,contains,pyDictFrom,list,pyAt,pyCapitalize,signal,len,pyDictOf,pyInt,pyJsonDumps,mount};
+return{effect,attr,str,pyGet,when,each,uniqueId,computed,pyIsinstance,pyEnumerate,eq,pyKey,or,truthy,value,pyMul,pyDiv,pySub,pyMin,pyMax,floatStr,pyDict,contains,pyDictFrom,list,pyAt,pyCapitalize,savedState,signal,len,pyDictOf,pyInt,pyJsonDumps,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -1295,9 +1363,6 @@ const RadioGroup=__m_spidder_ui.RadioGroup;
 const Select=__m_spidder_ui.Select;
 const Slider=__m_spidder_ui.Slider;
 const Switch=__m_spidder_ui.Switch;
-const load_json=__rt.jsFunction(__js1);
-const save_json=__rt.jsFunction(__js2);
-const forget=__rt.jsFunction(__js3);
 const DEFAULTS=({"theme":"light","density":"comfortable","text_size":14,"start_page":"Inbox","week_start":"Monday","daily_summary":true,"sounds":false});
 const THEMES=[({"value":"light","label":"Light","description":"Dark text on white"}),({"value":"dark","label":"Dark","description":"Light text on near-black"})];
 const DENSITIES=[({"value":"comfortable","label":"Comfortable","description":"Room to breathe"}),({"value":"compact","label":"Compact","description":"More on screen"})];
@@ -1413,53 +1478,35 @@ __el7.appendChild(__list8);
 __el1.appendChild(__el7);
 return __el1;
 }
-function Preferences(__props={}){
-const store=__props.store??(()=>"orbit.preferences.v1");
-const stored=__rt.computed(()=>load_json(store()));
-const prefs=__rt.signal(clean(stored.get()));
-const set_prefs=(v)=>prefs.set(v);
-const kept=__rt.signal((__rt.pyIsinstance(stored.get(),["dict"])?stored.get():null));
+function Preferences(){
+const kept=__rt.savedState("preferences",null);
 const set_kept=(v)=>kept.set(v);
-const status=__rt.signal((__rt.pyIsinstance(stored.get(),["dict"])?"restored":"defaults"));
-const set_status=(v)=>status.set(v);
+const prefs=__rt.computed(()=>clean(kept.get()));
 const last=__rt.signal("");
 const set_last=(v)=>last.set(v);
 const changed=__rt.computed(()=>__rt.len(__rt.list(DEFAULTS).filter((name)=>(!__rt.eq(__rt.pyAt(prefs.get(),name),__rt.pyAt(DEFAULTS,name))))));
 const note=__rt.computed(()=>$block1());
-const saved_here=__rt.computed(()=>((status.get()==="saved")&&__rt.contains(APPEARANCE,last.get())));
+const saved=__rt.computed(()=>((kept.get()!==null)&&__rt.contains(LABELS,last.get())));
+const saved_here=__rt.computed(()=>(saved.get()&&__rt.contains(APPEARANCE,last.get())));
 function $block1(){
 let note;
-if((status.get()==="saved")){
+if((kept.get()===null)){
+note=((last.get()==="reset")?"Back to the defaults.":"Using the defaults.");
+}else if(__rt.contains(LABELS,last.get())){
 note=(__rt.str(__rt.pyAt(LABELS,last.get()))+" saved: "+__rt.str(shown(last.get(),__rt.pyAt(prefs.get(),last.get())))+".");
-}else if((status.get()==="failed")){
-note="This browser won't let the page save. Your changes last until you leave.";
-}else if((status.get()==="reset")){
-note="Back to the defaults.";
-}else if((status.get()==="restored")){
-note="Restored from your last visit.";
 }else{
-note="Using the defaults.";
+note="Using your saved settings.";
 }
 return note;
 }
 function change(name,value){
-let new$;
-new$=__rt.pyDictOf([prefs.get()],[name,value]);
-set_prefs(new$);
+set_kept(__rt.pyDictOf([prefs.get()],[name,value]));
 set_last(name);
-if(save_json(store(),new$)){
-set_kept(new$);
-set_status("saved");
-}else{
-set_status("failed");
-}
 return null;
 }
 function reset(){
-set_prefs(__rt.pyDict(DEFAULTS));
-forget(store());
 set_kept(null);
-set_status("reset");
+set_last("reset");
 return null;
 }
 const __el1=document.createElement("div");
@@ -1474,9 +1521,9 @@ const __txt5=document.createTextNode("Preferences");
 __el4.appendChild(__txt5);
 __el3.appendChild(__el4);
 const __el6=document.createElement("p");
-__rt.effect(()=>__rt.attr(__el6,"class",("mt-1 flex items-center gap-1.5 text-sm "+__rt.str(((status.get()==="failed")?"text-amber-700 dark:text-amber-300":"text-zinc-500 dark:text-zinc-400")))));
+__el6.className="mt-1 flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400";
 __el6.setAttribute("role","status");
-const __c7=Icon({name:()=>((status.get()==="failed")?"warning":"check"),size:()=>"sm"});
+const __c7=Icon({name:()=>"check",size:()=>"sm"});
 __el6.appendChild(__c7);
 const __el8=document.createElement("span");
 const __txt9=document.createTextNode("");
@@ -1516,7 +1563,7 @@ __frag19.appendChild(__c23);
 const __c24=Switch({checked:()=>__rt.pyKey(prefs.get(),"sounds"),on_change:(v)=>change("sounds",v),label:()=>"Sounds",description:()=>"A soft chime when a message arrives."});
 __frag19.appendChild(__c24);
 return __frag19;
-},saved:()=>((status.get()==="saved")&&(!saved_here.get()))});
+},saved:()=>(saved.get()&&(!saved_here.get()))});
 __el12.appendChild(__c18);
 __el11.appendChild(__el12);
 const __el25=document.createElement("div");
@@ -1538,7 +1585,7 @@ __el30.appendChild(__c31);
 __el25.appendChild(__el30);
 const __el32=document.createElement("h2");
 __el32.className="mt-6 text-sm font-semibold text-zinc-950 dark:text-zinc-50";
-const __txt33=document.createTextNode("In local storage");
+const __txt33=document.createTextNode("Kept in this browser");
 __el32.appendChild(__txt33);
 __el25.appendChild(__el32);
 const __el34=document.createElement("p");
@@ -1549,8 +1596,7 @@ __el35.appendChild(__txt36);
 __el34.appendChild(__el35);
 const __el37=document.createElement("span");
 __el37.className="font-mono text-[13px] text-zinc-700 dark:text-zinc-300";
-const __txt38=document.createTextNode("");
-__rt.effect(()=>{__txt38.data=__rt.str(store());});
+const __txt38=document.createTextNode("preferences");
 __el37.appendChild(__txt38);
 __el34.appendChild(__el37);
 __el25.appendChild(__el34);
@@ -1576,11 +1622,8 @@ __el11.appendChild(__el25);
 __el1.appendChild(__el11);
 return __el1;
 }
-return{load_json,save_json,forget,DEFAULTS,THEMES,DENSITIES,START_PAGES,WEEK_STARTS,LABELS,APPEARANCE,MESSAGES,clean,shown,Section,Preview,Preferences};
+return{DEFAULTS,THEMES,DENSITIES,START_PAGES,WEEK_STARTS,LABELS,APPEARANCE,MESSAGES,clean,shown,Section,Preview,Preferences};
 })();
-const __x_load_json=__m_app.load_json;
-const __x_save_json=__m_app.save_json;
-const __x_forget=__m_app.forget;
 const __x_DEFAULTS=__m_app.DEFAULTS;
 const __x_THEMES=__m_app.THEMES;
 const __x_DENSITIES=__m_app.DENSITIES;
@@ -1597,4 +1640,4 @@ const __x_Preferences=__m_app.Preferences;
 const __x_mount=__rt.mount;
 const __x_signal=__rt.signal;
 const __x_effect=__rt.effect;
-export{__x_load_json as load_json,__x_save_json as save_json,__x_forget as forget,__x_DEFAULTS as DEFAULTS,__x_THEMES as THEMES,__x_DENSITIES as DENSITIES,__x_START_PAGES as START_PAGES,__x_WEEK_STARTS as WEEK_STARTS,__x_LABELS as LABELS,__x_APPEARANCE as APPEARANCE,__x_MESSAGES as MESSAGES,__x_clean as clean,__x_shown as shown,__x_Section as Section,__x_Preview as Preview,__x_Preferences as Preferences,__x_mount as mount,__x_signal as signal,__x_effect as effect};
+export{__x_DEFAULTS as DEFAULTS,__x_THEMES as THEMES,__x_DENSITIES as DENSITIES,__x_START_PAGES as START_PAGES,__x_WEEK_STARTS as WEEK_STARTS,__x_LABELS as LABELS,__x_APPEARANCE as APPEARANCE,__x_MESSAGES as MESSAGES,__x_clean as clean,__x_shown as shown,__x_Section as Section,__x_Preview as Preview,__x_Preferences as Preferences,__x_mount as mount,__x_signal as signal,__x_effect as effect};

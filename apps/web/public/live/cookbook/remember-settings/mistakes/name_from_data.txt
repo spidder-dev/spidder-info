@@ -1,0 +1,5 @@
+error: the name `saved_state()` keeps a value under is written out, in quotes: `saved_state("notes", {})`. To keep a value for each of several things, keep one dict of them: `set_notes({**notes, id: text})`
+  --> name_from_data.py:7:36
+  |
+7 |     muted, set_muted = saved_state(f"muted-{channel}", False)
+  |                                    ^
