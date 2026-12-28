@@ -217,6 +217,11 @@ export const docsToc = [
         description: "state() at the top of a file is one value the whole app shares: a logged-in user, a cart, a theme. Any component imports it, shows it and sets it.",
       },
       {
+        id: "saved-state",
+        label: "Saved state",
+        description: "saved_state() is state the browser keeps: a name, a chosen view or a cart is still there after a reload, on the next visit and in the app's other open tabs.",
+      },
+      {
         id: "pages",
         label: "Pages",
         description: "Router shows the page for the URL's path, from a table of paths and the components that draw them. Putting it online, with each page's HTML made ahead and its code loaded when it shows.",

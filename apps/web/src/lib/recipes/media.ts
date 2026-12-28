@@ -56,13 +56,13 @@ export const media: Record<string, RecipeReady> = {
     variations: [
       {
         title: "Remember where they stopped",
-        text: "Save the time as it changes and start from it next visit. Storing on every `timeupdate` would write several times a second, so store only when the whole second changes. `load_json` and `save_json` are the remember-settings recipe's.",
-        code: `saved = load_json("talk-position")
-at, set_at = state(saved["at"] if saved else 0.0)
+        text: "Save the time as it changes and start from it next visit. Storing on every `timeupdate` would write several times a second, so keep it only when the whole second changes. `saved_state` keeps it in the browser, and `at` starts from what it finds there.",
+        code: `kept, keep = saved_state("talk-position", 0.0)
+at, set_at = state(kept)
 
 def moved(seconds: float):
     if int(seconds) != int(at):
-        save_json("talk-position", {"at": seconds})
+        keep(seconds)
     set_at(seconds)
 
 # On the video: on_timeupdate=moved`,
