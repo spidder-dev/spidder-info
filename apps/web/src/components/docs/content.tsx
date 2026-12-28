@@ -301,7 +301,7 @@ def Counter():
                   rows={[
                     [<>Python <C key="p">3.10+</C> and pip, or uv</>, <>Installing it (uv can download Python for you). The compiler comes inside the wheel: no Rust, no Node</>],
                     ["A modern browser", "Running it. The output is an ES module."],
-                    ["An internet connection, once", <>The first <C key="b">spidder build</C> downloads Tailwind once (about 100 MB). <C key="c">spidder dev</C> needs none</>],
+                    ["An internet connection, to install", <>Only for pip, or uv. After that <C key="b">spidder dev</C> and <C key="c">spidder build</C> work offline: Tailwind comes inside spidder, so even the first build downloads nothing (from 0.24.4)</>],
                     ["Any static host", <>Serving the built <C key="d">dist/</C> folder</>],
                   ]}
                 />
@@ -350,7 +350,8 @@ spidder dev                    # http://127.0.0.1:8000/, reloads on save`}
                 />
                 <P>
                   <C>dist/</C> is a finished static site: put it on any static host, or open it with{" "}
-                  <C>python3 -m http.server -d dist</C>. Nothing in it calls a CDN. <A href="/docs/projects">Projects and
+                  <C>python3 -m http.server -d dist</C>. Nothing in it calls a CDN, and the build itself downloads
+                  nothing: Tailwind comes inside spidder. <A href="/docs/projects">Projects and
                   builds</A> explains each file.
                 </P>
                 <Callout kind="tip" title="In VS Code, Cursor or VSCodium">
@@ -905,18 +906,38 @@ editor = "cursor"     # which editor the links open`}
                   ]}
                 />
                 <P>
-                  The first build downloads Tailwind 4.3.5 for your platform, about 100 MB, and says so. It checks the
-                  download&apos;s SHA-256 checksum, so a damaged or tampered file is refused, and keeps it in{" "}
-                  <C>~/.cache/spidder</C>. Every later build reuses it, offline, in a fraction of a second.
+                  Tailwind 4.3.5 comes inside spidder, so there is nothing else to install and nothing to download. Even
+                  the first build works offline or behind a company firewall, in a fraction of a second. From 0.24.4;
+                  before it, the first build downloaded Tailwind&apos;s program, about 100 MB.
                 </P>
                 <Table
                   head={["To", "Do"]}
                   rows={[
-                    ["Use a Tailwind you already have", <C key="a">SPIDDER_TAILWIND=/path/to/tailwindcss spidder build</C>],
-                    ["Keep the download somewhere else", <C key="a">SPIDDER_CACHE_DIR=/some/folder spidder build</C>],
+                    ["Build with Tailwind's own program", <C key="a">SPIDDER_TAILWIND=/path/to/tailwindcss spidder build</C>],
                     ["Use no Tailwind at all", <C key="a">spidder build --no-css</C>],
                   ]}
                 />
+                <H3 id="tailwind-inside">The same CSS as Tailwind&apos;s own program</H3>
+                <P>
+                  spidder runs Tailwind&apos;s own code, so a build writes the same CSS as{" "}
+                  <A href="https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.5">
+                    Tailwind&apos;s standalone program
+                  </A>
+                  , byte for byte. spidder&apos;s tests compare the two on Windows, macOS and Linux, with 218 apps and
+                  126,193 class names. If your CSS ever looks different, download that program and set{" "}
+                  <C>SPIDDER_TAILWIND</C> to its path, as in the table above.
+                </P>
+                <P>
+                  Most builds take as long with either, or a little less with spidder. A very large app takes longer: with
+                  3,000 different class names, 0.3 to 0.7 seconds more, or up to 2 on an Intel Mac.
+                </P>
+                <Callout kind="note" title="Upgrading from 0.24.3 or older">
+                  The program an older spidder downloaded stays on your computer until you delete it. It is in{" "}
+                  <C>~/.cache/spidder</C> on Linux, <C>~/Library/Caches/spidder</C> on macOS and{" "}
+                  <C>%LOCALAPPDATA%\spidder</C> on Windows. <C>SPIDDER_CACHE_DIR</C>, which kept it somewhere else, has no
+                  work left: a build warns about it, so take it out. If your CI saves that folder between runs, it no longer
+                  needs to.
+                </Callout>
                 <H3>Write class names whole</H3>
                 <P>
                   Tailwind finds classes by looking for complete names in your files. A name put together from pieces,
@@ -6277,7 +6298,8 @@ spidder --version`}
                 <P>
                   Writes a static site to <C>dist/</C>, or <C>--out-dir</C>: <C>index.html</C>, one minified bundle,{" "}
                   <C>styles.css</C> unless <C>--no-css</C>, and the files in <C>public/</C>, after removing the files
-                  the last build wrote. It warns about class names Tailwind can&apos;t find. See{" "}
+                  the last build wrote. It works offline, as Tailwind comes inside spidder (from 0.24.4), and warns about
+                  class names Tailwind can&apos;t find. See{" "}
                   <A href="/docs/styling">Styling</A>. The page gets the <C>title</C> and <C>description</C> under{" "}
                   <C>[tool.spidder]</C> (from 0.20.1); see <A href="/docs/pages#head">Pages</A>.
                 </P>
@@ -6503,7 +6525,7 @@ spidder docs upload      # any other word: the pages that mention it`}
                     ["Only known attributes", <>Elements take a fixed list of attributes, plus <C key="a">aria_</C> and <C key="b">data_</C> ones. There is no way to write <C key="c">onclick=&quot;...&quot;</C>, <C key="d">srcdoc</C>, or a <C key="e">script</C> or <C key="f">iframe</C> element from Python.</>],
                     [<><C key="a">javascript:</C> addresses</>, <>A literal one in <C key="b">href=</C> or <C key="c">src=</C> is a compile error. One worked out while the app runs is left off the link, and <C key="d">navigate()</C> refuses one, however it is spelled (<C key="e">&quot; Java\tScript:&quot;</C> too). From 0.9.1.</>],
                     [<C key="a">spidder dev</C>, <>Listens on 127.0.0.1 only, never serves files from outside <C key="b">public/</C>, and answers only requests for localhost, so other websites can&apos;t read the app you are working on. From 0.9.1.</>],
-                    ["Downloads", <>The Tailwind program <C key="a">spidder build</C> downloads is kept only if its SHA-256 matches Tailwind&apos;s published checksum. Otherwise it is deleted, never run.</>],
+                    ["Nothing downloaded", <><C key="a">spidder build</C> downloads and runs no other program to make its CSS: Tailwind is inside spidder, and its JavaScript runs in a small engine that can&apos;t open a file or reach the network. Only if you set <C key="b">SPIDDER_TAILWIND</C> does it run the program you name. From 0.24.4.</>],
                     ["Releases", "Built in CI and published to PyPI without a stored token, through PyPI's trusted publishing."],
                   ]}
                 />
@@ -6677,7 +6699,6 @@ spidder docs upload      # any other word: the pages that mention it`}
                     ["Wheel", "A ready-built Python package for one platform. spidder's wheels carry the compiled compiler."],
                     ["Project", "A folder made by spidder new: app.py, components/, public/ and pyproject.toml."],
                     ["Static host", "Any server that sends files as they are, with no code running on it."],
-                    ["Checksum", "A fingerprint of a file (SHA-256). A changed file has a different one."],
                     ["Page", "One of an app's screens, shown for its own path, such as /people/42. A Router picks it from a table."],
                     ["Param", "A part of a path that changes, written <id> in the table and passed to the page as a prop."],
                     ["Query string", "The part of a URL after ?, such as ?q=ada. location() gives it as a dict."],

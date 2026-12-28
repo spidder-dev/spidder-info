@@ -233,8 +233,10 @@ compiled app.py -> dist/release/app.js (release, ${sizes.tracker.releaseRaw} byt
             the classes they use.
           </P>
           <P>
-            The first build downloads Tailwind for your machine, about 100 MB, checks its SHA-256 checksum, and keeps it
-            in <C>~/.cache/spidder</C>. Later builds reuse it, offline, in a fraction of a second.
+            That compiler comes inside spidder, so there is nothing else to install and nothing to download. Try it:
+            turn your Wi-Fi off and build again. It works offline from the very first build, in a fraction of a second
+            (from 0.24.4). The CSS is the same as Tailwind&apos;s own program makes, byte for byte;{" "}
+            <A href="/docs/styling#tailwind-inside">Styling with Tailwind</A> says how that is checked.
           </P>
           <P>
             This is where <Ch slug="attributes">the attributes chapter</Ch>&apos;s rule pays off. Tailwind looks for whole
@@ -361,6 +363,15 @@ compiled app.py -> dist/release/app.js (release, ${sizes.tracker.releaseRaw} byt
               ],
               explanation: "The dev server's in-browser Tailwind styles any class it sees on the page; spidder build's Tailwind only finds whole names in your files. spidder build warns about it, with the line.",
             },
+            {
+              question: "You installed spidder this morning. Now you are on a train with no connection, and run your first `spidder build`. What happens?",
+              options: [
+                { text: "It stops: it has to download Tailwind first" },
+                { text: "It builds everything but the CSS" },
+                { text: "It builds the whole site, CSS included", correct: true },
+              ],
+              explanation: "Tailwind comes inside spidder, so a build needs no connection, not even the first one. Before 0.24.4, the first build downloaded Tailwind's program.",
+            },
           ]}
         />
       </Part>
@@ -381,6 +392,9 @@ compiled app.py -> dist/release/app.js (release, ${sizes.tracker.releaseRaw} byt
             <>
               <C>styles.css</C> holds only the Tailwind classes your files name whole. Heed the build&apos;s warning about
               class names made from pieces.
+            </>,
+            <>
+              Tailwind comes inside spidder, so <C>spidder build</C> downloads nothing and works offline.
             </>,
           ]}
         />

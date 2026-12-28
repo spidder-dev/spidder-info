@@ -257,8 +257,7 @@ for dir in "$here"/spidder/errors/imports/*/; do
 done
 rm -rf /tmp/spidder-ui-should-not-exist
 
-# What `spidder build` prints for a real project, and the page it writes. The first run downloads Tailwind once
-# (about 100 MB) into ~/.cache/spidder; later runs reuse it.
+# What `spidder build` prints for a real project, and the page it writes.
 build="$out/learn/build"
 rm -rf "$build"
 mkdir -p "$build"

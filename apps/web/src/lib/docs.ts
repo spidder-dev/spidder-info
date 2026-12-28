@@ -64,7 +64,7 @@ export const docsToc = [
       {
         id: "styling",
         label: "Styling with Tailwind",
-        description: "spidder needs no CSS of its own: className takes any class names, and spidder dev and spidder build set Tailwind up for you.",
+        description: "spidder needs no CSS of its own: className takes any class names, and spidder dev and spidder build set Tailwind up for you, offline too: nothing to install or download.",
       },
       {
         id: "dark-mode",
