@@ -307,8 +307,10 @@ def Counter():
                 />
                 <Callout kind="note" title="Installing">
                   <C>pip install spidder</C> (or <C>uv pip install spidder</C>) installs version {site.version} from PyPI, with ready-built wheels for Linux (x86-64
-                  and ARM), macOS (Intel and Apple Silicon) and Windows. It gives you two commands, <C>spidder</C> and{" "}
-                  <C>spidderc</C>, which are the same program. Building from source instead needs Rust 1.98 or newer.
+                  and ARM), macOS (Intel and Apple Silicon) and Windows. A wheel is 5 to 6 MB, with the compiler and
+                  Tailwind inside: half of what it was before 0.24.5. The command is <C>spidder</C>;{" "}
+                  <C>spidderc</C>, its older name, starts the same program, so older scripts keep working. Building from
+                  source instead needs Rust 1.98 or newer.
                 </Callout>
       </>
     ),
