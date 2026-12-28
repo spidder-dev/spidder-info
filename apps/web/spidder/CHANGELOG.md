@@ -4,10 +4,12 @@ What changed in each release of spidder on
 [PyPI](https://pypi.org/project/spidder/). Install or upgrade with
 `pip install -U spidder`.
 
-## 0.24.6
+## 0.24.7
 
 `saved_state()` keeps a value in the browser between visits, and a misspelled
 class name gets a warning. No working code needs to change.
+
+There is no 0.24.6 on PyPI: its release never finished, and what it had is here.
 
 ### Added
 
