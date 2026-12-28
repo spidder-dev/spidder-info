@@ -955,6 +955,23 @@ editor = "cursor"     # which editor the links open`}
                   The dev server&apos;s Tailwind does style those classes, because it runs in the browser and looks at
                   the page. So a class like that works in development and goes missing in production: read the warning.
                 </P>
+                <H3 id="misspelled">A misspelled class name</H3>
+                <P>
+                  <C>bg-bleu-500</C> is a class name like any other to a browser, so the page shows no error, only an
+                  element without its background. <C>spidder check</C>, <C>spidder dev</C>, <C>spidder build</C> and your
+                  editor warn about it, and name the class that was meant. From 0.24.6.
+                </P>
+                <CodeBlock
+                  lang="bash"
+                  title="spidder check"
+                  code={`warning: app.py:12: Tailwind has no class \`bg-bleu-500\`, did you mean \`bg-blue-500\`?
+warning: app.py:15: Tailwind has \`h-12\`, but not with \`dm:\` before it, so \`dm:h-12\` gives no style`}
+                />
+                <P>
+                  A class of your own, such as <C>row</C> or <C>btn-primary</C>, gives no style in Tailwind either, and gets
+                  no warning: only a name that is one slip from one of Tailwind&apos;s does, or one with a <C>:</C>, which
+                  only Tailwind&apos;s names have. With <C>SPIDDER_TAILWIND</C> set there is no such warning.
+                </P>
       </>
     ),
   },
@@ -6118,7 +6135,7 @@ re.sub(r"\\b(\\w)", lambda m: m.group(1).upper(), "hello world")   # 'Hello Worl
                   <C>spidder check</C> reports every error and warning in your app, and in every file it imports,
                   without building anything. A build stops at the first error; a check carries on, reporting an error in
                   each component and helper function, and goes on to the files that import one with an error. It writes
-                  nothing and doesn&apos;t run Tailwind, so it takes a fraction of a second. From 0.10.0.
+                  nothing and makes no CSS, so it takes a fraction of a second. From 0.10.0.
                 </P>
                 <CodeBlock
                   lang="bash"
@@ -6161,6 +6178,7 @@ Checked 2 files: 2 errors.`}
                 <Table
                   head={["Warning", "Why"]}
                   rows={[
+                    [<>A misspelled class name, <C key="a">bg-bleu-500</C></>, <>Tailwind has no such class, so it gives no style, and nothing on the page says why. The warning names the class that was meant, <C key="b">bg-blue-500</C>, and your editor can put it right. A name with a <C key="c">:</C> that gives no style, such as <C key="d">dm:h-12</C>, gets it too. Names of your own, such as <C key="e">row</C> or <C key="f">btn-primary</C>, don&apos;t. From 0.24.6</>],
                     [<>A class name put together from pieces, <C key="a">f&quot;bg-{"{tone}"}-100&quot;</C></>, <>Tailwind never sees it whole, so a production build has no CSS for it. See <A key="b" href="/docs/styling">Styling</A></>],
                     [<>An <C key="a">img</C> without <C key="b">alt=</C></>, <>Someone who can&apos;t see it doesn&apos;t know what it shows. Say what it shows, or write <C key="c">alt=&quot;&quot;</C> for decoration. An <C key="d">area</C> with a link gets it too. From 0.20.0</>],
                     [<><C key="a">autoplay=True</C> on a video or an audio with sound</>, <>Browsers don&apos;t start one before someone has clicked on the page. Add <C key="b">muted=True</C>, or start it from a button. From 0.20.0</>],
@@ -6243,7 +6261,7 @@ vim.lsp.enable("spidder")`}
                     [<C key="a">file</C>, <>The file, from the folder spidder ran in. <C key="b">null</C> for a problem with no one file, such as two files importing each other</>],
                     [<><C key="a">line</C>, <C key="b">column</C></>, <>Where it starts. <C key="c">null</C> for a problem with no place in the code</>],
                     [<><C key="a">end_line</C>, <C key="b">end_column</C></>, "Where it ends: after the name or string it points at"],
-                    [<C key="a">code</C>, <>The kind of problem, such as <C key="b">unknown-name</C>, <C key="c">unknown-prop</C> or <C key="d">deprecated</C>, something a later version will remove. It stays the same when a message is reworded</>],
+                    [<C key="a">code</C>, <>The kind of problem, such as <C key="b">unknown-name</C>, <C key="c">unknown-prop</C>, <C key="e">unknown-class</C> or <C key="d">deprecated</C>, something a later version will remove. It stays the same when a message is reworded</>],
                     [<C key="a">message</C>, "What spidder build would say"],
                     [<C key="a">suggestion</C>, <>For a name that looks misspelled, the one in scope it is closest to, to write in place of the span; <C key="b">null</C> otherwise. From 0.13.0. For one that will be removed, its new name, from 0.24.2</>],
                   ]}
