@@ -959,7 +959,7 @@ editor = "cursor"     # which editor the links open`}
                 <P>
                   <C>bg-bleu-500</C> is a class name like any other to a browser, so the page shows no error, only an
                   element without its background. <C>spidder check</C>, <C>spidder dev</C>, <C>spidder build</C> and your
-                  editor warn about it, and name the class that was meant. From 0.24.6.
+                  editor warn about it, and name the class that was meant. From 0.24.7.
                 </P>
                 <CodeBlock
                   lang="bash"
@@ -6178,7 +6178,7 @@ Checked 2 files: 2 errors.`}
                 <Table
                   head={["Warning", "Why"]}
                   rows={[
-                    [<>A misspelled class name, <C key="a">bg-bleu-500</C></>, <>Tailwind has no such class, so it gives no style, and nothing on the page says why. The warning names the class that was meant, <C key="b">bg-blue-500</C>, and your editor can put it right. A name with a <C key="c">:</C> that gives no style, such as <C key="d">dm:h-12</C>, gets it too. Names of your own, such as <C key="e">row</C> or <C key="f">btn-primary</C>, don&apos;t. From 0.24.6</>],
+                    [<>A misspelled class name, <C key="a">bg-bleu-500</C></>, <>Tailwind has no such class, so it gives no style, and nothing on the page says why. The warning names the class that was meant, <C key="b">bg-blue-500</C>, and your editor can put it right. A name with a <C key="c">:</C> that gives no style, such as <C key="d">dm:h-12</C>, gets it too. Names of your own, such as <C key="e">row</C> or <C key="f">btn-primary</C>, don&apos;t. From 0.24.7</>],
                     [<>A class name put together from pieces, <C key="a">f&quot;bg-{"{tone}"}-100&quot;</C></>, <>Tailwind never sees it whole, so a production build has no CSS for it. See <A key="b" href="/docs/styling">Styling</A></>],
                     [<>An <C key="a">img</C> without <C key="b">alt=</C></>, <>Someone who can&apos;t see it doesn&apos;t know what it shows. Say what it shows, or write <C key="c">alt=&quot;&quot;</C> for decoration. An <C key="d">area</C> with a link gets it too. From 0.20.0</>],
                     [<><C key="a">autoplay=True</C> on a video or an audio with sound</>, <>Browsers don&apos;t start one before someone has clicked on the page. Add <C key="b">muted=True</C>, or start it from a button. From 0.20.0</>],
