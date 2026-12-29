@@ -8,7 +8,7 @@ import { A, C, Callout, List, P, Strong, Table } from "@/components/docs/prose";
 import { Explorer } from "@/components/how/Explorer";
 import { UpdateLab } from "@/components/learn/UpdateLab";
 import { WireMap } from "@/components/learn/WireMap";
-import { readDemo, readLearnDemo } from "@/lib/demos";
+import { readCounterSize, readDemo, readLearnDemo } from "@/lib/demos";
 import { docsGroupOf, docsHref, docsPagedToc, docsSections } from "@/lib/docs";
 import { lineOf } from "@/lib/highlight";
 import { howAnchor, type HowStepId } from "@/lib/how";
@@ -94,13 +94,13 @@ function Question({ q, children }: { q: string; children: ReactNode }) {
 }
 
 export default async function HowItWorksPage() {
-  const [python, compiled, explain, runtime, twoWires, sizesJson] = await Promise.all([
+  const [python, compiled, explain, runtime, twoWires, counterKb] = await Promise.all([
     readDemo(`spidder/${DEMO}.py`),
     readDemo(`public/live/${DEMO}.js`),
     readDemo(`public/live/explain/${DEMO}.txt`),
     readDemo("public/live/runtime.js"),
     readLearnDemo("counter"),
-    readDemo("public/live/learn/release/sizes.json"),
+    readCounterSize(),
   ]);
 
   // Where things are in the source, so the page's line numbers follow the file.
@@ -128,9 +128,6 @@ export default async function HowItWorksPage() {
   const wires = reported(explain, /(\d+) wires?\s*$/m);
   const wiredTexts = (explain.match(/→ text in /g) ?? []).length;
   const built = { elements: staticElements, textNodes: staticTexts + wiredTexts };
-
-  const sizes = JSON.parse(sizesJson) as Record<"counter", { release: number }>;
-  const counterKb = `${(sizes.counter.release / 1000).toFixed(1)} KB`;
 
   const mount = fn(runtime, "export function mount(");
   const tree = [
