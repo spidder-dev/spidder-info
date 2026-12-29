@@ -1259,7 +1259,8 @@ def Greeting():
                   rows={[
                     ["The body runs once", <>Anything that changes belongs in the view, as an expression.</>],
                     [<>State, computed values, then <C key="r">return</C></>, <>An assignment like <C key="t">total = n + 1</C> is a <A key="a" href="/docs/computed">computed value</A>. Other statements, like an <C key="i">if</C>, are rejected with an explanation.</>],
-                    ["Any number per file, in any order", <>A component can use one defined further down, as Python allows.</>],
+                    ["Any number per file", <>A component can use one defined further down, as Python allows.</>],
+                    ["The page starts with the last one", <>In the app&apos;s file, put <C key="l">App</C> at the end, below the components it uses. <C key="m">--component</C> names another to start with.</>],
                     ["Export name = function name", <><C key="d">def Counter()</C> becomes <C key="e">export function Counter()</C>, which builds and returns its element.</>],
                     ["Use one inside another by calling it", <><C key="f">Badge(&quot;New&quot;)</C> works anywhere an element does. See <A key="g" href="/docs/props">Props</A>.</>],
                   ]}
@@ -4305,6 +4306,14 @@ export function drawChart(element, points) {
 
 
 @component
+def Person(id: str):
+    return div(
+        h1(f"Person {id}"),
+        button("Back to everyone", on_click=lambda: navigate("/people")),
+    )
+
+
+@component
 def App():
     return div(
         nav(a("Home", href="/"), a("People", href="/people")),
@@ -4316,14 +4325,6 @@ def App():
             },
             not_found=NotFound,
         ),
-    )
-
-
-@component
-def Person(id: str):
-    return div(
-        h1(f"Person {id}"),
-        button("Back to everyone", on_click=lambda: navigate("/people")),
     )`}
                 />
                 <Table
@@ -6299,6 +6300,7 @@ Checked 2 files: 2 errors.`}
                   head={["Warning", "Why"]}
                   rows={[
                     [<>A misspelled class name, <C key="a">bg-bleu-500</C></>, <>Tailwind has no such class, so it gives no style, and nothing on the page says why. The warning names the class that was meant, <C key="b">bg-blue-500</C>, and your editor can put it right. A name with a <C key="c">:</C> that gives no style, such as <C key="d">dm:h-12</C>, gets it too. Names of your own, such as <C key="e">row</C> or <C key="f">btn-primary</C>, don&apos;t. From 0.24.7</>],
+                    [<>A page that starts with the wrong component: <C key="a">App</C>, and <C key="b">Field</C> below it</>, <>The page starts with the last component in the app&apos;s file, so this one shows only a <C key="c">Field</C>, or nothing at all. Put <C key="d">App</C> last. A last component that needs a value which nothing gives it, <C key="e">Card(title: str)</C>, gets it too. From 0.24.8</>],
                     [<>A class name put together from pieces, <C key="a">f&quot;bg-{"{tone}"}-100&quot;</C></>, <>Tailwind never sees it whole, so a production build has no CSS for it. See <A key="b" href="/docs/styling">Styling</A></>],
                     [<>An <C key="a">img</C> without <C key="b">alt=</C></>, <>Someone who can&apos;t see it doesn&apos;t know what it shows. Say what it shows, or write <C key="c">alt=&quot;&quot;</C> for decoration. An <C key="d">area</C> with a link gets it too. From 0.20.0</>],
                     [<><C key="a">autoplay=True</C> on a video or an audio with sound</>, <>Browsers don&apos;t start one before someone has clicked on the page. Add <C key="b">muted=True</C>, or start it from a button. From 0.20.0</>],

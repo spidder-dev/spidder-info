@@ -27,7 +27,8 @@ const spidderNight: ThemeRegistration = {
   ],
 };
 
-export type Lang = "python" | "javascript" | "tsx" | "bash" | "yaml" | "lua" | "toml";
+/** "text" is what a command prints: shown as it is, in one colour. */
+export type Lang = "python" | "javascript" | "tsx" | "bash" | "yaml" | "lua" | "toml" | "text";
 
 let highlighter: ReturnType<typeof createHighlighter> | undefined;
 
