@@ -4338,7 +4338,7 @@ export function BarChart(__props = {}) {
           const __list16 = __rt.each(() => marks.get().filter((mark) => __rt.eq(__rt.pyKey(mark, "row"), __item1.get().at(0))), (mark) => __rt.pyKey(mark, "key"), (mark) => {
             const __el17 = document.createElement("div");
             __rt.effect(() => __rt.attr(__el17, "class", ("forced-colors:bg-[CanvasText] " + __rt.str(__rt.pyAt(fills.get(), __rt.pyKey(mark.get(), "series"))))));
-            __rt.effect(() => __rt.attr(__el17, "style", __rt.pyKey(mark.get(), "style")));
+            __rt.effect(() => __rt.attr(__el17, "style", __rt.styleText(__rt.pyKey(mark.get(), "style"))));
             return __el17;
           });
           __el15.appendChild(__list16);
@@ -4382,7 +4382,7 @@ export function BarChart(__props = {}) {
           const __el28 = document.createElement("div");
           __rt.effect(() => __rt.attr(__el28, "class", ("transition-opacity forced-colors:bg-[CanvasText] " + __rt.str(__rt.pyAt(fills.get(), __rt.pyKey(mark.get(), "series"))) + __rt.str((__rt.truthy(faded(__rt.pyKey(mark.get(), "row"))) ? " opacity-45" : "")))));
           __el28.setAttribute("aria-hidden", "true");
-          __rt.effect(() => __rt.attr(__el28, "style", __rt.pyKey(mark.get(), "style")));
+          __rt.effect(() => __rt.attr(__el28, "style", __rt.styleText(__rt.pyKey(mark.get(), "style"))));
           return __el28;
         });
         __el26.appendChild(__list27);

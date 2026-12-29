@@ -67,6 +67,11 @@ export const docsToc = [
         description: "spidder needs no CSS of its own: className takes any class names, and spidder dev and spidder build set Tailwind up for you, offline too: nothing to install or download.",
       },
       {
+        id: "styling-without-tailwind",
+        label: "Styling without Tailwind",
+        description: "Give style= a Python dict, with no classes to write: names like font_size, numbers in pixels, styles kept in constants and changed from state, and a warning when a name is misspelled.",
+      },
+      {
         id: "dark-mode",
         label: "Dark mode",
         description: "A page is light unless you say otherwise. theme() and set_theme() read and switch it, dark: classes give the dark look, and ThemeToggle is the switch ready-made. The choice is kept, and a dark page never flashes white.",

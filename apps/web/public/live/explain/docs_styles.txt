@@ -1,0 +1,19 @@
+docs_styles.py
+
+CardMaker (line 9)
+  colour  state, line 10
+    → `style` of <div>                         line 13
+    → `style` of <p>                           line 14
+    → `aria-pressed` of <button>               line 31  (in each row)
+    → `style` of <button>                      line 31  (in each row)
+  corner  state, line 11
+    → `style` of <div>                         line 13
+    → `value` of <input>                       line 20
+  name  row item of the list in <div>, line 30
+    → `aria-label` of <button>                 line 31  (in each row)
+    → `aria-pressed` of <button>               line 31  (in each row)
+    → `style` of <button>                      line 31  (in each row)
+
+1 component · 3 live values · 9 wires
+4 elements and 3 text nodes are built once and never written again.
+When a value changes, only its wires are written. No component re-runs.

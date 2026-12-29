@@ -279,6 +279,30 @@ return;
 const next=value===true?"":str(value);
 if(el.getAttribute(name)!==next)el.setAttribute(name,next);
 }
+let styleProbe;
+function endsItself(name,text){
+const{style}=document.createElement("i");
+style.cssText=`${name}: ${text}; --end: 1`;
+return style.getPropertyValue("--end")!=="";
+}
+function styleText(value){
+if(!isDict(value))return value;
+const{style}=(styleProbe??=document.createElement("i"));
+style.cssText="";
+for(const[key,item]of dictEntries(value)){
+if(item===null||item===undefined||typeof item==="boolean")continue;
+let name=str(key);
+if(!name.startsWith("--"))name=name.replace(/_/g,"-").replace(/[A-Z]/g,(letter)=>"-"+letter.toLowerCase());
+let text=str(item).trim();
+const important=/\s*!\s*important$/i;
+const priority=important.test(text)?"important":"";
+text=text.replace(important,"");
+if(typeof item==="number"&&!CSS.supports(name,text))text+="px";
+if(/["'\\([{]|\/\*/.test(text)&&!endsItself(name,text))continue;
+if(text)style.setProperty(name,text,priority);
+}
+return style.cssText||null;
+}
 function mergeClasses(ours,yours){
 const theirs=String(yours??"").split(/\s+/).filter(Boolean);
 if(!theirs.length)return String(ours??"");
@@ -1322,7 +1346,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{pyAbs,eq,pyInt,pyFormat,pyAdd,str,pyRound,tuple,pyGe,pyDiv,pyLe,pyMin,pySub,pyMul,pyGt,pyFloordiv,pyNeg,pyRange,list,pyAt,len,pyPosition,pyJoin,pyZip,pyMax,truthy,pySum,pyItem,pySlice,and,floatStr,pyKey,pyEnumerate,effect,attr,mergeClasses,pyGet,when,each,computed,pyUpper,pySplit,pyMod,pyFind,uniqueId,widgetKeys,value,focus,signal,sorted,or,pick,pyCall,pyCapitalize,pyReplace,pyDictFrom,pyIsinstance,contains,pyMinBy,pyMaxBy,mount};
+return{pyAbs,eq,pyInt,pyFormat,pyAdd,str,pyRound,tuple,pyGe,pyDiv,pyLe,pyMin,pySub,pyMul,pyGt,pyFloordiv,pyNeg,pyRange,list,pyAt,len,pyPosition,pyJoin,pyZip,pyMax,truthy,pySum,pyItem,pySlice,and,floatStr,pyKey,pyEnumerate,effect,attr,mergeClasses,pyGet,when,each,computed,pyUpper,pySplit,pyMod,pyFind,uniqueId,widgetKeys,value,focus,signal,sorted,or,pick,pyCall,pyCapitalize,pyReplace,pyDictFrom,pyIsinstance,contains,pyMinBy,pyMaxBy,styleText,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -2370,7 +2394,7 @@ __rt.effect(()=>__rt.attr(__el15,"style",("position: relative; height: "+__rt.st
 const __list16=__rt.each(()=>marks.get().filter((mark)=>__rt.eq(__rt.pyKey(mark,"row"),__item1.get().at(0))),(mark)=>__rt.pyKey(mark,"key"),(mark)=>{
 const __el17=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el17,"class",("forced-colors:bg-[CanvasText] "+__rt.str(__rt.pyAt(fills.get(),__rt.pyKey(mark.get(),"series"))))));
-__rt.effect(()=>__rt.attr(__el17,"style",__rt.pyKey(mark.get(),"style")));
+__rt.effect(()=>__rt.attr(__el17,"style",__rt.styleText(__rt.pyKey(mark.get(),"style"))));
 return __el17;
 });
 __el15.appendChild(__list16);
@@ -2414,7 +2438,7 @@ const __list27=__rt.each(()=>marks.get(),(mark)=>__rt.pyKey(mark,"key"),(mark)=>
 const __el28=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el28,"class",("transition-opacity forced-colors:bg-[CanvasText] "+__rt.str(__rt.pyAt(fills.get(),__rt.pyKey(mark.get(),"series")))+__rt.str((__rt.truthy(faded(__rt.pyKey(mark.get(),"row")))?" opacity-45":"")))));
 __el28.setAttribute("aria-hidden","true");
-__rt.effect(()=>__rt.attr(__el28,"style",__rt.pyKey(mark.get(),"style")));
+__rt.effect(()=>__rt.attr(__el28,"style",__rt.styleText(__rt.pyKey(mark.get(),"style"))));
 return __el28;
 });
 __el26.appendChild(__list27);
