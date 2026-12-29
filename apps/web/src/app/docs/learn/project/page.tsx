@@ -96,6 +96,11 @@ export default async function Page() {
           Create <C>habits.py</C> and run <C>spidder dev habits.py</C>. It mounts the last component in the file,{" "}
           <C>Habits</C>. Add each component below in order; the page reloads on every save.
         </P>
+        <P>
+          Until <C>Habits</C> is there, in step 4, the last component is a piece that nothing gives its values, so the page
+          shows an error, and from 0.24.8 <C>spidder dev</C> warns that the page starts with that piece. Both go away with
+          step 4.
+        </P>
 
         <Step n={1} title="Panel: a box with children">
           <CodeBlock lang="python" title="habits.py (Panel)" code={panel} />

@@ -59,7 +59,10 @@ def Header():
     return div(h2("Today"), Badge("3 open"))    # a component, used like an element`}
         />
         <List>
-          <li>A file can hold any number of components, in any order. A component can use one defined further down, as Python allows.</li>
+          <li>
+            A file can hold any number of components, and a component can use one defined further down, as Python allows.
+            The page starts with the <Strong>last</Strong> one, so put the component that holds the whole page at the end.
+          </li>
           <li>
             Every component in the file is compiled and exported, so you can <C>mount</C> any of them.
           </li>
@@ -283,7 +286,7 @@ Badge(f"Count {count}")                        # a live value: more on this belo
       <Part id="recap" kind="concept" title="Recap">
         <Recap
           points={[
-            <>Any number of components can live in one file, in any order. Use one by calling it, like an element.</>,
+            <>Any number of components can live in one file. The page starts with the last one. Use one by calling it, like an element.</>,
             <>
               <Strong>Props</Strong> are parameters: defaults, positional, keyword and keyword-only all work as in Python.
             </>,
