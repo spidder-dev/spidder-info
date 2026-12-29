@@ -721,6 +721,9 @@ function keyName(key){
 if(typeof key==="string")return key;
 return"\0";
 }
+function mergeDict(target,source){
+return Object.assign(target,source);
+}
 const isSet=(value)=>value instanceof PySet;
 function set(items){
 return new PySet(items);
@@ -852,6 +855,7 @@ return[Number(a),Number(b)];
 }
 function pyBitOr(a,b){
 if(isSet(a)&&isSet(b))return new PySet([...a.values(),...b.values()]);
+if(isDict(a)&&isDict(b))return mergeDict(mergeDict({},a),b);
 return bits("|",a,b,(x,y)=>x|y);
 }
 function bits(symbol,a,b,op){
