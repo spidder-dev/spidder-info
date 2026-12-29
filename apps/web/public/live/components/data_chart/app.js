@@ -438,6 +438,30 @@ return;
 const next=value===true?"":str(value);
 if(el.getAttribute(name)!==next)el.setAttribute(name,next);
 }
+let styleProbe;
+function endsItself(name,text){
+const{style}=document.createElement("i");
+style.cssText=`${name}: ${text}; --end: 1`;
+return style.getPropertyValue("--end")!=="";
+}
+function styleText(value){
+if(!isDict(value))return value;
+const{style}=(styleProbe??=document.createElement("i"));
+style.cssText="";
+for(const[key,item]of dictEntries(value)){
+if(item===null||item===undefined||typeof item==="boolean")continue;
+let name=str(key);
+if(!name.startsWith("--"))name=name.replace(/_/g,"-").replace(/[A-Z]/g,(letter)=>"-"+letter.toLowerCase());
+let text=str(item).trim();
+const important=/\s*!\s*important$/i;
+const priority=important.test(text)?"important":"";
+text=text.replace(important,"");
+if(typeof item==="number"&&!CSS.supports(name,text))text+="px";
+if(/["'\\([{]|\/\*/.test(text)&&!endsItself(name,text))continue;
+if(text)style.setProperty(name,text,priority);
+}
+return style.cssText||null;
+}
 let LAST_ID=0;
 function uniqueId(prefix=""){
 LAST_ID+=1;
@@ -1821,7 +1845,7 @@ QUEUE[at]=QUEUE[child];
 if(QUEUE.length)QUEUE[at]=last;
 return top;
 }
-return{jsFunction,str,pyInt,pySlice,pyAt,pySub,truthy,pyGet,pyCall,pyKey,pyEnumerate,pyUnpack,eq,len,pyAdd,and,pyJoin,contains,list,or,pyQuotePlus,pyReplace,pyItem,pyFloat,pyCatches,pyAbs,pySplit,pyDictFrom,pyStartswith,pyFormat,pyRound,tuple,pyGe,pyDiv,pyLe,pyMin,pyMul,pyGt,pyFloordiv,pyNeg,pyRange,pyPosition,pyZip,pyMax,pySum,floatStr,effect,attr,when,each,computed,pyUpper,pyMod,pyFind,uniqueId,value,signal,sorted,pick,pyIsinstance,pyAny,pyDictOf,urlPath,urlQuery,navigate,pyIsdecimal,pyQuote,pyJsonDumps,pySetOf,fetchJson,pyAll,focus,given,pyLt,after,pyIsdigit,send,widgetKeys,saveResponse,pyCapitalize,pyMinBy,pyMaxBy,pyLower,mount};
+return{jsFunction,str,pyInt,pySlice,pyAt,pySub,truthy,pyGet,pyCall,pyKey,pyEnumerate,pyUnpack,eq,len,pyAdd,and,pyJoin,contains,list,or,pyQuotePlus,pyReplace,pyItem,pyFloat,pyCatches,pyAbs,pySplit,pyDictFrom,pyStartswith,pyFormat,pyRound,tuple,pyGe,pyDiv,pyLe,pyMin,pyMul,pyGt,pyFloordiv,pyNeg,pyRange,pyPosition,pyZip,pyMax,pySum,floatStr,effect,attr,when,each,computed,pyUpper,pyMod,pyFind,uniqueId,value,signal,sorted,pick,pyIsinstance,pyAny,pyDictOf,urlPath,urlQuery,navigate,pyIsdecimal,pyQuote,pyJsonDumps,pySetOf,fetchJson,pyAll,focus,given,pyLt,after,pyIsdigit,send,widgetKeys,saveResponse,pyCapitalize,pyMinBy,pyMaxBy,styleText,pyLower,mount};
 })();
 const __m_spidder_ui=(()=>{
 const ACCENT_RING="focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent/50";
@@ -4060,7 +4084,7 @@ __rt.effect(()=>__rt.attr(__el15,"style",("position: relative; height: "+__rt.st
 const __list16=__rt.each(()=>marks.get().filter((mark)=>__rt.eq(__rt.pyKey(mark,"row"),__item1.get().at(0))),(mark)=>__rt.pyKey(mark,"key"),(mark)=>{
 const __el17=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el17,"class",("forced-colors:bg-[CanvasText] "+__rt.str(__rt.pyAt(fills.get(),__rt.pyKey(mark.get(),"series"))))));
-__rt.effect(()=>__rt.attr(__el17,"style",__rt.pyKey(mark.get(),"style")));
+__rt.effect(()=>__rt.attr(__el17,"style",__rt.styleText(__rt.pyKey(mark.get(),"style"))));
 return __el17;
 });
 __el15.appendChild(__list16);
@@ -4104,7 +4128,7 @@ const __list27=__rt.each(()=>marks.get(),(mark)=>__rt.pyKey(mark,"key"),(mark)=>
 const __el28=document.createElement("div");
 __rt.effect(()=>__rt.attr(__el28,"class",("transition-opacity forced-colors:bg-[CanvasText] "+__rt.str(__rt.pyAt(fills.get(),__rt.pyKey(mark.get(),"series")))+__rt.str((__rt.truthy(faded(__rt.pyKey(mark.get(),"row")))?" opacity-45":"")))));
 __el28.setAttribute("aria-hidden","true");
-__rt.effect(()=>__rt.attr(__el28,"style",__rt.pyKey(mark.get(),"style")));
+__rt.effect(()=>__rt.attr(__el28,"style",__rt.styleText(__rt.pyKey(mark.get(),"style"))));
 return __el28;
 });
 __el26.appendChild(__list27);

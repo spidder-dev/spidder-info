@@ -73,13 +73,14 @@ function Inline({ text }: { text: string }) {
 /** What the sections show that is read from files: the demos, their sizes, the captured errors. */
 export async function loadDocsData() {
   // The tutorial shows the exact files its live example runs.
-  const [tutorialPy, tutorialJs, tasksPy, tasksJs, inspectPy] = await Promise.all([
+  const [tutorialPy, tutorialJs, tasksPy, tasksJs, inspectPy, stylesPy] = await Promise.all([
     readDemo("spidder/docs_counter.py"),
     readDemo("public/live/docs_counter.js"),
     readDemo("spidder/docs_tasks.py"),
     readDemo("public/live/docs_tasks.js"),
     // The app in public/media/inspect.webp, whose box names its lines.
     readDemo("spidder/docs_inspect.py"),
+    readDemo("spidder/docs_styles.py"),
   ]);
   const badgeJs = exportedFunction(tasksJs, "Badge");
   const sizes = JSON.parse(await readDemo("public/live/learn/release/sizes.json")) as Record<
@@ -91,7 +92,7 @@ export async function loadDocsData() {
     errorCases.map(async (c) => ({ ...c, output: (await readDemo(`public/live/errors/${c.id}.txt`)).trimEnd() })),
   );
 
-  return { tutorialPy, tutorialJs, tasksPy, tasksJs, inspectPy, badgeJs, sizes, kb, errors };
+  return { tutorialPy, tutorialJs, tasksPy, tasksJs, inspectPy, stylesPy, badgeJs, sizes, kb, errors };
 }
 
 export type DocsData = Awaited<ReturnType<typeof loadDocsData>>;
@@ -898,7 +899,9 @@ editor = "cursor"     # which editor the links open`}
       <>
                 <P>
                   spidder needs no CSS of its own. <C>className</C> takes any class names, and the examples and the{" "}
-                  <A href="/docs/library">component library</A> use Tailwind, so both commands set Tailwind up for you:
+                  <A href="/docs/library">component library</A> use Tailwind, so both commands set Tailwind up for you.
+                  If you&apos;d rather not write classes, see{" "}
+                  <A href="/docs/styling-without-tailwind">Styling without Tailwind</A>.
                 </P>
                 <Table
                   head={["", "How Tailwind gets there"]}
@@ -971,6 +974,108 @@ warning: app.py:15: Tailwind has \`h-12\`, but not with \`dm:\` before it, so \`
                   A class of your own, such as <C>row</C> or <C>btn-primary</C>, gives no style in Tailwind either, and gets
                   no warning: only a name that is one slip from one of Tailwind&apos;s does, or one with a <C>:</C>, which
                   only Tailwind&apos;s names have. With <C>SPIDDER_TAILWIND</C> set there is no such warning.
+                </P>
+      </>
+    ),
+  },
+  "styling-without-tailwind": {
+    title: "Styling without Tailwind",
+    body: ({ stylesPy }) => (
+      <>
+                <P>
+                  You don&apos;t have to write classes. Give an element&apos;s <C>style=</C> a Python dict, with CSS&apos;s
+                  own names and values. New in 0.24.9. This card has no class at all:
+                </P>
+                <CodeBlock lang="python" title="card_maker.py" code={stylesPy} />
+                <P>Drag the slider and pick a colour. Each one changes only the styles that read it:</P>
+                <LiveExample src="/live/docs_styles.js" exportName="CardMaker" title="card_maker.py, compiled and running" />
+
+                <H3 id="names">Names and values</H3>
+                <Table
+                  head={["You write", "The page gets", "Why"]}
+                  rows={[
+                    [<C key="a">&quot;font_size&quot;: 22</C>, <C key="b">font-size: 22px</C>, <>Names take <C key="c">_</C> or <C key="d">-</C>. React&apos;s <C key="e">&quot;fontSize&quot;</C> works too</>],
+                    [<C key="a">&quot;padding&quot;: &quot;8px 16px&quot;</C>, <C key="b">padding: 8px 16px</C>, "Text goes in as it is, so any unit works"],
+                    [<C key="a">&quot;opacity&quot;: 0.4</C>, <C key="b">opacity: 0.4</C>, <>A number is pixels, except where CSS takes a plain one: <C key="c">opacity</C>, <C key="d">line_height</C>, <C key="e">z_index</C>, <C key="f">font_weight</C> and others</>],
+                    [<C key="a">&quot;color&quot;: &quot;red&quot; if late else None</C>, <>nothing, when <C key="b">late</C> is false</>, <><C key="c">None</C> or <C key="d">False</C> leaves a style out</>],
+                    [<C key="a">&quot;--gap&quot;: &quot;12px&quot;</C>, <C key="b">--gap: 12px</C>, <>A custom property keeps its name, and its number gets no <C key="c">px</C></>],
+                  ]}
+                />
+
+                <H3 id="reuse">Use a style again</H3>
+                <P>
+                  A style is a dict, so you share it as you share any other value. Keep it in a constant, add to it with{" "}
+                  <C>**</C>, import it from another file, or let a helper choose it:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`from spidder import component, div, p
+
+CARD = {"padding": 24, "border_radius": 12, "background": "white"}
+
+
+def tone(late: bool) -> dict:
+    return {"color": "crimson"} if late else {"color": "seagreen"}
+
+
+@component
+def Order(name: str, late: bool):
+    return div(
+        p(name, style={"font_weight": 700}),
+        p("Late" if late else "On its way", style=tone(late)),
+        style={**CARD, "max_width": 320},
+    )
+
+
+@component
+def App():
+    return div(Order("Lamp", late=True), Order("Desk", late=False))`}
+                />
+                <P>
+                  <Strong>Elements only.</Strong> The ready-made components in <C>spidder.ui</C> are made with Tailwind
+                  classes and take <C>className=</C>. They work beside elements you style with a dict.
+                </P>
+
+                <H3 id="misspelled-style">A misspelled name</H3>
+                <P>
+                  A browser leaves out a style it doesn&apos;t know, and says nothing. So <C>spidder check</C>,{" "}
+                  <C>spidder dev</C>, <C>spidder build</C> and your editor warn about it, and name the one that was meant:
+                </P>
+                <CodeBlock
+                  lang="bash"
+                  title="spidder check"
+                  code={`warning: app.py:3: CSS has no property \`border_raduis\`, did you mean \`border_radius\`?`}
+                />
+
+                <H3 id="cannot">What a style can&apos;t do</H3>
+                <P>
+                  A <C>style</C> can&apos;t say what happens when someone points at the element, or on a small screen.
+                  That is how CSS works, not a rule of spidder&apos;s:
+                </P>
+                <Table
+                  head={["For", "Do"]}
+                  rows={[
+                    ["Pointing at it, or focus", <>Give that element a class, such as <C key="a">hover:opacity-80</C>. A class and a <C key="b">style</C> work on one element, and where both set the same thing, the <C key="c">style</C> wins</>],
+                    ["A small screen", <>A class, such as <C key="a">sm:p-8</C>, or a layout that fits by itself: <C key="b">&quot;flex_wrap&quot;: &quot;wrap&quot;</C>, <C key="c">&quot;max_width&quot;: &quot;100%&quot;</C></>],
+                    ["Dark mode", <>Choose the value: <C key="a">{'"background": "#18181b" if theme() == "dark" else "white"'}</C>. See <A key="b" href="/docs/dark-mode">Dark mode</A></>],
+                  ]}
+                />
+
+                <H3 id="visitors">A value from a visitor</H3>
+                <P>
+                  In a dict, a value can set only the property it is given for. If someone types{" "}
+                  <C>red; position: fixed</C> as their colour, it isn&apos;t a colour, so it does nothing. Text you put
+                  together yourself, <C>{'style=f"color: {colour}"'}</C>, would do both: use a dict for anything a visitor
+                  can change.
+                </P>
+
+                <H3 id="no-css">Leave out Tailwind&apos;s CSS</H3>
+                <P>
+                  With no classes, <C>spidder build</C> still writes Tailwind&apos;s base styles, under 2 KB compressed.
+                  They take away the browser&apos;s own margins and heading sizes, so your styles start from nothing. To
+                  start from the browser&apos;s look instead, build with <C>spidder build --no-css</C>. Don&apos;t do that
+                  if you use anything from <C>spidder.ui</C>, which needs its classes.
                 </P>
       </>
     ),
@@ -6300,6 +6405,7 @@ Checked 2 files: 2 errors.`}
                   head={["Warning", "Why"]}
                   rows={[
                     [<>A misspelled class name, <C key="a">bg-bleu-500</C></>, <>Tailwind has no such class, so it gives no style, and nothing on the page says why. The warning names the class that was meant, <C key="b">bg-blue-500</C>, and your editor can put it right. A name with a <C key="c">:</C> that gives no style, such as <C key="d">dm:h-12</C>, gets it too. Names of your own, such as <C key="e">row</C> or <C key="f">btn-primary</C>, don&apos;t. From 0.24.7</>],
+                    [<>A misspelled name in <C key="a">{"style={...}"}</C>, <C key="b">&quot;colr&quot;</C></>, <>CSS has no such property, so a browser leaves it out and says nothing. The warning names the one that was meant, <C key="c">&quot;color&quot;</C>, and your editor can put it right. Names that start with <C key="d">-</C>, such as your own <C key="e">&quot;--gap&quot;</C>, don&apos;t get it. From 0.24.9</>],
                     [<>A page that starts with the wrong component: <C key="a">App</C>, and <C key="b">Field</C> below it</>, <>The page starts with the last component in the app&apos;s file, so this one shows only a <C key="c">Field</C>, or nothing at all. Put <C key="d">App</C> last. A last component that needs a value which nothing gives it, <C key="e">Card(title: str)</C>, gets it too. From 0.24.8</>],
                     [<>A class name put together from pieces, <C key="a">f&quot;bg-{"{tone}"}-100&quot;</C></>, <>Tailwind never sees it whole, so a production build has no CSS for it. See <A key="b" href="/docs/styling">Styling</A></>],
                     [<>An <C key="a">img</C> without <C key="b">alt=</C></>, <>Someone who can&apos;t see it doesn&apos;t know what it shows. Say what it shows, or write <C key="c">alt=&quot;&quot;</C> for decoration. An <C key="d">area</C> with a link gets it too. From 0.20.0</>],
@@ -6683,8 +6789,9 @@ spidder docs upload      # any other word: the pages that mention it`}
                     after a login, check it is one of your own pages before <C>navigate()</C> goes there.
                   </li>
                   <li>
-                    <Strong>Styles from users.</Strong> A <C>style=</C> value a user controls can change how the page
-                    looks. Don&apos;t pass one through unchecked.
+                    <Strong>Styles from users.</Strong> Text a user controls in a <C>style=</C> can change how the whole
+                    page looks. Give <C>style=</C> a dict instead, from 0.24.9: a value in it can set{" "}
+                    <A href="/docs/styling-without-tailwind#visitors">only its own property</A>.
                   </li>
                   <li>
                     <Strong>Your server.</Strong> Checks in the browser help people fill in a form. Your API still has to

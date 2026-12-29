@@ -152,6 +152,25 @@ span(label, className="bg-green-100" if ok else "bg-amber-100")`}
         <CodeBlock lang="bash" title="Terminal" code={`$ spidder build status.py\n${warning.trimEnd()}`} />
       </Part>
 
+      <Part id="style" kind="concept" title="No classes? Give it a style dict">
+        <P>
+          You don&apos;t have to use Tailwind. <C>style=</C> takes a Python dict, with CSS&apos;s own names. Write{" "}
+          <C>_</C> where CSS has <C>-</C>, and a plain number for pixels:
+        </P>
+        <CodeBlock
+          lang="python"
+          code={`STEP = {"padding": 12, "border_radius": 8}
+
+span(label, style={**STEP, "color": "seagreen" if ok else "crimson"})`}
+        />
+        <P>
+          It is an attribute like the others, so it is live when it reads a live value: when <C>ok</C> changes, this one{" "}
+          <C>style</C> is written. Misspell a name and <C>spidder check</C> says which one was meant. Both are new in
+          0.24.9. <A href="/docs/styling-without-tailwind">Styling without Tailwind</A> has the rest, and what a style
+          can&apos;t do.
+        </P>
+      </Part>
+
       <Part id="build" kind="build" title="Build a checklist">
         <Step n={1} title="Write it">
           <CodeBlock lang="python" title="attrs.py" code={attrs.python} />
@@ -261,6 +280,9 @@ span(label, className="bg-green-100" if ok else "bg-amber-100")`}
               <C>aria-label</C>.
             </>,
             <>For Tailwind, choose between whole class names. Never build one from pieces.</>,
+            <>
+              Without Tailwind, <C>style=</C> takes a dict: <C>{'style={"color": "red", "padding": 16}'}</C>.
+            </>,
           ]}
         />
       </Part>

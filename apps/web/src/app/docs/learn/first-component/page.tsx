@@ -125,7 +125,8 @@ div(h1("Title"), p("Body"), className="rounded-xl border p-6")`}
         <P>
           The examples in this tutorial style elements with <Strong>Tailwind CSS</Strong> classes such as{" "}
           <C>text-2xl</C> (large text) or <C>rounded-xl</C> (rounded corners). Tailwind is optional: <C>className</C> takes
-          any classes you like. The full list of elements and attributes is in the{" "}
+          any classes you like, and <C>style</C> takes a Python dict instead, as{" "}
+          <A href={chapterHref("attributes")}>chapter {chapterIndex("attributes") + 1}</A> shows. The full list of elements and attributes is in the{" "}
           <A href="/docs/elements">reference</A>.
         </P>
         <H3>A tree, built once</H3>
