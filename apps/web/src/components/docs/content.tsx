@@ -1033,6 +1033,11 @@ def App():
     return div(Order("Lamp", late=True), Order("Desk", late=False))`}
                 />
                 <P>
+                  From 0.24.10, <C>{'CARD | {"max_width": 320}'}</C> does the same as{" "}
+                  <C>{'{**CARD, "max_width": 320}'}</C>. Both make a new dict and leave <C>CARD</C> as it was. Where the
+                  two have the same name, the second one&apos;s value is used.
+                </P>
+                <P>
                   <Strong>Elements only.</Strong> The ready-made components in <C>spidder.ui</C> are made with Tailwind
                   classes and take <C>className=</C>. They work beside elements you style with a dict.
                 </P>
@@ -5690,7 +5695,7 @@ merge_classes("hover:bg-zinc-50 bg-white", "bg-black")
                     ["Literals", <>strings, f-strings, numbers, <C key="b">True</C>, <C key="f">False</C>, <C key="n">None</C>, lists, dicts, <C key="s">{"{**d}"}</C>, tuples <C key="t">(x, y)</C>, sets <C key="u">{"{1, 2}"}</C></>],
                     ["Arithmetic", <><C key="p">+</C> on strings, numbers and lists. <C key="m">-</C> <C key="t">*</C> <C key="d">/</C> <C key="f">{"//"}</C> <C key="r">%</C> <C key="e">**</C>, unary <C key="n">-</C> and <C key="q">+</C>; <C key="x">*</C> repeats strings and lists</>],
                     ["Comparisons", <><C key="1">==</C> <C key="2">!=</C> <C key="3">&lt;</C> <C key="4">&lt;=</C> <C key="5">&gt;</C> <C key="6">&gt;=</C> <C key="7">in</C>, and chains like <C key="8">0 &lt; n &lt; 10</C>. Lists and tuples compare item by item, and <C key="9">&lt;=</C> on sets is subset</>],
-                    ["Set operators", <><C key="a">|</C> <C key="b">&amp;</C> <C key="c">-</C> <C key="d">^</C> on sets; <C key="e">|</C> <C key="f">&amp;</C> <C key="g">^</C> on integers work on their bits</>],
+                    ["Set and dict operators", <><C key="a">|</C> <C key="b">&amp;</C> <C key="c">-</C> <C key="d">^</C> on sets; <C key="h">|</C> on two dicts makes a new one, where the second one&apos;s values win (from 0.24.10); <C key="e">|</C> <C key="f">&amp;</C> <C key="g">^</C> on integers work on their bits</>],
                     ["Logic", <><C key="n">not</C>, <C key="a">and</C>, <C key="o">or</C>, <C key="c">a if cond else b</C></>],
                     ["Indexing", <><C key="d">d[&quot;k&quot;]</C>, <C key="x">xs[0]</C>, <C key="y">xs[-1]</C>, <C key="i">xs[i]</C>, <C key="k">d[key]</C>, raising <C key="ke">KeyError</C> and <C key="ie">IndexError</C> as Python does; slices <C key="s">xs[1:3]</C>, <C key="r">s[::-1]</C></>],
                     ["Comprehensions", <>list, dict and set comprehensions with <C key="i">if</C> filters and several <C key="f">for</C> clauses, <C key="n">[x for row in rows for x in row]</C>, and generator expressions, <C key="g">sum(x for x in xs)</C>, which make their whole list at once</>],

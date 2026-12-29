@@ -502,6 +502,10 @@ function dictEntries(dict){
 if(dict[KEYS])return Object.keys(dict).map((name)=>[keyUnder(dict,name),dict[name]]);
 return Object.entries(dict);
 }
+function mergeDict(target,source){
+if(source[KEYS])return Object.keys(source).reduce((dict,name)=>(putItem(dict,name,keyUnder(source,name),source[name]),dict),target);
+return Object.assign(target,source);
+}
 const isSet=(value)=>value instanceof PySet;
 function set(items){
 return new PySet(items);
@@ -652,6 +656,7 @@ throw pyError("TypeError",`unsupported operand type(s) for +: '${typeOf(a)}' and
 }
 function pyBitOr(a,b){
 if(isSet(a)&&isSet(b))return new PySet([...a.values(),...b.values()]);
+if(isDict(a)&&isDict(b))return mergeDict(mergeDict({},a),b);
 return bits("|",a,b,(x,y)=>x|y);
 }
 function bits(symbol,a,b,op){
