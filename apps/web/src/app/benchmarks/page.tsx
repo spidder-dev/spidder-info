@@ -114,13 +114,13 @@ export default function BenchmarksPage() {
             <List>
               <li>
                 <Strong>Searching on a server, from a phone.</Strong> With 200 people, spidder + FastAPI takes{" "}
-                {show(bridge.main.phone.search.mid, "ms")}. Quicker: {better((f) => f.main.phone.search, bridge)}. They keep a connection open;
-                spidder&apos;s newer search cancels the older one, and over HTTP/1.1 that means connecting again.
+                {show(bridge.main.phone.search.mid, "ms")}. Quicker: {better((f) => f.main.phone.search, bridge)}. When you type the
+                next letter, spidder cancels the search before it, and over HTTP/1.1 it then has to connect again.
               </li>
               <li>
                 <Strong>Something to look at.</Strong> With 5,000 people, Reflex shows the page on the phone after{" "}
-                {show(result("reflex").big.phone.content.mid, "ms")}, and spidder after {show(spidder.big.phone.content.mid, "ms")}. You can use
-                spidder&apos;s sooner, but you see Reflex&apos;s first.
+                {show(result("reflex").big.phone.content.mid, "ms")}, and spidder after {show(spidder.big.phone.content.mid, "ms")}. You see Reflex&apos;s
+                first, but can search in spidder&apos;s sooner.
               </li>
               <li>
                 <Strong>A long table on a server.</Strong> With 1,000 rows on the phone, spidder + FastAPI is ready after{" "}
