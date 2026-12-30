@@ -206,14 +206,13 @@ export default function BenchmarksPage() {
               plain files, so their server does none.
             </P>
             <WideTable
-              head={["", "Ready, far away", "Search, far away", "CPU per search", "Memory per open page", "30 people at once"]}
+              head={["", "Ready, far away", "Search, far away", "CPU per search", "Memory per open page"]}
               rows={frameworks.map((f) => [
                 name(f),
                 <Runs key="fu" stat={f.far.far.usable} />,
                 <Runs key="fs" stat={f.far.far.search} />,
                 <span key="c" className="whitespace-nowrap tabular-nums">{f.main.cpu_ms_per_search.toFixed(1)} ms</span>,
                 <span key="m" className="whitespace-nowrap tabular-nums">{f.main.mb_per_user.toFixed(2)} MB</span>,
-                <span key="p" className="whitespace-nowrap tabular-nums">{show(f.crowd.p50_ms, "ms")}</span>,
               ])}
             />
 

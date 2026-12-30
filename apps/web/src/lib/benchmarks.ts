@@ -21,7 +21,6 @@ export type Framework = {
   seo: boolean;
   a11y: { rules: number; ids: string[] };
   footprint: { install_mb: number; packages: number; app_lines: number; table_app_lines: number; project_mb?: number };
-  crowd: { p50_ms: number; p95_ms: number; server_cpu_pct_of_one_core: number };
 };
 
 export const benchmark = summary as {
@@ -100,12 +99,5 @@ export const measures: { id: string; label: string; unit: Unit; about: string; o
     unit: "ms",
     about: "Each framework's own table component with 1,000 rows, ready on the phone.",
     of: (f) => f.table.phone.usable,
-  },
-  {
-    id: "crowd",
-    label: "30 people at once",
-    unit: "ms",
-    about: "30 open pages searching at the same moment: how long one search takes. Browsers and server share one machine.",
-    of: (f) => ({ mid: f.crowd.p50_ms }),
   },
 ];

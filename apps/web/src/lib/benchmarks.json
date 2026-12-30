@@ -177,11 +177,6 @@
     "packages": 2,
     "app_lines": 16,
     "table_app_lines": 17
-   },
-   "crowd": {
-    "p50_ms": 177,
-    "p95_ms": 266,
-    "server_cpu_pct_of_one_core": 0.0
    }
   },
   {
@@ -348,11 +343,6 @@
     "packages": 16,
     "app_lines": 25,
     "table_app_lines": 16
-   },
-   "crowd": {
-    "p50_ms": 258,
-    "p95_ms": 377,
-    "server_cpu_pct_of_one_core": 19.1
    }
   },
   {
@@ -521,11 +511,6 @@
     "packages": 25,
     "app_lines": 16,
     "table_app_lines": 20
-   },
-   "crowd": {
-    "p50_ms": 409,
-    "p95_ms": 551,
-    "server_cpu_pct_of_one_core": 73.3
    }
   },
   {
@@ -694,11 +679,6 @@
     "packages": 31,
     "app_lines": 9,
     "table_app_lines": 17
-   },
-   "crowd": {
-    "p50_ms": 449,
-    "p95_ms": 614,
-    "server_cpu_pct_of_one_core": 52.7
    }
   },
   {
@@ -867,11 +847,6 @@
     "packages": 29,
     "app_lines": 16,
     "table_app_lines": 18
-   },
-   "crowd": {
-    "p50_ms": 613,
-    "p95_ms": 1028,
-    "server_cpu_pct_of_one_core": 26.4
    }
   },
   {
@@ -1042,11 +1017,6 @@
     "packages": 49,
     "app_lines": 17,
     "table_app_lines": 16
-   },
-   "crowd": {
-    "p50_ms": 365,
-    "p95_ms": 746,
-    "server_cpu_pct_of_one_core": 45.1
    }
   },
   {
@@ -1215,11 +1185,6 @@
     "packages": 53,
     "app_lines": 14,
     "table_app_lines": 15
-   },
-   "crowd": {
-    "p50_ms": 663,
-    "p95_ms": 1142,
-    "server_cpu_pct_of_one_core": 29.2
    }
   },
   {
@@ -1387,11 +1352,6 @@
     "app_lines": 27,
     "table_app_lines": 25,
     "project_mb": 118.5
-   },
-   "crowd": {
-    "p50_ms": 411,
-    "p95_ms": 556,
-    "server_cpu_pct_of_one_core": 7.3
    }
   },
   {
@@ -1558,11 +1518,6 @@
     "packages": 27,
     "app_lines": 9,
     "table_app_lines": 12
-   },
-   "crowd": {
-    "p50_ms": 466,
-    "p95_ms": 1018,
-    "server_cpu_pct_of_one_core": 92.1
    }
   },
   {
@@ -1731,11 +1686,6 @@
     "packages": 34,
     "app_lines": 8,
     "table_app_lines": 8
-   },
-   "crowd": {
-    "p50_ms": 1113,
-    "p95_ms": 1402,
-    "server_cpu_pct_of_one_core": 58.4
    }
   },
   {
@@ -1902,11 +1852,6 @@
     "packages": 1,
     "app_lines": 33,
     "table_app_lines": 31
-   },
-   "crowd": {
-    "p50_ms": 284,
-    "p95_ms": 536,
-    "server_cpu_pct_of_one_core": 0.0
    }
   }
  ]
