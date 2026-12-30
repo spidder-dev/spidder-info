@@ -35,3 +35,9 @@ export async function readLearnDemo(name: string): Promise<LearnDemo> {
 export async function readError(id: string): Promise<string> {
   return (await readDemo(`public/live/errors/${id}.txt`)).trimEnd();
 }
+
+/** What a counter's whole release build weighs, gzipped, as the demo script measured it: "2.7 KB". */
+export async function readCounterSize(): Promise<string> {
+  const sizes = JSON.parse(await readDemo("public/live/learn/release/sizes.json")) as { counter: { release: number } };
+  return `${(sizes.counter.release / 1000).toFixed(1)} KB`;
+}

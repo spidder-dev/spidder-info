@@ -1,5 +1,6 @@
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
+import { readCounterSize } from "@/lib/demos";
 
 function Tile({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
@@ -76,7 +77,9 @@ function UpdateCost() {
   );
 }
 
-export function Principles() {
+export async function Principles() {
+  const [size, unit] = (await readCounterSize()).split(" ");
+
   return (
     <section className="relative py-28 sm:py-36">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -100,10 +103,12 @@ export function Principles() {
           <Reveal className="md:col-span-2" delay={0.08}>
             <Tile className="flex h-full flex-col justify-between">
               <div className="font-mono text-[56px] leading-none font-semibold tracking-tight">
-                ≈1.6<span className="text-[28px] text-silk-3"> KB</span>
+                {size}
+                <span className="text-[28px] text-silk-3"> {unit}</span>
               </div>
               <TileText title="A small runtime">
-                A counter&apos;s whole release build, gzipped. An app ships only the part of the runtime it uses.
+                A counter&apos;s whole release build, gzipped, measured when this site was built. An app ships only the part
+                of the runtime it uses.
               </TileText>
             </Tile>
           </Reveal>
