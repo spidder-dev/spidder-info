@@ -34,6 +34,8 @@ export const site = {
   siteRepo: "https://github.com/spidder-dev/spidder-info",
   /** Public: the compiler's repository, where spidder itself is developed. */
   github: "https://github.com/spidder-dev/spidder",
+  /** The benchmark behind /benchmarks: the apps, the test and every run. */
+  benchmarkRepo: "https://github.com/spidder-dev/python-ui-benchmark",
   /** The VS Code extension on the Marketplace. */
   vscode: "https://marketplace.visualstudio.com/items?itemName=spidder.spidder",
   /** The same extension on Open VSX, for Cursor, VSCodium and other editors that install from there. */
