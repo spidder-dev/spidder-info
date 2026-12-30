@@ -29,6 +29,8 @@ export const benchmark = summary as {
   browser: string;
   python: string;
   machine: { cpu: string; cpus: number; ram_gb: number; os: string };
+  /** The 200-person test, run a second time in the opposite order. */
+  second_pass: { phone_ready_moved_pct: number; same_order: boolean };
   frameworks: Framework[];
 };
 

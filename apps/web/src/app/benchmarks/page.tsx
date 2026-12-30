@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { MeasureChart, type ChartMeasure } from "@/components/benchmarks/MeasureChart";
 import { A, C, List, P, Strong, Table } from "@/components/docs/prose";
 import { Footer } from "@/components/site/Footer";
@@ -31,16 +31,23 @@ const chart: ChartMeasure[] = measures.map(({ id, label, unit, about, of }) => (
 /** A middle value, with the quickest and slowest run under it. */
 function Runs({ stat }: { stat: Stat }) {
   return (
-    <span className="block whitespace-nowrap tabular-nums">
+    <span className="block whitespace-nowrap text-silk tabular-nums">
       {show(stat.mid, "ms")}
       {stat.low != null && (
-        <span className="block text-[12px] text-silk-3">
+        <span className="block text-[12px] text-silk-2">
           {show(stat.low, "ms")} – {show(stat.high, "ms")}
         </span>
       )}
     </span>
   );
 }
+
+/** A table that is wider than the text around it on a computer, so that its last column isn't cut off. */
+const WideTable = ({ head, rows }: ComponentProps<typeof Table>) => (
+  <div className="lg:-mx-16">
+    <Table head={head.map((h, i) => <span key={i} className="text-silk-2">{h}</span>)} rows={rows} />
+  </div>
+);
 
 const name = (f: Framework) => <span className={isSpidder(f) ? "font-semibold whitespace-nowrap text-silk" : "whitespace-nowrap"}>{f.name}</span>;
 
@@ -60,12 +67,15 @@ function better(of: (f: Framework) => Stat, than: Framework): string {
 
 const sentence = (parts: string[]) => (parts.length < 2 ? parts.join("") : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`);
 
-/** Every run that stopped on a wrong answer. They are counted here and left out of the middle values. */
-const failed = frameworks.flatMap((f) =>
-  [f.main.desktop, f.main.phone, f.big.desktop, f.big.phone, f.table.desktop, f.table.phone, f.far.far].flatMap((load) =>
-    [load.content, load.usable, load.search].filter((s) => s.failed).map((s) => ({ name: f.name, runs: s.failed ?? 0 })),
-  ),
-);
+/** How many runs of each framework stopped on a wrong answer. They are left out of the middle values. */
+const failed = frameworks
+  .map((f) => ({
+    name: f.name,
+    runs: [f.main.desktop, f.main.phone, f.big.desktop, f.big.phone, f.table.desktop, f.table.phone, f.far.far]
+      .flatMap((load) => [load.usable, load.search])
+      .reduce((sum, s) => sum + (s.failed ?? 0), 0),
+  }))
+  .filter((f) => f.runs > 0);
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -103,9 +113,9 @@ export default function BenchmarksPage() {
 
           <div className="mt-10">
             <MeasureChart measures={chart} />
-            <p className="mt-4 text-[13.5px] leading-relaxed text-pretty text-silk-3">
-              <span className="text-silk-2">spidder</span> keeps the 200 people in the page and searches there.{" "}
-              <span className="text-silk-2">spidder + FastAPI</span> leaves them on a server and asks it at every search, as the other
+            <p className="mt-4 text-[13.5px] leading-relaxed text-pretty text-silk-2">
+              <span className="font-medium text-silk">spidder</span> keeps the 200 people in the page and searches there.{" "}
+              <span className="font-medium text-silk">spidder + FastAPI</span> leaves them on a server and asks it at every search, as the other
               frameworks do: that is the fair pair for them. Measured on {day}, with the newest version of each.
             </p>
           </div>
@@ -144,11 +154,11 @@ export default function BenchmarksPage() {
           <Section id="numbers" title="All the numbers">
             <P>
               The middle of five runs for the 200-person app and of three for the rest, with the quickest and the slowest run under it.
-              &quot;Ready&quot; is the first search that gives the right answer, not the first thing on the screen.
+              &quot;Ready&quot; is the first search that gives the right answer. &quot;Seen&quot; is when the list is on the screen.
             </P>
 
             <h3 className="mt-10 text-[17px] font-semibold">200 people</h3>
-            <Table
+            <WideTable
               head={["", "Download", "Ready, phone", "Search, phone", "Ready, computer", "Search, computer"]}
               rows={frameworks.map((f) => [
                 name(f),
@@ -161,7 +171,7 @@ export default function BenchmarksPage() {
             />
 
             <h3 className="mt-10 text-[17px] font-semibold">5,000 people</h3>
-            <Table
+            <WideTable
               head={["", "Download", "Seen, phone", "Ready, phone", "Search, phone", "Ready, computer"]}
               rows={frameworks.map((f) => [
                 name(f),
@@ -178,7 +188,7 @@ export default function BenchmarksPage() {
               With each framework&apos;s own table component. FastHTML has none, so its app writes an HTML table. The tables of Shiny, Reflex
               and spidder + FastAPI wait a quarter of a second or more after the last key before they ask the server.
             </P>
-            <Table
+            <WideTable
               head={["", "Download", "Ready, phone", "Search, phone", "Ready, computer", "Search, computer"]}
               rows={frameworks.map((f) => [
                 name(f),
@@ -195,7 +205,7 @@ export default function BenchmarksPage() {
               Far is a good connection to a server 300 ms away. The server&apos;s work is for the 200-person app; spidder alone and Pyodide are
               plain files, so their server does none.
             </P>
-            <Table
+            <WideTable
               head={["", "Ready, far away", "Search, far away", "CPU per search", "Memory per open page", "30 people at once"]}
               rows={frameworks.map((f) => [
                 name(f),
@@ -208,8 +218,8 @@ export default function BenchmarksPage() {
             />
 
             <h3 className="mt-10 text-[17px] font-semibold">The rest</h3>
-            <Table
-              head={["", "Version", "Installs", "Lines of code", "People in the HTML", "Accessibility rules failed"]}
+            <WideTable
+              head={["", "Version", "Installs", "Lines of code", "People in the HTML", "Accessibility faults"]}
               rows={frameworks.map((f) => [
                 name(f),
                 <span key="v" className="whitespace-nowrap">{f.version}</span>,
@@ -248,7 +258,11 @@ export default function BenchmarksPage() {
                 <Strong>Runs that went wrong.</Strong>{" "}
                 {failed.length === 0
                   ? "A run that stops on a wrong answer counts as failed. None did."
-                  : `A run that stops on a wrong answer counts as failed and is left out of the middle value: ${sentence(failed.map((f) => `${f.name}, ${f.runs}`))}.`}
+                  : `A run that stops on a wrong answer counts as failed and is left out of the middle value. That happened to ${sentence(failed.map((f) => `${f.name} (${f.runs} runs)`))}, and to no other framework.`}
+              </li>
+              <li>
+                <Strong>Twice.</Strong> We ran the 200-person test again in the opposite order. On the phone, no framework&apos;s ready time moved by more
+                than {benchmark.second_pass.phone_ready_moved_pct}%{benchmark.second_pass.same_order && ", and the ranking stayed the same"}. This page shows the first pass.
               </li>
               <li>
                 <Strong>Left out:</Strong> marimo, Voilà and trame, which are notebooks and 3D viewers, and Flet, which paints its page on a canvas:

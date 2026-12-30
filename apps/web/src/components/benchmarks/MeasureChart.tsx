@@ -68,17 +68,17 @@ function Row({ row, unit, max }: { row: ChartMeasure["rows"][number]; unit: Unit
   return (
     <li
       title={range ?? undefined}
-      className="grid grid-cols-[minmax(0,7.6rem)_1fr] items-center gap-3 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-white/[0.03] sm:grid-cols-[minmax(0,10rem)_1fr]"
+      className="grid items-center gap-x-3 gap-y-1 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-white/[0.03] sm:grid-cols-[minmax(0,10rem)_1fr]"
     >
       <span className={clsx("text-[13.5px] leading-tight", row.ours ? "font-semibold text-silk" : "text-silk-2")}>{row.name}</span>
-      {/* The bar takes what the value beside it leaves, so the longest one never pushes its number out. */}
-      <span className="flex items-center gap-2.5 pr-16">
+      {/* The value has its own room on the right, so the bars keep their true lengths: the longest one is the full width. */}
+      <span className="flex items-center pr-[4.6rem]">
         <span
           aria-hidden
-          className={clsx("h-4 min-w-[3px] rounded-r-[4px] transition-[width] duration-500 ease-silk motion-reduce:transition-none", row.ours ? "bg-venom" : "bg-silk-3/60")}
+          className={clsx("h-4 min-w-[3px] shrink-0 rounded-r-[4px] transition-[width] duration-500 ease-silk motion-reduce:transition-none", row.ours ? "bg-venom" : "bg-silk-3/60")}
           style={{ width: `${((row.mid ?? 0) / max) * 100}%` }}
         />
-        <span className={clsx("-mr-16 w-16 shrink-0 text-[13px] whitespace-nowrap tabular-nums", row.ours ? "font-semibold text-silk" : "text-silk-2")}>
+        <span className={clsx("-mr-[4.6rem] w-[4.6rem] shrink-0 pl-2.5 text-[13px] whitespace-nowrap tabular-nums", row.ours ? "font-semibold text-silk" : "text-silk-2")}>
           {show(row.mid, unit)}
         </span>
       </span>
