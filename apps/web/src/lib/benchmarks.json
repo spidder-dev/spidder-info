@@ -1,0 +1,1905 @@
+{
+ "date": "2026-12-30",
+ "browser": "Google Chrome for Testing 158.0.8127.88",
+ "python": "3.13.18",
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cpus": 4,
+  "ram_gb": 16,
+  "os": "Linux"
+ },
+ "second_pass": {
+  "phone_ready_moved_pct": 4,
+  "same_order": true
+ },
+ "frameworks": [
+  {
+   "id": "spidder",
+   "name": "spidder",
+   "version": "0.24.10",
+   "main": {
+    "bytes": {
+     "mid": 11458,
+     "low": 11458,
+     "high": 11458
+    },
+    "desktop": {
+     "content": {
+      "mid": 37,
+      "low": 31,
+      "high": 44
+     },
+     "usable": {
+      "mid": 81,
+      "low": 81,
+      "high": 92
+     },
+     "search": {
+      "mid": 3,
+      "low": 3,
+      "high": 4
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 473,
+      "low": 455,
+      "high": 543
+     },
+     "usable": {
+      "mid": 611,
+      "low": 573,
+      "high": 687
+     },
+     "search": {
+      "mid": 13,
+      "low": 7,
+      "high": 16
+     }
+    },
+    "cpu_ms_per_search": 0.0,
+    "mb_per_user": 0.0,
+    "idle_mb": 19.5
+   },
+   "big": {
+    "bytes": {
+     "mid": 45850,
+     "low": 45850,
+     "high": 45850
+    },
+    "desktop": {
+     "content": {
+      "mid": 185,
+      "low": 184,
+      "high": 197
+     },
+     "usable": {
+      "mid": 255,
+      "low": 246,
+      "high": 294
+     },
+     "search": {
+      "mid": 8,
+      "low": 8,
+      "high": 14
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 913,
+      "low": 641,
+      "high": 920
+     },
+     "usable": {
+      "mid": 1808,
+      "low": 1801,
+      "high": 1844
+     },
+     "search": {
+      "mid": 61,
+      "low": 56,
+      "high": 70
+     }
+    }
+   },
+   "table": {
+    "bytes": {
+     "mid": 30254,
+     "low": 30254,
+     "high": 30254
+    },
+    "desktop": {
+     "content": {
+      "mid": 52,
+      "low": 44,
+      "high": 56
+     },
+     "usable": {
+      "mid": 110,
+      "low": 99,
+      "high": 112
+     },
+     "search": {
+      "mid": 5,
+      "low": 5,
+      "high": 6
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 457,
+      "low": 450,
+      "high": 465
+     },
+     "usable": {
+      "mid": 797,
+      "low": 783,
+      "high": 807
+     },
+     "search": {
+      "mid": 24,
+      "low": 22,
+      "high": 30
+     }
+    }
+   },
+   "far": {
+    "bytes": {
+     "mid": 11458,
+     "low": 11458,
+     "high": 11458
+    },
+    "far": {
+     "content": {
+      "mid": 649,
+      "low": 642,
+      "high": 655
+     },
+     "usable": {
+      "mid": 702,
+      "low": 689,
+      "high": 705
+     },
+     "search": {
+      "mid": 3,
+      "low": 3,
+      "high": 4
+     }
+    }
+   },
+   "seo": true,
+   "a11y": {
+    "rules": 0,
+    "ids": []
+   },
+   "footprint": {
+    "install_mb": 14.2,
+    "packages": 2,
+    "app_lines": 16,
+    "table_app_lines": 17
+   },
+   "save": {
+    "mid": 208.5,
+    "low": 159,
+    "high": 273
+   }
+  },
+  {
+   "id": "spidder-api",
+   "name": "spidder + FastAPI",
+   "version": "0.24.10",
+   "main": {
+    "bytes": {
+     "mid": 11025,
+     "low": 11025,
+     "high": 11025
+    },
+    "desktop": {
+     "content": {
+      "mid": 33,
+      "low": 30,
+      "high": 38
+     },
+     "usable": {
+      "mid": 136,
+      "low": 130,
+      "high": 152
+     },
+     "search": {
+      "mid": 27,
+      "low": 24,
+      "high": 28
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 598,
+      "low": 585,
+      "high": 609
+     },
+     "usable": {
+      "mid": 1045,
+      "low": 1033,
+      "high": 1066
+     },
+     "search": {
+      "mid": 337,
+      "low": 333,
+      "high": 339
+     }
+    },
+    "cpu_ms_per_search": 2.6,
+    "mb_per_user": 0.0,
+    "idle_mb": 47.4
+   },
+   "big": {
+    "bytes": {
+     "mid": 35843,
+     "low": 35843,
+     "high": 35843
+    },
+    "desktop": {
+     "content": {
+      "mid": 114,
+      "low": 110,
+      "high": 121
+     },
+     "usable": {
+      "mid": 225,
+      "low": 213,
+      "high": 225
+     },
+     "search": {
+      "mid": 41,
+      "low": 37,
+      "high": 47
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 1036,
+      "low": 1035,
+      "high": 1075
+     },
+     "usable": {
+      "mid": 1706,
+      "low": 1676,
+      "high": 1743
+     },
+     "search": {
+      "mid": 453,
+      "low": 446,
+      "high": 458
+     }
+    }
+   },
+   "table": {
+    "bytes": {
+     "mid": 49271,
+     "low": 49271,
+     "high": 49271
+    },
+    "desktop": {
+     "content": {
+      "mid": 90,
+      "low": 89,
+      "high": 102
+     },
+     "usable": {
+      "mid": 399,
+      "low": 399,
+      "high": 427
+     },
+     "search": {
+      "mid": 263,
+      "low": 262,
+      "high": 263
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 1023,
+      "low": 992,
+      "high": 1023
+     },
+     "usable": {
+      "mid": 1584,
+      "low": 1547,
+      "high": 1600
+     },
+     "search": {
+      "mid": 449,
+      "low": 447,
+      "high": 452
+     }
+    }
+   },
+   "far": {
+    "bytes": {
+     "mid": 11025,
+     "low": 11025,
+     "high": 11025
+    },
+    "far": {
+     "content": {
+      "mid": 939,
+      "low": 933,
+      "high": 943
+     },
+     "usable": {
+      "mid": 1615,
+      "low": 1603,
+      "high": 1626
+     },
+     "search": {
+      "mid": 626,
+      "low": 625,
+      "high": 627
+     }
+    }
+   },
+   "seo": false,
+   "a11y": {
+    "rules": 0,
+    "ids": []
+   },
+   "footprint": {
+    "install_mb": 29.6,
+    "packages": 16,
+    "app_lines": 25,
+    "table_app_lines": 16
+   },
+   "save": null
+  },
+  {
+   "id": "fasthtml",
+   "name": "FastHTML",
+   "version": "0.15.16",
+   "main": {
+    "bytes": {
+     "mid": 32936,
+     "low": 32936,
+     "high": 32936
+    },
+    "desktop": {
+     "content": {
+      "mid": 48,
+      "low": 45,
+      "high": 56
+     },
+     "usable": {
+      "mid": 151,
+      "low": 133,
+      "high": 156
+     },
+     "search": {
+      "mid": 28,
+      "low": 26,
+      "high": 29
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 816,
+      "low": 728,
+      "high": 826
+     },
+     "usable": {
+      "mid": 1171,
+      "low": 1155,
+      "high": 1180
+     },
+     "search": {
+      "mid": 204,
+      "low": 201,
+      "high": 206
+     }
+    },
+    "cpu_ms_per_search": 10.0,
+    "mb_per_user": 0.0,
+    "idle_mb": 43.3
+   },
+   "big": {
+    "bytes": {
+     "mid": 58350,
+     "low": 58350,
+     "high": 58350
+    },
+    "desktop": {
+     "content": {
+      "mid": 304,
+      "low": 292,
+      "high": 307
+     },
+     "usable": {
+      "mid": 720,
+      "low": 687,
+      "high": 750
+     },
+     "search": {
+      "mid": 297,
+      "low": 265,
+      "high": 336
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 1110,
+      "low": 1095,
+      "high": 1330
+     },
+     "usable": {
+      "mid": 2793,
+      "low": 2771,
+      "high": 2819
+     },
+     "search": {
+      "mid": 879,
+      "low": 820,
+      "high": 907
+     }
+    }
+   },
+   "table": {
+    "bytes": {
+     "mid": 32141,
+     "low": 32141,
+     "high": 32141
+    },
+    "desktop": {
+     "content": {
+      "mid": 45,
+      "low": 40,
+      "high": 57
+     },
+     "usable": {
+      "mid": 143,
+      "low": 131,
+      "high": 202
+     },
+     "search": {
+      "mid": 24,
+      "low": 24,
+      "high": 25
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 792,
+      "low": 713,
+      "high": 807
+     },
+     "usable": {
+      "mid": 1147,
+      "low": 1093,
+      "high": 1178
+     },
+     "search": {
+      "mid": 194,
+      "low": 188,
+      "high": 197
+     }
+    }
+   },
+   "far": {
+    "bytes": {
+     "mid": 32936,
+     "low": 32936,
+     "high": 32936
+    },
+    "far": {
+     "content": {
+      "mid": 1287,
+      "low": 1267,
+      "high": 1290
+     },
+     "usable": {
+      "mid": 1658,
+      "low": 1656,
+      "high": 1696
+     },
+     "search": {
+      "mid": 327,
+      "low": 324,
+      "high": 327
+     }
+    }
+   },
+   "seo": true,
+   "a11y": {
+    "rules": 1,
+    "ids": [
+     "html-has-lang"
+    ]
+   },
+   "footprint": {
+    "install_mb": 33.3,
+    "packages": 25,
+    "app_lines": 16,
+    "table_app_lines": 20
+   },
+   "save": {
+    "mid": 1263.5,
+    "low": 1221,
+    "high": 1311
+   }
+  },
+  {
+   "id": "shiny",
+   "name": "Shiny",
+   "version": "1.11.0",
+   "main": {
+    "bytes": {
+     "mid": 311399,
+     "low": 311399,
+     "high": 311399
+    },
+    "desktop": {
+     "content": {
+      "mid": 145,
+      "low": 133,
+      "high": 155
+     },
+     "usable": {
+      "mid": 468,
+      "low": 428,
+      "high": 513
+     },
+     "search": {
+      "mid": 276,
+      "low": 275,
+      "high": 277
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 2517,
+      "low": 2500,
+      "high": 2523
+     },
+     "usable": {
+      "mid": 3086,
+      "low": 3068,
+      "high": 3136
+     },
+     "search": {
+      "mid": 450,
+      "low": 437,
+      "high": 462
+     }
+    },
+    "cpu_ms_per_search": 10.2,
+    "mb_per_user": 0.08,
+    "idle_mb": 68.7
+   },
+   "big": {
+    "bytes": {
+     "mid": 814713,
+     "low": 814713,
+     "high": 814713
+    },
+    "desktop": {
+     "content": {
+      "mid": 464,
+      "low": 428,
+      "high": 476
+     },
+     "usable": {
+      "mid": 1008,
+      "low": 947,
+      "high": 1026
+     },
+     "search": {
+      "mid": 492,
+      "low": 481,
+      "high": 515
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 3422,
+      "low": 3372,
+      "high": 3446
+     },
+     "usable": {
+      "mid": 4780,
+      "low": 4732,
+      "high": 5119
+     },
+     "search": {
+      "mid": 1074,
+      "low": 1062,
+      "high": 1108
+     }
+    }
+   },
+   "table": {
+    "bytes": {
+     "mid": 412213,
+     "low": 412213,
+     "high": 412213
+    },
+    "desktop": {
+     "content": {
+      "mid": 171,
+      "low": 163,
+      "high": 206
+     },
+     "usable": {
+      "mid": 517,
+      "low": 477,
+      "high": 518
+     },
+     "search": {
+      "mid": 267,
+      "low": 266,
+      "high": 271
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 2784,
+      "low": 2757,
+      "high": 2787
+     },
+     "usable": {
+      "mid": 3365,
+      "low": 3358,
+      "high": 3373
+     },
+     "search": {
+      "mid": 487,
+      "low": 480,
+      "high": 519
+     }
+    }
+   },
+   "far": {
+    "bytes": {
+     "mid": 311399,
+     "low": 311399,
+     "high": 311399
+    },
+    "far": {
+     "content": {
+      "mid": 2848,
+      "low": 2844,
+      "high": 2860
+     },
+     "usable": {
+      "mid": 3501,
+      "low": 3453,
+      "high": 3512
+     },
+     "search": {
+      "mid": 577,
+      "low": 577,
+      "high": 577
+     }
+    }
+   },
+   "seo": false,
+   "a11y": {
+    "rules": 1,
+    "ids": [
+     "html-has-lang"
+    ]
+   },
+   "footprint": {
+    "install_mb": 47.0,
+    "packages": 31,
+    "app_lines": 9,
+    "table_app_lines": 17
+   },
+   "save": {
+    "mid": 663.0,
+    "low": 600,
+    "high": 722
+   }
+  },
+  {
+   "id": "dash",
+   "name": "Dash",
+   "version": "4.5.2",
+   "main": {
+    "bytes": {
+     "mid": 259235,
+     "low": 259232,
+     "high": 260270
+    },
+    "desktop": {
+     "content": {
+      "mid": 179,
+      "low": 153,
+      "high": 198
+     },
+     "usable": {
+      "mid": 310,
+      "low": 277,
+      "high": 329
+     },
+     "search": {
+      "mid": 25,
+      "low": 23,
+      "high": 38
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 2496,
+      "low": 2459,
+      "high": 2561
+     },
+     "usable": {
+      "mid": 3067,
+      "low": 2975,
+      "high": 3109
+     },
+     "search": {
+      "mid": 302,
+      "low": 280,
+      "high": 317
+     }
+    },
+    "cpu_ms_per_search": 5.7,
+    "mb_per_user": 0.0,
+    "idle_mb": 55.6
+   },
+   "big": {
+    "bytes": {
+     "mid": 334088,
+     "low": 334087,
+     "high": 334092
+    },
+    "desktop": {
+     "content": {
+      "mid": 647,
+      "low": 645,
+      "high": 658
+     },
+     "usable": {
+      "mid": 1390,
+      "low": 1316,
+      "high": 1488
+     },
+     "search": {
+      "mid": 449,
+      "low": 443,
+      "high": 461
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 4204,
+      "low": 4095,
+      "high": 4352
+     },
+     "usable": {
+      "mid": 7505,
+      "low": 7358,
+      "high": 8671
+     },
+     "search": {
+      "mid": 2858,
+      "low": 2743,
+      "high": 2980
+     }
+    }
+   },
+   "table": {
+    "bytes": {
+     "mid": 876178,
+     "low": 872240,
+     "high": 877651
+    },
+    "desktop": {
+     "content": {
+      "mid": 382,
+      "low": 363,
+      "high": 419
+     },
+     "usable": {
+      "mid": 499,
+      "low": 490,
+      "high": 558
+     },
+     "search": {
+      "mid": 25,
+      "low": 24,
+      "high": 25
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 6064,
+      "low": 6018,
+      "high": 6073
+     },
+     "usable": {
+      "mid": 6581,
+      "low": 6552,
+      "high": 6608
+     },
+     "search": {
+      "mid": 273,
+      "low": 249,
+      "high": 283
+     }
+    }
+   },
+   "far": {
+    "bytes": {
+     "mid": 259236,
+     "low": 259236,
+     "high": 259237
+    },
+    "far": {
+     "content": {
+      "mid": 2260,
+      "low": 2249,
+      "high": 2279
+     },
+     "usable": {
+      "mid": 2670,
+      "low": 2651,
+      "high": 2689
+     },
+     "search": {
+      "mid": 346,
+      "low": 332,
+      "high": 347
+     }
+    }
+   },
+   "seo": false,
+   "a11y": {
+    "rules": 1,
+    "ids": [
+     "html-has-lang"
+    ]
+   },
+   "footprint": {
+    "install_mb": 105.6,
+    "packages": 29,
+    "app_lines": 16,
+    "table_app_lines": 18
+   },
+   "save": {
+    "mid": 2596.0,
+    "low": 2176,
+    "high": 2905
+   }
+  },
+  {
+   "id": "nicegui",
+   "name": "NiceGUI",
+   "version": "4.2.0",
+   "main": {
+    "bytes": {
+     "mid": 462124,
+     "low": 462123,
+     "high": 484382
+    },
+    "desktop": {
+     "content": {
+      "mid": 208,
+      "low": 194,
+      "high": 227
+     },
+     "usable": {
+      "mid": 357,
+      "low": 347,
+      "high": 372
+     },
+     "search": {
+      "mid": 26,
+      "low": 25,
+      "high": 61
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 3000,
+      "low": 2982,
+      "high": 3070
+     },
+     "usable": {
+      "mid": 3730,
+      "low": 3705,
+      "high": 3806
+     },
+     "search": {
+      "mid": 251.5,
+      "low": 247,
+      "high": 255,
+      "failed": 1
+     }
+    },
+    "cpu_ms_per_search": 6.2,
+    "mb_per_user": 0.28,
+    "idle_mb": 105.3
+   },
+   "big": {
+    "bytes": {
+     "mid": 1202905,
+     "low": 1202905,
+     "high": 1202906
+    },
+    "desktop": {
+     "content": {
+      "mid": 431,
+      "low": 417,
+      "high": 474
+     },
+     "usable": {
+      "mid": 1043,
+      "low": 982,
+      "high": 1085
+     },
+     "search": {
+      "mid": 457,
+      "low": 432,
+      "high": 577
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 3917,
+      "low": 3874,
+      "high": 3934
+     },
+     "usable": {
+      "mid": 6393,
+      "low": 6287,
+      "high": 6414
+     },
+     "search": {
+      "mid": 2378,
+      "low": 2233,
+      "high": 2400
+     }
+    }
+   },
+   "table": {
+    "bytes": {
+     "mid": 624822,
+     "low": 624821,
+     "high": 810904
+    },
+    "desktop": {
+     "content": {
+      "mid": 217,
+      "low": 210,
+      "high": 230
+     },
+     "usable": {
+      "mid": 358,
+      "low": 352,
+      "high": 361
+     },
+     "search": {
+      "mid": 25,
+      "low": 23,
+      "high": 26
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 3029,
+      "low": 2994,
+      "high": 3040
+     },
+     "usable": {
+      "mid": 4190,
+      "low": 4129,
+      "high": 4193
+     },
+     "search": {
+      "mid": 220.0,
+      "low": 219,
+      "high": 221,
+      "failed": 1
+     }
+    }
+   },
+   "far": {
+    "bytes": {
+     "mid": 474995,
+     "low": 474995,
+     "high": 474995
+    },
+    "far": {
+     "content": {
+      "mid": 1957,
+      "low": 1926,
+      "high": 1989
+     },
+     "usable": {
+      "mid": 3206,
+      "low": 3145,
+      "high": 3218
+     },
+     "search": {
+      "mid": 328,
+      "low": 327,
+      "high": 329
+     }
+    }
+   },
+   "seo": false,
+   "a11y": {
+    "rules": 1,
+    "ids": [
+     "html-has-lang"
+    ]
+   },
+   "footprint": {
+    "install_mb": 87.3,
+    "packages": 49,
+    "app_lines": 17,
+    "table_app_lines": 16
+   },
+   "save": {
+    "mid": 1270.5,
+    "low": 842,
+    "high": 1760
+   }
+  },
+  {
+   "id": "gradio",
+   "name": "Gradio",
+   "version": "6.34.0",
+   "main": {
+    "bytes": {
+     "mid": 356798,
+     "low": 355839,
+     "high": 356801
+    },
+    "desktop": {
+     "content": {
+      "mid": 216,
+      "low": 204,
+      "high": 244
+     },
+     "usable": {
+      "mid": 352,
+      "low": 334,
+      "high": 363
+     },
+     "search": {
+      "mid": 35,
+      "low": 32,
+      "high": 47
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 3304,
+      "low": 3141,
+      "high": 3342
+     },
+     "usable": {
+      "mid": 3973,
+      "low": 3754,
+      "high": 4039
+     },
+     "search": {
+      "mid": 428,
+      "low": 419,
+      "high": 454
+     }
+    },
+    "cpu_ms_per_search": 9.8,
+    "mb_per_user": 0.03,
+    "idle_mb": 157.4
+   },
+   "big": {
+    "bytes": {
+     "mid": 372339,
+     "low": 372339,
+     "high": 382573
+    },
+    "desktop": {
+     "content": {
+      "mid": 835,
+      "low": 806,
+      "high": 881
+     },
+     "usable": {
+      "mid": 1316,
+      "low": 1239,
+      "high": 1349
+     },
+     "search": {
+      "mid": 324,
+      "low": 306,
+      "high": 326
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 6987,
+      "low": 6540,
+      "high": 7089
+     },
+     "usable": {
+      "mid": 9545,
+      "low": 9047,
+      "high": 9743
+     },
+     "search": {
+      "mid": 2378,
+      "low": 2307,
+      "high": 2773
+     }
+    }
+   },
+   "table": {
+    "bytes": {
+     "mid": 412333,
+     "low": 412333,
+     "high": 415905
+    },
+    "desktop": {
+     "content": {
+      "mid": 287,
+      "low": 275,
+      "high": 293
+     },
+     "usable": {
+      "mid": 441,
+      "low": 410,
+      "high": 447
+     },
+     "search": {
+      "mid": 68,
+      "low": 67,
+      "high": 101
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 3934,
+      "low": 3863,
+      "high": 3954
+     },
+     "usable": {
+      "mid": 4811,
+      "low": 4712,
+      "high": 4815
+     },
+     "search": {
+      "mid": 664,
+      "low": 650,
+      "high": 670
+     }
+    }
+   },
+   "far": {
+    "bytes": {
+     "mid": 355840,
+     "low": 355840,
+     "high": 355840
+    },
+    "far": {
+     "content": {
+      "mid": 3912,
+      "low": 3859,
+      "high": 3935
+     },
+     "usable": {
+      "mid": 4621,
+      "low": 4603,
+      "high": 4684
+     },
+     "search": {
+      "mid": 646,
+      "low": 645,
+      "high": 646
+     }
+    }
+   },
+   "seo": false,
+   "a11y": {
+    "rules": 1,
+    "ids": [
+     "color-contrast"
+    ]
+   },
+   "footprint": {
+    "install_mb": 274.9,
+    "packages": 53,
+    "app_lines": 14,
+    "table_app_lines": 15
+   },
+   "save": {
+    "mid": 261.5,
+    "low": 214,
+    "high": 360
+   }
+  },
+  {
+   "id": "reflex",
+   "name": "Reflex",
+   "version": "0.12.1.post1",
+   "main": {
+    "bytes": {
+     "mid": 363939,
+     "low": 363939,
+     "high": 363940
+    },
+    "desktop": {
+     "content": {
+      "mid": 104,
+      "low": 99,
+      "high": 137
+     },
+     "usable": {
+      "mid": 505,
+      "low": 495,
+      "high": 510
+     },
+     "search": {
+      "mid": 311,
+      "low": 311,
+      "high": 312
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 463,
+      "low": 450,
+      "high": 491
+     },
+     "usable": {
+      "mid": 3290,
+      "low": 3237,
+      "high": 3388
+     },
+     "search": {
+      "mid": 533,
+      "low": 521,
+      "high": 536
+     }
+    },
+    "cpu_ms_per_search": 1.6,
+    "mb_per_user": 0.28,
+    "idle_mb": 168.0
+   },
+   "big": {
+    "bytes": {
+     "mid": 555208,
+     "low": 555207,
+     "high": 555209
+    },
+    "desktop": {
+     "content": {
+      "mid": 237,
+      "low": 220,
+      "high": 271
+     },
+     "usable": {
+      "mid": 815,
+      "low": 778,
+      "high": 823
+     },
+     "search": {
+      "mid": 387,
+      "low": 380,
+      "high": 423
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 734,
+      "low": 566,
+      "high": 828
+     },
+     "usable": {
+      "mid": 5246,
+      "low": 5079,
+      "high": 5711
+     },
+     "search": {
+      "mid": 1815,
+      "low": 1752,
+      "high": 1990
+     }
+    }
+   },
+   "table": {
+    "bytes": {
+     "mid": 412678,
+     "low": 412678,
+     "high": 412678
+    },
+    "desktop": {
+     "content": {
+      "mid": 114,
+      "low": 106,
+      "high": 142
+     },
+     "usable": {
+      "mid": 509,
+      "low": 487,
+      "high": 525
+     },
+     "search": {
+      "mid": 310,
+      "low": 309,
+      "high": 311
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 2781,
+      "low": 2762,
+      "high": 2800
+     },
+     "usable": {
+      "mid": 3675,
+      "low": 3668,
+      "high": 3754
+     },
+     "search": {
+      "mid": 633,
+      "low": 632,
+      "high": 636
+     }
+    }
+   },
+   "far": {
+    "bytes": {
+     "mid": 363938,
+     "low": 363937,
+     "high": 363939
+    },
+    "far": {
+     "content": {
+      "mid": 649,
+      "low": 648,
+      "high": 665
+     },
+     "usable": {
+      "mid": 2909,
+      "low": 2882,
+      "high": 2950
+     },
+     "search": {
+      "mid": 628,
+      "low": 627,
+      "high": 629
+     }
+    }
+   },
+   "seo": true,
+   "a11y": {
+    "rules": 0,
+    "ids": []
+   },
+   "footprint": {
+    "install_mb": 59.7,
+    "packages": 41,
+    "app_lines": 27,
+    "table_app_lines": 25,
+    "project_mb": 118.5
+   },
+   "save": {
+    "mid": 821.5,
+    "low": 621,
+    "high": 1021
+   }
+  },
+  {
+   "id": "panel",
+   "name": "Panel",
+   "version": "1.12.0",
+   "main": {
+    "bytes": {
+     "mid": 826557,
+     "low": 826556,
+     "high": 826560
+    },
+    "desktop": {
+     "content": {
+      "mid": 297,
+      "low": 285,
+      "high": 330
+     },
+     "usable": {
+      "mid": 401,
+      "low": 393,
+      "high": 435
+     },
+     "search": {
+      "mid": 62,
+      "low": 61,
+      "high": 63
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 5583,
+      "low": 5572,
+      "high": 5661
+     },
+     "usable": {
+      "mid": 6008,
+      "low": 5982,
+      "high": 6081
+     },
+     "search": {
+      "mid": 274,
+      "low": 272,
+      "high": 276
+     }
+    },
+    "cpu_ms_per_search": 12.1,
+    "mb_per_user": 0.15,
+    "idle_mb": 98.9
+   },
+   "big": {
+    "bytes": {
+     "mid": 1529552,
+     "low": 1529549,
+     "high": 1529553
+    },
+    "desktop": {
+     "content": {
+      "mid": 697,
+      "low": 686,
+      "high": 722
+     },
+     "usable": {
+      "mid": 992,
+      "low": 978,
+      "high": 1083
+     },
+     "search": {
+      "mid": 227,
+      "low": 222,
+      "high": 285
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 8688,
+      "low": 8665,
+      "high": 8798
+     },
+     "usable": {
+      "mid": 10844,
+      "low": 10821,
+      "high": 10980
+     },
+     "search": {
+      "mid": 2021,
+      "low": 1967,
+      "high": 2030
+     }
+    }
+   },
+   "table": {
+    "bytes": {
+     "mid": 952035,
+     "low": 952035,
+     "high": 952037
+    },
+    "desktop": {
+     "content": {
+      "mid": 368,
+      "low": 340,
+      "high": 383
+     },
+     "usable": {
+      "mid": 474,
+      "low": 457,
+      "high": 499
+     },
+     "search": {
+      "mid": 74,
+      "low": 57,
+      "high": 75
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 6580,
+      "low": 6508,
+      "high": 6599
+     },
+     "usable": {
+      "mid": 6990,
+      "low": 6922,
+      "high": 6994
+     },
+     "search": {
+      "mid": 266,
+      "low": 256,
+      "high": 276
+     }
+    }
+   },
+   "far": {
+    "bytes": {
+     "mid": 826556,
+     "low": 826554,
+     "high": 826557
+    },
+    "far": {
+     "content": {
+      "mid": 3169,
+      "low": 3158,
+      "high": 3174
+     },
+     "usable": {
+      "mid": 3599,
+      "low": 3581,
+      "high": 3614
+     },
+     "search": {
+      "mid": 361,
+      "low": 359,
+      "high": 377
+     }
+    }
+   },
+   "seo": false,
+   "a11y": {
+    "rules": 0,
+    "ids": []
+   },
+   "footprint": {
+    "install_mb": 213.1,
+    "packages": 27,
+    "app_lines": 9,
+    "table_app_lines": 12
+   },
+   "save": {
+    "mid": 259.5,
+    "low": 239,
+    "high": 297
+   }
+  },
+  {
+   "id": "streamlit",
+   "name": "Streamlit",
+   "version": "1.69.0",
+   "main": {
+    "bytes": {
+     "mid": 1098309,
+     "low": 1098309,
+     "high": 1098309
+    },
+    "desktop": {
+     "content": {
+      "mid": 378,
+      "low": 360,
+      "high": 392
+     },
+     "usable": {
+      "mid": 499,
+      "low": 496,
+      "high": 525
+     },
+     "search": {
+      "mid": 58,
+      "low": 52,
+      "high": 62
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 7742,
+      "low": 7629,
+      "high": 7751
+     },
+     "usable": {
+      "mid": 8122,
+      "low": 7992,
+      "high": 8212
+     },
+     "search": {
+      "mid": 231,
+      "low": 214,
+      "high": 251
+     }
+    },
+    "cpu_ms_per_search": 23.7,
+    "mb_per_user": 0.11,
+    "idle_mb": 69.6
+   },
+   "big": {
+    "bytes": {
+     "mid": 1424993,
+     "low": 1424991,
+     "high": 1424993
+    },
+    "desktop": {
+     "content": {
+      "mid": 915,
+      "low": 911,
+      "high": 1016
+     },
+     "usable": {
+      "mid": 1364,
+      "low": 1352,
+      "high": 1434
+     },
+     "search": {
+      "mid": 342,
+      "low": 59,
+      "high": 387
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 10817,
+      "low": 10531,
+      "high": 10820
+     },
+     "usable": {
+      "mid": 11422,
+      "low": 11116,
+      "high": 11498
+     },
+     "search": {
+      "mid": 1673,
+      "low": 1638,
+      "high": 1685
+     }
+    }
+   },
+   "table": {
+    "bytes": {
+     "mid": 1494335,
+     "low": 1494335,
+     "high": 1494335
+    },
+    "desktop": {
+     "content": {
+      "mid": 483,
+      "low": 451,
+      "high": 486
+     },
+     "usable": {
+      "mid": 598,
+      "low": 566,
+      "high": 604
+     },
+     "search": {
+      "mid": 61,
+      "low": 58,
+      "high": 62
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 10264,
+      "low": 10122,
+      "high": 10353
+     },
+     "usable": {
+      "mid": 10874,
+      "low": 10675,
+      "high": 10924
+     },
+     "search": {
+      "mid": 261,
+      "low": 218,
+      "high": 279
+     }
+    }
+   },
+   "far": {
+    "bytes": {
+     "mid": 1098309,
+     "low": 1098309,
+     "high": 1098309
+    },
+    "far": {
+     "content": {
+      "mid": 4568,
+      "low": 4558,
+      "high": 4630
+     },
+     "usable": {
+      "mid": 5002,
+      "low": 5000,
+      "high": 5068
+     },
+     "search": {
+      "mid": 367,
+      "low": 365,
+      "high": 380
+     }
+    }
+   },
+   "seo": false,
+   "a11y": {
+    "rules": 1,
+    "ids": [
+     "color-contrast"
+    ]
+   },
+   "footprint": {
+    "install_mb": 420.1,
+    "packages": 34,
+    "app_lines": 8,
+    "table_app_lines": 8
+   },
+   "save": {
+    "mid": 55.0,
+    "low": 47,
+    "high": 69
+   }
+  },
+  {
+   "id": "pyodide",
+   "name": "Pyodide (no framework)",
+   "version": "314.0.8",
+   "main": {
+    "bytes": {
+     "mid": 6400984,
+     "low": 6400984,
+     "high": 6400984
+    },
+    "desktop": {
+     "content": {
+      "mid": 2366,
+      "low": 2329,
+      "high": 2395
+     },
+     "usable": {
+      "mid": 2413,
+      "low": 2379,
+      "high": 2448
+     },
+     "search": {
+      "mid": 7,
+      "low": 5,
+      "high": 8
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 39991,
+      "low": 39667,
+      "high": 40245
+     },
+     "usable": {
+      "mid": 40163,
+      "low": 39842,
+      "high": 40436
+     },
+     "search": {
+      "mid": 40,
+      "low": 27,
+      "high": 57
+     }
+    },
+    "cpu_ms_per_search": 0.0,
+    "mb_per_user": 0.0,
+    "idle_mb": 20.0
+   },
+   "big": {
+    "bytes": {
+     "mid": 6417190,
+     "low": 6417190,
+     "high": 6417190
+    },
+    "desktop": {
+     "content": {
+      "mid": 2361,
+      "low": 2324,
+      "high": 2658
+     },
+     "usable": {
+      "mid": 2657,
+      "low": 2613,
+      "high": 2949
+     },
+     "search": {
+      "mid": 65,
+      "low": 65,
+      "high": 67
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 40904,
+      "low": 40594,
+      "high": 41034
+     },
+     "usable": {
+      "mid": 42392,
+      "low": 42033,
+      "high": 42516
+     },
+     "search": {
+      "mid": 438,
+      "low": 332,
+      "high": 479
+     }
+    }
+   },
+   "table": {
+    "bytes": {
+     "mid": 6405538,
+     "low": 6405538,
+     "high": 6405538
+    },
+    "desktop": {
+     "content": {
+      "mid": 2367,
+      "low": 2356,
+      "high": 2468
+     },
+     "usable": {
+      "mid": 2415,
+      "low": 2408,
+      "high": 2527
+     },
+     "search": {
+      "mid": 4,
+      "low": 4,
+      "high": 5
+     }
+    },
+    "phone": {
+     "content": {
+      "mid": 40670,
+      "low": 40648,
+      "high": 40861
+     },
+     "usable": {
+      "mid": 40806,
+      "low": 40780,
+      "high": 41025
+     },
+     "search": {
+      "mid": 14,
+      "low": 13,
+      "high": 16
+     }
+    }
+   },
+   "far": {
+    "bytes": {
+     "mid": 6400984,
+     "low": 6400984,
+     "high": 6400984
+    },
+    "far": {
+     "content": {
+      "mid": 8624,
+      "low": 8622,
+      "high": 8627
+     },
+     "usable": {
+      "mid": 8684,
+      "low": 8682,
+      "high": 8689
+     },
+     "search": {
+      "mid": 8,
+      "low": 7,
+      "high": 8
+     }
+    }
+   },
+   "seo": false,
+   "a11y": {
+    "rules": 0,
+    "ids": []
+   },
+   "footprint": {
+    "install_mb": 13.9,
+    "packages": 1,
+    "app_lines": 33,
+    "table_app_lines": 31
+   },
+   "save": null
+  }
+ ]
+}

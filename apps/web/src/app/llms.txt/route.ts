@@ -49,6 +49,7 @@ export function GET() {
     "",
     ...chapters.map((c) => link(`Learn: ${c.title}`, chapterHref(c.slug), c.summary)),
     ...allExamples.map((e) => link(`Practice: ${e.title}`, practiceHref(e.id), e.summary)),
+    link("Benchmarks", "/benchmarks", "One app in nine Python web frameworks, measured the same way, with where the others do better than spidder."),
     link("Changelog", "/changelog", "What each version changed."),
   ];
   return new Response(`${lines.join("\n")}\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
