@@ -20,6 +20,8 @@ export type Framework = {
   far: { bytes: Stat; far: Load };
   seo: boolean;
   a11y: { rules: number; ids: string[] };
+  /** From saving a change to seeing it on the page, in development mode. None where there is no such mode of its own. */
+  save: Stat | null;
   footprint: { install_mb: number; packages: number; app_lines: number; table_app_lines: number; project_mb?: number };
 };
 
@@ -42,62 +44,8 @@ export function result(id: string): Framework {
   return found;
 }
 
-/** spidder's two apps, and Pyodide, which is not a framework: Python itself in the browser, to compare with. */
+/** spidder alone, and spidder with a FastAPI server. */
 export const isSpidder = (f: Framework) => f.id.startsWith("spidder");
-export const others = frameworks.filter((f) => !isSpidder(f) && f.id !== "pyodide");
 
-export type Unit = "ms" | "bytes";
-
-/** 984 ms, 3.4 s, 11.5 KB, 1.1 MB. A kilobyte is 1,000 bytes, as everywhere on this site. */
-export function show(value: number | null | undefined, unit: Unit): string {
-  if (value == null) return "–";
-  const fixed = (n: number, digits: number) => n.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-  if (unit === "bytes") return value < 1e6 ? `${fixed(value / 1000, value < 1e5 ? 1 : 0)} KB` : `${fixed(value / 1e6, 1)} MB`;
-  return value < 1000 ? `${fixed(value, 0)} ms` : `${fixed(value / 1000, 1)} s`;
-}
-
-/** The questions the chart answers, one at a time. Less is better in every one of them. */
-export const measures: { id: string; label: string; unit: Unit; about: string; of: (f: Framework) => Stat }[] = [
-  {
-    id: "phone",
-    label: "Ready on a phone",
-    unit: "ms",
-    about: "From opening the page to the first search that works, on a mid-range phone with slow 4G.",
-    of: (f) => f.main.phone.usable,
-  },
-  {
-    id: "desktop",
-    label: "Ready on a computer",
-    unit: "ms",
-    about: "The same, on a computer beside the server: no network delay, so this is the framework's own time.",
-    of: (f) => f.main.desktop.usable,
-  },
-  {
-    id: "size",
-    label: "Download",
-    unit: "bytes",
-    about: "Everything the page fetched before its first working search, compressed.",
-    of: (f) => f.main.bytes,
-  },
-  {
-    id: "search",
-    label: "Search, far away",
-    unit: "ms",
-    about: "From the last key to the new results, 300 ms from the server: a visitor in India, a server in the US.",
-    of: (f) => f.far.far.search,
-  },
-  {
-    id: "big",
-    label: "5,000 people",
-    unit: "ms",
-    about: "The same page with 5,000 people in place of 200, ready on the phone.",
-    of: (f) => f.big.phone.usable,
-  },
-  {
-    id: "table",
-    label: "A table of 1,000 rows",
-    unit: "ms",
-    about: "Each framework's own table component with 1,000 rows, ready on the phone.",
-    of: (f) => f.table.phone.usable,
-  },
-];
+/** Several names as a sentence has them: a, b and c. */
+export const sentence = (parts: string[]) => (parts.length < 2 ? parts.join("") : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`);

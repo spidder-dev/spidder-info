@@ -177,6 +177,11 @@
     "packages": 2,
     "app_lines": 16,
     "table_app_lines": 17
+   },
+   "save": {
+    "mid": 208.5,
+    "low": 159,
+    "high": 273
    }
   },
   {
@@ -343,7 +348,8 @@
     "packages": 16,
     "app_lines": 25,
     "table_app_lines": 16
-   }
+   },
+   "save": null
   },
   {
    "id": "fasthtml",
@@ -511,6 +517,11 @@
     "packages": 25,
     "app_lines": 16,
     "table_app_lines": 20
+   },
+   "save": {
+    "mid": 1263.5,
+    "low": 1221,
+    "high": 1311
    }
   },
   {
@@ -679,6 +690,11 @@
     "packages": 31,
     "app_lines": 9,
     "table_app_lines": 17
+   },
+   "save": {
+    "mid": 663.0,
+    "low": 600,
+    "high": 722
    }
   },
   {
@@ -847,6 +863,11 @@
     "packages": 29,
     "app_lines": 16,
     "table_app_lines": 18
+   },
+   "save": {
+    "mid": 2596.0,
+    "low": 2176,
+    "high": 2905
    }
   },
   {
@@ -1017,6 +1038,11 @@
     "packages": 49,
     "app_lines": 17,
     "table_app_lines": 16
+   },
+   "save": {
+    "mid": 1270.5,
+    "low": 842,
+    "high": 1760
    }
   },
   {
@@ -1185,6 +1211,11 @@
     "packages": 53,
     "app_lines": 14,
     "table_app_lines": 15
+   },
+   "save": {
+    "mid": 261.5,
+    "low": 214,
+    "high": 360
    }
   },
   {
@@ -1352,6 +1383,11 @@
     "app_lines": 27,
     "table_app_lines": 25,
     "project_mb": 118.5
+   },
+   "save": {
+    "mid": 821.5,
+    "low": 621,
+    "high": 1021
    }
   },
   {
@@ -1518,6 +1554,11 @@
     "packages": 27,
     "app_lines": 9,
     "table_app_lines": 12
+   },
+   "save": {
+    "mid": 259.5,
+    "low": 239,
+    "high": 297
    }
   },
   {
@@ -1686,6 +1727,11 @@
     "packages": 34,
     "app_lines": 8,
     "table_app_lines": 8
+   },
+   "save": {
+    "mid": 55.0,
+    "low": 47,
+    "high": 69
    }
   },
   {
@@ -1852,7 +1898,8 @@
     "packages": 1,
     "app_lines": 33,
     "table_app_lines": 31
-   }
+   },
+   "save": null
   }
  ]
 }

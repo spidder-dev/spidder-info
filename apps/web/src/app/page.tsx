@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Compare } from "@/components/sections/Compare";
 import { CompilerErrors } from "@/components/sections/CompilerErrors";
 import { Hero } from "@/components/sections/hero/Hero";
 import { Learn } from "@/components/sections/Learn";
@@ -28,6 +29,7 @@ export default function Home() {
     <>
       <main id="main" tabIndex={-1} className="scroll-mt-20">
         <Hero />
+        <Compare />
         <Principles />
         <Pipeline />
         <PythonIdioms />
