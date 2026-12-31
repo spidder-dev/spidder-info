@@ -109,6 +109,50 @@ services:
     networks: [internal]
     logging: *logging
 
+  # Copies those dumps off this server to Backblaze B2 every 6 hours, encrypted
+  # with OFFSITE_PASSPHRASE before they leave, and keeps them there for 90 days
+  # (README, Backups). Until OFFSITE_* is set it copies nothing.
+  # `docker compose logs offsite` shows each copy, and each failure.
+  offsite:
+    image: rclone/rclone:1.76.1
+    restart: unless-stopped
+    environment:
+      RCLONE_CONFIG_B2_TYPE: b2
+      RCLONE_CONFIG_B2_ACCOUNT: ${OFFSITE_KEY_ID:-}
+      RCLONE_CONFIG_B2_KEY: ${OFFSITE_KEY:-}
+      OFFSITE_BUCKET: ${OFFSITE_BUCKET:-}
+      OFFSITE_PASSPHRASE: ${OFFSITE_PASSPHRASE:-}
+    volumes:
+      - ${BACKUP_DIR:-./backups}:/backups:ro
+    entrypoint:
+      - sh
+      - -c
+      - |
+        log() { echo "$$(date -u '+%F %T') $$*"; }
+        if [ -z "$$OFFSITE_BUCKET" ] || [ -z "$$RCLONE_CONFIG_B2_ACCOUNT" ] || [ -z "$$RCLONE_CONFIG_B2_KEY" ] || [ -z "$$OFFSITE_PASSPHRASE" ]; then
+          log "OFFSITE_* is not set, so nothing is copied off this server"
+          while true; do sleep 86400; done
+        fi
+        # "offsite" encrypts each file's contents into b2:BUCKET/spidder-info; the names stay readable.
+        export RCLONE_CONFIG_OFFSITE_TYPE=crypt
+        export RCLONE_CONFIG_OFFSITE_REMOTE="b2:$$OFFSITE_BUCKET/spidder-info"
+        export RCLONE_CONFIG_OFFSITE_FILENAME_ENCRYPTION=off
+        export RCLONE_CONFIG_OFFSITE_DIRECTORY_NAME_ENCRYPTION=false
+        export RCLONE_CONFIG_OFFSITE_PASSWORD="$$(rclone obscure "$$OFFSITE_PASSPHRASE")"
+        while true; do
+          # Only finished dumps: one being written is still NAME.sql.gz.tmp.
+          if rclone copy /backups offsite: --include '*.sql.gz' --max-age 90d -v --stats-log-level DEBUG 2>&1; then
+            log "copied to b2:$$OFFSITE_BUCKET/spidder-info"
+          else
+            log "FAILED to copy to b2:$$OFFSITE_BUCKET/spidder-info" >&2
+          fi
+          rclone delete offsite: --include '*.sql.gz' --min-age 90d -v 2>&1 || log "FAILED to remove copies older than 90 days" >&2
+          sleep 21600
+        done
+    depends_on: [backup]
+    networks: [internal]
+    logging: *logging
+
   # Visit counting with Umami (README, Analytics). The site forwards /stats/* to
   # it; its dashboard listens on WEB_BIND:ANALYTICS_PORT for the reverse proxy.
   analytics:
