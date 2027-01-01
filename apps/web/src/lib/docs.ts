@@ -192,6 +192,11 @@ export const docsToc = [
         description: "post, put, patch and delete give a function that sends, and live values for what comes back. Nothing is sent until you call it.",
       },
       {
+        id: "streaming",
+        label: "Streaming",
+        description: "stream= shows an answer while it is still arriving: an AI's reply as text that grows, or a long job's progress as a list of records, with a way to stop it.",
+      },
+      {
         id: "fastapi",
         label: "A FastAPI backend",
         description: "spidder api writes a type for each model and a function for each route's address, so a renamed field is marked in your code, not found by a visitor.",

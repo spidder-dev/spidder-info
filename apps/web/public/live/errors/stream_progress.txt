@@ -1,0 +1,5 @@
+error: `stream=` can't go with a fifth name, the progress of an upload: the browser reports that only for an answer that comes whole. Leave one of them out
+  --> stream_progress.py:6:5
+  |
+6 |     write, writing, error, summary, progress = post("/api/summary", stream="text")
+  |     ^

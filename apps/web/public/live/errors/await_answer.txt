@@ -1,0 +1,5 @@
+error: statement not supported in a component body: an `async def`: write a plain `def`, as nothing here waits. Load with `data, loading, error = fetch(url)`, send with `send, sending, error = post(url)`, and the values arrive by themselves
+  --> await_answer.py:8:5
+  |
+8 |     async def write():
+  |     ^

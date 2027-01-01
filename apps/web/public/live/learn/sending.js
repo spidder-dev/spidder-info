@@ -66,7 +66,7 @@ export function Todos() {
   __el2.className = "flex gap-2";
   __el2.addEventListener("submit", (__e) => { __e.preventDefault(); create(({"text": __rt.pyStrip(text.get())})); });
   const __el3 = document.createElement("input");
-  __el3.className = "flex-1 rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 text-white placeholder:text-zinc-500";
+  __el3.className = "min-w-0 flex-1 rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 text-white placeholder:text-zinc-500";
   __rt.effect(() => __rt.attr(__el3, "value", text.get()));
   __el3.setAttribute("placeholder", "Something to do");
   __el3.addEventListener("input", (__e) => { const t = __rt.value(__e); set_text(t); });
