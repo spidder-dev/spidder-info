@@ -7,7 +7,7 @@ import { LiveExample } from "@/components/docs/LiveExample";
 /**
  * A small API that runs in the page, so the demos that send data work on a static site.
  *
- * It answers requests under /learn-api/, /api/books for the FastAPI chapter, and /api/chat and /api/customers/import for
+ * It answers requests under /learn-api/, /api/books for the FastAPI chapter, /api/dishes for the FastAPI guide, and /api/chat and /api/customers/import for
  * the streaming chapter, whose pages have their backends' own addresses, and /api/photos for the examples page's uploads.py, by wrapping window.fetch and
  * window.XMLHttpRequest: the compiled demo makes a real request, exactly as it would to a server, and this
  * answers it. spidder sends with XMLHttpRequest only when the app reads an upload's progress, since fetch cannot
@@ -16,6 +16,8 @@ import { LiveExample } from "@/components/docs/LiveExample";
 
 type Todo = { id: number; text: string; done: boolean };
 type Book = { id: number; title: string; author: string; copies: number };
+/** As spidder/guides/lunch/main.py has it. */
+type Dish = { id: number; name: string; votes: number };
 type Song = { id: number; title: string; artist: string; starred: boolean };
 type Entry = { id: number; method: string; path: string; body: string; status: string; pending: boolean };
 
@@ -34,7 +36,7 @@ const UPLOAD_MIN_MS = 1500;
 const UPLOAD_MAX_MS = 6000;
 
 function handled(path: string) {
-  return path.startsWith("/learn-api/") || path === "/api/photos" || path === "/api/books" || path.startsWith("/api/books/") || path in streamed;
+  return path.startsWith("/learn-api/") || path === "/api/photos" || path === "/api/books" || path.startsWith("/api/books/") || path === "/api/dishes" || path.startsWith("/api/dishes/") || path in streamed;
 }
 
 /** The streaming chapter's server: answers that come in pieces, as spidder/learn/streaming/server.py sends them. */
@@ -90,6 +92,12 @@ const store = {
     { id: 2, title: "Kindred", author: "Octavia E. Butler", copies: 1 },
     { id: 3, title: "Dune", author: "Frank Herbert", copies: 3 },
   ] as Book[],
+  /** The dishes in spidder/guides/lunch/main.py. */
+  dishes: [
+    { id: 1, name: "Masala dosa", votes: 4 },
+    { id: 2, name: "Ramen", votes: 3 },
+    { id: 3, name: "Falafel wrap", votes: 2 },
+  ] as Dish[],
   /** How many answers are still to be 503 Service Unavailable, whatever the request. */
   busy: 0,
   /** Every request fails as a dropped connection does. */
@@ -220,12 +228,26 @@ function answerBooks(method: string, path: string, search: string, body: Body): 
   return json(changed);
 }
 
+/** What spidder/guides/lunch/main.py answers: the dishes, the most votes first, and a vote for one. */
+function answerDishes(method: string, path: string): Answer {
+  const voted = path.match(/^\/api\/dishes\/(\d+)\/vote$/);
+  if (path !== "/api/dishes" && !voted) return plain(404, "Not Found");
+  if (method !== (voted ? "POST" : "GET")) return plain(405, "Method Not Allowed");
+  if (!voted) return json([...store.dishes].sort((a, b) => b.votes - a.votes));
+  const dish = store.dishes.find((d) => d.id === Number(voted[1]));
+  if (!dish) return json({ detail: "No such dish." }, 404, "Not Found");
+  const changed = { ...dish, votes: dish.votes + 1 };
+  store.dishes = store.dishes.map((d) => (d.id === dish.id ? changed : d));
+  return json(changed);
+}
+
 function answer(method: string, path: string, search: string, body: Body): Answer {
   if (path in streamed) {
     if (method !== "POST") return plain(405, "Method Not Allowed");
     return { status: 200, statusText: "OK", text: "", ...streamed[path](body) };
   }
   if (path.startsWith("/api/books")) return answerBooks(method, path, search, body);
+  if (path.startsWith("/api/dishes")) return answerDishes(method, path);
   // An avatar: one file, sent as its own bytes.
   if (path === "/learn-api/avatar") {
     if (method !== "PUT") return plain(405, "Method Not Allowed");

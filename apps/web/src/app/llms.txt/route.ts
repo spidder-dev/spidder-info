@@ -2,6 +2,7 @@ import { componentDocs, componentsHref, componentsToc, introDescriptions } from 
 import { readyRecipes, recipeHref } from "@/lib/cookbook";
 import { docsHref, docsToc } from "@/lib/docs";
 import { allExamples, practiceHref } from "@/lib/examples";
+import { guideHref, guides } from "@/lib/guides";
 import { chapterHref, chapters } from "@/lib/learn";
 import { plainText } from "@/lib/metadata";
 import { site } from "@/lib/site";
@@ -44,6 +45,10 @@ export function GET() {
     "## Cookbook: whole apps, with their tests",
     "",
     ...readyRecipes.map((r) => link(r.title, recipeHref(r.id), r.summary)),
+    "",
+    "## Guides: spidder and the other ways to do it",
+    "",
+    ...guides.map((g) => link(g.title, guideHref(g.slug), g.summary)),
     "",
     "## Optional",
     "",

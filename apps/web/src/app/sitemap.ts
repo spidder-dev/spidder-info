@@ -4,6 +4,7 @@ import { componentsPagedToc } from "@/lib/components";
 import { readyRecipes, recipeHref } from "@/lib/cookbook";
 import { docsPagedToc } from "@/lib/docs";
 import { examplesPagedToc } from "@/lib/examples";
+import { guidesPagedToc } from "@/lib/guides";
 import { chapterHref, chapters } from "@/lib/learn";
 import { site } from "@/lib/site";
 
@@ -14,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = [
     "/",
     "/benchmarks",
+    ...toc(guidesPagedToc),
     "/docs/learn",
     ...chapters.map((c) => chapterHref(c.slug)),
     ...toc(docsPagedToc),

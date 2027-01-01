@@ -97,7 +97,7 @@ The site sends `/api/*` on to the API (`API_ORIGIN`, by default `http://localhos
   </tr>
 </table>
 
-The landing page (`/`) and the changelog (`/changelog`) complete it.
+The landing page (`/`), the guides for people who don't know spidder yet (`/guides`) and the changelog (`/changelog`) complete it.
 
 ## How it works
 

@@ -1,0 +1,12 @@
+Serving from /bill/, as GitHub Pages serves https://you.github.io/bill/: --base sets another folder
+Built dist/ from app.py:
+  app.js (19.9 KB, 6.4 KB gzipped)
+  styles.css (6.9 KB)
+  index.html
+  index.html (the HTML of /, made in Chrome)
+  making the pages' HTML in Chrome took 0.6 s (up to 60 s for a slow page; --no-prerender skips it)
+  styles.css and app.js written into 1 page, which stay under 14 KB gzipped, so a phone gets each in one round trip (--no-inline keeps them apart)
+To https://github.com/you/bill.git
+ * [new branch]      dcbd54e36e0a57cba9ae8bb21d85665a7a187961 -> gh-pages
+Pushed dist/ to gh-pages on origin. It shows at https://you.github.io/bill/ once GitHub Pages has published it.
+The first time: in the repository's Settings, under Pages, set the source to the gh-pages branch.

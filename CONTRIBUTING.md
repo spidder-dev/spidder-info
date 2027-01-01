@@ -54,6 +54,7 @@ That is all most changes need. The waitlist form also needs the API and its data
 | `apps/web/src/components/` | What the pages are built from: `sections/` (the landing page), `docs/`, `learn/`, `examples/`, `site/` (nav, footer), `brand/` (logo) |
 | `apps/web/src/components/docs/content.tsx` | The text of the docs |
 | `apps/web/src/lib/` | The order of the docs (`docs.ts`), the tutorial (`learn.ts`) and the examples' notes and tasks (`examples.ts`), and the facts used across the site (`site.ts`) |
+| `apps/web/src/lib/guides.ts` | The list of guides, with their titles in search results. Each one is a page in `src/app/guides/` |
 | `apps/web/spidder/` | The Python behind every live demo |
 | `apps/web/public/live/` | Those demos compiled. Never edit them by hand. |
 | `apps/server/` | The waitlist API: Express, Prisma and PostgreSQL |

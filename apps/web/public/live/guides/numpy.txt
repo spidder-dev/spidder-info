@@ -1,0 +1,7 @@
+error: `numpy` can't run here, since this file is compiled for the browser: use it on your server, and get the data here with `fetch()`
+  --> app.py:7:17
+  |
+7 |     return p(f"{np.mean([4, 8, 9])}")
+  |                 ^
+
+Checked 1 file: 1 error.

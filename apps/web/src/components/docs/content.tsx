@@ -3196,8 +3196,9 @@ def test_the_summary_grows():
                   opens the page. New in 0.23.9.
                 </P>
                 <P>
-                  New to this? The tutorial&apos;s <A href="/docs/learn/fastapi">Connect a FastAPI backend</A> chapter
-                  builds a backend and its page from two empty folders, step by step.
+                  New to this? <A href="/guides/fastapi-frontend">A Python frontend for FastAPI</A> shows the idea with a small
+                  app, and the tutorial&apos;s <A href="/docs/learn/fastapi">Connect a FastAPI backend</A> chapter builds a
+                  backend and its page from two empty folders, step by step.
                 </P>
                 <H3 id="make">Make api.py</H3>
                 <P>Save the description from the running backend, then make the file:</P>

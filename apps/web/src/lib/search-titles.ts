@@ -8,6 +8,9 @@ import type { ChapterSlug } from "@/lib/learn";
  * pages around it to make sense. In the docs "Table" is enough; in a list of search results nothing says it is
  * Python. Headings and menus keep their short names.
  *
+ * The guides (lib/guides.ts) have the widest titles, for people who don't know spidder yet: a docs page or a chapter on
+ * the same subject says what it adds, so that the two don't compete in the same search.
+ *
  * Keep each one true of its page, unlike every other page's, and under 50 characters: " · spidder" goes after it, and
  * search results cut a title at about 60.
  */
@@ -20,7 +23,7 @@ export const docsTitles: Partial<Record<DocsSectionId, string>> = {
   "quick-start": "Quick start: build a web UI in Python",
   styling: "Style a Python web UI with Tailwind CSS",
   forms: "Forms and input in a Python web UI",
-  fastapi: "Python frontend for a FastAPI backend",
+  fastapi: "FastAPI routes and types in a Python frontend",
   pages: "Pages and routing in a Python web app",
   javascript: "Call JavaScript from a Python web UI",
   testing: "Test a Python web UI",
@@ -29,8 +32,8 @@ export const docsTitles: Partial<Record<DocsSectionId, string>> = {
 
 /** Learn chapters people search for. The rest are called by their heading: "Wires · Learn". */
 export const chapterTitles: Partial<Record<ChapterSlug, string>> = {
-  fastapi: "Tutorial: a Python frontend for FastAPI",
-  deploy: "Deploy a Python web app to GitHub Pages",
+  fastapi: "Tutorial: connect a Python page to FastAPI",
+  deploy: "Deploy a Python web app to a static host",
 };
 
 /** Components whose name alone isn't what people search for. The rest follow from their name: see componentTitle. */

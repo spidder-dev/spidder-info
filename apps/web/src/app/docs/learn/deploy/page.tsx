@@ -165,6 +165,10 @@ git push -u origin main`}
           </A>{" "}
           says.
         </Callout>
+        <P>
+          To deploy on every push instead, without running a command, copy the workflow from{" "}
+          <A href="/guides/github-pages#on-every-push">Put a Python web app on GitHub Pages</A>.
+        </P>
       </Part>
 
       <Part id="hosts" kind="concept" title="Netlify, Vercel, Cloudflare Pages and Surge">

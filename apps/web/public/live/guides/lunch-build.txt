@@ -1,0 +1,7 @@
+Built dist/ from app.py:
+  app.js (20.2 KB, 6.3 KB gzipped)
+  styles.css (7.1 KB)
+  index.html
+  / asked for something that is not in the build, such as its backend, so it has no HTML of its own
+  making the pages' HTML in Chrome took 0.6 s (up to 60 s for a slow page; --no-prerender skips it)
+  styles.css and app.js written into 1 page, which stay under 14 KB gzipped, so a phone gets each in one round trip (--no-inline keeps them apart)

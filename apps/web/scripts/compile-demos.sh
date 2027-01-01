@@ -445,6 +445,45 @@ if ! grep -q "^Pushed dist/" "$deploy/changed.txt" || ! grep -q "^Nothing change
   exit 1
 fi
 
+# The guides: an app for each, and what spidder prints for them. The lunch vote's page is built beside its FastAPI
+# backend, as the guide does; the bill splitter is deployed to a bare repository that stands in for GitHub, as above.
+guides="$out/guides"
+rm -rf "$guides"
+mkdir -p "$guides"
+scratch="$(mktemp -d)"
+cp -r "$here/spidder/guides/." "$scratch/"
+mkdir "$scratch/named"                         # one folder of compiled pages, which share one runtime.js
+for entry in lunch/web bill words counter; do
+  cp "$scratch/$entry/app.py" "$scratch/named/${entry%%/*}.py"
+  spidderc "$scratch/named/${entry%%/*}.py" --out-dir "$guides" >/dev/null
+done
+(cd "$scratch/lunch/web" && "$repo/target/debug/spidder" build) >"$guides/lunch-build.txt"
+(cd "$scratch/counter" && "$repo/target/debug/spidder" build) >/dev/null
+gz "$scratch/counter/dist/app.js" >"$guides/counter-size.txt"
+if (cd "$scratch/numpy" && "$repo/target/debug/spidder" check app.py) >"$guides/numpy.txt" 2>&1; then
+  echo "error: spidder/guides/numpy/app.py passed spidder check, but it is meant to fail" >&2
+  exit 1
+fi
+git init --quiet --bare "$scratch/github/bill.git"
+(
+  cd "$scratch/bill"
+  export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+  export GIT_AUTHOR_NAME=You GIT_AUTHOR_EMAIL=you@example.com GIT_COMMITTER_NAME=You GIT_COMMITTER_EMAIL=you@example.com
+  export GIT_AUTHOR_DATE="2026-01-05T10:00:00Z" GIT_COMMITTER_DATE="2026-01-05T10:00:00Z"
+  printf 'dist/\n' >.gitignore
+  git init --quiet -b main
+  git remote add origin https://github.com/you/bill.git
+  git config "url.$scratch/github/.insteadOf" https://github.com/you/
+  git add app.py .gitignore
+  git commit --quiet -m "Split the bill"
+  "$repo/target/debug/spidder" deploy 2>&1 | sed "s|$scratch/github/bill.git|https://github.com/you/bill.git|"
+) >"$guides/bill-deploy.txt"
+rm -rf "$scratch"
+if ! grep -q "^Pushed dist/" "$guides/bill-deploy.txt"; then
+  echo "error: spidder deploy did not push the guide's app; see $guides/bill-deploy.txt" >&2
+  exit 1
+fi
+
 # The warning `spidder build` gives for a class name put together from pieces.
 scratch="$(mktemp -d)"
 (cd "$here/spidder/warnings" && "$repo/target/debug/spidder" build status.py --no-css --out-dir "$scratch") \

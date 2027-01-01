@@ -9,6 +9,7 @@ function JsonLd({ data }: { data: object }) {
 
 /** The sections a page can be in, by address, outermost first. */
 const sections = [
+  { path: "/guides", name: "Guides" },
   { path: "/docs", name: "Docs" },
   { path: "/docs/learn", name: "Learn" },
   { path: "/docs/learn/practice", name: "Practice projects" },
