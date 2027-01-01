@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
@@ -13,25 +14,15 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
+type Step = { when: string; what: ReactNode };
+
 /** What has happened, oldest first. The newest version is read from lib/site.ts, so it stays true. */
-const story: { when: string; what: ReactNode }[] = [
+const story: Step[] = [
   { when: "July 2026", what: "The idea, over lunch." },
   { when: "July to December 2026", what: "Months of planning how to build it." },
   { when: "10 December 2026", what: <>The first version, 0.1.0, goes on <A href={site.pypi}>PyPI</A>.</> },
   { when: "Now", what: <>Version {site.version}. {site.status}: not ready for production yet. <A href="/changelog">What each version changed</A>.</> },
   { when: "Next", what: <>1.0, the first stable version. <A href="/#roadmap">The roadmap</A>.</> },
-];
-
-/** Each one is true today, and its link shows it. */
-const promises: { title: string; what: ReactNode; href: string; proof: string }[] = [
-  { title: "Free and open source", what: "MIT licensed: use it for anything, paid work too.", href: `${site.github}/blob/main/LICENSE`, proof: "The licence" },
-  { title: "Honest numbers", what: "Our benchmarks also show where others do better.", href: "/benchmarks#others", proof: "The benchmarks" },
-  {
-    title: "A warning first",
-    what: "At least 30 days before working code has to change.",
-    href: `${site.github}/blob/main/STABILITY.md#warn-first`,
-    proof: "The rule and exceptions",
-  },
 ];
 
 const join = [
@@ -46,6 +37,55 @@ function Section({ id, title, children }: { id: string; title: string; children:
       <h2 className="text-[20px] leading-tight font-semibold tracking-[-0.02em]">{title}</h2>
       {children}
     </section>
+  );
+}
+
+function StoryStep({ step }: { step: Step }) {
+  return (
+    <li className="relative">
+      <span aria-hidden className="absolute top-[7px] -left-[29px] size-[9px] rounded-full bg-venom" />
+      <p className="text-[14px] font-medium text-silk">{step.when}</p>
+      <p className="mt-1 text-[16px] leading-relaxed text-silk-2">{step.what}</p>
+    </li>
+  );
+}
+
+/** How many points the story shows before it folds the rest. */
+const SHOWN = 5;
+
+/**
+ * The story as a line of points. Past SHOWN of them, the ones in the middle fold
+ * behind a button: the first and the newest always show.
+ */
+function Story({ steps }: { steps: Step[] }) {
+  const newest = steps.length > SHOWN ? steps.length - (SHOWN - 1) : 1;
+  const folded = steps.slice(1, newest);
+  return (
+    <ol className="mt-6 flex flex-col gap-6 border-l border-white/10 pl-6">
+      {steps.slice(0, 1).map((step) => (
+        <StoryStep key={step.when} step={step} />
+      ))}
+      {folded.length > 0 && (
+        <li className="relative">
+          <span aria-hidden className="absolute top-[13px] -left-[29px] size-[9px] rounded-full border-2 border-venom bg-ink-950" />
+          <details className="group">
+            <summary className="flex w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-white/12 bg-ink-900 py-1.5 pr-3 pl-4 text-[14px] text-silk transition-colors select-none hover:border-venom/60 [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">Show {folded.length} more</span>
+              <span className="hidden group-open:inline">Show less</span>
+              <ChevronDown aria-hidden className="size-4 text-venom-bright transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
+            </summary>
+            <ol className="mt-6 flex flex-col gap-6">
+              {folded.map((step) => (
+                <StoryStep key={step.when} step={step} />
+              ))}
+            </ol>
+          </details>
+        </li>
+      )}
+      {steps.slice(newest).map((step) => (
+        <StoryStep key={step.when} step={step} />
+      ))}
+    </ol>
   );
 }
 
@@ -114,30 +154,8 @@ export default function AboutPage() {
             <p className="mt-4 text-[18px] leading-relaxed text-pretty text-silk">Spiders build webs. Now Python developers can too.</p>
           </Section>
 
-          <Section id="promises" title="What we promise">
-            <ul className="mt-5 grid gap-3 sm:grid-cols-3">
-              {promises.map((promise) => (
-                <li key={promise.title} className="flex flex-col rounded-2xl border border-white/[0.09] bg-ink-900 p-4">
-                  <p className="text-[15px] font-medium text-silk">{promise.title}</p>
-                  <p className="mt-1.5 mb-4 text-[14.5px] leading-relaxed text-pretty text-silk-2">{promise.what}</p>
-                  <p className="mt-auto text-[14px]">
-                    <A href={promise.href}>{promise.proof}</A>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </Section>
-
           <Section id="story" title="The story so far">
-            <ol className="mt-6 flex flex-col gap-6 border-l border-white/10 pl-6">
-              {story.map((step) => (
-                <li key={step.when} className="relative">
-                  <span aria-hidden className="absolute top-[7px] -left-[29px] size-[9px] rounded-full bg-venom" />
-                  <p className="text-[14px] font-medium text-silk">{step.when}</p>
-                  <p className="mt-1 text-[16px] leading-relaxed text-silk-2">{step.what}</p>
-                </li>
-              ))}
-            </ol>
+            <Story steps={story} />
           </Section>
 
           <Section id="join" title="Build it with us">
