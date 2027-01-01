@@ -1098,6 +1098,111 @@ def write_answer(messages: list[Message]):
       { keys: ["Tab"], action: "From the question to Send, or to Stop while an answer is being written" },
       { keys: ["↑", "↓"], action: "Scroll the conversation, when it has the focus" },
     ],
-    related: ["remember-settings", "crud", "fastapi-types"],
+    related: ["live-log", "remember-settings", "crud"],
+  },
+  "live-log": {
+    exportName: "Log",
+    server: true,
+    intro:
+      "Your server's log, with each line on the page as soon as it is written. The view follows the newest line until you press **Pause** or scroll up. Then it stays still, and a button counts what has come in since. Filter by level, search, and open a line for its details. Take the server down under the preview: the log says so, connects again by itself, and catches up on the lines it missed.",
+    uses: [
+      { label: "stream=\"jsonl\"", href: "/docs/streaming" },
+      { label: "fetch", href: "/docs/fetching" },
+      { label: "every()", href: "/docs/lifetime" },
+      { label: "Computed values", href: "/docs/computed" },
+      { label: "Lists and keys", href: "/docs/lists" },
+      { label: "@js", href: "/cookbook/copy-to-clipboard" },
+      { label: "Button", href: "/components/button" },
+      { label: "Icon", href: "/components/icon" },
+    ],
+    frameHeight: 590,
+    keyLines: [
+      {
+        title: "An answer that never ends",
+        from: "# The server never finishes answering:",
+        to: "stream=\"jsonl\")",
+        text: "`stream=\"jsonl\"` reads one JSON value from each line the server sends. `fresh` is a list that gains an item for each, and `connected` stays true while the answer is open. Here the server keeps it open and writes a line whenever something happens.",
+      },
+      {
+        title: "Carry on from the last line",
+        from: "def connect():",
+        to: "set_after(newest)",
+        text: "A new connection starts `fresh` again from empty, so the lines so far move to `kept` first. Changing `after` changes the address, and `fetch` asks again by itself: for the lines written after the last one here. This is why each line needs an `id` that only goes up, even after the server restarts.",
+      },
+      {
+        title: "When the connection ends",
+        from: "def tick():",
+        to: "every(1, lambda: tick())",
+        text: "Once a second, check whether the answer is still open. If it was lost, count three seconds and try again. If the server ended it in the usual way, as `server.py` does every five minutes, connect again at once.",
+      },
+      {
+        title: "Pausing the view, not the log",
+        from: "# While paused, the lines as they were then.",
+        to: "waiting =",
+        text: "**Pause** keeps a copy of the lines as they are and shows that. The log goes on behind it in `lines`, so nothing is lost, and the new lines are the ones after the last you can see.",
+      },
+      {
+        title: "Scrolling up pauses too",
+        from: "def scrolled(top: float):",
+        to: "set_held(None)",
+        text: "Someone who scrolls up wants to read, so the view holds still, and going back to the bottom lets it run again. The box is laid out from its bottom with `flex-col-reverse`, so its position is 0 at the newest line and negative above it.",
+      },
+      {
+        title: "A limit on what is kept",
+        from: "# How many lines to keep",
+        to: "LIMIT = 500",
+        text: "A log has no end, but a page's memory does. Each update keeps the newest 500 lines and lets the oldest go. The counts, the chart and the search cover those 500.",
+      },
+    ],
+    variations: [
+      {
+        title: "Show your own app's log",
+        text: "Python's `logging` can hand every line to the server's list. This handler goes in `server.py` in place of the made-up lines. Add it with `logging.getLogger().addHandler(ToPage())`.",
+        code: `class ToPage(logging.Handler):
+    def emit(self, record):
+        LINES.append({
+            "id": max(int(record.created * 1000), LINES[-1]["id"] + 1 if LINES else 0),
+            "at": record.created,
+            "time": datetime.fromtimestamp(record.created).strftime("%H:%M:%S.%f")[:12],
+            "level": {"WARNING": "WARN", "ERROR": "ERROR", "CRITICAL": "ERROR"}.get(record.levelname, "INFO"),
+            "service": record.name,
+            "message": record.getMessage(),
+            "details": {"file": f"{record.filename}:{record.lineno}"},
+        })`,
+      },
+      {
+        title: "Only send what is asked for",
+        text: "On a busy server, filter before sending. Put the level in the address, and a click on a filter asks the server again. Start from empty when it changes: set `kept` to `[]` and `after` to `0` in the same handler.",
+        code: `fresh, connected, error, reload = fetch(f"/api/logs?after={after}&level={level}", stream="jsonl")`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "A log anyone can read",
+        text: "Logs often hold names, addresses and tokens. Check who is asking on the server, in `/api/logs` itself: hiding the page from people who aren't signed in doesn't protect what it loads.",
+      },
+      {
+        title: "Asking again every second",
+        text: "Loading the newest lines on a timer and adding them to a list sends a request every second even when nothing happened, and the list changed in place never reaches the page.",
+        mistake: "fetch_every_second",
+        fix: `lines, connected, error = fetch("/api/logs", stream="jsonl")`,
+      },
+      {
+        title: "stream=\"json\"",
+        text: "One JSON list can't be read until its closing bracket arrives, which for a log is never. JSON Lines has one complete value on each line, so each can be used at once.",
+        mistake: "stream_json",
+        fix: `lines, connected, error = fetch("/api/logs", stream="jsonl")`,
+      },
+      {
+        title: "Several server processes",
+        text: "`LINES` lives in one process's memory. With more than one worker, each has its own list and its own ids, and a page that connects again may reach another one. Keep the lines somewhere they share, such as a database table or Redis.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], action: "Through Pause, the filters, the search and the lines" },
+      { keys: ["Enter"], action: "Open or close the line in focus, or press the button" },
+      { keys: ["↑", "↓"], action: "Scroll the lines, when the box has the focus" },
+    ],
+    related: ["ai-chat", "live-refresh", "copy-to-clipboard"],
   },
 };

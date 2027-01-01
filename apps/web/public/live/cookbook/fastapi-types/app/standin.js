@@ -33,7 +33,10 @@
 
   const realFetch = fetch.bind(window);
 
-  /** An answer sent in pieces, one every `ms`, for a route to return in place of its text. */
+  /**
+   * An answer sent in pieces, one every `ms`, for a route to return in place of its text. `pieces` is a list, or a
+   * generator for an answer that never ends: it can give "" when it has nothing to send yet.
+   */
   window.inPieces = (pieces, ms) => ({ pieces, ms });
 
   /** The body of an answer in pieces. Going down part-way loses the connection, as it would with a real server. */
@@ -42,7 +45,7 @@
     let timer;
     return new ReadableStream({
       start(out) {
-        let sent = 0;
+        const left = pieces[Symbol.iterator]();
         const end = (status, finish) => {
           clearTimeout(timer);
           signal.removeEventListener("abort", onAbort);
@@ -53,8 +56,9 @@
         signal.addEventListener("abort", onAbort, { once: true });
         const send = () => {
           if (settings.down) return end("connection lost", () => out.error(new TypeError("The connection was lost")));
-          if (sent === pieces.length) return end("200 OK", () => out.close());
-          out.enqueue(bytes.encode(pieces[sent++]));
+          const { done, value } = left.next();
+          if (done) return end("200 OK", () => out.close());
+          if (value) out.enqueue(bytes.encode(value));
           timer = setTimeout(send, settings.slow ? ms * 4 : ms);
         };
         send();

@@ -1,0 +1,5 @@
+error: `lines.extend(...)` changes the value in place, so the UI never hears about it. Build a new value and pass it to the setter instead: `set_lines(lines + more)`
+  --> fetch_every_second.py:8:22
+  |
+8 |     every(1, lambda: lines.extend(new))
+  |                      ^
