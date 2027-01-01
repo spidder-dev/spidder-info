@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Components",
+  title: "Python UI components",
   description:
     "Every spidder.ui component in one place: a live preview, the code to copy, and every prop with its type and default.",
   path: "/components",

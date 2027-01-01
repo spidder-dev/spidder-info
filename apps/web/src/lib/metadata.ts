@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { chapterHref, chapters, type ChapterSlug } from "@/lib/learn";
+import { chapterTitles } from "@/lib/search-titles";
 import { site } from "@/lib/site";
 
 /**
@@ -12,7 +13,7 @@ const previewImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `
  * A page's title, description and address, for the browser tab, search results and link previews.
  * Every page uses it, so a link shared from any page shows that page, not the homepage.
  *
- * `title` is the page's own part ("Lists and keys · Docs"); the tab and the preview add " · spidder".
+ * `title` is the page's own part ("Lists and keys · Docs", or one from lib/search-titles.ts); the tab and the preview add " · spidder".
  * `path` is the page's address on the site ("/docs/lists"): its canonical URL and `og:url`.
  */
 export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
@@ -26,10 +27,10 @@ export function pageMetadata({ title, description, path }: { title: string; desc
   };
 }
 
-/** A Learn chapter's metadata, from its entry in lib/learn.ts: the same title and summary the course shows. */
+/** A Learn chapter's metadata, from its entry in lib/learn.ts: the title and summary the course shows, or its title in lib/search-titles.ts. */
 export function chapterMetadata(slug: ChapterSlug): Metadata {
   const chapter = chapters.find((c) => c.slug === slug)!;
-  return pageMetadata({ title: `${chapter.title} · Learn`, description: chapter.summary, path: chapterHref(slug) });
+  return pageMetadata({ title: chapterTitles[slug] ?? `${chapter.title} · Learn`, description: chapter.summary, path: chapterHref(slug) });
 }
 
 /** Markdown links, inline code and bold, as the data writes them, made plain for a meta tag. */

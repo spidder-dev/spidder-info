@@ -48,6 +48,9 @@ export async function Hero() {
 
           <Reveal delay={0.08}>
             <h1 className="mt-8 text-[clamp(2.2rem,6vw,82px)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance">
+              <span className="mb-4 block text-[clamp(1.05rem,1.9vw,1.4rem)] leading-snug font-medium tracking-[-0.015em] text-silk-2">
+                {site.category}
+              </span>{" "}
               Web UIs in Python.
               <br />
               Updated <span className="text-venom-bright">surgically</span>.

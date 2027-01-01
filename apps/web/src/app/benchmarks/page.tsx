@@ -4,6 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { Bars } from "@/components/benchmarks/Bars";
 import { A, C, List, P, Strong, Table } from "@/components/docs/prose";
 import { Footer } from "@/components/site/Footer";
+import { Breadcrumbs } from "@/components/site/StructuredData";
 import { show } from "@/lib/benchmark-format";
 import { benchmark, frameworks, isSpidder, result, sentence, type Framework, type Stat } from "@/lib/benchmarks";
 import { pageMetadata } from "@/lib/metadata";
@@ -79,6 +80,7 @@ function Fold({ id, title, children }: { id: string; title: string; children: Re
 export default function BenchmarksPage() {
   return (
     <>
+      <Breadcrumbs path="/benchmarks" name="Benchmarks" />
       <main id="main" tabIndex={-1} className="relative isolate overflow-x-clip pt-32 pb-24 scroll-mt-20 sm:pt-36">
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-grid [mask-image:radial-gradient(60%_70%_at_50%_0%,black,transparent)]" />
         <div className="mx-auto max-w-6xl px-5 sm:px-8">

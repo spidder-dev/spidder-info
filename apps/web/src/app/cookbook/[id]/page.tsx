@@ -11,10 +11,12 @@ import { CodeBlock } from "@/components/docs/CodeBlock";
 import { C, P } from "@/components/docs/prose";
 import { Report } from "@/components/sections/ErrorTerminal";
 import { Footer } from "@/components/site/Footer";
+import { Breadcrumbs } from "@/components/site/StructuredData";
 import { categoryOf, linesOf, readyRecipes, recipeHref, recipes, type ReadyRecipe } from "@/lib/cookbook";
 import { readDemo } from "@/lib/demos";
 import { allExamples, practiceHref } from "@/lib/examples";
 import { pageMetadata, plainText, shorten } from "@/lib/metadata";
+import { recipeTitle } from "@/lib/search-titles";
 import { site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const recipe = find((await params).id);
   if (!recipe) notFound();
   return pageMetadata({
-    title: `${recipe.title} · Cookbook`,
+    title: recipeTitle(recipe.id, recipe.title),
     description: shorten(plainText(`${recipe.summary} ${recipe.ready.intro}`)),
     path: recipeHref(recipe.id),
   });
@@ -94,6 +96,7 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
 
   return (
     <>
+      <Breadcrumbs path={recipeHref(recipe.id)} name={recipe.title} />
       <main id="main" tabIndex={-1} className="relative isolate overflow-x-clip pt-32 pb-24 scroll-mt-20 sm:pt-36">
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-grid [mask-image:radial-gradient(60%_70%_at_50%_0%,black,transparent)]" />
         <div aria-hidden className="absolute top-[-280px] left-1/2 -z-10 h-[460px] w-[820px] -translate-x-1/2 rounded-full bg-venom/[0.10] blur-[130px]" />

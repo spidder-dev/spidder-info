@@ -3,12 +3,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CourseChapters } from "@/components/learn/ChapterNav";
 import { Footer } from "@/components/site/Footer";
+import { Breadcrumbs } from "@/components/site/StructuredData";
 import { allExamples, exampleGroups, practiceHome, practiceHref, unlockedAfter } from "@/lib/examples";
 import { chapterHref, chapters, totalMinutes } from "@/lib/learn";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Learn spidder",
+  title: "Learn spidder: build web apps in Python",
   description: "A step-by-step course: every spidder concept explained, then built, with live examples you can click.",
   path: "/docs/learn",
 });
@@ -23,6 +24,7 @@ const rhythm = [
 export default function LearnPage() {
   return (
     <>
+      <Breadcrumbs path="/docs/learn" name="Learn" />
       <main id="main" tabIndex={-1} className="relative isolate overflow-x-clip pt-32 pb-24 scroll-mt-20 sm:pt-36">
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-grid [mask-image:radial-gradient(60%_70%_at_50%_0%,black,transparent)]" />
         <div aria-hidden className="absolute top-[-280px] left-1/2 -z-10 h-[460px] w-[820px] -translate-x-1/2 rounded-full bg-venom/[0.10] blur-[130px]" />
