@@ -5,11 +5,12 @@ import { docsAnchors, docsContent, loadDocsData } from "@/components/docs/conten
 import { PagedLayout } from "@/components/docs/PagedLayout";
 import { HashRedirect } from "@/components/docs/PagedNav";
 import { docsGroupOf, docsPagedToc } from "@/lib/docs";
+import { docsTitles } from "@/lib/search-titles";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Docs",
+  title: docsTitles.overview!,
   description: "Learn spidder: build web interfaces in plain Python, compiled ahead of time to surgical DOM updates.",
   path: "/docs",
 });

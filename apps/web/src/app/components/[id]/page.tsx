@@ -4,6 +4,7 @@ import { ComponentBody, ComponentTitle, componentsIntro } from "@/components/doc
 import { PagedLayout } from "@/components/docs/PagedLayout";
 import { componentDocs, componentsHref, componentsPagedToc, componentsToc, introDescriptions } from "@/lib/components";
 import { pageMetadata, plainText, shorten } from "@/lib/metadata";
+import { componentTitle } from "@/lib/search-titles";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) notFound();
   const { id, label } = found.item;
   const description = componentDocs[id] ? shorten(plainText(componentDocs[id].summary)) : introDescriptions[id];
-  return pageMetadata({ title: `${label} · Components`, description, path: componentsHref(id) });
+  return pageMetadata({ title: componentTitle(id, label), description, path: componentsHref(id) });
 }
 
 export default async function ComponentPage({ params }: Props) {

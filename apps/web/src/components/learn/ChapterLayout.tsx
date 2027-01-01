@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Dumbbell, Hammer } from "lucide-react"
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/site/Footer";
+import { Breadcrumbs } from "@/components/site/StructuredData";
 import { chapterHref, chapterIndex, chapters, type ChapterSlug } from "@/lib/learn";
 import { practiceAfter, practiceHome, practiceHref } from "@/lib/examples";
 import { ChapterMobileNav, ChapterSidebar, MarkComplete } from "./ChapterNav";
@@ -17,6 +18,7 @@ export function ChapterLayout({ slug, learn, children }: { slug: ChapterSlug; le
 
   return (
     <>
+      <Breadcrumbs path={chapterHref(slug)} name={chapter.title} />
       <main id="main" tabIndex={-1} className="relative isolate pt-32 pb-24 scroll-mt-20 sm:pt-36">
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[420px] bg-grid [mask-image:radial-gradient(60%_70%_at_50%_0%,black,transparent)]" />
         <div className="mx-auto max-w-6xl px-5 sm:px-8">

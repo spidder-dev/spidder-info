@@ -10,6 +10,7 @@ import { Roadmap } from "@/components/sections/Roadmap";
 import { Tradeoffs } from "@/components/sections/Tradeoffs";
 import { Waitlist } from "@/components/sections/Waitlist";
 import { Footer } from "@/components/site/Footer";
+import { SiteFacts } from "@/components/site/StructuredData";
 import { site } from "@/lib/site";
 
 /** The homepage keeps the site's own title and description, and states its address. */
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      <SiteFacts />
       <main id="main" tabIndex={-1} className="scroll-mt-20">
         <Hero />
         <Compare />

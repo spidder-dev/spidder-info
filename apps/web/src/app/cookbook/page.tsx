@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CookbookBrowser } from "@/components/cookbook/CookbookBrowser";
 import { Footer } from "@/components/site/Footer";
+import { Breadcrumbs } from "@/components/site/StructuredData";
 import { categories, readyRecipes, recipes } from "@/lib/cookbook";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Cookbook",
+  title: "Cookbook: Python web app examples",
   description:
     "Copy-ready spidder apps for the screens every app needs: forms, data from a server, pages, dialogs and more. Each one runs live, with its tests.",
   path: "/cookbook",
@@ -16,6 +17,7 @@ export const metadata: Metadata = pageMetadata({
 export default function CookbookPage() {
   return (
     <>
+      <Breadcrumbs path="/cookbook" name="Cookbook" />
       <main id="main" tabIndex={-1} className="relative isolate overflow-x-clip pt-32 pb-24 scroll-mt-20 sm:pt-36">
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-grid [mask-image:radial-gradient(60%_70%_at_50%_0%,black,transparent)]" />
         <div aria-hidden className="absolute top-[-280px] left-1/2 -z-10 h-[460px] w-[820px] -translate-x-1/2 rounded-full bg-venom/[0.10] blur-[130px]" />
