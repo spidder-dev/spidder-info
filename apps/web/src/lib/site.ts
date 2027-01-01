@@ -49,6 +49,7 @@ export const founder = {
   name: "Raj Kumar",
   role: "Founder",
   photo: "/about/raj-kumar.jpg",
+  email: "thecodeheist01@gmail.com",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/raj-kumar-54225532a/" },
     { label: "GitHub", href: "https://github.com/TheCodeHeist-Coder" },

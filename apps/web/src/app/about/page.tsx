@@ -22,8 +22,8 @@ const story: { when: string; what: ReactNode }[] = [
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="mt-16 scroll-mt-24">
-      <h2 className="text-[clamp(1.5rem,3vw,1.9rem)] leading-tight font-semibold tracking-[-0.03em]">{title}</h2>
+    <section id={id} className="mt-12 scroll-mt-24">
+      <h2 className="text-[20px] leading-tight font-semibold tracking-[-0.02em]">{title}</h2>
       {children}
     </section>
   );
@@ -39,11 +39,9 @@ export default function AboutPage() {
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-grid [mask-image:radial-gradient(60%_70%_at_50%_0%,black,transparent)]" />
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
           <p className="eyebrow">About</p>
-          <h1 className="mt-4 text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.06] font-semibold tracking-[-0.04em] text-balance">
-            {site.name} was founded by {founder.name}.
-          </h1>
+          <h1 className="mt-3 text-[clamp(1.6rem,3vw,2rem)] leading-tight font-semibold tracking-[-0.03em]">Founded by {founder.name}</h1>
 
-          <div id="founder" className="mt-10 flex scroll-mt-24 flex-col gap-6 rounded-[20px] border border-white/[0.09] bg-ink-900 p-5 sm:flex-row sm:items-center sm:gap-8 sm:p-6">
+          <div id="founder" className="mt-7 flex scroll-mt-24 flex-col gap-6 rounded-[20px] border border-white/[0.09] bg-ink-900 p-5 sm:flex-row sm:items-center sm:gap-8 sm:p-6">
             <Image
               src={founder.photo}
               alt={`${founder.name}, ${founder.role.toLowerCase()} of ${site.name}`}
@@ -54,9 +52,9 @@ export default function AboutPage() {
               className="size-36 shrink-0 rounded-2xl object-cover sm:size-44"
             />
             <div>
-              <p className="text-[22px] font-semibold tracking-[-0.02em]">{founder.name}</p>
-              <p className="mt-1 text-[15.5px] text-silk-2">
-                {founder.role} of {site.name}, the {site.category}
+              {/* A whole sentence, for a search or an AI tool to quote. */}
+              <p className="text-[16px] leading-relaxed text-pretty text-silk-2">
+                {site.name}, the {site.category}, was founded by <span className="font-semibold whitespace-nowrap text-silk">{founder.name}</span> in 2026.
               </p>
               <ul className="mt-5 flex flex-wrap gap-2.5">
                 {founder.links.map((link) => (
@@ -72,11 +70,14 @@ export default function AboutPage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 text-[15px]">
+                <A href={`mailto:${founder.email}`}>{founder.email}</A>
+              </p>
             </div>
           </div>
 
           <Section id="why" title={`Why I started ${site.name}`}>
-            <div className="mt-5 flex flex-col gap-4 text-[17px] leading-[1.75] text-pretty text-silk-2">
+            <div className="mt-4 flex flex-col gap-4 text-[16px] leading-[1.75] text-pretty text-silk-2">
               <p>
                 The idea came to me over lunch, at the office where I was doing my internship. Why do Python developers still have to learn JavaScript
                 and move to React to build a web page? Why can&apos;t all of it be in Python?
