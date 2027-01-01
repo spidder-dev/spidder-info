@@ -15,6 +15,8 @@ export const metadata: Metadata = pageMetadata({
 
 /** What has happened, oldest first. The newest version is read from lib/site.ts, so it stays true. */
 const story: { when: string; what: ReactNode }[] = [
+  { when: "July 2026", what: "The idea, over lunch." },
+  { when: "July to December 2026", what: "Months of planning how to build it." },
   { when: "10 December 2026", what: <>The first version, 0.1.0, goes on <A href={site.pypi}>PyPI</A>.</> },
   { when: "Now", what: <>Version {site.version}. {site.status}: not ready for production yet. <A href="/changelog">What each version changed</A>.</> },
   { when: "Next", what: <>1.0, the first stable version. <A href="/#roadmap">The roadmap</A>.</> },
