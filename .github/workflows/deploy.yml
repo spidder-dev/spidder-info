@@ -55,3 +55,29 @@ jobs:
 
       - name: Check spidder.in from outside
         run: curl -fsS -o /dev/null --retry 5 --retry-delay 5 --retry-all-errors https://spidder.in/
+
+  # Tells Bing and the other IndexNow search engines which pages changed. A job
+  # of its own, so that nothing from the repository runs beside the deploy key.
+  # It never fails the deploy: a problem shows as a warning on the run.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # What the last accepted run sent. Without it, every page is sent.
+      - uses: actions/cache/restore@v4
+        with:
+          path: indexnow.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-
+      - id: tell
+        run: node deploy/indexnow.mjs indexnow.json
+      - if: steps.tell.outputs.sent == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: indexnow.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
