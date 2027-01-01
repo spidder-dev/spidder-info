@@ -110,7 +110,6 @@ export default function AboutPage() {
 
           <Section id="name" title={`Why “${site.name}”?`}>
             <p className="mt-4 text-[18px] leading-relaxed text-pretty text-silk">Spiders build webs. Now Python developers can too.</p>
-            <p className="mt-1.5 text-[14.5px] leading-relaxed text-silk-2">Two d&apos;s. Spyder, the Python editor, is a different project.</p>
           </Section>
 
           <Section id="promises" title="What we promise">
