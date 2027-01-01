@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const toc = (groups: { items: { href: string }[] }[]) => groups.flatMap((g) => g.items.map((i) => i.href));
   const paths = [
     "/",
+    "/about",
     "/benchmarks",
     "/docs/learn",
     ...chapters.map((c) => chapterHref(c.slug)),

@@ -44,6 +44,19 @@ export const site = {
   vscodeRepo: "https://github.com/spidder-dev/vscode",
 };
 
+/** Who founded spidder. The name is written the same everywhere, so that search engines see one person. */
+export const founder = {
+  name: "Raj Kumar",
+  role: "Founder",
+  photo: "/about/raj-kumar.jpg",
+  email: "thecodeheist01@gmail.com",
+  links: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/raj-kumar-54225532a/" },
+    { label: "GitHub", href: "https://github.com/TheCodeHeist-Coder" },
+    { label: "X", href: "https://x.com/CodeHeistCoder" },
+  ],
+} as const;
+
 /** spidder's accounts, in the order the footer shows them. Every handle is spidderdev. */
 export const socials = [
   { name: "discord", label: "Discord", href: site.discord },

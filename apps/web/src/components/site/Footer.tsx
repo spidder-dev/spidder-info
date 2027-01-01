@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { SocialIcon } from "@/components/brand/SocialIcon";
 import { WatchVideoButton } from "@/components/site/VideoPopup";
-import { site, socials } from "@/lib/site";
+import { founder, site, socials } from "@/lib/site";
 
 const columns = [
   {
@@ -26,6 +26,7 @@ const columns = [
   {
     title: "Project",
     links: [
+      { href: "/about", label: "About" },
       { href: "/#roadmap", label: "Roadmap" },
       { href: "/changelog", label: "Changelog" },
       { href: "/#tradeoffs", label: "Trade-offs" },
@@ -87,7 +88,13 @@ export function Footer() {
         ))}
       </div>
       <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-white/[0.06] px-5 py-6 text-[12.5px] text-silk-3 sm:flex-row sm:justify-between sm:px-8">
-        <span>© {2026} spidder. MIT licensed.</span>
+        <span>
+          © {2026} spidder. MIT licensed. Founded by{" "}
+          <Link href="/about" className="text-silk-2 transition-colors hover:text-silk">
+            {founder.name}
+          </Link>
+          .
+        </span>
         <span>{site.status}. Not ready for production yet.</span>
       </div>
       {/* The wordmark, set huge and faint, as the page's last word. */}
