@@ -20,6 +20,24 @@ const story: { when: string; what: ReactNode }[] = [
   { when: "Next", what: <>1.0, the first stable version. <A href="/#roadmap">The roadmap</A>.</> },
 ];
 
+/** Each one is true today, and its link shows it. */
+const promises: { title: string; what: ReactNode; href: string; proof: string }[] = [
+  { title: "Free and open source", what: "MIT licensed: use it for anything, paid work too.", href: `${site.github}/blob/main/LICENSE`, proof: "The licence" },
+  { title: "Honest numbers", what: "Our benchmarks also show where others do better.", href: "/benchmarks#others", proof: "The benchmarks" },
+  {
+    title: "A warning first",
+    what: "At least 30 days before working code has to change.",
+    href: `${site.github}/blob/main/STABILITY.md#warn-first`,
+    proof: "The rule and exceptions",
+  },
+];
+
+const join = [
+  { label: "Try it", href: "/docs/quick-start" },
+  { label: "Join Discord", href: site.discord },
+  { label: "Pick a first task", href: `${site.github}/labels/good%20first%20issue` },
+];
+
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="mt-12 scroll-mt-24">
@@ -90,6 +108,27 @@ export default function AboutPage() {
             </div>
           </Section>
 
+          <Section id="name" title={`Why “${site.name}”?`}>
+            <p className="mt-4 text-[16px] leading-[1.75] text-pretty text-silk-2">
+              We wanted an animal&apos;s name, and a superhero film about a spider was everywhere at the time. It fits: a spider builds webs. It has two
+              d&apos;s, and it isn&apos;t Spyder, the Python editor.
+            </p>
+          </Section>
+
+          <Section id="promises" title="What we promise">
+            <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+              {promises.map((promise) => (
+                <li key={promise.title} className="flex flex-col rounded-2xl border border-white/[0.09] bg-ink-900 p-4">
+                  <p className="text-[15px] font-medium text-silk">{promise.title}</p>
+                  <p className="mt-1.5 mb-4 text-[14.5px] leading-relaxed text-pretty text-silk-2">{promise.what}</p>
+                  <p className="mt-auto text-[14px]">
+                    <A href={promise.href}>{promise.proof}</A>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
           <Section id="story" title="The story so far">
             <ol className="mt-6 flex flex-col gap-6 border-l border-white/10 pl-6">
               {story.map((step) => (
@@ -102,10 +141,22 @@ export default function AboutPage() {
             </ol>
           </Section>
 
-          <Section id="contact" title="Talk to us">
-            <p className="mt-4 text-[16px] leading-relaxed text-silk-2">
-              Ask anything on <A href={site.discord}>Discord</A>, or open an issue on <A href={`${site.github}/issues/new/choose`}>GitHub</A>.
-            </p>
+          <Section id="join" title="Build it with us">
+            <ul className="mt-5 flex flex-wrap gap-2.5">
+              {join.map((step, i) => (
+                <li key={step.label}>
+                  <a
+                    href={step.href}
+                    {...(step.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                    className={`block rounded-full border px-5 py-2 text-[15px] transition-colors ${
+                      i === 0 ? "border-silk bg-silk font-medium text-ink-950 hover:bg-silk/90" : "border-white/12 text-silk hover:border-white/30"
+                    }`}
+                  >
+                    {step.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </Section>
         </div>
       </main>
