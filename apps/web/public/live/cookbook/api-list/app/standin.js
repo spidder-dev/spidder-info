@@ -33,9 +33,41 @@
 
   const realFetch = fetch.bind(window);
 
+  /** An answer sent in pieces, one every `ms`, for a route to return in place of its text. */
+  window.inPieces = (pieces, ms) => ({ pieces, ms });
+
+  /** The body of an answer in pieces. Going down part-way loses the connection, as it would with a real server. */
+  const stream = ({ pieces, ms }, signal, log) => {
+    const bytes = new TextEncoder();
+    let timer;
+    return new ReadableStream({
+      start(out) {
+        let sent = 0;
+        const end = (status, finish) => {
+          clearTimeout(timer);
+          signal.removeEventListener("abort", onAbort);
+          log(status);
+          finish();
+        };
+        const onAbort = () => end("cancelled", () => out.error(new DOMException("The request was cancelled.", "AbortError")));
+        signal.addEventListener("abort", onAbort, { once: true });
+        const send = () => {
+          if (settings.down) return end("connection lost", () => out.error(new TypeError("The connection was lost")));
+          if (sent === pieces.length) return end("200 OK", () => out.close());
+          out.enqueue(bytes.encode(pieces[sent++]));
+          timer = setTimeout(send, settings.slow ? ms * 4 : ms);
+        };
+        send();
+      },
+      cancel() {
+        clearTimeout(timer);
+      },
+    });
+  };
+
   /**
    * Answer requests under /api/ with `route(method, path, body, query)`, which returns [status, json], or
-   * [status, text, headers] for a file.
+   * [status, text, headers] for a file. The text can be inPieces(), for an answer that streams.
    */
   window.standIn = (route) => {
     window.fetch = async (input, init) => {
@@ -73,6 +105,10 @@
       const [status, json, headers] = settings.down
         ? [503, { detail: "The server is down" }]
         : route(request.method, url.pathname, body, url.searchParams);
+      if (json && json.pieces) {
+        log("200 OK, sending…");
+        return new Response(stream(json, request.signal, log), { status, statusText: "OK", headers });
+      }
       log(`${status} ${STATUS[status] || ""}`.trim());
       return new Response(status === 204 ? null : headers ? json : JSON.stringify(json), {
         status,

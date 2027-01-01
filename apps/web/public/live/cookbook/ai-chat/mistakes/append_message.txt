@@ -1,0 +1,5 @@
+error: `messages.append(...)` changes the value in place, so the UI never hears about it. Build a new value and pass it to the setter instead: `set_messages(messages + [item])`
+  --> append_message.py:9:9
+  |
+9 |         messages.append({"role": "assistant", "content": whole})
+  |         ^
