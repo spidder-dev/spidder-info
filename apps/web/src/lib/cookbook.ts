@@ -115,6 +115,7 @@ const list: Omit<Recipe, "ready">[] = [
   { id: "light-dark-switch", number: 36, title: "A light/dark switch", summary: "Pick Light or Dark from a picture of each, or the sun-and-moon button, and the choice is kept for the next visit.", category: "ui", level: "Beginner" },
   { id: "dataframe-table", number: 37, title: "A pandas DataFrame as a table", summary: "1,240 rows stay on your server. Sort, search, turn the page, open one, or download them for Excel.", category: "server", level: "Beginner" },
   { id: "fastapi-types", number: 38, title: "Types from your FastAPI backend", summary: "spidder api writes the addresses and the types, so a field the server renames is marked in your code.", category: "server", level: "Intermediate" },
+  { id: "ai-chat", number: 39, title: "AI chat", summary: "The answer appears as it is written, with Stop, Try again, and past chats kept in the browser.", category: "server", level: "Intermediate" },
 ];
 
 /** What a ready recipe adds to its line in the list. */
