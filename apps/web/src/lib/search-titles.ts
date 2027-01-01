@@ -108,6 +108,7 @@ const recipeTitles: Record<string, string> = {
   "dataframe-table": "Show a pandas DataFrame as a web table",
   "fastapi-types": "Python types from your FastAPI backend",
   "ai-chat": "AI chat app with streaming in Python",
+  "live-log": "Live log viewer in Python",
 };
 
 /** A recipe page's title. */

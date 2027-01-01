@@ -1,0 +1,5 @@
+error: `stream=` names what the server sends, to show it as it arrives: `stream="text"` for plain text, or `stream="jsonl"` for one JSON value on each line, e.g. `ask, asking, error, answer = post("/api/chat", stream="text")`
+  --> stream_json.py:6:50
+  |
+6 |     lines, connected, error = fetch("/api/logs", stream="json")
+  |                                                  ^
