@@ -1,4 +1,4 @@
-import { site, socials } from "@/lib/site";
+import { founder, site, socials } from "@/lib/site";
 
 /** Facts about the page for search engines, as JSON-LD (https://schema.org). Visitors don't see it: state only what the page shows. */
 function JsonLd({ data }: { data: object }) {
@@ -38,21 +38,53 @@ export function Breadcrumbs({ path, name }: { path: string; name: string }) {
   );
 }
 
-/** What spidder is and which accounts are its own, for the homepage: the name is easy to take for a misspelling. */
-export function SiteFacts() {
-  const organization = `${site.url}/#organization`;
+const organization = `${site.url}/#organization`;
+const person = `${site.url}/about#founder`;
+
+/** spidder, as the project and its accounts, and who founded it. Both pages that say so give the same facts. */
+const whoMakesIt = [
+  {
+    "@type": "Organization",
+    "@id": organization,
+    name: site.name,
+    url: site.url,
+    logo: `${site.url}/spidder-mark.svg`,
+    founder: { "@id": person },
+    sameAs: [site.githubOrg, ...socials.map((s) => s.href)],
+  },
+  {
+    "@type": "Person",
+    "@id": person,
+    name: founder.name,
+    jobTitle: `${founder.role} of ${site.name}`,
+    image: `${site.url}${founder.photo}`,
+    url: `${site.url}/about`,
+    worksFor: { "@id": organization },
+    sameAs: founder.links.map((l) => l.href),
+  },
+];
+
+/** Who founded spidder, for the About page. */
+export function AboutFacts() {
   return (
     <JsonLd
       data={{
         "@graph": [
-          {
-            "@type": "Organization",
-            "@id": organization,
-            name: site.name,
-            url: site.url,
-            logo: `${site.url}/spidder-mark.svg`,
-            sameAs: [site.githubOrg, ...socials.map((s) => s.href)],
-          },
+          { "@type": "AboutPage", "@id": `${site.url}/about`, url: `${site.url}/about`, name: `About ${site.name}`, about: { "@id": organization }, mainEntity: { "@id": person } },
+          ...whoMakesIt,
+        ],
+      }}
+    />
+  );
+}
+
+/** What spidder is, who founded it and which accounts are its own, for the homepage: the name is easy to take for a misspelling. */
+export function SiteFacts() {
+  return (
+    <JsonLd
+      data={{
+        "@graph": [
+          ...whoMakesIt,
           {
             "@type": "WebSite",
             "@id": `${site.url}/#website`,
@@ -71,7 +103,7 @@ export function SiteFacts() {
             programmingLanguage: "Python",
             license: "https://opensource.org/license/mit",
             sameAs: [site.github, site.pypi],
-            author: { "@id": organization },
+            author: [{ "@id": organization }, { "@id": person }],
           },
         ],
       }}

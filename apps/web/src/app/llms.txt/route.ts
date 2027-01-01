@@ -4,7 +4,7 @@ import { docsHref, docsToc } from "@/lib/docs";
 import { allExamples, practiceHref } from "@/lib/examples";
 import { chapterHref, chapters } from "@/lib/learn";
 import { plainText } from "@/lib/metadata";
-import { site } from "@/lib/site";
+import { founder, site } from "@/lib/site";
 
 /**
  * /llms.txt: a map of the site for AI tools, in the form llmstxt.org describes. Made by the build from the lists the
@@ -51,6 +51,7 @@ export function GET() {
     ...allExamples.map((e) => link(`Practice: ${e.title}`, practiceHref(e.id), e.summary)),
     link("Benchmarks", "/benchmarks", "One app in nine Python web frameworks, measured the same way, with where the others do better than spidder."),
     link("Changelog", "/changelog", "What each version changed."),
+    link("About", "/about", `${site.name} was founded by ${founder.name}. Why, and the story so far.`),
   ];
   return new Response(`${lines.join("\n")}\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
