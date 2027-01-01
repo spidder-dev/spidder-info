@@ -371,6 +371,19 @@ run_app_tests app streak 0 -k streak
 run_app_tests app all 0
 rm -rf "$scratch"
 
+# The streaming chapter's tests, run as the chapter runs them: beside the assistant they test.
+streaming="$out/learn/streaming"
+rm -rf "$streaming"
+mkdir -p "$streaming"
+scratch="$(mktemp -d)"
+cp "$here/spidder/learn/assistant.py" "$here/spidder/learn/streaming/test_assistant.py" "$scratch/"
+if ! (cd "$scratch" && "$repo/target/debug/spidder" test) >"$streaming/test.txt" 2>&1; then
+  echo "error: the tests of spidder/learn/streaming failed:" >&2
+  cat "$streaming/test.txt" >&2
+  exit 1
+fi
+rm -rf "$scratch"
+
 # What `spidder deploy` prints, for the deploy chapter. A bare repository in a folder stands in for GitHub: git's
 # url.<folder>.insteadOf sends the push there, while spidder reads the remote's address as written,
 # https://github.com/you/notes.git. git's "To" line names the folder it really pushed to, so the transcript names the

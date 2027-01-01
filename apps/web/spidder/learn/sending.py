@@ -37,7 +37,7 @@ def Todos():
                 value=text,
                 placeholder="Something to do",
                 on_input=lambda t: set_text(t),
-                className="flex-1 rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 text-white placeholder:text-zinc-500",
+                className="min-w-0 flex-1 rounded-lg border border-white/15 bg-zinc-900 px-3 py-2 text-white placeholder:text-zinc-500",
             ),
             button(
                 "Adding…" if creating else "Add",

@@ -239,6 +239,13 @@ export const chapters = [
     minutes: 25,
   },
   {
+    slug: "streaming",
+    title: "Showing an answer as it arrives",
+    summary: "Show an AI's reply word by word and a long job's progress with stream=, with a Stop button, and keep what came if the connection drops.",
+    concepts: ["stream=\"text\"", "stream=\"jsonl\"", "cancel()", "StreamingResponse", "pieces="],
+    minutes: 18,
+  },
+  {
     slug: "uploads",
     title: "Files and uploads",
     summary: "Pick files or take them dropped on the page, show them before they go, and upload them with progress and a Cancel button.",
