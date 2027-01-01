@@ -994,4 +994,110 @@ products: list[Product] | None = data`,
     ],
     related: ["api-list", "crud", "dataframe-table"],
   },
+  "ai-chat": {
+    exportName: "Chat",
+    server: true,
+    intro:
+      "A chat with an AI, where the answer appears while the server is still writing it. **Stop** ends it part-way and keeps what came. **Try again** asks for a new answer. Past chats are listed beside the conversation and are still there on the next visit. The preview's server isn't a real AI: it has answers for the three sample questions. Use the controls under the preview to take the server down half-way through an answer.",
+    uses: [
+      { label: "stream=", href: "/docs/streaming" },
+      { label: "post", href: "/docs/sending" },
+      { label: "saved_state()", href: "/cookbook/remember-settings" },
+      { label: "Lists and keys", href: "/docs/lists" },
+      { label: "focus()", href: "/docs/learn/accessibility" },
+      { label: "Button", href: "/components/button" },
+      { label: "Dialog", href: "/components/dialog" },
+    ],
+    frameHeight: 620,
+    keyLines: [
+      {
+        title: "An answer that grows",
+        from: "# answer starts as",
+        to: "then=lambda whole:",
+        text: "With `stream=\"text\"`, `answer` starts as an empty string and gets longer each time a piece of text arrives, so the page shows it growing with no code of yours. `then=` runs once, with the whole answer, and that is when it joins the chat's messages.",
+      },
+      {
+        title: "Every question sends the whole chat",
+        from: "def send(text: str):",
+        to: "focus(\"question\")",
+        text: "A model remembers nothing between requests, so the app sends every message so far and the new question at the end. That is how \"And at night?\" can follow \"Why is the sky blue?\". The first question also starts the chat and names it.",
+      },
+      {
+        title: "Stop keeps what came",
+        from: "def stop():",
+        to: "focus(\"question\")",
+        text: "`ask.cancel()` ends the request, and `then=` doesn't run. What had arrived is still in `answer`, so it is kept as a message, marked as stopped. Ending the request also tells your server that nobody is reading any more.",
+      },
+      {
+        title: "A question with no answer",
+        from: "# The last question has no answer:",
+        to: "unanswered =",
+        text: "If the last message is yours and no answer is on its way, something went wrong: the connection dropped, you stopped it before the first word, or the page was reloaded part-way. All three are worked out from the messages, and all three show **Try again**.",
+      },
+      {
+        title: "Following the answer down",
+        from: "# flex-col-reverse starts this box",
+        to: "div(",
+        text: "The box has to follow the answer as it grows, but not pull you back down when you have scrolled up to read. `flex-col-reverse` on the scrolling box does both in CSS, with one child holding the messages in their usual order.",
+      },
+      {
+        title: "Read out once",
+        from: "# The answer being written. It is read out once",
+        to: "aria_live=\"off\"",
+        text: "`role=\"log\"` has a screen reader read out each new message. The answer being written is left out with `aria_live=\"off\"`, or it would be read again at every word. It is read when it is finished and joins the list.",
+      },
+    ],
+    variations: [
+      {
+        title: "Connect a real model",
+        text: "Only `write_answer` in `server.py` changes. Most AI providers have a Python library with a streaming call: send it the messages and yield the text of each piece. `provider` and its `stream` stand for yours here; its documentation has the real names. Keep the key in an environment variable on the server.",
+        code: `import os
+
+client = provider.Client(api_key=os.environ["AI_API_KEY"])
+
+def write_answer(messages: list[Message]):
+    for piece in client.stream(messages=[m.model_dump() for m in messages]):
+        yield piece.text`,
+      },
+      {
+        title: "Send only the last few messages",
+        text: "Providers charge for everything you send, and a long chat is sent again with every question. Sending the last twenty messages puts a limit on that; the model forgets what came before them.",
+        code: `ask({"messages": said[-20:]})`,
+      },
+      {
+        title: "Keep chats only until the tab is closed",
+        text: "On a shared computer, past chats may be something you don't want to leave behind. With `state` in place of `saved_state`, they go with the page.",
+        code: `chats, set_chats = state([])`,
+      },
+    ],
+    pitfalls: [
+      {
+        title: "Calling the AI provider from the page",
+        text: "Everything in the app is sent to the browser, where anyone can read it, and that includes a key. Somebody who finds it can spend your money. The key stays on your server, and so should a limit on how many questions one person can ask.",
+      },
+      {
+        title: "stream=True",
+        text: "`stream=` says what the server sends, so it takes a name: `\"text\"` for plain text, `\"jsonl\"` for one JSON value on each line.",
+        mistake: "stream_true",
+        fix: `ask, asking, error, answer = post("/api/chat", stream="text")`,
+      },
+      {
+        title: "Appending to the messages",
+        text: "Changing the list in place doesn't tell the page about it. Make a new list and give it to the setter.",
+        mistake: "append_message",
+        fix: `def answered(whole: str):
+    set_messages(messages + [{"role": "assistant", "content": whole}])`,
+      },
+      {
+        title: "The answer arrives all at once",
+        text: "If it streams on your machine but not once it is online, something between the server and the browser is saving it up. Proxies often do this, and nginx does by default: send the header `X-Accel-Buffering: no` with the answer, or turn `proxy_buffering` off for that address.",
+      },
+    ],
+    keyboard: [
+      { keys: ["Enter"], action: "Send the question" },
+      { keys: ["Tab"], action: "From the question to Send, or to Stop while an answer is being written" },
+      { keys: ["↑", "↓"], action: "Scroll the conversation, when it has the focus" },
+    ],
+    related: ["remember-settings", "crud", "fastapi-types"],
+  },
 };

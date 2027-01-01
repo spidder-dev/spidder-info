@@ -107,6 +107,7 @@ const recipeTitles: Record<string, string> = {
   "light-dark-switch": "Light and dark mode switch in Python",
   "dataframe-table": "Show a pandas DataFrame as a web table",
   "fastapi-types": "Python types from your FastAPI backend",
+  "ai-chat": "AI chat app with streaming in Python",
 };
 
 /** A recipe page's title. */
