@@ -38,6 +38,11 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // The demo apps in /live are shown inside the site's own pages. Without this, search engines list them as pages
+  // and follow the links inside them, to addresses only the app itself can open.
+  async headers() {
+    return [{ source: "/live/:page(.*\\.html)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  },
   async rewrites() {
     return [
       { source: "/api/:path*", destination: `${apiOrigin}/api/:path*` },
