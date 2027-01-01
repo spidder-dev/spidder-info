@@ -1,0 +1,34 @@
+assistant.py
+
+Message (line 7)
+  who  prop, line 7
+    → class of <p>                             line 8
+  text  prop, line 7
+    → text in <p>                              line 8
+
+Assistant (line 16)
+  messages  state, line 17
+    → which rows the list in <div> has         line 41
+  question  state, line 18
+    → `value` of <input>                       line 62
+    → `disabled` of <button>                   line 71  (while <button> shows)
+  asking  set by a request, line 24
+    → whether Message or nothing shows         line 46
+    → `disabled` of <button>                   line 50  (in each row)
+    → whether <button> or <button> shows       line 69
+  error  set by a request, line 24
+    → whether Message or nothing shows         line 46
+    → whether <p> or nothing shows             line 47
+    → text in <p>                              line 47  (while <p> shows)
+  answer  set by a request, line 24
+    → whether Message or nothing shows         line 46
+    → prop `text` of Message                   line 46  (while Message shows)
+  i, m  row item of the list in <div>, line 41
+    → prop `who` of Message                    line 41  (in each row)
+    → prop `text` of Message                   line 41  (in each row)
+  sample  row item of the list in <div>, line 49
+    → text in <button>                         line 50  (in each row)
+
+2 components · 9 live values · 16 wires
+6 elements and 2 text nodes are built once and never written again.
+When a value changes, only its wires are written. No component re-runs.

@@ -513,10 +513,15 @@ return;
 controller=new AbortController();
 loading.set(true);
 error.set(null);
+if(options&&options.reading)data.set(options.empty);
 const init=requestInit(null,options,controller.signal);
 const attempt=()=>fetch(target,init);
 (options&&options.retrying?options.retrying(attempt,options,init.signal):attempt())
-.then(readResponse)
+.then((response)=>
+((options&&options.reading)||readResponse)(response,(sofar)=>{
+if(request===latest)data.set(sofar);
+}),
+)
 .then((value)=>{
 if(request!==latest)return;
 data.set(value);
@@ -524,6 +529,7 @@ loading.set(false);
 })
 .catch((failure)=>{
 if(request!==latest||failure.name==="AbortError")return;
+controller.abort();
 error.set(String(failure.message||failure));
 loading.set(false);
 });
@@ -561,7 +567,9 @@ controller=new AbortController();
 pending.set(true);
 error.set(null);
 if(progress)progress.set(0);
+if(result&&options&&"empty"in options)result.set(options.empty);
 const failed=(failure)=>{
+controller.abort();
 controller=null;
 if(undo)undo();
 error.set(String(failure.message||failure));
@@ -578,7 +586,11 @@ return;
 }
 const attempt=()=>(transport?transport(address,init,progress):fetch(address,init));
 (options&&options.retrying?options.retrying(attempt,options,init.signal):attempt())
-.then((options&&options.reading)||readResponse)
+.then((response)=>
+((options&&options.reading)||readResponse)(response,(sofar)=>{
+if(result&&alive()&&request===latest)result.set(sofar);
+}),
+)
 .then((value)=>{
 if(!alive()||request!==latest)return;
 controller=null;

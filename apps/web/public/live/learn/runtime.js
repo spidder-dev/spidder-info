@@ -1654,10 +1654,16 @@ export function fetchJson(url, data, loading, error, options) {
     controller = new AbortController();
     loading.set(true);
     error.set(null);
+    // A streamed value starts again from empty.
+    if (options && options.reading) data.set(options.empty);
     const init = requestInit(null, options, controller.signal);
     const attempt = () => fetch(target, init);
     (options && options.retrying ? options.retrying(attempt, options, init.signal) : attempt())
-      .then(readResponse)
+      .then((response) =>
+        ((options && options.reading) || readResponse)(response, (sofar) => {
+          if (request === latest) data.set(sofar);
+        }),
+      )
       .then((value) => {
         if (request !== latest) return;
         data.set(value);
@@ -1665,6 +1671,8 @@ export function fetchJson(url, data, loading, error, options) {
       })
       .catch((failure) => {
         if (request !== latest || failure.name === "AbortError") return;
+        // A streamed answer may still be coming: nothing more of it is wanted.
+        controller.abort();
         error.set(String(failure.message || failure));
         loading.set(false);
       });
@@ -1705,6 +1713,10 @@ export function fetchJson(url, data, loading, error, options) {
  * back to False and `progress` to 0, with no error, and `then` does not run.
  * A URL that raises sends nothing: a ValueError is the `error`, as `fetch`'s is.
  *
+ * With `stream=`, `options.reading` shows the answer in `result` as it
+ * arrives (see `readPieces`), from `options.empty`; for a download it saves
+ * the file.
+ *
  * With a fifth name, `progress` goes from 0 to 100 as the body is sent, and
  * the compiler passes `xhrFetch` as `transport`: `fetch()` can't report
  * upload progress. Only apps that ask for progress ship it.
@@ -1730,7 +1742,11 @@ export function send(method, url, pending, error, result, then, options, progres
     pending.set(true);
     error.set(null);
     if (progress) progress.set(0);
+    // A streamed answer starts again from empty.
+    if (result && options && "empty" in options) result.set(options.empty);
     const failed = (failure) => {
+      // A streamed answer may still be coming: nothing more of it is wanted.
+      controller.abort();
       controller = null;
       if (undo) undo();
       error.set(String(failure.message || failure));
@@ -1747,7 +1763,11 @@ export function send(method, url, pending, error, result, then, options, progres
     }
     const attempt = () => (transport ? transport(address, init, progress) : fetch(address, init));
     (options && options.retrying ? options.retrying(attempt, options, init.signal) : attempt())
-      .then((options && options.reading) || readResponse)
+      .then((response) =>
+        ((options && options.reading) || readResponse)(response, (sofar) => {
+          if (result && alive() && request === latest) result.set(sofar);
+        }),
+      )
       .then((value) => {
         if (!alive() || request !== latest) return;
         controller = null;
@@ -1790,6 +1810,99 @@ export function saveResponse(response, name) {
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
     return name;
   });
+}
+
+/** `stream="text"`: the answer as text that grows (see `readPieces`). */
+export function streamText(response, show) {
+  let text = "";
+  const add = (piece) => {
+    text += piece;
+    return true;
+  };
+  return readPieces(response, show, add, () => text);
+}
+
+/**
+ * `stream="jsonl"`: the answer as a list that grows, one item for each line,
+ * which is JSON of its own (see `readPieces`). A line that isn't stops the
+ * reading: it is the error, by its number, and the items before it stay.
+ */
+export function streamJsonl(response, show) {
+  const items = [];
+  let rest = "";
+  let number = 0;
+  const add = (piece, done) => {
+    const lines = (rest + piece).split("\n");
+    // The last line may still be on its way; at the end, it needs no break.
+    rest = done ? "" : lines.pop();
+    const before = items.length;
+    for (const line of lines) {
+      number++;
+      if (!line.trim()) continue;
+      try {
+        items.push(JSON.parse(line));
+      } catch {
+        throw new Error(`Line ${number} of the answer is not JSON`);
+      }
+    }
+    return items.length > before;
+  };
+  // A new list each time: a list that is the same one is not a change.
+  return readPieces(response, show, add, () => [...items]);
+}
+
+/** Runs what shows a streamed answer when the page is next drawn. */
+let NEXT_FRAME = (write) => requestAnimationFrame(write);
+
+/** In a test each piece shows as it comes: its page may draw no frames. */
+export function showAtOnce() {
+  NEXT_FRAME = (write) => {
+    write();
+    return 0;
+  };
+}
+
+/**
+ * Read an answer as it arrives, and `show` what has come of it, once a frame
+ * at most, however many pieces come between two. `add(piece, done)` takes
+ * the text of each, and says whether there is something new; `sofar()` is
+ * the value it makes. Gives the whole value. If the connection drops
+ * part-way or `add` fails, what had come is shown and it fails; if the
+ * request is cancelled, what is shown stays. An error status fails as
+ * `fetch`'s does, with nothing shown.
+ */
+function readPieces(response, show, add, sofar) {
+  if (!response.ok || !response.body) return readResponse(response).then(sofar);
+  const reader = response.body.getReader();
+  // It keeps the first bytes of a letter split between two pieces.
+  const decoder = new TextDecoder();
+  let frame = 0;
+  const write = () => {
+    frame = 0;
+    show(sofar());
+  };
+  const lost = (failure) => {
+    // Each browser has its own words for this, and none says much.
+    throw failure.name === "AbortError" ? failure : new Error("The connection was lost before the end of the answer");
+  };
+  const read = async () => {
+    try {
+      for (;;) {
+        const { done, value } = await reader.read().catch(lost);
+        const news = add(decoder.decode(value, { stream: !done }), done);
+        if (done) return sofar();
+        // A page in the background draws no frames.
+        if (news && document.hidden) show(sofar());
+        else if (news) frame ||= NEXT_FRAME(write);
+      }
+    } catch (failure) {
+      if (failure.name !== "AbortError") show(sofar());
+      throw failure;
+    } finally {
+      cancelAnimationFrame(frame);
+    }
+  };
+  return read();
 }
 
 /** What the server calls the file it sent: `filename*=UTF-8''...` can hold any letter, so it goes first. */

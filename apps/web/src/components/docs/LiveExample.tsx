@@ -61,13 +61,20 @@ export function LiveExample({
           // `transform` makes this the containing block for position: fixed, so a Toast appears in the frame.
           // `spidder-dark` turns on the components' dark: classes inside this box only (globals.css).
           light && dark
-            ? "spidder-dark flex min-h-[220px] transform-gpu items-center justify-center bg-zinc-950 px-6 py-12 text-zinc-100 [color-scheme:dark]"
+            ? "spidder-dark flex min-h-[220px] transform-gpu items-center justify-center bg-zinc-950 px-4 py-12 sm:px-6 text-zinc-100 [color-scheme:dark]"
             : light
-            ? "flex min-h-[220px] transform-gpu items-center justify-center bg-zinc-50 px-6 py-12 text-zinc-900"
-            : "flex min-h-[220px] transform-gpu items-center justify-center bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:18px_18px] px-6 py-12"
+            ? "flex min-h-[220px] transform-gpu items-center justify-center bg-zinc-50 px-4 py-12 sm:px-6 text-zinc-900"
+            : "flex min-h-[220px] transform-gpu items-center justify-center bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:18px_18px] px-4 py-12 sm:px-6"
         }
       >
-        <LiveSpidder src={src} bundle={bundle} exportName={exportName} onWrite={onWrite} className={wide ? "flex w-full justify-center" : undefined} />
+        {/* No wider than the frame, so a demo's own max-w-full holds on a phone. */}
+        <LiveSpidder
+          src={src}
+          bundle={bundle}
+          exportName={exportName}
+          onWrite={onWrite}
+          className={wide ? "flex w-full justify-center" : "max-w-full min-w-0"}
+        />
       </div>
     </div>
   );

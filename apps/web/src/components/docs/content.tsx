@@ -50,6 +50,7 @@ const features = [
   ["Timers that clean up", "`every` and `after` belong to their component and stop when it leaves. There is no cleanup to forget."],
   ["Loading data", "`fetch(url)` gives data, loading and error, and fetches again when state its URL reads changes. No dependency list."],
   ["Sending data", "`post`, `put`, `patch` and `delete` give a function that sends, with no double submits, and `then=reload` to refresh."],
+  ["Answers as they arrive", "`stream=\"text\"` shows an AI's reply while it is being written, and `stream=\"jsonl\"` a long job's progress, with a way to stop."],
   ["File uploads", "Pick or drop files, preview them, and send them as a form with progress and Cancel. `FilePicker` does it in one line."],
   ["Everyday Python", "Arithmetic, builtins, string methods, slices, format specs and helper functions, every answer matching CPython."],
   ["Computed values", "`total = sum(prices)` in a component is a live value, worked out once per change. No dependency list."],
@@ -126,6 +127,7 @@ export const docsAnchors: Record<string, string> = {
   "fetching": "/docs/fetching",
   "sending": "/docs/sending",
   "uploads": "/docs/uploads",
+  "streaming": "/docs/streaming",
   "fastapi": "/docs/fastapi",
   "server-tables": "/docs/server-tables",
   "imports": "/docs/imports",
@@ -3011,8 +3013,174 @@ button("Liked" if liked else "Like", on_click=lambda: like(not liked))`}
                   <A href="/docs/uploads">Files and uploads</A>.
                 </P>
                 <P>
+                  An answer that takes long to make, such as an AI&apos;s reply, can show while it is still arriving: see{" "}
+                  <A href="/docs/streaming">Streaming</A>.
+                </P>
+                <P>
                   The tutorial&apos;s <A href="/docs/learn/sending">Sending data</A> chapter builds a to-do list that saves,
                   running live against a stand-in server.
+                </P>
+      </>
+    ),
+  },
+  streaming: {
+    title: "Streaming",
+    body: () => (
+      <>
+                <P>
+                  <C>stream=</C> shows an answer <Strong>while it is still arriving</Strong>. Use it for answers that take
+                  seconds to make: an AI&apos;s reply, the log of a deploy, the progress of an import. It goes on{" "}
+                  <C>fetch</C>, <C>post</C>, <C>put</C> and <C>patch</C>. From 0.24.11.
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="app.py"
+                  code={`from spidder import button, component, div, p, post
+
+
+@component
+def Summary():
+    write, writing, error, summary = post("/api/summary", stream="text")
+    return div(
+        button("Summarise", on_click=lambda: write(), disabled=writing),
+        button("Stop", on_click=write.cancel, disabled=not writing),
+        p(summary or "Thinking…") if writing else p(summary),
+        p(error, role="alert") if error else None,
+    )`}
+                />
+                <P>The name says what the server sends:</P>
+                <Table
+                  head={["stream=", "The server sends", "The value"]}
+                  rows={[
+                    [<C key="a">&quot;text&quot;</C>, "plain text", <>text that grows, from <C key="b">&quot;&quot;</C></>],
+                    [<C key="a">&quot;jsonl&quot;</C>, "JSON Lines: one JSON value on each line", <>a list that grows, from <C key="b">[]</C></>],
+                  ]}
+                />
+                <P>
+                  For an ordinary JSON answer, leave <C>stream=</C> out: it can&apos;t be read until it is whole.
+                </P>
+                <H3 id="stream-behaviour">What happens when</H3>
+                <Table
+                  head={["When", "What happens"]}
+                  rows={[
+                    ["A piece arrives", "The value grows, and the page follows. Pieces that come faster than the screen is drawn make one update."],
+                    ["The answer ends", <><C key="a">writing</C> goes to <C key="b">False</C>, and <C key="c">then=</C> runs once, with the whole answer.</>],
+                    [<C key="a">write.cancel()</C>, <>It stops, and what came stays. There is no error, and <C key="b">then=</C> doesn&apos;t run. The connection closes, so the server can stop too.</>],
+                    ["The connection drops part-way", <><C key="a">error</C> says so, and what came stays.</>],
+                    ["A line isn't JSON", <><C key="a">error</C> says which line, and what came before it stays.</>],
+                    ["The server refuses, with a 401 or a 500", <><C key="a">error</C> says why, as without <C key="b">stream=</C>.</>],
+                    [<C key="a">retries=</C>, "It tries again only before the first piece. After it, a second try could repeat what is on the page."],
+                    [<>It is sent again, or <C key="a">fetch</C>&apos;s URL changes</>, "The value starts again from empty."],
+                    ["The component leaves the page", "The request is cancelled."],
+                  ]}
+                />
+                <H3 id="stream-load">When the page opens</H3>
+                <P>
+                  <C>fetch</C> starts by itself, so a log shows as soon as its page does:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`log, running, error = fetch(f"/api/deploys/{deploy_id}/log", stream="text")
+
+pre(log or "Waiting for the first line…")`}
+                />
+                <H3 id="stream-records">Progress, a record at a time</H3>
+                <P>
+                  With <C>stream=&quot;jsonl&quot;</C> each line is a value of the list, and the last one is the newest:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  code={`start, importing, error, steps = post("/api/customers/import", stream="jsonl")
+
+p(f"{steps[-1]['done']} of {steps[-1]['total']}") if steps else None`}
+                />
+                <H3 id="stream-server">The server</H3>
+                <P>
+                  It needs nothing from spidder, only to send each piece when it has it. In FastAPI, return a{" "}
+                  <C>StreamingResponse</C> over a function that yields:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="server.py"
+                  code={`import json
+
+from fastapi import FastAPI
+from fastapi.responses import StreamingResponse
+
+app = FastAPI()
+
+
+@app.post("/api/summary")
+def summary():
+    def words():
+        for piece in ask_the_model():  # your AI provider's streaming call
+            yield piece
+    return StreamingResponse(words(), media_type="text/plain")
+
+
+@app.post("/api/customers/import")
+def import_customers():
+    rows = read_rows()
+    def steps():
+        for done, row in enumerate(rows, start=1):
+            save(row)
+            if done % 50 == 0 or done == len(rows):
+                yield json.dumps({"done": done, "total": len(rows)}) + "\\n"
+    return StreamingResponse(steps(), media_type="application/x-ndjson")`}
+                />
+                <P>Keep an AI provider&apos;s key on the server. Anyone who opens a page can read what is in it.</P>
+                <Callout kind="warning" title="Nothing appears until the end">
+                  <P>
+                    <C>spidder dev</C> passes each piece on as it comes. Online, a server in front of yours may collect them
+                    first. nginx does, unless the answer has the header <C>X-Accel-Buffering: no</C>. Compression can do it
+                    too, so leave it off for this address.
+                  </P>
+                </Callout>
+                <H3 id="stream-tests">In tests</H3>
+                <P>
+                  <C>mock_fetch(pieces=)</C> answers in pieces, on the test&apos;s own clock, so no test really waits:
+                </P>
+                <CodeBlock
+                  lang="python"
+                  title="test_app.py"
+                  code={`from spidder.testing import click, mock_fetch, render, wait
+
+from app import Summary
+
+
+def test_the_summary_grows():
+    mock_fetch("/api/summary", method="POST", pieces=["Sales ", "rose."], delay=1, every=0.5)
+    screen = render(Summary())
+    click(screen.find(text="Summarise"))
+    assert screen.has(text="Thinking…")
+    wait(1)
+    assert screen.has(text="Sales")
+    wait(0.5)
+    assert screen.has(text="Sales rose.")`}
+                />
+                <P>
+                  For <C>&quot;jsonl&quot;</C>, give <C>pieces=</C> a list of dicts. <C>cut_off=True</C> loses the
+                  connection after the last piece.
+                </P>
+                <H3 id="stream-limits">What it is not for</H3>
+                <List>
+                  <li>
+                    <Strong>Talking both ways.</Strong> Chat between people, or a shared cursor, needs a WebSocket, which
+                    spidder doesn&apos;t wrap yet: use one through <A href="/docs/javascript">JavaScript</A>.
+                  </li>
+                  <li>
+                    <Strong>Server-sent events.</Strong> An answer in that format isn&apos;t read as events:{" "}
+                    <C>&quot;text&quot;</C> would show its <C>data:</C> lines as they are. Send plain text or JSON Lines
+                    from your own server.
+                  </li>
+                  <li>
+                    <Strong>An upload&apos;s progress.</Strong> The fifth name of <C>post</C> can&apos;t go with{" "}
+                    <C>stream=</C>. See <A href="/docs/uploads">Files and uploads</A>.
+                  </li>
+                </List>
+                <P>
+                  The tutorial&apos;s <A href="/docs/learn/streaming">Showing an answer as it arrives</A> chapter builds an
+                  assistant with a Stop button and an import with progress, both running live.
                 </P>
       </>
     ),
@@ -4949,6 +5117,7 @@ def test_says_when_the_server_fails():
                     [<C key="a">status=</C>, <><C key="b">200</C> unless given. <C key="c">status=500</C> tests what the app does when the server fails</>],
                     [<C key="a">method=</C>, <><C key="b">&quot;GET&quot;</C> unless given. A mock answers only its method</>],
                     [<C key="a">delay=</C>, <>Seconds before it answers, such as <C key="b">0.2</C>, so a test can see the page while it loads, then <C key="c">find</C> what the answer brings, or <C key="d">wait(0.2)</C> for it. The answer comes only in one of these two, so a slow machine doesn&apos;t change what the test sees (from 0.24.2)</>],
+                    [<><C key="a">pieces=</C>, <C key="b">every=</C>, <C key="c">cut_off=</C></>, <>An answer in pieces, for <C key="d">stream=</C>; see <A key="e" href="/docs/streaming#stream-tests">Streaming</A> (from 0.24.11)</>],
                   ]}
                 />
                 <List>
@@ -6830,6 +6999,7 @@ spidder docs upload      # any other word: the pages that mention it`}
                 <H3>Not supported yet</H3>
                 <List>
                   <li>Resuming a broken upload, or sending a large file in pieces</li>
+                  <li>WebSockets and server-sent events. Text and JSON Lines can be <A href="/docs/streaming">streamed</A></li>
                   <li>The WebAssembly back end</li>
                   <li>
                     Python&apos;s modules beyond those on <A href="/docs/stdlib">Standard library</A>, and parts of those,

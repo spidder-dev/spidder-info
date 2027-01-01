@@ -7,8 +7,8 @@ import { LiveExample } from "@/components/docs/LiveExample";
 /**
  * A small API that runs in the page, so the demos that send data work on a static site.
  *
- * It answers requests under /learn-api/, /api/books for the FastAPI chapter, whose page has its backend's own
- * addresses, and /api/photos for the examples page's uploads.py, by wrapping window.fetch and
+ * It answers requests under /learn-api/, /api/books for the FastAPI chapter, and /api/chat and /api/customers/import for
+ * the streaming chapter, whose pages have their backends' own addresses, and /api/photos for the examples page's uploads.py, by wrapping window.fetch and
  * window.XMLHttpRequest: the compiled demo makes a real request, exactly as it would to a server, and this
  * answers it. spidder sends with XMLHttpRequest only when the app reads an upload's progress, since fetch cannot
  * report it. Every request is logged, so a learner can see what spidder sent.
@@ -34,8 +34,33 @@ const UPLOAD_MIN_MS = 1500;
 const UPLOAD_MAX_MS = 6000;
 
 function handled(path: string) {
-  return path.startsWith("/learn-api/") || path === "/api/photos" || path === "/api/books" || path.startsWith("/api/books/");
+  return path.startsWith("/learn-api/") || path === "/api/photos" || path === "/api/books" || path.startsWith("/api/books/") || path in streamed;
 }
+
+/** The streaming chapter's server: answers that come in pieces, as spidder/learn/streaming/server.py sends them. */
+const streamed: Record<string, (body: Body) => { type: string; pieces: string[] }> = {
+  "/api/chat": (body) => {
+    const sent = body.kind === "json" ? (body.value as { question?: unknown } | null) : null;
+    const question = String(sent?.question ?? "").toLowerCase();
+    const text = question.includes("sky")
+      ? "Sunlight is a mix of colours. As it passes through the air, tiny molecules scatter the blue part of it far more than the red. So blue light reaches your eyes from every direction, and the whole sky looks blue."
+      : question.includes("silk")
+        ? "A spider keeps its silk as a liquid, in glands inside its body. It pulls the liquid out through small spouts called spinnerets, and the pulling turns it into a solid thread. Many spiders have several glands, each for a different kind of silk."
+        : "I am a stand-in for an AI, so I only know two answers: why the sky is blue, and how spiders make silk. With a server of your own, a real model writes this text, and the page shows it in the same way.";
+    return { type: "text/plain; charset=utf-8", pieces: text.split(/(?<= )/) };
+  },
+  "/api/customers/import": () => {
+    const problems: Record<number, string> = { 37: "no email address", 142: "already a customer" };
+    const rows = Array.from({ length: 200 }, (_, i) => i + 1).filter((row) => row % 10 === 0 || row in problems);
+    return {
+      type: "application/x-ndjson",
+      pieces: rows.map((done) => JSON.stringify({ done, total: 200, problem: problems[done] ?? null }) + "\n"),
+    };
+  },
+};
+
+/** The time between two pieces of a streamed answer. */
+const PIECE_MS = 120;
 
 function startingSongs(): Song[] {
   return [
@@ -71,12 +96,21 @@ const store = {
   offline: false,
   /** The next change is answered 409 Conflict, which is not worth trying again. */
   refuseNext: false,
+  /** The next streamed answer loses its connection half-way. */
+  dropNext: false,
   listeners: new Set<() => void>(),
-  snapshot: { log: [] as Entry[], failNext: false, busy: 0, offline: false, refuseNext: false },
+  snapshot: { log: [] as Entry[], failNext: false, busy: 0, offline: false, refuseNext: false, dropNext: false },
 };
 
 function emit() {
-  store.snapshot = { log: store.log, failNext: store.failNext, busy: store.busy, offline: store.offline, refuseNext: store.refuseNext };
+  store.snapshot = {
+    log: store.log,
+    failNext: store.failNext,
+    busy: store.busy,
+    offline: store.offline,
+    refuseNext: store.refuseNext,
+    dropNext: store.dropNext,
+  };
   store.listeners.forEach((l) => l());
 }
 
@@ -146,7 +180,8 @@ async function readRequest(request: Request): Promise<Body> {
   return { kind: "text", raw };
 }
 
-type Answer = { status: number; statusText: string; type: string; text: string };
+/** An answer: whole, as `text`, or a piece at a time. */
+type Answer = { status: number; statusText: string; type: string; text: string; pieces?: string[] };
 
 function json(value: unknown, status = 200, statusText = "OK"): Answer {
   return { status, statusText, type: "application/json", text: JSON.stringify(value) };
@@ -186,6 +221,10 @@ function answerBooks(method: string, path: string, search: string, body: Body): 
 }
 
 function answer(method: string, path: string, search: string, body: Body): Answer {
+  if (path in streamed) {
+    if (method !== "POST") return plain(405, "Method Not Allowed");
+    return { status: 200, statusText: "OK", text: "", ...streamed[path](body) };
+  }
   if (path.startsWith("/api/books")) return answerBooks(method, path, search, body);
   // An avatar: one file, sent as its own bytes.
   if (path === "/learn-api/avatar") {
@@ -247,13 +286,13 @@ function answer(method: string, path: string, search: string, body: Body): Answe
   return plain(405, "Method Not Allowed");
 }
 
-/** Log a request, and give the function that records how it ended. */
+/** Log a request, and give the function that records how it ended, or how it is going. */
 function logRequest(method: string, path: string, body: Body) {
   const entry: Entry = { id: store.nextEntry++, method, path, body: describe(body), status: "…", pending: true };
   store.log = [...store.log.slice(-7), entry];
   emit();
-  return (status: string) => {
-    store.log = store.log.map((e) => (e.id === entry.id ? { ...e, status, pending: false } : e));
+  return (status: string, pending = false) => {
+    store.log = store.log.map((e) => (e.id === entry.id ? { ...e, status, pending } : e));
     emit();
   };
 }
@@ -276,6 +315,46 @@ function answerOrFail(method: string, path: string, search: string, body: Body):
     return plain(500, "Internal Server Error");
   }
   return answer(method, path, search, body);
+}
+
+/** A streamed answer's body: a piece at a time, until the last, the page stops it, or the connection is dropped. */
+function inPieces(pieces: string[], signal: AbortSignal, finish: (status: string, pending?: boolean) => void): ReadableStream<Uint8Array> {
+  const encoder = new TextEncoder();
+  const drop = store.dropNext;
+  if (drop) {
+    store.dropNext = false;
+    emit();
+  }
+  const last = drop ? Math.ceil(pieces.length / 2) : pieces.length;
+  let timer: ReturnType<typeof setTimeout>;
+  let sent = 0;
+  return new ReadableStream({
+    start(controller) {
+      const onAbort = () => {
+        clearTimeout(timer);
+        finish(`stopped after ${sent} of ${pieces.length} pieces`);
+        controller.error(new DOMException("The request was cancelled.", "AbortError"));
+      };
+      const next = () => {
+        if (sent < last) {
+          controller.enqueue(encoder.encode(pieces[sent++]));
+          finish(`200 OK, ${sent} of ${pieces.length} pieces`, true);
+          timer = setTimeout(next, PIECE_MS);
+          return;
+        }
+        signal.removeEventListener("abort", onAbort);
+        if (drop) {
+          finish(`connection lost after ${sent} of ${pieces.length} pieces`);
+          controller.error(new TypeError("network error"));
+        } else {
+          finish(`200 OK, ${sent} pieces`);
+          controller.close();
+        }
+      };
+      signal.addEventListener("abort", onAbort, { once: true });
+      next();
+    },
+  });
 }
 
 function installFetch() {
@@ -311,8 +390,8 @@ function installFetch() {
     }
 
     const a = answerOrFail(request.method, url.pathname, url.search, body);
-    finish(`${a.status} ${a.statusText}`);
-    return new Response(a.status === 204 ? null : a.text, {
+    if (!a.pieces) finish(`${a.status} ${a.statusText}`);
+    return new Response(a.pieces ? inPieces(a.pieces, request.signal, finish) : a.status === 204 ? null : a.text, {
       status: a.status,
       statusText: a.statusText,
       headers: { "Content-Type": a.type },
@@ -437,7 +516,7 @@ function subscribe(listener: () => void) {
 // Installed when this module loads in the browser, before any demo on the page mounts and fetches.
 if (typeof window !== "undefined") install();
 
-const serverSnapshot = { log: [] as Entry[], failNext: false, busy: 0, offline: false, refuseNext: false };
+const serverSnapshot = { log: [] as Entry[], failNext: false, busy: 0, offline: false, refuseNext: false, dropNext: false };
 
 const BUSY_CHOICES = [0, 1, 2, 3, 5, 10];
 
@@ -448,6 +527,7 @@ export function StandInApi({
   title,
   light = false,
   network = false,
+  stream = false,
 }: {
   src: string;
   exportName: string;
@@ -456,8 +536,10 @@ export function StandInApi({
   light?: boolean;
   /** Offer ways for the network to fail: a busy server, no connection, a refused change. */
   network?: boolean;
+  /** The demo's answers come in pieces: offer to drop the connection part-way. */
+  stream?: boolean;
 }) {
-  const { log, failNext, busy, offline, refuseNext } = useSyncExternalStore(subscribe, () => store.snapshot, () => serverSnapshot);
+  const { log, failNext, busy, offline, refuseNext, dropNext } = useSyncExternalStore(subscribe, () => store.snapshot, () => serverSnapshot);
 
   // The network's failures belong to this panel: they end when it leaves, so another page's demos work.
   useEffect(() => {
@@ -478,10 +560,27 @@ export function StandInApi({
           <span className="text-[12.5px] text-silk-2">
             Stand-in server{" "}
             <span className="text-silk-3">
-              · runs in your browser, answers after {DELAY_MS} ms, and takes uploads at about {UPLOAD_BYTES_PER_SECOND / 1000} KB a second
+              · runs in your browser, answers after {DELAY_MS} ms, and{" "}
+              {stream
+                ? `sends a piece every ${PIECE_MS} ms`
+                : `takes uploads at about ${UPLOAD_BYTES_PER_SECOND / 1000} KB a second`}
             </span>
           </span>
-          {!network && (
+          {stream && (
+            <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-silk-2">
+              <input
+                type="checkbox"
+                checked={dropNext}
+                onChange={(e) => {
+                  store.dropNext = e.target.checked;
+                  emit();
+                }}
+                className="accent-red-600"
+              />
+              Lose the connection half-way
+            </label>
+          )}
+          {!network && !stream && (
             <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-silk-2">
               <input
                 type="checkbox"

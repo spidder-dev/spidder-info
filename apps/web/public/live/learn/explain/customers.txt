@@ -1,0 +1,32 @@
+customers.py
+
+ImportCustomers (line 5)
+  importing  set by a request, line 7
+    → `status`, computed                       line 14
+    → whether <button> or <button> shows       line 37
+  error  set by a request, line 7
+    → `status`, computed                       line 14
+    → class of <p>                             line 25
+  steps  set by a request, line 7
+    → `done`, computed                         line 9
+    → `total`, computed                        line 10
+    → `problems`, computed                     line 11
+    → `status`, computed                       line 14
+    → text in <button>                         line 39  (while <button> shows)
+  done  computed, line 9
+    → `status`, computed                       line 14
+    → `value` of <progress>                    line 26
+  total  computed, line 10
+    → `status`, computed                       line 14
+    → `max` of <progress>                      line 26
+  problems  computed, line 11
+    → `status`, computed                       line 14
+    → which rows the list in <ul> has          line 34
+  status  computed, line 14
+    → text in <p>                              line 25
+  step  row item of the list in <ul>, line 34
+    → text in <li>                             line 34  (in each row)
+
+1 component · 8 live values · 17 wires
+5 elements and 1 text node are built once and never written again.
+When a value changes, only its wires are written. No component re-runs.
